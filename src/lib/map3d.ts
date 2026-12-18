@@ -30,12 +30,12 @@ const MIN_3D_ZOOM = 15.2;
  * Questi sono desaturati e coerenti con la tavolozza dell'app.
  */
 export const SKY_SPEC = {
-  "sky-color": "#c9dceb",
-  "horizon-color": "#f5f2ea",
-  "fog-color": "#ebeeef",
-  "fog-ground-blend": 0.12,
-  "horizon-fog-blend": 0.35,
-  "sky-horizon-blend": 0.45,
+  "sky-color": "#a9ccea",
+  "horizon-color": "#fff1dc",
+  "fog-color": "#f5ecdc",
+  "fog-ground-blend": 0.14,
+  "horizon-fog-blend": 0.38,
+  "sky-horizon-blend": 0.5,
   "atmosphere-blend": 0.9,
 };
 
@@ -44,9 +44,9 @@ export const SKY_SPEC = {
  * all'orizzonte per staccare gli edifici dal fondo.
  */
 export const DARK_SKY_SPEC = {
-  "sky-color": "#0f1720",
-  "horizon-color": "#26292c",
-  "fog-color": "#191b1d",
+  "sky-color": "#0a1524",
+  "horizon-color": "#2b2a33",
+  "fog-color": "#131a22",
   "fog-ground-blend": 0.16,
   "horizon-fog-blend": 0.42,
   "sky-horizon-blend": 0.5,
@@ -60,44 +60,56 @@ export const DARK_SKY_SPEC = {
  */
 export const LIGHT_SPEC = {
   anchor: "viewport" as const,
-  color: "#fff6e8",
-  intensity: 0.9,
-  position: [1.2, 210, 36] as [number, number, number],
+  color: "#fff2dc",
+  intensity: 1.0,
+  position: [1.4, 200, 30] as [number, number, number],
 };
 
 /** Luce del tema scuro: più bassa e più calda, per non bruciare i volumi. */
 export const DARK_LIGHT_SPEC = {
   anchor: "viewport" as const,
-  color: "#ffe6c6",
-  intensity: 0.72,
-  position: [1.2, 210, 36] as [number, number, number],
+  color: "#ffd6ad",
+  intensity: 0.9,
+  position: [1.4, 200, 30] as [number, number, number],
 };
 
 /**
- * Colore degli edifici in 3D: una rampa legata all'altezza reale
- * (render_height, in metri) invece di un unico tono piatto. Gli edifici bassi
- * restano chiari e caldi, i palazzi più alti scendono verso un ocra profondo:
- * la città acquista gerarchia e le facciate si leggono meglio.
- * Nel tema scuro la rampa parte da un grigio caldo poco sopra il terreno e
- * sale verso un ocra più chiaro, così i volumi emergono dal fondo notturno.
+ * Colore degli edifici in 3D: una rampa terracotta legata all'altezza reale
+ * (render_height, in metri) invece di un unico tono piatto. Ferrara è la
+ * "città rossa": i tetti bassi sono sabbia chiara, i palazzi più alti scendono
+ * verso il cotto profondo. Il contrasto con il fondo chiaro rende i volumi
+ * immediatamente leggibili (prima erano beige su beige).
+ * Nel tema scuro la rampa parte da un cotto bruno e sale verso l'ambra chiara,
+ * così gli edifici brillano sul fondo blu notte.
  */
 export const BUILDING_RAMP_LIGHT = [
   "interpolate", ["linear"], ["coalesce", ["get", "render_height"], 8],
-  0, "#efe5d3",
-  10, "#e4d7c1",
-  22, "#d6c4a9",
-  38, "#c6b191",
+  0, "#fbe7c8",
+  8, "#f4cd9c",
+  16, "#e9ab6f",
+  28, "#d88248",
+  42, "#bb5f2e",
+  60, "#9c4a24",
 ];
 
 export const BUILDING_RAMP_DARK = [
   "interpolate", ["linear"], ["coalesce", ["get", "render_height"], 8],
-  0, "#3b352e",
-  12, "#4b4339",
-  26, "#5c5244",
-  42, "#6c604f",
+  0, "#7a5236",
+  10, "#9c633e",
+  22, "#c67c46",
+  36, "#e39655",
+  52, "#f5b273",
 ];
 
-const BUILDING_3D_OPACITY = 0.94;
+/**
+ * Esagerazione verticale dichiarata: l'altezza resta legata a render_height
+ * (nessun dato inventato), ma viene resa 1,4x con un minimo di 7 m perche a
+ * zoom 15,2 e con il foglio aperto gli edifici bassi sarebbero altrimenti
+ * pochi pixel. E la stessa licenza cartografica dei map provider 3D.
+ */
+export const BUILDING_HEIGHT_SPEC = ["max", 7, ["*", ["coalesce", ["get", "render_height"], 10], 1.4]];
+
+const BUILDING_3D_OPACITY = 1;
 
 export function hasBuildingLayer(map: MapLibreMap): boolean {
   try {
@@ -130,7 +142,9 @@ export function applySceneTuning(map: MapLibreMap, dark = false): void {
     // resta confinato a questa chiamata, l'espressione e quella dello stile.
     // (MapLibre non esporta il tipo ExpressionSpecification: il cast resta qui.)
     const ramp = (dark ? BUILDING_RAMP_DARK : BUILDING_RAMP_LIGHT) as unknown as never;
+    const height = BUILDING_HEIGHT_SPEC as unknown as never;
     map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-color", ramp);
+    map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-height", height);
     map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-opacity", BUILDING_3D_OPACITY);
     map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-vertical-gradient", true);
   } catch {

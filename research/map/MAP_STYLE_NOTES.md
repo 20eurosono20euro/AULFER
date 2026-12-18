@@ -114,3 +114,29 @@ Lo stile usa i font del server OpenFreeMap: `Noto Sans Regular`, `Noto Sans Bold
 - La vista 3D richiede zoom ≥ 15,2 e rete per le tessere; non è stata scaricata offline l intera mappa di Ferrara (per scelta: il peso sarebbe di centinaia di MB). La rotazione a due dita sul touch non è stata provata con dita reali (sono verificati handler, mouse e tastiera). Il tema scuro usa lo stesso stile con una tavolozza notturna; favicon e icone PWA restano chiare.
 - Nessuno sprite: i POI generici non hanno icone (puntini); i nostri POI sono cerchi scuri con etichetta.
 - La superficie dello stile è un file JSON di ~59 KB servito da `/map-style.json` e precacheato dal service worker (insieme a `map-style.json` non ci sono altri JSON di stile).
+
+
+---
+
+## Aggiornamento revisione 10 (18/12/2026) — mappa colorata e 3D terracotta
+
+Questa sezione sostituisce i valori di palette e 3D delle sezioni precedenti (che restano come storia delle revisioni 4–9). Fonte: `public/map-style.json` (chiaro) e `scripts/build-map-style-dark.mjs` → `public/map-style-dark.json` (scuro); resa 3D in `src/lib/map3d.ts`. Dettagli e misure in `docs/QA.md` §15.
+
+| Elemento | Chiaro | Scuro |
+| --- | --- | --- |
+| Fondo | `#f7f0e2` | `#101820` |
+| Acqua / linee d acqua | `#9fd0ec` / `#8ec6e6` | `#12465f` |
+| Parchi / boschi / prato / sport | `#c3e0ad` / `#b9d8a6` / `#d6e9c2` / `#bfe0b0` | `#1a3a27` / `#15301f` / `#1a3524` / `#183826` |
+| Residenziale / commerciale / ospedale / scuole | `#f2e6d2` / `#f6dfca` / `#f8dde1` / `#f7e7bd` | `#1b2129` / `#23242c` / `#33222d` / `#322b1c` |
+| Edifici 2D / bordo | `#f0d6b4` / `#d3a877` | `#3d3229` / `#5c4a38` |
+| Strade principali (major) / primarie | `#f9d38f` (casing `#dfb171`) / `#ffedc2` | `#8a6a36` / `#5f5138` |
+| Strade secondarie / minori / sentieri | `#fff9ec` / `#ffffff` / `#d9c3a4` | `#45423a` / `#353a42` / `#30343a` |
+| POI (puntini) | `match` su `class`: scuola/università `#c0563a`, biblioteca `#2f7f93`, parco `#4f9440`, ospedale `#cc5a70`, ferrovia `#6a6f96`, musei `#a56a3f`, teatri `#9a5f9e`, fallback `#8a7a66` | `#f08a5f`, `#5fc3dd`, `#7fd06a`, `#f08aa0`, `#a8aee0`, `#e0a25a`, `#c78fd8`, fallback `#b0a08a` |
+| Etichette (testo/alone) | acqua `#1f6285`/`#eaf6fc`; parchi `#33682f`/`#eef7e6`; strade `#5b452e`/`#fff9ea`; città `#3d2f21`/`#fff9ea` | acqua `#a6d8ee`/`#0b1c26`; parchi `#a9d49a`/`#10251a`; strade `#e6dccb`/`#1a1916`; città `#f2ecdf`/`#1a1916` |
+| 3D rampa (render_height) | `0 #fbe7c8, 8 #f4cd9c, 16 #e9ab6f, 28 #d88248, 42 #bb5f2e, 60 #9c4a24` | `0 #7a5236, 10 #9c633e, 22 #c67c46, 36 #e39655, 52 #f5b273` |
+| 3D altezza / opacità / gradiente | `max(7, render_height × 1,4)` / 1,0 / attivo | idem |
+| Luce / cielo | 1,0 `#fff2dc`; cielo `#a9ccea`, orizzonte `#fff1dc` | 0,9 `#ffd6ad`; cielo `#0a1524`, orizzonte `#2b2a33` |
+
+- Contrasto etichette calcolato: chiaro 6,04–12,29; scuro 9,66–14,93 (tutte ≥ 4,5:1). `validateStyleMin`: 0 errori su entrambi gli stili.
+- Pixel terracotta nella mappa (screenshot): 2D 0,07–0,08% → 3D 16,7% (390 chiaro), 10,5% (1440 chiaro), 44,6% (390 scuro), 43,0% (1440 scuro).
+- Nota: `light.intensity` massimo consentito = 1; una bozza a 1,05 faceva fallire la validazione e mandava la mappa in errore (corretto).

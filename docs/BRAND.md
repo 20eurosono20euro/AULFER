@@ -59,7 +59,7 @@ Il tema scuro (automatico dal dispositivo o forzato da Info) ridefinisce gli ste
 | Aperto / chiude presto / chiuso / da verificare | `#17603f` su `#e6f1e9` · `#7a5200` su `#fbf0d8` · `#675e56` su `#efe9e1` · `#47546a` su `#edf0f5` | `#7ad6a8` su `#173327` · `#f2c46b` su `#392e15` · `#c9c0b4` su `#2b2824` · `#a9bdd9` su `#1e2937` | 7,80 / 8,18 / 8,16 / 7,68:1 |
 | Tessera del marchio | `#b54c31 → #9a3b26 → #7a2c1b` | `#c96243 → #b24a30 → #983c26` | il simbolo resta crema `#fbf4e6` (4,90–6,37:1) |
 
-La mappa ha una variante scura completa (`map-style-dark.json`): fondo `#191815`, acqua `#1c2f37`, parchi `#1f2b1e`, edifici `#2a2621`/`#3a352e`, strade `#3b352d → #5a4a32`, etichette crema con alone `#1a1916` (8,24–14,93:1), segnaposto `#4fca93/#e7ae4b/#b3aa9e/#93aac9` con bordo `#171614`. Dettagli in [research/map/MAP_STYLE_NOTES.md](../research/map/MAP_STYLE_NOTES.md) §4.
+La mappa ha una variante chiara e una scura complete: chiaro fondo `#f7f0e2`, acqua `#9fd0ec`, parchi `#c3e0ad`, edifici `#f0d6b4` con bordo `#d3a877`, strade ambra `#f9d38f` (principali) e `#ffedc2` (primarie), POI colorati per categoria, etichette colorate con alone chiaro (contrasto 6,04–12,29:1); scuro fondo `#101820`, acqua `#12465f`, parchi `#1a3a27`, edifici `#3d3229`, strade `#8a6a36`, POI luminosi per categoria, etichette crema con alone `#1a1916` (9,66–14,93:1), segnaposto `#4fca93/#e7ae4b/#b3aa9e/#93aac9` con bordo `#171614`. Edifici 3D in terracotta (`#fbe7c8 → #9c4a24` chiaro; `#7a5236 → #f5b273` scuro) con rampa per altezza. Dettagli in `docs/QA.md` §15 e `research/map/MAP_STYLE_NOTES.md`.
 
 ## 4. Varianti e file
 

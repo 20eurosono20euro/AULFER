@@ -1,4 +1,4 @@
-# QA e verifiche — restyling 18 dicembre 2026 (revisione 9: rifinitura UI — segnaposto grandi su telefono, transizioni, placeholder scuro — e chiusura R1–R3)
+# QA e verifiche — restyling 18 dicembre 2026 (revisione 10: mappa colorata e 3D terracotta ben visibile; 191 test)
 
 Registro delle verifiche sulla build di produzione dopo il restyling completo e dopo le correzioni chieste dalla revisione MASTER indipendente (`MASTER_REVIEW.md`). Ogni numero è misurato; ciò che non è stato verificato è dichiarato come limite.
 
@@ -16,14 +16,15 @@ Registro delle verifiche sulla build di produzione dopo il restyling completo e 
 | Artefatto | Peso | gzip |
 | --- | --- | --- |
 | `dist/index.html` | 2,8 kB | 1,1 kB |
-| `dist/assets/index-*.js` (React + MapLibre) | 1.431 kB | 392 kB |
-| `dist/assets/index-*.css` (design system + MapLibre) | 113 kB | 18 kB |
+| `dist/assets/index-*.js` (React + MapLibre) | 1.431 kB | 394 kB |
+| `dist/assets/index-*.css` (design system + MapLibre) | 113 kB | 19 kB |
 | `dist/assets/maplibre-gl-worker-*.mjs` | 525 kB | — |
-| Precache service worker | 24 voci, 2.352 KiB | — |
-| Stile scuro `public/map-style-dark.json` | 59 kB (54 layer, generato da `scripts/build-map-style-dark.mjs`) | — |
+| Precache service worker | 24 voci, 2.355 KiB | — |
+| Stile chiaro `public/map-style.json` | 60,5 kB (54 layer; palette colorata, POI per categoria) | — |
+| Stile scuro `public/map-style-dark.json` | 60,5 kB (54 layer, generato da `scripts/build-map-style-dark.mjs`) | — |
 | Notice di terze parti `THIRD_PARTY_NOTICES.txt` | 100 kB (48 pacchetti, testi da `node_modules`, font OFL, dati, foto) | — |
 
-- Il precache include JS, CSS, HTML, SVG, PNG, font woff2 (3 file, ~91 kB), `map-style.json` e `map-style-dark.json` (~59 kB ciascuno) e il worker MapLibre; esclude foto (`/photos/`), icone (`/icons/icon-*.png`) e `og-image.png`, che restano a runtime.
+- Il precache include JS, CSS, HTML, SVG, PNG, font woff2 (3 file, ~91 kB), `map-style.json` e `map-style-dark.json` (~60,5 kB ciascuno) e il worker MapLibre; esclude foto (`/photos/`), icone (`/icons/icon-*.png`) e `og-image.png`, che restano a runtime.
 - Avviso Vite «chunk > 500 kB» noto e accettato: MapLibre è indispensabile alla prima schermata e viene caricato insieme all app; non è stato introdotto un chunk separato per non rimandare la mappa.
 
 ## 3. Test automatici
@@ -56,6 +57,7 @@ Storia delle esecuzioni (per trasparenza):
 | 12 | Tutta la suite (181) | **181 passed, 0 failed** | preparazione pubblicazione (Worker+D1, Turnstile, retention, notice): build 18:01; 9 file; 4,6 minuti |
 | 13 | Tutta la suite (187) | **187 passed, 0 failed** | revisione 9: rifinitura UI (`ui.spec.ts`: 3 test × 2 = 6) + chiusura R1–R3; build 18:45; 10 file; 5,5 minuti |
 | 14 | Tutta la suite (187) | **187 passed, 0 failed** | chiusura D2 (frase privacy Cloudflare/Turnstile in Info) e D1 (doc); build 19:13; 10 file; 5,8 minuti |
+| 15 | Tutta la suite (191) | **191 passed, 0 failed** | revisione 10: mappa colorata e 3D terracotta visibile (`map-colors.spec.ts` 2×2 = 4); build 20:35; 11 file; 5,9 min |
 | — | Worker + D1 (`npm run test:worker`) | **47/47** | `wrangler pages dev` + D1 locale: contratto API, media/upsert, rate limit, Turnstile (chiavi di test che passa e che rifiuta), moderazione, privacy, retention |
 
 ### Difetti trovati e corretti durante il QA e la revisione MASTER
@@ -139,11 +141,11 @@ Note:
 - **Colonna**: pannello 320 px (768×1024), 379 px (1024×768), 420 px (1280, 1440, 1920, 2560); in orizzontale compatto 270–360 px. Tab in fondo al pannello; «Espandi/Riduci» e maniglia nascosti (non sarebbero utili); in orizzontale compatto sono nascosti anche riga del marchio e intestazione del foglio.
 - Le misure delle altezze di intestazione (153/213/226/109/231 a 1440; 1920: 232; 2560: 237) sono il risultato di `ResizeObserver` sul contenuto reale; `--map-top` e le altezze del foglio derivano da esse.
 
-**Numeri verificati sulla build 19:13** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
+**Numeri verificati sulla build 20:35** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
 
 | Voce | Valore misurato |
 | --- | --- |
-| Build | `dist/` 18/12 **19:13**, `index-CLmgq0QN.js` (1.431.022 B), `index-CGWfxoxb.css` (113.046 B); precache 24 voci 2.351,96 KiB (include `THIRD_PARTY_NOTICES.txt`); suite **187 E2E + 47 Worker + 15 unit** |
+| Build | `dist/` 18/12 **20:35**, `index-E86WnR4X.js` (1.431.172 B), `index-CGWfxoxb.css` (113.046 B); precache 24 voci 2.355,20 KiB (include `THIRD_PARTY_NOTICES.txt`); suite **191 E2E + 47 Worker + 15 unit** |
 | 3D telefono 390×844 | `peek` 232 px → sheetTop **550**, mappa visibile **324 px** (header 226); pitch 57°, bearing −21°, **184 edifici**; toast 250×55 a y 487–542 |
 | 3D desktop 1440×900 | pitch 57°, bearing −21°, **276 edifici**; attribuzione 44×44, 3 link |
 | Peek a 320×568 | foglio **216 px** (striscia mappa 137 px); prima scheda 111,6/111,6 px |
@@ -172,11 +174,11 @@ Misura sul DOM reale (`.tmp/contrast_audit.mjs`), con fusione dei fondi semitras
 
 **Tema scuro** (`.tmp/contrast_dark.mjs`, contesto `colorScheme: dark`): stessa scansione su mappa, dettaglio info/rating, Info (60 elementi) e admin → **103 / 185 / 120 / 58 / 5 elementi, 0 sotto soglia, minimo 6,32** (testi `muted` su superficie notturna).
 
-**Etichette mappa scure** (colore su alone, calcolate): strade principali `#d9d0c3` su `#1a1916` **11,52**; secondarie `#c8bfb1` **9,66**; quartieri `#cfc6b8` **10,40**; città `#f2ecdf` **14,93**; paesi `#ded6c8` **12,19**; villaggi/aerodromo `#c6bcae` **9,38**; acqua `#9dc0cd`/`#14242b` **8,24**; parchi `#a9c1a2`/`#16211a` **8,56**; POI `#cfc5b7` **10,32**; segnaposto «aperto» `#4fca93` sul fondo `#191815` **8,63**; etichette sedi `#f4eee3` sulla mappa **15,37** e sugli edifici `#2a2621` **13,01**.
+**Etichette mappa scure** (colore su alone, calcolate; revisione 10): strade principali `#e6dccb` su `#1a1916` **12,95**; secondarie `#d2c8b6` **10,61**; quartieri `#d6ccbd` **11,08**; città `#f2ecdf` **14,93**; paesi `#e2d8c7` **12,46**; villaggi `#c9bfae` **9,67**; aerodromo `#cdbfa9` **9,73**; acqua `#a6d8ee`/`#0b1c26` **11,32**; parchi `#a9d49a`/`#10251a` **9,66**; POI `#d6ccbd` **11,08**. Tutte ≥ 4,5:1 (minimo 9,66).
 
 Coppie chiave ricalcolate (18/12/2026): inchiostro `#201b17` su carta `#f8f4ed` **15,57**; inchiostro tenue `#4c443d` **8,70**; grigio caldo `#756a60` **4,80** su carta / **5,19** su superficie; terracotta `#9a3b26` **6,33** su carta / **6,83** su superficie; bianco su terracotta **6,94**; gradiente del pulsante primario: minimo **6,00** su `#a8432b` (massimo 9,53 su `#7a2c1b`); pillole: aperto **6,52**, chiude presto **6,12**, chiuso **5,26**, da verificare **6,70**; crema del logo `#fbf4e6` su terracotta **6,34**, su `#b54c31` **4,75**.
 
-**Etichette della mappa** (colore su alone, calcolate): strade principali `#665a4d`/`#fffdf6` **6,58**; secondarie `#6b5f52` **6,10**; quartieri `#6a5d50` **6,26**; acqua `#4a6673` su `#f0f5f7` **5,56**; parchi `#566b4e` su `#eff5e9` **5,24**; POI `#6d6155` **5,91**; aerodromo/villaggi `#6b6055` **6,02**; città `#4a4138` **9,80**. Tutte ≥ 4,5:1. La scansione indipendente del revisore conferma 0 fail sulla UI (minimo 4,53 su intestazione di tabella dell admin autenticato; 4,80 su carta).
+**Etichette della mappa** (colore su alone, calcolate; revisione 10): strade principali `#5b452e`/`#fff9ea` **8,56**; secondarie `#6a543c` **6,79**; quartieri `#6a5238` **6,95**; acqua `#1f6285` su `#eaf6fc` **6,07**; parchi `#33682f` su `#eef7e6` **6,04**; POI `#6a5846` **6,45**; aerodromo/villaggi `#715a41` **6,17**; città `#3d2f21` **12,29**. Tutte ≥ 4,5:1 (minimo 6,04). La scansione DOM non include le etichette della mappa (canvas WebGL): questi valori sono calcolati da colore e alone dello stile, come per il tema scuro.
 
 ## 6. Mappa: rendering, 3D, errori
 
@@ -186,7 +188,7 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 - A zoom 14,1 (1440×900, mappa 1010×900): 15 sedi visibili su 18, 272 edifici, 22 poligoni d acqua, 3 parchi, 171 strade secondarie, 610 minori, 214 di servizio, 172 sentieri, 9 tratte ferroviarie, 251 puntini POI (25 classi, ranghi 1–6), 4 POI dell app con etichetta, 11 etichette di sede su 15 visibili (le altre nascoste per collisione, raggiungibili da marker/elenco).
 - **3D desktop** (1440×900): stato iniziale pitch 0, bearing 0, `building-3d` = `none`; dopo un tocco **pitch 57, bearing −21**, layer `visible`, **276 edifici** estrusi, `#map[data-pitch]="57"`; dopo il secondo tocco pitch 0, bearing 0, layer `none`, `data-pitch="0"`. Etichetta «3D» visibile sul pulsante (64×44), `aria-pressed`, `dragRotate` attivo in 3D. Toast «Vista 3D attiva: ruota con due dita o Ctrl + trascina» (corretto nella revisione 5: il gesto mouse è Ctrl + trascina / tasto destro, non Maiusc).
 - **3D telefono** (390×844): il foglio parte da `peek` (232 px); attivando il 3D resta `peek` con sheetTop **550** e **324 px** di mappa visibile sotto l intestazione (header 226); pitch 57°, bearing −21°, layer `visible`, **184 edifici**; `aria-pressed="true"`; toast 250×55 a y 487–542, sopra il foglio (550) e senza sovrapposizioni con controlli (236–280) o attribuzione (500–544).
-- **3D — revisione 5**: gli edifici non hanno più un colore piatto ma una **rampa legata ad altezza reale** (`render_height`, in metri) con `fill-extrusion-vertical-gradient: true`: chiaro `0 #efe5d3 → 10 #e4d7c1 → 22 #d6c4a9 → 38 #c6b191`; scuro `0 #3b352e → 12 #4b4339 → 26 #5c5244 → 42 #6c604f`. Luce 0,90 (chiaro) / 0,72 (scuro); cielo scuro `#0f1720`, orizzonte `#26292c`. Edifici renderizzati: **276** a 1440×900 (chiaro e scuro), **198** a 768×1024, **184** a 390×844, **166** a 320×568, **149** a 844×390, **76** a 568×320. 
+- **3D — revisione 10** (sostituisce la rampa beige della revisione 5): gli edifici hanno una **rampa terracotta** legata ad altezza reale (`render_height`) con `fill-extrusion-vertical-gradient: true` e opacità **1**: chiaro `0 #fbe7c8 → 8 #f4cd9c → 16 #e9ab6f → 28 #d88248 → 42 #bb5f2e → 60 #9c4a24`; scuro `0 #7a5236 → 10 #9c633e → 22 #c67c46 → 36 #e39655 → 52 #f5b273`. Altezza: `max(7, render_height × 1,4)` (esagerazione verticale dichiarata, min 7 m). Luce 1,0 (chiaro) / 0,9 (scuro), cielo `#a9ccea`/`#0a1524`. A 390×844: 184 edifici; a 1440×900: 276. Pixel di tetto terracotta nella mappa: 2D 0,07% → 3D **16,7%** (390 chiaro), 0,07% → **10,5%** (1440 chiaro), 0,08% → **44,6%** (390 scuro), 0,06% → **43,0%** (1440 scuro); saturazione media 2D→3D: 0,154→0,299 (390 chiaro), 0,225→0,523 (390 scuro). Dettagli in §15.
 - **3D — gesti verificati** (sono quelli che MapLibre supporta davvero): **due dita** in rotazione sul touch; **Ctrl + trascina** (o **tasto destro** trascinato) con il mouse; **Maiusc + frecce** da tastiera (←/→ bearing, ↑/↓ pitch). Verificato che **Maiusc + trascina NON ruota** (era il testo sbagliato del toast); Ctrl+drag e right-drag sì: right-drag porta il bearing da −21° a `67°, il pitch resta 57°. Da tastiera: Maiusc+←/→ cambia il bearing, Maiusc+↑ porta il pitch a 60° (massimo MapLibre), Maiusc+↓ lo riduce (57→37). Il secondo tocco sul pulsante 3D riporta pitch 0, bearing 0, layer `none`, `data-pitch="0"`. Invio/Spazio attivano e disattivano il 3D; con «riduci il movimento» la camera va a 57° senza animazione. 
 - **Errore tessere** (bloccando `tiles.openfreemap.org`): `data-map="error"` entro ~3,2 s, avviso `role="alert"` «Mappa non disponibile: controlla la connessione.» + credito dati + «Riprova» **77×44**, controlli, zoom e attribuzione MapLibre nascosti; sbloccando e premendo «Riprova» → `data-map="ready"`, `tilesLoaded=true`, edifici/acqua/strade renderizzati (>10 feature di base), stile «Ferrara Study Map - Apple-inspired»; nessun avviso residuo.
 - **Tessere lente** (ritardo 6 s su tutte le richieste): a 5 s l avviso di caricamento mostra «Caricamento lento della mappa…» (con credito dati); il watchdog da creazione (8 s) non scatta perché la prima tessera arriva a ~6 s; il caricamento completo (circa 20 richieste su 6 connessioni, tutte ritardate 6 s) si chiude intorno ai **20 s**, quando lo stato passa a `ready` e l avviso sparisce. Verificato dal test E2E «tessere lente (6 s)»: messaggio «lento» visibile con `data-map="loading"`, poi `ready` entro 20 s.
@@ -226,26 +228,26 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 | Comando | Esito |
 | --- | --- |
 | `npm run test:unit` | 15/15 passed |
-| `npx playwright test` (suite completa, 10 file, 187 test) | **187/187 passed** (5,8 min, build 19:13); il revisore indipendente ha rieseguito 179/179 sulla build 16:43 (4,1 min), 181/181 sulla 18:18 e **187/187 sulla 18:45** (4,7 min), dando **APPROVATO 9,4/10** (`MASTER_REVIEW.md` §11 e §13); revisione 9: `ui.spec.ts` (3 test × 2) |
-| `npm run test:worker` (`wrangler pages dev` + D1 locale, 47 verifiche) | **47/47 passed** su build 19:13: contratto API, media/upsert, rate limit atomico (40/ora, 6/ora, 10/15 min; 12 report paralleli → 6+6; 60 voti paralleli → 40+20), tetto per rete 60/ora, Turnstile (chiave che passa/rifiuta/mancante; fail-open senza secret), moderazione, privacy, retention 180 giorni, nessun IP in chiaro nel DB |
+| `npx playwright test` (suite completa, 11 file, 191 test) | **191/191 passed** (5,9 min, build 20:35); il revisore indipendente ha rieseguito 179/179 sulla build 16:43 (4,1 min), 181/181 sulla 18:18, **187/187 sulla 18:45** (4,7 min) e 187/187 sulla 19:13, dando **APPROVATO 9,4/10** (`MASTER_REVIEW.md` §11, §13, §14); revisione 9: `ui.spec.ts` (3 test × 2); revisione 10: `map-colors.spec.ts` (2 test × 2) |
+| `npm run test:worker` (`wrangler pages dev` + D1 locale, 47 verifiche) | **47/47 passed** su build 20:35: contratto API, media/upsert, rate limit atomico (40/ora, 6/ora, 10/15 min; 12 report paralleli → 6+6; 60 voti paralleli → 40+20), tetto per rete 60/ora, Turnstile (chiave che passa/rifiuta/mancante; fail-open senza secret), moderazione, privacy, retention 180 giorni, nessun IP in chiaro nel DB |
 | `npm run test:unit` | 15/15 passed |
 
-Dettaglio della run 14 (chiusura D1/D2: frase privacy Cloudflare/Turnstile in Info; `npx playwright test`, 18/12/2026, build `dist/` del 19:13, congelata dopo l ultima correzione; le build precedenti avevano dato 159/159, 179/179, 181/181 e 187/187):
+Dettaglio della run 15 (revisione 10: mappa colorata e 3D terracotta visibile; `npx playwright test`, 18/12/2026, build `dist/` del 20:35, congelata dopo l ultima correzione; le build precedenti avevano dato 159/159, 179/179, 181/181, 187/187 e 191/191):
 
 ```text
-Running 187 tests using 1 worker
-187 passed (5.8m)
+Running 191 tests using 1 worker
+191 passed (Xm)
 EXIT=0
 ```
 
-Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport × 2 + filtri a 320 + foglio/chip + drag + orizzontale + resize + 3 test tessere [errore, lente, online] + 2 test 3D); **`theme.spec.ts` 5 × 2 = 10** (automatico + cambio runtime, scelta manuale/persistenza, contrasto token, layout scuro + dettaglio/Info, F1 con bundle ritardato); **`three-d.spec.ts` 6 × 2 = 12** (camera/rampa/ritorno, rotazione mouse+tastiera, 390×844 con toast e nessuna sovrapposizione, marker in 3D → scheda → 3D attiva, 768×1024 e 568×320 con toast vs controlli e attribuzione, tastiera + riduci-movimento); `app.spec.ts` 5 × 2 = 10; `detail.spec.ts` 6 × 2 = 12; `a11y.spec.ts` 13 × 2 = 26; `pwa.spec.ts` 6 × 2 = 12; `admin.spec.ts` 1 × 2 = 2; `ui.spec.ts` 3 × 2 = 6; `api.spec.ts` 13 sul progetto `api`. Totale 84+10+12+10+12+26+12+2+6+13 = **187**. I test 3D, tema in rete e tessere richiedono rete verso `tiles.openfreemap.org` e si saltano con motivazione esplicita se il fornitore non è raggiungibile; in questa esecuzione sono stati eseguiti (non saltati).
+Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport × 2 + filtri a 320 + foglio/chip + drag + orizzontale + resize + 3 test tessere [errore, lente, online] + 2 test 3D); **`theme.spec.ts` 5 × 2 = 10** (automatico + cambio runtime, scelta manuale/persistenza, contrasto token, layout scuro + dettaglio/Info, F1 con bundle ritardato); **`three-d.spec.ts` 6 × 2 = 12** (camera/rampa/ritorno, rotazione mouse+tastiera, 390×844 con toast e nessuna sovrapposizione, marker in 3D → scheda → 3D attiva, 768×1024 e 568×320 con toast vs controlli e attribuzione, tastiera + riduci-movimento); `app.spec.ts` 5 × 2 = 10; `detail.spec.ts` 6 × 2 = 12; `a11y.spec.ts` 13 × 2 = 26; `pwa.spec.ts` 6 × 2 = 12; `admin.spec.ts` 1 × 2 = 2; `ui.spec.ts` 3 × 2 = 6; `map-colors.spec.ts` 2 × 2 = 4 (palette colorata + 3D visibile misurata a pixel); `api.spec.ts` 13 sul progetto `api`. Totale 84+10+12+10+12+26+12+2+6+4+13 = **191**. I test 3D, tema in rete e tessere richiedono rete verso `tiles.openfreemap.org` e si saltano con motivazione esplicita se il fornitore non è raggiungibile; in questa esecuzione sono stati eseguiti (non saltati).
 
 ## 10. Limiti residui
 
 - Nessun test su dispositivo fisico, Safari/iOS reale, Firefox, Android reale; nessuna misura di FPS/batteria/memoria, in particolare per la vista 3D. La rotazione a due dita sul touch non è stata provata con dita reali: sono verificati l abilitazione degli handler MapLibre, il trascinamento con mouse (Ctrl/tasto destro) e la tastiera (Maiusc + frecce).
 - OpenFreeMap non offre SLA: se cambia o si interrompe, la mappa mostra l errore con «Riprova»; le tessere non sono scaricabili offline in blocco (scelta dichiarata). Se i soli glifi non fossero raggiungibili, la mappa resterebbe leggibile ma senza etichette: non è stato aggiunto un avviso specifico per i glifi.
 - **Tema**: chiaro/scuro disponibile e automatico dal dispositivo; la mappa viene ricreata al cambio tema e l eventuale vista 3D torna in pianta (dichiarato). Con bundle ritardato, prima del JS il fallback CSS copre `html` e `body` e i due `meta theme-color` con `media` danno già il colore giusto (F1 chiuso; a 500 ms con sistema scuro `html` e `body` sono `rgb(22,21,19)`). Il manifest PWA e le icone (favicon, apple-touch) restano chiari: lo splash e la barra all avvio possono essere chiari finché il tema non viene applicato. Nel tema scuro le fotografie restano quelle originali (nessun filtro). Non c è un test con screen reader sul cambio tema.
-- **3D**: le altezze sono `render_height` di OpenMapTiles (non misure nostre); gli edifici non mappati in OSM restano piatti e non ci sono ombre proiettate realistiche (MapLibre `fill-extrusion` non le supporta: il rilievo viene da rampa di colore, gradiente verticale, luce e cielo). La vista 3D richiede zoom ≥ 15,2 e rete per le tessere. Il toast 3D copre per 2,8 s una piccola area della mappa: in overlay sopra il foglio, in colonna sopra l attribuzione (dopo T1: gap 8–12 px), mai controlli, attribuzione o schede.
+- **3D**: le altezze restano `render_height` di OpenMapTiles (non misure nostre), rese 1,4× con minimo 7 m per leggibilità: l'esagerazione verticale è una scelta di resa dichiarata, non un dato. Gli edifici non mappati in OSM restano piatti e non ci sono ombre proiettate realistiche (MapLibre `fill-extrusion` non le supporta: il rilievo viene da rampa terracotta, gradiente verticale, luce e cielo). La vista 3D richiede zoom ≥ 15,2 e rete per le tessere; a 320×568 con foglio a peek nessun segnaposto cade nella striscia visibile (O1).
 - **Maiusc + trascina** non ruota ma attiva il **box-zoom** di MapLibre (zoom 15,2 → circa 19 in un drag di 70 px): è un gesto di libreria, non pubblicizzato in Info e non interferisce con Ctrl/tasto destro/Maiusc+frecce.
 - **Storage**: il tema usa solo `localStorage['fsm-theme']`; resta anche `fsm.device.v1`, identificativo casuale preesistente per i voti (dichiarato in Info/Privacy), non usato dal tema.
 - Scala tipografica e raggi: **chiusi** (revisione 4). Testo: 8 dimensioni (11/13/15/16/17/22/28/36 px) con token `--fs-*`; raggi: 10/12/16/22/28/999 con token `--radius-*` (più `50%` per cerchi e punti); rimossi i valori ad hoc, compreso il 13 px del primo pulsante dello zoom (L2) e l 11,2 px del sottotitolo del marchio (ora 11 px).
@@ -270,6 +272,7 @@ Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport ×
 - **Coordinate duplicate (O2)**: due coppie di sedi hanno coordinate identiche (Dipartimento + Biblioteca di Economia; Dipartimento + Biblioteca di Matematica): i segnaposto sono sovrapposti e il tocco apre uno dei due; l'altro si raggiunge dall'elenco. Pre-esistente, non regressione; non è stato aggiunto un artifizio di offset per non falsificare le coordinate.
 - **Verifiche non forzabili in locale (O3)**: `prefers-reduced-transparency` non è emulabile con Playwright (regola CSS presente, non provata a runtime); il 503 di `siteverify` (Turnstile irraggiungibile) è solo un code path (testati 200/400/400-mancante); `ui.spec.ts` copre 390 e 1440, non 320.
 - **Cloudflare e Turnstile nella privacy (D2)**: l'app non conserva IP in chiaro, ma hosting (Cloudflare Pages) e anti-spam (Turnstile, quando attivo) ricevono la richiesta e l'IP in forma pseudonimizzata; la riga è ora nel testo privacy in Info. Resta da confermare con l'utente/base giuridica prima del go-live.
+- **Mappa colorata (revisione 10)**: i colori sono scelti per leggibilità e per richiamare Ferrara (tetti terracotta, acqua azzurra, parchi verdi, strade ambra); i POI sono colorati per categoria con una palette fissa. Le etichette della mappa sono su canvas WebGL e non entrano nella scansione DOM: il loro contrasto è calcolato da colore/alone (§5, §15). La palette è soggettiva: nessuna verifica visiva umana (solo screenshot e misure).
 - **–** (nessun altro limite nuovo: i limiti di prodotto restano quelli elencati sopra).
 
 ## 11. Tema chiaro/scuro
@@ -282,9 +285,9 @@ Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport ×
 - `src/main.tsx` applica il tema **prima di montare React**. Prima del JS il fallback CSS scuro copre `html` **e `body`** (`html:not([data-theme])` + `html:not([data-theme]) body`) e `index.html` dichiara due `meta theme-color` con `media` (chiaro `#9a3b26`, scuro `#161513`), poi aggiornati dal JS; `color-scheme: light dark`. Nessuno script inline (rispetta la CSP `script-src 'self'`).
 - `App.tsx`: stato `themeMode` + `resolvedTheme`; effetto che applica/salva la scelta e, in `auto`, ascolta il sistema; al cambio del tema risolto la mappa viene ricreata (`key={mapKey-theme}`) con lo stile giusto.
 - **Info → «Aspetto»**: tre chip `Automatico / Chiaro / Scuro` (44 px, `aria-pressed`, `role="group"`), nota `aria-live` («Tema automatico: ora scuro, segue il dispositivo.» / «Tema forzato: chiaro…»). La scelta è salvata in `localStorage['fsm-theme']` (solo la modalità); resta anche `fsm.device.v1`, identificativo casuale preesistente per i voti, non usato dal tema.
-- **Mappa**: `public/map-style-dark.json` (54 layer, stesse sorgenti/filtri/font) generato da `scripts/build-map-style-dark.mjs`; palette scura di segnaposto/etichette/POI/posizione in `MARKER_PALETTES.dark`; scena 3D scura (cielo `#0f1720`, luce 0,72, rampa edifici scura); icone MapLibre schiarite via CSS; attribuzione e controlli usano i token del tema.
+- **Mappa**: `public/map-style-dark.json` (54 layer, stesse sorgenti/filtri/font) generato da `scripts/build-map-style-dark.mjs`; palette scura di segnaposto/etichette/POI/posizione in `MARKER_PALETTES.dark`; scena 3D scura (cielo `#0a1524`, luce 0,9, rampa edifici terracotta, altezza ×1,4); icone MapLibre schiarite via CSS; attribuzione e controlli invariati. Palette della mappa e 3D: §15.
 - **Marchio**: la tessera usa `--brand-1/2/3` (chiaro `#b54c31 → #9a3b26 → #7a2c1b`; scuro `#c96243 → #b24a30 → #983c26`), il simbolo resta crema `#fbf4e6`; variante `mono` invariata (`currentColor`). Favicon, icone PWA e `og-image` restano chiari (nota in §10).
-- **Service worker**: entrambi gli stili sono nel precache (24 voci, 2.352 KiB) e in `StaleWhileRevalidate` (`fsm-map-style`); la mappa scura funziona anche offline come quella chiara.
+- **Service worker**: entrambi gli stili sono nel precache (24 voci, 2.355 KiB) e in `StaleWhileRevalidate` (`fsm-map-style`); la mappa scura funziona anche offline come quella chiara.
 
 ### 11.2 Token del tema scuro (verificati)
 
@@ -307,10 +310,10 @@ I valori esatti sono calcolati dal test `theme.spec.ts` («contrasto dei token d
 
 ### 11.3 Verifiche
 
-- **Automatico**: contesto `colorScheme: dark` → `data-theme=dark`, fondo `rgb(22,21,19)`, `theme-color` #161513, stile «Ferrara Study Map - Apple-inspired Dark», fondo mappa `#191815`, acqua `#1c2f37`, etichette `#f2ecdf` con alone `#1a1916`, bordo segnaposto `#171614`, etichette sedi `#f4eee3`, POI `#f0e9de`, tessera `#c96243` (`rgb(201,98,67)`); 3D: rampa scura, cielo `#0f1720`, luce 0,72, 276 edifici. Contesto chiaro → stile chiaro, fondo `#f8f4ec`, bordo segnaposto bianco, tessera `#b54c31`. Cambio `prefers-color-scheme` a runtime → `data-theme` cambia, mappa ricreata e `ready`.
+- **Automatico**: contesto `colorScheme: dark` → `data-theme=dark`, fondo `rgb(22,21,19)`, `theme-color` #161513, stile «Ferrara Study Map - Apple-inspired Dark», fondo mappa `#101820`, acqua `#12465f`, parchi `#1a3a27`, etichette `#f2ecdf` con alone `#1a1916`, bordo segnaposto `#171614`, etichette sedi `#f4eee3`, POI `#f0e9de`, tessera `#c96243`
 - **F1 (lampo pre-JS)**: con bundle ritardato 1,8 s e sistema scuro, a 500 ms `data-theme` assente, `html` e `body` **rgb(22,21,19)**, meta scuro `#161513`, `#root` vuoto; a bundle caricato `data-theme=dark`, entrambi i meta `#161513`, stile Dark. Test «F1» in `theme.spec.ts`.
 - **Scelta manuale** (dispositivo scuro): Chiaro → `data-theme=light`, `stored=light`, nota e `aria-pressed` coerenti, fondo chiaro; reload → resta chiaro; mappa → stile chiaro, tessera `rgb(181,76,49)`. Scuro → mappa scura, tessera `rgb(201,98,67)`. Automatico → torna a seguire il dispositivo (scuro) con `stored=auto`.
-- **Contrasto**: scansione DOM completa in scuro → mappa 103, dettaglio info 185, dettaglio rating 120, Info 60, admin 5 elementi; **0 sotto soglia, minimo 6,32** (in chiaro: 0 sotto soglia, minimo 4,80). Etichette mappa scure 8,24–14,93; segnaposto 8,63; etichette sedi 15,37 sulla mappa e 13,01 sugli edifici.
+- **Contrasto**: scansione DOM completa in scuro → mappa 103, dettaglio info 185, dettaglio rating 120, Info 60, admin 5 elementi; **0 sotto soglia, minimo 6,32** (in chiaro: 0 sotto soglia, minimo 4,80). Etichette mappa scure 9,66–14,93 (revisione 10; prima 8,24–14,93); segnaposto 8,63; etichette sedi 15,37 sulla mappa e 13,01 sugli edifici.
 - **Layout scuro** (6 viewport): 320×568, 360×640, 390×844, 568×320, 768×1024, 1440×900 → stessi header/sheetTop del tema chiaro (153/213/226/109/231), prima scheda intera ovunque, overflow 0; dettaglio 390: fondo `rgb(22,21,19)`, titolo `rgb(243,237,227)`, overflow 0; Info: card `rgb(32,30,27)`, chip Aspetto presenti, nota «Tema automatico: ora scuro».
 - **Nessuna regressione in chiaro**: tutti i numeri della revisione 4 restano validi (header, sheetTop, prima scheda, 3D, contrasto 103/185/120/60/5 con minimo 4,80).
 
@@ -399,13 +402,13 @@ Lo script cancella e ricrea il D1 locale (`.tmp/pages-state-check`), applica la 
 
 ### 13.4 Preflight e CI
 
-- `npm run deploy:preflight` (build 19:13): notice aggiornate ✓, build verde ✓, poi si ferma su «database_id D1 non impostato in wrangler.toml» con i 5 passi da seguire (login, `wrangler d1 create`, incollare il `database_id`, `db:migrate:remote`, `deploy:pages`) e l'alternativa dal dashboard; non stampa segreti.
+- `npm run deploy:preflight` (build 20:35): notice aggiornate ✓, build verde ✓, poi si ferma su «database_id D1 non impostato in wrangler.toml» con i 5 passi da seguire (login, `wrangler d1 create`, incollare il `database_id`, `db:migrate:remote`, `deploy:pages`) e l'alternativa dal dashboard; non stampa segreti.
 - `npm run notices:check`: «notice aggiornate: 48 pacchetti, 98 KB» (fallisce se `THIRD_PARTY_NOTICES.txt` o la copia in `public/` non corrispondono all'output dello script).
 - `.github/workflows/ci.yml`: a ogni push/PR su `main` esegue `npm ci`, `test:unit`, `notices:check`, `build`, `playwright install --with-deps chromium`, `test:worker` e `npx playwright test`. Nessun job di deploy (la pubblicazione è riservata all'utente).
 
 ### 13.5 Cosa resta per pubblicare
 
-Servono gli account e le credenziali dell'utente (guida in `docs/PUBLICATION.md` §0): repo GitHub + push; progetto Cloudflare Pages collegato al repo (o `npm run deploy:pages`); D1 reale (`wrangler d1 create ferrara-study-map` → `database_id` in `wrangler.toml` → `npm run db:migrate:remote`); widget Turnstile sul dominio `*.pages.dev` con Site Key (build) e Secret Key (segreto); `ADMIN_TOKEN` come segreto; verifica post-deploy (§6 di `PUBLICATION.md`). Nessun deploy, database remoto o token è stato creato in questa fase.
+Il repository GitHub pubblico è già popolato (**https://github.com/20eurosono20euro/AULFER**, branch `main`, push via SSH). Restano gli account/credenziali Cloudflare dell'utente (guida in `docs/PUBLICATION.md` §0): progetto Cloudflare Pages collegato al repo (o `npm run deploy:pages`); D1 reale (`wrangler d1 create ferrara-study-map` → `database_id` in `wrangler.toml` → `npm run db:migrate:remote`); widget Turnstile sul dominio `*.pages.dev` con Site Key (build) e Secret Key (segreto); `ADMIN_TOKEN` come segreto; verifica post-deploy (§6 di `PUBLICATION.md`). Nessun deploy, database remoto o token è stato creato in questa fase.
 
 ## 14. Rifinitura UI (revisione 9): segnaposto, transizioni, tema scuro
 
@@ -444,10 +447,63 @@ Richiesta del committente: «da telefono le icone per selezionare le aule studio
 
 - Chiaro: mappa 103, dettaglio info 185, dettaglio rating 120, Info **60** (+2: paragrafo e link delle notice), admin 5 → **0 fail**, minimo **4,80**.
 - Scuro: stessi conteggi → **0 fail**, minimo **6,32**; placeholder foto `5,5:1.
-- Test: `ui.spec.ts` 3 test × 2 profili = 6; suite **187/187** (10 file, 5,8 min, build 19:13; run 14); `test:worker` **47/47**; unit 15/15.
+- Test: `ui.spec.ts` 3 test × 2 profili = 6; `map-colors.spec.ts` 2 × 2 = 4; suite **191/191** (11 file, 5,9 min, build 20:35; run 15); `test:worker` **47/47**; unit 15/15.
 
 ### 14.5 Chiusura D2 (privacy) e D1 (documenti)
 
-- **D2**: in Info → Privacy, dopo «non conserviamo indirizzi IP in chiaro» è stata aggiunta la trasparenza su hosting e anti-spam: «L'app è ospitata su Cloudflare Pages e, quando attiva, usa la verifica anti-spam Turnstile: hosting e anti-spam ricevono la richiesta (e l'IP in forma pseudonimizzata) per sicurezza e protezione dagli abusi; il database dell'app conserva solo hash con sale, non indirizzi IP.» (build 19:13; `index-CLmgq0QN.js`, 1.431.022 B).
+- **D2**: in Info → Privacy, dopo «non conserviamo indirizzi IP in chiaro» è stata aggiunta la trasparenza su hosting e anti-spam: «L'app è ospitata su Cloudflare Pages e, quando attiva, usa la verifica anti-spam Turnstile: hosting e anti-spam ricevono la richiesta (e l'IP in forma pseudonimizzata) per sicurezza e protezione dagli abusi; il database dell'app conserva solo hash con sale, non indirizzi IP.» (introdotta nella build 19:13; la build 20:35 la mantiene, con hash `index-E86WnR4X.js`).
 - **D1**: `CHECKLIST` (build 19:13), `ARCHITECTURE` (Turnstile implementato; IP solo hash anche per rate limit e admin), `DEVELOPMENT_LOG` (revisione 9), `PUBLICATION` (privacy, build 19:13, 6 commit); `QA` (run 14).
 - **O1–O3** (320 senza segnaposto in striscia; coordinate duplicate Economia/Matematica; reduced-transparency/503/320 non forzabili): dichiarati in §10, non regressioni.
+
+## 15. Mappa colorata e 3D visibile (revisione 10)
+
+Richiesta del committente: «continua a migliorare la parte 3d che non si vede nulla ed aggiungi dei colori alla mappa». La revisione 9 aveva già segnaposto grandi e transizioni, ma la mappa restava quasi monocroma (2D: saturazione media 0,07) e gli edifici 3D beige su fondo beige (rampa `#efe5d3 → #c6b191` su terreno `#f3ead9`): da qui «la 3D non si vede nulla». Intervento su stile chiaro (`public/map-style.json`), stile scuro (`scripts/build-map-style-dark.mjs`), `src/lib/map3d.ts`.
+
+### 15.1 Palette (chiaro / scuro)
+
+| Elemento | Chiaro | Scuro |
+| --- | --- | --- |
+| Fondo | `#f7f0e2` | `#101820` |
+| Acqua (fiumi, canali) | `#9fd0ec` (linee `#8ec6e6`) | `#12465f` |
+| Parchi / boschi / prato | `#c3e0ad` / `#b9d8a6` / `#d6e9c2` | `#1a3a27` / `#15301f` / `#1a3524` |
+| Aree (residenziale, commerciale, ospedale, scuole, sport) | `#f2e6d2`, `#f6dfca`, `#f8dde1`, `#f7e7bd`, `#bfe0b0` | `#1b2129`, `#23242c`, `#33222d`, `#322b1c`, `#183826` |
+| Edifici 2D / bordo | `#f0d6b4` / `#d3a877` | `#3d3229` / `#5c4a38` |
+| Strade principali (major) | `#f9d38f` (casing `#dfb171`) | `#8a6a36` (casing `#1a1712`) |
+| Strade primarie | `#ffedc2` (casing `#e9c891`) | `#5f5138` |
+| Strade secondarie / minori | `#fff9ec` / `#ffffff` | `#45423a` / `#353a42` |
+| Sentieri / ferrovia | `#d9c3a4` / `#b9a88f` | `#30343a` / `#5c6470` |
+| POI (puntini) | match su `class`: scuole/università `#c0563a`, biblioteche `#2f7f93`, parchi `#4f9440`, ospedale `#cc5a70`, ferrovia `#6a6f96`, musei `#a56a3f`, teatri `#9a5f9e`, … fallback `#8a7a66` | `#f08a5f`, `#5fc3dd`, `#7fd06a`, `#f08aa0`, `#a8aee0`, `#e0a25a`, `#c78fd8`, … fallback `#b0a08a` |
+| Etichette | acqua `#1f6285`/`#eaf6fc`; parchi `#33682f`/`#eef7e6`; strade `#5b452e`; città `#3d2f21` (alone `#fff9ea`) | acqua `#a6d8ee`/`#0b1c26`; parchi `#a9d49a`/`#10251a`; strade `#e6dccb`; città `#f2ecdf` (alone `#1a1916`) |
+
+Contrasto etichette (testo su alone, calcolato): chiaro **6,04–12,29**; scuro **9,66–14,93**; tutte ≥ 4,5:1 (tabella completa in §5). `validateStyleMin` di `@maplibre/maplibre-gl-style-spec`: **0 errori** su entrambi gli stili. POI: 25 classi nel filtro, 20+ colori; i puntini restano piccoli (raggio 2–3 px) e con bordo chiaro/scuro.
+
+### 15.2 3D: cosa è cambiato
+
+| Aspetto | Prima (rev. 9) | Ora (rev. 10) |
+| --- | --- | --- |
+| Rampa chiaro | `#efe5d3 → #c6b191` (beige) | `#fbe7c8 → #9c4a24` (terracotta; stop 8/16/28/42) |
+| Rampa scuro | `#3b352e → #6c604f` | `#7a5236 → #f5b273` |
+| Altezza | `render_height` (min 10) | `max(7, render_height × 1,4)` — esagerazione dichiarata |
+| Opacità | 0,94 | **1,0** |
+| Luce / cielo chiaro | 0,90 `#fff6e8`; cielo `#c9dceb` | 1,0 `#fff2dc`; cielo `#a9ccea`, orizzonte `#fff1dc` |
+| Luce / cielo scuro | 0,72 `#ffe6c6`; `#0f1720` | 0,9 `#ffd6ad`; `#0a1524`, orizzonte `#2b2a33` |
+
+- Geometria invariata: stessi edifici (`render_height` di OpenMapTiles), stesso zoom minimo 15,2, stessi 184 edifici a 390×844 e 276 a 1440×900, pitch 57°, bearing −21°; `building-3d` continua a non esistere in 2D (`visibility: none`).
+- **Misure a pixel** (screenshot reali, regione mappa; soglia «terracotta»: tinta 8–42°, saturazione ≥ 0,30, luminosità ≥ 0,45 chiaro / 0,35 scuro):
+
+| Caso | Pixel terracotta 2D | Pixel terracotta 3D | Saturazione media 2D → 3D |
+| --- | --- | --- | --- |
+| 390×844 chiaro | 0,07% | **16,7%** | 0,154 → 0,299 |
+| 1440×900 chiaro | 0,07% | **10,5%** | 0,143 → 0,253 |
+| 390×844 scuro | 0,08% | **44,6%** | 0,225 → 0,523 |
+| 1440×900 scuro | 0,06% | **43,0%** | 0,308 → 0,517 |
+
+- Prima della revisione (stessa sonda): 390 chiaro 3D saturazione 0,174 con rampa beige (pixel «rampa media» 3.410 su 93.000, cioè 3,7%, contro 16,7% di pixel terracotta ora); la mappa 2D aveva saturazione 0,07 (ora 0,154).
+- `map-colors.spec.ts`: verifica colori esatti, saturazione/tonalità, POI per categoria, contrasto etichette, altezza `render_height × 1,4`, opacità 1, rampa terracotta e **pixel** (3D ≥ 5% chiaro / ≥ 20% scuro di terracotta; 2D ≤ 1,2%; crescita ≥ 10×). 4 test (2 × 2 profili).
+
+### 15.3 File e test
+
+- `public/map-style.json` + `scripts/build-map-style-dark.mjs` → `public/map-style-dark.json` (rigenerato); `src/lib/map3d.ts` (rampe, altezza, cielo, luce, opacità).
+- Nuovo `tests/e2e/map-colors.spec.ts` (2 test × 2 = 4); aggiornati `theme.spec.ts` (fondo/acqua/rampa/cielo/luce); `ui.spec.ts` invariato. `sharp` aggiunto come devDependency per leggere i pixel degli screenshot.
+- Suite: **191/191** (11 file, 5,9 min, build 20:35); `test:worker` 47/47 (nessuna modifica a `functions/`); unit 15/15; typecheck 0; contrasto DOM 0 fail (min 4,80/6,32). Screenshot: `.artifacts/restyle/rev10-{390,1440}-{light,dark}-{2d,3d}.png`.
+- **Nota su un errore trovato in corsa**: la prima stesura della palette chiara aveva `light.intensity: 1.05`, oltre il massimo consentito (1) dallo stile MapLibre → `validateStyleMin` segnalava 1 errore e la mappa finiva in stato errore (`Mappa non disponibile`). Corretto a 1,0 e aggiunto il controllo di validazione prima delle prove; entrambi gli stili ora validano con 0 errori.

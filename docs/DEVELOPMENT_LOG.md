@@ -278,6 +278,21 @@ Richiesta del committente: «da telefono le icone per selezionare le aule studio
 - **Build 19:13**: `index-CLmgq0QN.js` (1.431.022 B), `index-CGWfxoxb.css` (113.046 B), precache 24 voci 2.351,96 KiB.
 - **Revisione indipendente §13**: **APPROVATO 9,4/10** (da 9,3): prodotto 9,4; R1–R3 chiusi e verificati; UI verificata; pubblicazione PRONTA con chiusure D1/D2 e commit 6 (fatte). O1–O3 dichiarati. Ancora nessun deploy: mancano account GitHub/Cloudflare (l'utente darà accesso a GitHub).
 
+
+
+### 18 dicembre, sera — revisione 10: mappa colorata e 3D terracotta visibile (build 20:35)
+
+Richiesta del committente: «continua a migliorare la parte 3d che non si vede nulla ed aggiungi dei colori alla mappa». La revisione 9 aveva già i segnaposto grandi e le transizioni, ma la mappa era quasi monocroma e gli edifici beige su fondo beige.
+
+- **Palette colorata** (`public/map-style.json`, `scripts/build-map-style-dark.mjs` → `public/map-style-dark.json`): fondo `#f7f0e2`/`#101820`; acqua `#9fd0ec`/`#12465f`; parchi `#c3e0ad`/`#1a3a27` (boschi/prato/aree sportive in verde); aree colorate (ospedale `#f8dde1`/`#33222d`, scuole `#f7e7bd`/`#322b1c`, commerciale pesca); edifici 2D `#f0d6b4`/`#3d3229` con bordo `#d3a877`/`#5c4a38`; strade ambra `#f9d38f`/`#8a6a36` (principali), `#ffedc2`/`#5f5138` (primarie), secondarie/minori chiare; **POI colorati per categoria** con `match` su `class` (scuole/università `#c0563a`/`#f08a5f`, biblioteche `#2f7f93`/`#5fc3dd`, parchi `#4f9440`/`#7fd06a`, ospedale, ferrovia, musei, teatri, …); etichette colorate con alone (acqua, parchi, strade, POI, città); contrasto etichette calcolato 6,04–12,29 (chiaro) e 9,66–14,93 (scuro).
+- **3D**: rampa terracotta `#fbe7c8 → #9c4a24` (chiaro, stop 8/16/28/42) e `#7a5236 → #f5b273` (scuro); altezza `max(7, render_height × 1,4)` (esagerazione verticale dichiarata, dati invariati); opacità 1; luce 1,0/0,9; cielo `#a9ccea` (orizzonte `#fff1dc`) / `#0a1524`; geometria invariata (184 edifici a 390, 276 a 1440, pitch 57°, zoom 15,2).
+- **Misure a pixel** (screenshot reali, regione mappa; soglia terracotta tinta 8–42°, sat ≥ 0,30, v ≥ 0,45/0,35): pixel terracotta 2D 0,07–0,08% → 3D **16,7%** (390 chiaro), 10,5% (1440 chiaro), **44,6%** (390 scuro), 43,0% (1440 scuro); saturazione 2D→3D 0,154→0,299, 0,143→0,253, 0,225→0,523, 0,308→0,517. Prima: 3D 390 chiaro saturazione 0,174 con rampa beige.
+- **Errore trovato in corsa**: la prima stesura aveva `light.intensity: 1.05` (massimo MapLibre = 1) → `validateStyleMin` 1 errore, mappa in stato «Mappa non disponibile»; corretto a 1,0 e aggiunto il controllo di validazione. Entrambi gli stili ora: 0 errori.
+- **Test**: nuovo `tests/e2e/map-colors.spec.ts` (2 test × 2 = 4: colori/saturazione/tonalità/POI/contrasto etichette; 3D altezza/rampa/opacità + pixel 2D vs 3D su 390 e 1440, chiaro e scuro); `theme.spec.ts` aggiornato (fondo, acqua, rampe, cielo, luce); `sharp` aggiunto come devDependency. Nota: nei test il contesto `mobile` di Playwright ha `deviceScaleFactor 2` → screenshot 780×1688; `map-colors.spec.ts` forza `deviceScaleFactor: 1` e ritaglia in pixel reali (prima il ritaglio cadeva fuori mappa e dava saturazione 0,09).
+- **Verifiche**: **191/191 E2E** (11 file, 5,9 min, build 20:35), `test:worker` 47/47, unit 15/15, typecheck 0; contrasto DOM 0 fail (min 4,80/6,32); `validateStyleMin` 0 errori; screenshot `.artifacts/restyle/rev10-{390,1440}-{light,dark}-{2d,3d}.png`; baseline `before10-*` e `after10-*`.
+- **Build 20:35**: `index-E86WnR4X.js` (1.431.172 B, gzip 393.667), `index-CGWfxoxb.css` (113.046 B), map-style 60.471/60.462 B, precache 24 voci 2.355,20 KiB.
+- **Docs**: QA revisione 10 (§5 etichette, §6 3D, §10 limiti, §11, §15 nuova), README, PUBLICATION, CHECKLIST, RELEASE_NOTES, BRAND, MAP_STYLE_NOTES, ARCHITECTURE, MASTER_REVIEW (verifica indipendente §15 in corso).
+
 ### Cosa non è stato fatto (e perché)
 
 - Nessun test su hardware fisico né giudizio visivo umano: il modello non ha input immagini. Le scelte estetiche sono motivate da riferimenti, palette e misure; gli screenshot sono salvati per un controllo umano.

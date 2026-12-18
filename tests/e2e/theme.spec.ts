@@ -97,14 +97,14 @@ test.describe("Tema chiaro/scuro e 3D", () => {
     expect(darkPage.brand1, "tessera del marchio schiarita").toBe("#c96243");
     const dark = await readMap(page);
     expect(dark.style, "stile scuro dedicato").toBe("Ferrara Study Map - Apple-inspired Dark");
-    expect(dark.background, "fondo mappa notturno").toBe("#191815");
-    expect(dark.water, "acqua petrolio").toBe("#1c2f37");
+    expect(dark.background, "fondo mappa notturno").toBe("#101820");
+    expect(dark.water, "acqua notturna").toBe("#12465f");
     expect(dark.label, "etichette citta crema").toBe("#f2ecdf");
     expect(dark.halo, "alone etichette scuro").toBe("#1a1916");
     expect(dark.venueStroke, "bordo segnaposto scuro").toBe("#171614");
     expect(dark.venueLabel, "etichette sedi chiare").toBe("#f4eee3");
     expect(dark.poiLabel, "etichette POI chiare").toBe("#f0e9de");
-    expect(dark.ramp, "rampa 3D scura").toContain("#3b352e");
+    expect(dark.ramp, "rampa 3D scura terracotta").toContain("#7a5236");
 
     // 3D nel tema scuro: rampa, cielo e luce dedicati.
     await page.locator(".map-3d-btn").click();
@@ -117,9 +117,9 @@ test.describe("Tema chiaro/scuro e 3D", () => {
     });
     expect(dark3d.pitch).toBeGreaterThanOrEqual(56);
     expect(dark3d.buildings, "edifici in 3D scuro").toBeGreaterThan(20);
-    expect(dark3d.sky, "cielo notturno").toBe("#0f1720");
-    expect(dark3d.light, "luce più bassa").toBeCloseTo(0.72, 2);
-    expect(dark3d.ramp, "edifici 3D con rampa scura").toContain("#6c604f");
+    expect(dark3d.sky, "cielo notturno").toBe("#0a1524");
+    expect(dark3d.light, "luce notturna").toBeCloseTo(0.9, 2);
+    expect(dark3d.ramp, "edifici 3D con rampa scura").toContain("#c67c46");
 
     // Il dispositivo passa al tema chiaro: la modalita automatica reagisce e la
     // mappa viene ricreata con lo stile chiaro (la vista 3D torna in pianta).
@@ -133,9 +133,9 @@ test.describe("Tema chiaro/scuro e 3D", () => {
     expect(lightPage.meta, "theme-color chiaro").toBe("#9a3b26");
     const light = await readMap(page);
     expect(light.style).toBe("Ferrara Study Map - Apple-inspired");
-    expect(light.background).toBe("#f8f4ec");
+    expect(light.background).toBe("#f7f0e2");
     expect(light.venueStroke, "bordo segnaposto bianco").toBe("#ffffff");
-    expect(light.ramp, "rampa 3D chiara").toContain("#efe5d3");
+    expect(light.ramp, "rampa 3D chiara terracotta").toContain("#f4cd9c");
     expect(errors, "nessun errore console").toEqual([]);
   });
 
@@ -178,7 +178,7 @@ test.describe("Tema chiaro/scuro e 3D", () => {
     await ready(page);
     const mapLight = await readMap(page);
     expect(mapLight.style).toBe("Ferrara Study Map - Apple-inspired");
-    expect(mapLight.background).toBe("#f8f4ec");
+    expect(mapLight.background).toBe("#f7f0e2");
     const logoTile = await readPage(page);
     expect(logoTile.logoStop, "tessera terracotta chiara").toBe("rgb(181, 76, 49)");
 
@@ -192,7 +192,7 @@ test.describe("Tema chiaro/scuro e 3D", () => {
     await page.waitForTimeout(1100);
     const mapDark = await readMap(page);
     expect(mapDark.style, "stile scuro dopo la scelta").toBe("Ferrara Study Map - Apple-inspired Dark");
-    expect(mapDark.background).toBe("#191815");
+    expect(mapDark.background).toBe("#101820");
     const logoDark = await readPage(page);
     expect(logoDark.stored).toBe("dark");
     expect(logoDark.logoStop, "tessera terracotta schiarita").toBe("rgb(201, 98, 67)");

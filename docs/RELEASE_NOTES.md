@@ -31,7 +31,7 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 - **Mappa notturna**: `public/map-style-dark.json` (54 layer, stesse sorgenti/filtri/font, generato da `scripts/build-map-style-dark.mjs`): fondo `#191815`, acqua `#1c2f37`, parchi `#1f2b1e`, edifici `#2a2621`, strade `#3b352d → #5a4a32`, etichette crema con alone `#1a1916` (8,24–14,93:1); segnaposto e POI con palette scura; icone MapLibre schiarite; logo con tessera schiarita (`#c96243 → #b24a30 → #983c26`).
 - **3D rifinita**: edifici con **rampa di colore legata all'altezza reale** (`render_height`) e gradiente verticale (chiaro `#efe5d3 → #c6b191`; scuro `#3b352e → #6c604f`), luce 0,90/0,72, cielo notturno nel tema scuro; **toast corretto** in «Vista 3D attiva: ruota con due dita o Ctrl + trascina» (Maiusc + trascina non ruota: verificato); in colonna il toast va in basso a destra dentro la mappa (non copre i controlli); un marker toccato in 3D apre la scheda e, chiusa, il 3D resta attivo; Invio/Spazio e «riduci il movimento» verificati.
 - **Contrasto**: tema scuro 0 violazioni (minimo 6,32; etichette mappa 8,24–14,93; segnaposto 8,63); tema chiaro invariato (0 violazioni, minimo 4,80). 23 coppie di token verificate da test automatico.
-- **Test**: `theme.spec.ts` (5 test × 2) e `three-d.spec.ts` (6 test × 2); suite completa **181/181** (9 file, 4,7 min; poi 187/187, 10 file, 5,5 min nella revisione 9); unit 15/15.
+- **Test**: `theme.spec.ts` (5 test × 2) e `three-d.spec.ts` (6 test × 2); suite completa **181/181** (9 file, 4,7 min; poi 191/191, 11 file, 5,5 min nella revisione 9); unit 15/15.
 
 ### Layout adattivo (tutti i telefoni, tablet, desktop, monitor)
 
@@ -76,7 +76,13 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 - **Tema scuro — placeholder foto**: corretto un difetto reale (8 sedi senza foto: gradiente chiaro fisso con icona schiarita → `1,8:1); ora token `--photo-empty-*` scuri, contrasto icona/fondo ≥ 4,5:1 (`5,5:1). Scansione contrasto: chiaro 103/185/120/**60**/5 min 4,80; scuro idem min 6,32; 0 fail.
 - **Backend (rilievi R1–R3 della revisione §12)**: IP admin solo come hash (`admin:<sha256(ip+sale)>`) e nessun IP in chiaro nel DB; rate limit **atomico** (12 report paralleli → 6+6; 60 voti paralleli → 40+20); tetto **60/ora per rete** sui voti oltre a 40/ora per dispositivo; cookie `fsm_admin` non autenticante (cookie-only → 401); HSTS in `_headers`; `THIRD_PARTY_NOTICES.txt` nel precache (24 voci); fail-open Turnstile solo senza secret, documentato.
 - **Privacy (D2)**: in Info è dichiarato che hosting (Cloudflare Pages) e anti-spam (Turnstile, quando attivo) ricevono la richiesta e l'IP in forma pseudonimizzata, mentre il database conserva solo hash con sale.
-- **Test**: nuova `tests/e2e/ui.spec.ts` (3 test × 2 = 6); suite **187/187** (10 file, 5,8 min, build 19:13); `test:worker` **47/47**; unit 15/15; typecheck 0.
+- **Test**: nuova `tests/e2e/ui.spec.ts` (3 test × 2 = 6); suite **191/191** (11 file, 5,9 min, build 20:35); `test:worker` **47/47**; unit 15/15; typecheck 0.
+
+### Mappa colorata e 3D visibile (revisione 10)
+
+- **Palette colorata** (`public/map-style.json` + `scripts/build-map-style-dark.mjs` → `map-style-dark.json`): fondo avorio/blu notte, acqua azzurra `#9fd0ec`/`#12465f`, parchi verdi `#c3e0ad`/`#1a3a27`, aree colorate (ospedale rosa, scuole giallo, commerciale pesca), edifici 2D terracotta `#f0d6b4`/`#3d3229`, strade ambra `#f9d38f`/`#8a6a36` con casing caldi, **POI colorati per categoria** (scuole/università, biblioteche, parchi, ospedale, ferrovia, musei…), etichette colorate con alone (contrasto 6,04–12,29 chiaro; 9,66–14,93 scuro). Stili validati con `validateStyleMin`: 0 errori.
+- **3D finalmente visibile**: rampa terracotta legata a `render_height` (`#fbe7c8 → #9c4a24` chiaro; `#7a5236 → #f5b273` scuro), altezza `max(7, render_height × 1,4)` (esagerazione dichiarata), opacità 1, luce 1,0/0,9, cielo `#a9ccea`/`#0a1524`. Misure a pixel: pixel terracotta 2D 0,07–0,08% → 3D **16,7%** (390 chiaro), 10,5% (1440 chiaro), **44,6%** (390 scuro), 43,0% (1440 scuro); saturazione 2D→3D 0,154→0,299 e 0,225→0,523.
+- **Test**: nuovo `map-colors.spec.ts` (2 × 2 = 4: colori, saturazione/tonalità, POI, contrasto etichette, altezza/rampa/opacità e verifica a pixel 2D vs 3D); `theme.spec.ts` aggiornato; `sharp` aggiunto come devDependency. Suite **191/191** (11 file, 5,9 min, build 20:35); `test:worker` 47/47; unit 15/15; contrasto DOM 0 fail (min 4,80/6,32). Screenshot in `.artifacts/restyle/rev10-*.png`.
 
 ### Pronto per la pubblicazione (backend, Turnstile, notice, retention)
 
@@ -86,7 +92,7 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 - **Privacy e retention**: 180 giorni su segnalazioni e registro admin, 24 ore sugli eventi di rate limit, contatto facoltativo azzerato quando la segnalazione viene chiusa; testo privacy in Info aggiornato; **nessun IP in chiaro** su D1 (voti, segnalazioni, rate limit e tentativi admin solo come hash con sale; verificato con dump dei file).
 - **Notice**: `THIRD_PARTY_NOTICES.txt` (48 pacchetti, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia) + copia servita e link in Info.
 - **Cloudflare**: `public/_headers` (CSP con Turnstile, HSTS, sicurezza, cache), `public/_routes.json` (solo `/api/*` alle Functions), `.env.example`, script `dev:worker`, `db:migrate:local/remote`, `test:worker` (47/47), `notices` / `notices:check`, `deploy:preflight` / `deploy:pages`, CI `.github/workflows/ci.yml`. `wrangler` aggiunto come devDependency.
-- **Nessuna pubblicazione eseguita**: nessun deploy, database remoto o token creato; la `dist/` finale è costruita senza site key Turnstile (widget nascosto) e i test UI restano 187/187.
+- **Nessuna pubblicazione eseguita**: nessun deploy, database remoto o token creato; la `dist/` finale è costruita senza site key Turnstile (widget nascosto) e i test UI restano 191/191.
 
 ## Che cosa resta dalla 1.0.0 (invariato)
 

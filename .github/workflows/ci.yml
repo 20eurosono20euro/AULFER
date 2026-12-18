@@ -27,7 +27,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Backend Cloudflare (Pages Functions + D1 locale, 47 verifiche)
         run: npm run test:worker
-      - name: Suite end-to-end (187 test)
+      - name: Suite end-to-end (191 test)
         run: npx playwright test
 
   # Il deploy NON è automatico da questo workflow: la pubblicazione richiede

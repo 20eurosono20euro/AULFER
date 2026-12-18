@@ -301,8 +301,8 @@ Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 | Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
 | CSS | 109.856 byte (18.383 byte gzip), MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
-| Stile mappa | `map-style.json` 58,9 kB + `map-style-dark.json` 58,9 kB (gzip 4,3 kB ciascuno) |
-| Precache del service worker | 24 voci, 2.352 KiB (2,30 MB; include le notice) |
+| Stile mappa | `map-style.json` 60,5 kB + `map-style-dark.json` 60,5 kB (gzip 4,2 + 4,2 kB; palette colorata, POI per categoria) |
+| Precache del service worker | 24 voci, 2.355 KiB (2,30 MB; include le notice) |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
@@ -327,6 +327,7 @@ Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/sty
 - CSS: tutti i colori sono token in `:root`; il blocco `:root[data-theme="dark"]` li ridefinisce (superfici, inchiostri, stati, CTA, vetro, marchio, icone MapLibre). `html:not([data-theme])` ha fondo scuro via media query prima del JS. Nessuno script inline (CSP invariata).
 - `InfoPage` riceve `themeMode`/`onThemeMode`/`resolvedTheme` e mostra la scheda «Aspetto» (chip Automatico/Chiaro/Scuro, `aria-pressed`, nota `aria-live`).
 - Mappa: `public/map-style-dark.json` generato da `scripts/build-map-style-dark.mjs` (54 layer, stessi filtri/sorgenti/font); entrambi gli stili sono nel precache e in `StaleWhileRevalidate`.
+- **Revisione 10 (mappa colorata e 3D visibile)**: palette chiara/scura riscritta (`public/map-style.json`, `scripts/build-map-style-dark.mjs`): acqua azzurra, parchi verdi, aree colorate, edifici terracotta, strade ambra, POI colorati per categoria (`match` su `class`), etichette colorate con alone (contrasto 6,04–12,29 chiaro / 9,66–14,93 scuro). In `src/lib/map3d.ts`: rampa terracotta legata a `render_height`, altezza `max(7, render_height × 1,4)` (esagerazione dichiarata), opacità 1, luce 1,0/0,9, cielo `#a9ccea`/`#0a1524`. Verifiche: `tests/e2e/map-colors.spec.ts` (colori, POI, contrasto etichette, pixel 2D vs 3D), `theme.spec.ts` aggiornato; `validateStyleMin` 0 errori; `sharp` come devDependency per leggere i pixel. Dettagli in `docs/QA.md` §15.
 - Marchio: `BrandMark` usa i token `--brand-1/2/3` e `--brand-cream` (tessera schiarita nel tema scuro); `mono` resta `currentColor`.
 
 ### Vista 3D (revisione 5)
