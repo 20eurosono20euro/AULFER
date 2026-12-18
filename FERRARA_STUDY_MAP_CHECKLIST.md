@@ -102,7 +102,7 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Rilievi revisione §12 (R1–R3, R5–R10) | **Chiusi** | R1 IP admin hash + prune; R2 rate limit atomico (verificato in parallelo); R3 tetto 60/ora per rete; HSTS, notice nel precache, cookie non autenticante, fail-open documentato, doc allineati |
 | Notice licenze (G5) | **Fatto** | `THIRD_PARTY_NOTICES.txt` + copia servita + link in Info |
 | Privacy/retention (G10) | **Fatto lato tecnico** | 180 giorni, contatto cancellato alla moderazione, retention opportunistica su D1; conferma utente sul testo prima del go-live |
-| Account GitHub/Cloudflare (G2–G3) | **In corso** | Guida in `docs/PUBLICATION.md` §0; l'utente sta creando gli account |
+| Account GitHub/Cloudflare (G2–G3) | **GitHub fatto; Cloudflare in corso** | GitHub: repo pubblico **https://github.com/20eurosono20euro/AULFER**, push via SSH (chiave autenticata come `20eurosono20euro`), branch `main` a `dab91e9` (8 commit), CI GitHub Actions avviata. Cloudflare: account/API token o `wrangler login` ancora da fornire |
 | Deploy su `*.pages.dev` | **Non eseguito** | Pronto `npm run deploy:pages` / collegamento Git; restano D1 remoto, segreti, widget Turnstile, verifiche §6 |
 | Nessuna pubblicazione prima di completezza, test e approvazione | Rispettato | Nessun deploy eseguito; `docs/PUBLICATION.md` §cancelli |
 
@@ -114,7 +114,7 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Procedura di pubblicazione e cancelli | Fatto | `docs/PUBLICATION.md` (G1–G12, procedura A–I, rollback, checklist) |
 | Porting backend su Workers + D1 | **Non fatto** | `server/` usa `node:sqlite`/`node:fs`; piano in `docs/PUBLICATION.md`; bloccante per pubblicare |
 | Turnstile / protezione anti-abuso in produzione | **Non fatto** | Previsto, non implementato (`docs/ARCHITECTURE.md` §Sicurezza) |
-| Repository Git pubblico e dominio `*.pages.dev` | **Non fatto** | Richiede credenziali GitHub/Cloudflare del committente; nessun `.git` nel progetto |
+| Repository Git pubblico e dominio `*.pages.dev` | **Repository fatto; dominio non fatto** | Repo pubblico: **https://github.com/20eurosono20euro/AULFER** (branch `main`, `dab91e9`, CI `.github/workflows/ci.yml`). Dominio `*.pages.dev`: richiede Cloudflare (D1, Turnstile, segreti, deploy) |
 | Notice di terze parti nel bundle o pagina «Licenze» | **Non fatto** | `LICENSE` e OFL presenti; notice JS non incluse; `docs/EXTERNAL_SERVICES.md` §8.4; bloccante per pubblicare |
 | Cancellazione automatica delle segnalazioni a 180 giorni | **Non fatto** | Dichiarata nell'informativa; non implementata nel backend locale; da chiudere prima della pubblicazione |
 
@@ -146,11 +146,11 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 
 ## K. Cosa manca per pubblicare (sintesi onesta)
 
-**Fatto e verificato in locale** (build 19:13): backend Cloudflare Pages Functions + D1 (47/47 verifiche con `npm run test:worker`), migrazioni D1, Turnstile server+widget (chiavi di test), rate limit distribuito atomico + tetto per rete, nessun IP in chiaro, retention 180 giorni + cancellazione del contatto alla moderazione, notice di terze parti (`THIRD_PARTY_NOTICES.txt`, link in Info, nel precache), `_headers` (CSP + HSTS)/`_routes.json`, privacy aggiornata (anche hosting Cloudflare/Turnstile), **rifinitura UI** (segnaposto grandi e area di tocco 52 px su telefono, transizioni, foglio in vetro, placeholder scuro corretto), **187/187 E2E + 47/47 Worker + 15/15 unitari**, MASTER **9,4/10** (revisione §13) con R1–R3 chiusi.
+**Fatto e verificato in locale** (build 19:13): repository pubblico su GitHub (**https://github.com/20eurosono20euro/AULFER**, branch `main`, push via SSH, CI avviata), backend Cloudflare Pages Functions + D1 (47/47 verifiche con `npm run test:worker`), migrazioni D1, Turnstile server+widget (chiavi di test), rate limit distribuito atomico + tetto per rete, nessun IP in chiaro, retention 180 giorni + cancellazione del contatto alla moderazione, notice di terze parti (`THIRD_PARTY_NOTICES.txt`, link in Info, nel precache), `_headers` (CSP + HSTS)/`_routes.json`, privacy aggiornata (anche hosting Cloudflare/Turnstile), **rifinitura UI** (segnaposto grandi e area di tocco 52 px su telefono, transizioni, foglio in vetro, placeholder scuro corretto), **187/187 E2E + 47/47 Worker + 15/15 unitari**, MASTER **9,4/10** (revisione §13) con R1–R3 chiusi.
 
 **Manca ancora**:
 
-1. Account GitHub e Cloudflare dell'utente, repo con i sorgenti (G2–G3; guida `docs/PUBLICATION.md` §0).
+1. Account Cloudflare dell'utente: Account ID + API token minimale (o `npx wrangler login` su questa macchina); il repository GitHub è già pubblico e popolato (**https://github.com/20eurosono20euro/AULFER**).
 2. D1 remoto: `wrangler d1 create ferrara-study-map` → `database_id` in `wrangler.toml` → `npm run db:migrate:remote`.
 3. Widget Turnstile reale sul dominio `*.pages.dev`: Site Key (build `VITE_TURNSTILE_SITE_KEY`) e Secret Key (segreto `TURNSTILE_SECRET_KEY`); `ADMIN_TOKEN` come segreto.
 4. Deploy su Cloudflare Pages (collegamento Git o `npm run deploy:pages`) e verifiche post-deploy (`docs/PUBLICATION.md` §6: health, mappa, 3D, tema, API, Turnstile, notice, retention).

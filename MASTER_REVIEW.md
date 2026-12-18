@@ -603,3 +603,14 @@ Il verdetto della revisione finale resta **APPROVATO 9,4/10** (§13). Dopo la §
 - **Verdetto confermato: APPROVATO — 9,4/10**; **pubblicazione PRONTA**: D1, D2 e commit 6 chiusi; nessun difetto nuovo e nessuna modifica di codice oltre alla frase privacy rispetto alla build 18:45 già approvata. Avvertenza operativa: dopo `396b4a0` risultano modificati `MASTER_REVIEW.md` (questa §14) e `FERRARA_STUDY_MAP_CHECKLIST.md` (agg. 19:21) — vanno aggiunti con `git add MASTER_REVIEW.md FERRARA_STUDY_MAP_CHECKLIST.md && git commit --amend --no-edit` (o commit successivo) prima del push. Restano i limiti dichiarati (device fisici/Safari/Firefox/GPU, dita reali, riduci-trascendenza non emulabile, Turnstile 503 non forzato, 320 senza pin al peek, 2 coppie di sedi sovrapposte, splash/icone PWA chiare).
 
 *Artefatti: `measurements/re10-worker.log` (47/47), `re10-e2e-8792.log` (187/187, 4,8 min), `re10-info.mjs`, screenshot `re10-info-{light,dark}-390x844.png`.*
+
+---
+
+## Addendum del lead — pubblicazione su GitHub (18/12/2026, 19:26)
+
+Il committente ha fornito il repository **https://github.com/20eurosono20euro/AULFER** (pubblico, branch `main`). La chiave SSH presente su questa macchina è autenticata come account `20eurosono20euro`: il push è stato fatto senza token condivisi.
+
+- **Contenuto**: tutto il progetto (8 commit: `f94e491` → `5838548` → `ca08643` → `73da28f` → `e2a4d0e` → `f2ae415`, il commit iniziale del repo `2eaf882` con README segnaposto e il merge `dab91e9` che mantiene il README del progetto). `README.md` aggiornato con link al repository e badge CI; `PUBLICATION` §0.1 riscritta (repo già fatto); `CHECKLIST` aggiornata.
+- **CI**: `.github/workflows/ci.yml` eseguita su GitHub Actions al push (`dab91e9`): unit, `notices:check`, build, Chromium, `test:worker` (47), E2E (187). Esito su `https://github.com/20eurosono20euro/AULFER/actions`.
+- **Nessun deploy eseguito**: Cloudflare non è ancora autenticato su questa macchina (`wrangler whoami` → non autenticato; nessun token in `/.config/fsm`). Restano D1 remoto, widget Turnstile, segreti, `deploy:preflight`/`deploy:pages` e verifiche §6 di `PUBLICATION.md`.
+- Il verdetto resta **APPROVATO 9,4/10** (§13, confermato in §14); la build 19:13 è invariata.

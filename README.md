@@ -1,5 +1,9 @@
 # Ferrara Study Map
 
+[![CI](https://github.com/20eurosono20euro/AULFER/actions/workflows/ci.yml/badge.svg)](https://github.com/20eurosono20euro/AULFER/actions/workflows/ci.yml) [![Repository](https://img.shields.io/badge/GitHub-20eurosono20euro%2FAULFER-181717?logo=github)](https://github.com/20eurosono20euro/AULFER)
+
+**Repository pubblico**: <https://github.com/20eurosono20euro/AULFER> (licenza MIT; ~main~).
+
 **Ferrara Study Map** è una web app progressiva (PWA) per trovare dove studiare a Ferrara: mostra su una mappa le sale studio, le biblioteche, i dipartimenti e i poli didattici dell'Università degli Studi di Ferrara, con gli orari pubblicati dagli enti e lo stato di apertura calcolato sul fuso orario `Europe/Rome`.
 
 Il progetto è indipendente, non ha pubblicità, non richiede account e non usa servizi di tracciamento. Non è un servizio ufficiale dell'Università: in caso di difformità valgono sempre le comunicazioni ufficiali degli enti.

@@ -18,15 +18,13 @@
 
 Nessun account è stato creato da chi scrive: servono il **tuo** account GitHub e il **tuo** account Cloudflare. Sono gratuiti e non richiedono carta di credito per i piani Free usati qui (verifica i limiti aggiornati al momento della creazione: cambiano nel tempo).
 
-### 0.1 GitHub (per il codice)
+### 0.1 GitHub (per il codice) — **fatto**
 
-1. Vai su **https://github.com/signup**, crea l'account (email, password, username), verifica l'email e attiva la **2FA** (Impostazioni → Password and authentication → Two-factor authentication).
-2. Crea un **nuovo repository**: **https://github.com/new**. Nome consigliato: `ferrara-study-map`; visibilità **Public** (o Private: Cloudflare Pages funziona anche con repo privati); **non** aggiungere README, `.gitignore` o licenza (il progetto li ha già).
-3. Il progetto locale è già un repository Git con la storia dei commit (6 commit al 18/12/2026: restyling, revisioni, tema/3D, preparazione pubblicazione, hardening/CI, rifinitura UI). Per caricarlo, dal terminale nella cartella `FERRARA_STUDY_MAP`:
-   - `git remote add origin https://github.com/<tuo-username>/ferrara-study-map.git`
-   - `git push -u origin main`
-   - Se GitHub chiede l'autenticazione: usa un **Personal Access Token** (Settings → Developer settings → Personal access tokens → Fine-grained tokens → *Generate new token*: accesso **solo** al repository `ferrara-study-map`, permesso *Contents: Read and write*; scadenza breve) come password, oppure configura una chiave SSH. Non incollare password o token in chat/file del progetto.
-4. **Cosa mi serve da te** (perché possa fare il push e il deploy io): l'URL del repository e, se vuoi che carichi io il codice, un **fine-grained token** limitato a quel repository con *Contents: Read and write* (revocabile in qualsiasi momento). In alternativa fai tu il `git push` e mi comunichi solo l'URL.
+- **Repository pubblico**: **https://github.com/20eurosono20euro/AULFER** (account `20eurosono20euro`, branch `main`).
+- **Stato al 18/12/2026, 19:26**: il repository è **già popolato** con tutto il progetto (8 commit: i 6 commit di progetto `f94e491` → `f2ae415`, il commit iniziale del repo `2eaf882` e il merge `dab91e9`; `README.md` del progetto al posto del README segnaposto). Il push è stato fatto via **SSH** (`git@github.com:20eurosono20euro/AULFER.git`): la chiave SSH presente su questa macchina è autenticata come `20eurosono20euro`, quindi non servono token né password.
+- **CI**: a ogni push su `main` parte `.github/workflows/ci.yml` (GitHub Actions, runner `ubuntu-latest`: `npm ci`, unit, `notices:check`, build, Chromium, `test:worker`, E2E 187). Il primo run è partito con il push `dab91e9`; esito e log su `https://github.com/20eurosono20euro/AULFER/actions`.
+- **Per lavorare in locale**: `git clone git@github.com:20eurosono20euro/AULFER.git` (oppure `git pull` nella copia esistente). `node_modules/`, `dist/`, `.tmp/`, `.env*` e i segreti non sono versionati (vedi `.gitignore`): dopo il clone servono `npm ci` e `npm run build`.
+- **Cosa mi serve da te**: nulla per GitHub (fatto). Per il deploy resta **Cloudflare**: account/Account ID e un API token minimale (o `npx wrangler login` fatto da te su questa macchina), più il widget Turnstile quando il dominio esiste (vedi §0.2 e §3).
 
 ### 0.2 Cloudflare (per il sito, l'API e il database)
 
