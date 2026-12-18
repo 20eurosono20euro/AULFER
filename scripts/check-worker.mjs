@@ -10,7 +10,7 @@
  * Uso: npm run test:worker
  */
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -87,6 +87,13 @@ rmSync(PERSIST, { recursive: true, force: true });
 mkdirSync(PERSIST, { recursive: true });
 const migrate = wranglerSync(["d1", "migrations", "apply", "ferrara-study-map", "--local", "--persist-to", PERSIST]);
 check("migrazione D1 locale applicata", migrate.status === 0, migrate.stderr?.slice(-300));
+
+// Bundle di produzione delle Functions (esbuild): deve compilare senza errori e
+// contenere il codice atteso (Turnstile, rate limit, segnalazioni).
+const bundlePath = join(ROOT, ".tmp", "functions-bundle.js");
+const bundleBuild = spawnSync("npx", ["wrangler", "pages", "functions", "build", "functions", "--outfile", bundlePath], { cwd: ROOT, encoding: "utf8", env: { ...process.env, CI: "1" }, timeout: 120000 });
+const bundleText = existsSync(bundlePath) ? readFileSync(bundlePath, "utf8") : "";
+check("bundle Pages Functions compilato (esbuild)", bundleBuild.status === 0 && bundleText.includes("siteverify") && bundleText.includes("rate_events") && bundleText.includes("segnalazioni"), { status: bundleBuild.status, length: bundleText.length, stderr: bundleBuild.stderr?.slice(-200) });
 
 // ================= FASE 1: chiave Turnstile che passa =================
 const server = await startServer(PORT, TURNSTILE_PASS);
@@ -201,6 +208,8 @@ try {
   check("endpoint ignoto -> 404 JSON", unknownEndpoint.status === 404 && unknownEndpoint.json?.error === "Endpoint non trovato.", unknownEndpoint);
   const badJson = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: "{non-json", headers: { "content-type": "application/json" } });
   check("JSON malformato -> 400", badJson.status === 400 && badJson.json?.error === "Richiesta non valida.", badJson);
+  const oversized = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: { venueId: "biblioteca-lettere", score: 5, padding: "x".repeat(9000) } });
+  check("body oltre 8 KiB -> 400 (limite applicato in lettura)", oversized.status === 400 && oversized.json?.error === "Richiesta non valida.", { status: oversized.status, error: oversized.json?.error });
 
   // retention 180 giorni: si inserisce una segnalazione vecchia direttamente in D1
   // (stesso database locale usato dal server) e si verifica che la lista admin la rimuova.

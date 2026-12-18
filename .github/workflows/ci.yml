@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installa dipendenze
+        run: npm ci
+      - name: Test unitari (motore orari)
+        run: npm run test:unit
+      - name: Notice di terze parti aggiornate
+        run: npm run notices:check
+      - name: Typecheck e build di produzione
+        run: npm run build
+      - name: Installa Chromium per Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Backend Cloudflare (Pages Functions + D1 locale, 39+ verifiche)
+        run: npm run test:worker
+      - name: Suite end-to-end (181 test)
+        run: npx playwright test
+
+  # Il deploy NON è automatico da questo workflow: la pubblicazione richiede
+  # account/credenziali del committente e i cancelli di docs/PUBLICATION.md.
+  # Con Cloudflare Pages collegato al repository, il push su main avvia una build
+  # sul dashboard; in alternativa: npm run deploy:pages (preflight + deploy).

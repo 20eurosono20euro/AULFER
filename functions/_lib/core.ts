@@ -95,13 +95,43 @@ function clientIp(request: Request): string {
 }
 
 async function readJson(request: Request): Promise<{ ok: true; body: Record<string, unknown> } | { ok: false }> {
-  let text: string;
+  // Limite di 8 KiB applicato mentre si legge il corpo (non dopo averlo letto
+  // tutto): un Content-Length eccessivo viene rifiutato subito, altrimenti si
+  // accumulano i chunk e si annulla lo stream appena si supera la soglia.
+  const declared = Number(request.headers.get("content-length") ?? "");
+  if (Number.isFinite(declared) && declared > MAX_BODY) return { ok: false };
+  let bytes: Uint8Array;
   try {
-    text = await request.text();
+    if (request.body) {
+      const reader = request.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let total = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+        total += value.byteLength;
+        if (total > MAX_BODY) {
+          try { await reader.cancel(); } catch { /* stream gia chiuso */ }
+          return { ok: false };
+        }
+        chunks.push(value);
+      }
+      bytes = new Uint8Array(total);
+      let offset = 0;
+      for (const chunk of chunks) {
+        bytes.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+    } else {
+      bytes = new TextEncoder().encode(await request.text());
+      if (bytes.byteLength > MAX_BODY) return { ok: false };
+    }
   } catch {
     return { ok: false };
   }
-  if (new TextEncoder().encode(text).length > MAX_BODY) return { ok: false };
+  if (bytes.byteLength === 0) return { ok: true, body: {} };
+  const text = new TextDecoder().decode(bytes);
   if (!text.trim()) return { ok: true, body: {} };
   try {
     const parsed: unknown = JSON.parse(text);

@@ -135,7 +135,22 @@ lines.push("sono usati solo per costruire, testare e pubblicare il progetto: il 
 lines.push("con l'applicazione (le licenze sono nei rispettivi pacchetti in node_modules).");
 lines.push("");
 
-const output = lines.join("\n");
-writeFileSync(join(ROOT, "THIRD_PARTY_NOTICES.txt"), output + "\n");
-writeFileSync(join(ROOT, "public", "THIRD_PARTY_NOTICES.txt"), output + "\n");
+const output = lines.join("\n") + "\n";
+const rootFile = join(ROOT, "THIRD_PARTY_NOTICES.txt");
+const publicFile = join(ROOT, "public", "THIRD_PARTY_NOTICES.txt");
+
+// --check: non scrive nulla, fallisce se le notice versionate non sono aggiornate.
+if (process.argv.includes("--check")) {
+  const currentRoot = existsSync(rootFile) ? readFileSync(rootFile, "utf8") : "";
+  const currentPublic = existsSync(publicFile) ? readFileSync(publicFile, "utf8") : "";
+  if (currentRoot === output && currentPublic === output) {
+    console.log("notice aggiornate: " + packages.length + " pacchetti, " + Math.round(output.length / 1024) + " KB");
+    process.exit(0);
+  }
+  console.error("notice non aggiornate: eseguire npm run notices e ricommittare THIRD_PARTY_NOTICES.txt (e public/).");
+  process.exit(1);
+}
+
+writeFileSync(rootFile, output);
+writeFileSync(publicFile, output);
 console.log("THIRD_PARTY_NOTICES.txt:", packages.length, "pacchetti,", Math.round(output.length / 1024), "KB");
