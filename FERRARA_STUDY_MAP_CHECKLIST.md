@@ -45,10 +45,10 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Schema dati e database | Verificato | `docs/DATABASE.md`; `server/db.ts` |
 | **Palette/identità** coerente, contrasto, toni desaturati | Verificato | Token in `src/styles.css`; contrasto misurato su 5 viste, 0 violazioni, minimo 4,80:1 (`docs/QA.md` §5); `docs/BRAND.md` |
 | **Mappa** stile Apple Mappe: edifici, strade, parchi, verde, acqua, etichette, gerarchia | Verificato | `public/map-style.json` (54 layer + 7 applicativi = 61 nell istanza), `research/map/MAP_STYLE_NOTES.md`; rendering verificato con query sui layer (272 edifici, 22 acqua, 3 parchi, 171+610+214+172 strade, 9 ferrovie); etichette mappa tutte ≥ 5,2:1 |
-| **Mappa 3D** (richiesta esplicita del committente) | Verificato | Pulsante con etichetta visibile «3D» (64×44); pitch 57°, bearing −21°, `building-3d` visibile con 276 edifici a 1440×900 e 184 a 390×844 (foglio a peek 232 px: sheetTop 550, mappa visibile 320 px), ritorno a pitch 0 e layer nascosto; toast informativo; test E2E dedicati (desktop + telefono); `research/map/MAP_STYLE_NOTES.md` §4 |
+| **Mappa 3D** (richiesta esplicita del committente) | Verificato | Pulsante con etichetta visibile «3D» (64×44); pitch 57°, bearing −21°, `building-3d` visibile con 276 edifici a 1440×900 e 184 a 390×844 (foglio a peek 232 px: sheetTop 550, header 226, mappa visibile 324 px), ritorno a pitch 0 e layer nascosto; toast informativo; test E2E dedicati (desktop + telefono); `research/map/MAP_STYLE_NOTES.md` §4 |
 | **Logo originale** (icona + lockup, chiaro/scuro, integrato) | Verificato | `BrandMark` (tile/mono), favicon, icone PWA, apple-touch, `og-image.png`; `docs/BRAND.md`; `AppBar`/`InfoPage` |
-| **Layout** ordinato, gerarchia, spaziature, componenti, mappa+UI armonici | Verificato | `src/styles.css` riscritto; `docs/QA.md` §4 (16 viewport, 0 overflow, 0 sovrapposizioni); foglio di default a peek (320 px di mappa a 390×844); hero desktop 860×484 con stato, azioni e tab entro la piega |
-| **Tipografia** moderna e coerente, gerarchia chiara, nessun font straniero | Verificato | Inter + Instrument Serif (OFL, auto-ospitati), preload; `docs/BRAND.md` §6 |
+| **Layout** ordinato, gerarchia, spaziature, componenti, mappa+UI armonici | Verificato | `src/styles.css` riscritto; `docs/QA.md` §4 (16 viewport, 0 overflow, 0 sovrapposizioni); foglio di default a peek (324 px di mappa a 390×844); hero desktop 860×484 con titolo y 508, stato 589, azioni 625 e segmentato 693 entro la piega; prima scheda intera a ogni viewport |
+| **Tipografia** moderna e coerente, gerarchia chiara, nessun font straniero | Verificato | Inter + Instrument Serif (OFL, auto-ospitati), preload; **scala chiusa a 8 dimensioni** (11/13/15/16/17/22/28/36 px, token `--fs-*`), minimo 11 px; **raggi chiusi a 6 valori** (10/12/16/22/28/999 px, token `--radius-*`); `docs/BRAND.md` §6, `docs/QA.md` §8 |
 | **Layout adattivo a tutti i telefoni/PC/monitor** (direttiva del committente) | Verificato | Due modalità (overlay / colonna) decise dallo spazio; 16 viewport 320×568→2560×1440; orizzontale; resize a runtime; nessuna funzione nascosta; `tests/e2e/responsive.spec.ts`, `docs/QA.md` §4 |
 | UI interamente in italiano, date/ore italiane, fuso Europe/Rome, voto con virgola in UI e numero in DB | Verificato | Testi UI; `format.ts`; `hours.ts`; test unitari |
 | Impaginazione responsive senza dipendere da un modello | Verificato | `initialSnap()` e media query per spazio; nessun riferimento a device specifici nel codice |
@@ -87,8 +87,8 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Requisito | Stato | Evidenza / note |
 | --- | --- | --- |
 | Report QA completo | Fatto | `docs/QA.md` |
-| Revisione MASTER indipendente su schermate e misure | Fatto | `MASTER_REVIEW.md`: prima revisione 7,8/10 NON APPROVATO (16 difetti D1–D16); re-revisione 8,8/10 (R1–R8); **terza revisione: APPROVATO 9,1/10** (§8.5, 18/12/2026), con R1–R7 risolti e verificati e R8 (scala tipografica/raggi) dichiarato parziale |
-| Punteggio finale **> 9/10** | **9,1/10 — APPROVATO** | `MASTER_REVIEW.md` §8.5 (terza revisione indipendente, 18/12/2026): soglia > 9 superata. La pubblicazione resta comunque non eseguita perché altri cancelli (G2, G3, G5–G10) sono aperti |
+| Revisione MASTER indipendente su schermate e misure | Fatto | `MASTER_REVIEW.md`: prima revisione 7,8/10 NON APPROVATO (16 difetti D1–D16); re-revisione 8,8/10 (R1–R8); terza 9,1/10 (R1–R7 risolti, R8 parziale); **quinta e finale: APPROVATO 9,2/10** (§10, build 15:43, 18/12/2026), con **R8/L2/L5 chiusi**, L4 dichiarato e nessun difetto di prodotto aperto |
+| Punteggio finale **> 9/10** | **9,2/10 — APPROVATO** | `MASTER_REVIEW.md` §10 (quinta revisione indipendente, build 15:43, 18/12/2026): soglia > 9 superata; 159/159 E2E rieseguiti dal revisore. La pubblicazione resta comunque non eseguita perché altri cancelli (G2, G3, G5–G10) sono aperti |
 | Nessuna pubblicazione prima di completezza, test e approvazione | Rispettato | Nessun deploy eseguito; `docs/PUBLICATION.md` §cancelli |
 
 ## H. Fase 8 — Pubblicazione (NON eseguita)
@@ -123,7 +123,7 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | «Non costruirla solo per iPhone SE 2020, ma per tutti i telefoni e PC in commercio, monitor e risoluzioni: adattarsi soggettivamente» | **Soddisfatta** | Due modalità layout guidate dallo spazio; 16 viewport 320→2560 px; orizzontale; resize; nessuna funzione nascosta; `docs/QA.md` §4 |
 | «Aggiungere la mappa 3D» | **Soddisfatta** | 3D reale con estrusione, verificata; toggle in `.map-controls`; test E2E; `research/map/MAP_STYLE_NOTES.md` §4 |
 | Restyling completo (palette, mappa Apple-like, logo originale, layout, tipografia, analisi prima dell'implementazione) | **Soddisfatta** | `src/styles.css`, `public/map-style.json`, `BrandMark`+icone, `docs/BRAND.md`, `research/notes/MAP_UX_RESEARCH.md` |
-| Punteggio MASTER finale > 9 | Da `MASTER_REVIEW.md` | Revisione indipendente; pubblicazione subordinata |
+| Punteggio MASTER finale > 9 | **9,2/10 — APPROVATO** (`MASTER_REVIEW.md` §10; addendum del lead per le 2 segnalazioni documentali) | Revisione indipendente; pubblicazione subordinata |
 | Budget 0 € ricorrenti, solo free tier verificati | Rispettato nel progetto | Nessun servizio a pagamento introdotto; font locali; stile locale; OpenFreeMap keyless; limiti in `docs/EXTERNAL_SERVICES.md` |
 | Nessuna pubblicazione prima di completezza, test e approvazione | Rispettato | Nessun deploy; cancelli in `docs/PUBLICATION.md` |
 | Tutto in italiano | Verificato | UI, documenti, commenti; `lang="it"` |

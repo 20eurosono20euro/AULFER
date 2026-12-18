@@ -79,7 +79,26 @@ L interfaccia è **solo chiara** (`color-scheme: light`): non esiste un tema scu
 
 I font sono **auto-ospitati** (nessun CDN, nessuna richiesta a terze parti), con `font-display: swap` e preload dei due file principali in `index.html`. La licenza OFL consente l uso e la ridistribuzione; i file di licenza sono serviti in `public/fonts/`.
 
-La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter per tutto il resto; il corsivo serif non è usato nell interfaccia corrente (file pronto per usi editoriali futuri). Il corpo del testo più piccolo dell interfaccia è 11,2 px (sottotitolo del marchio, etichette dei tab, pillole, crediti, intestazioni di tabella); i testi di contenuto partono da 11,8 px (`tiny`).
+La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter per tutto il resto; il corsivo serif non è usato nell interfaccia corrente (file pronto per usi editoriali futuri).
+
+### Scala tipografica (chiusa, 8 dimensioni)
+
+| Token | Valore | Uso |
+| --- | --- | --- |
+| `--fs-11` | 0,6875 rem (11 px) | Sottotitolo del marchio, etichette dei tab, pillole, crediti, intestazioni di tabella, titoli di sezione, etichetta «3D» |
+| `--fs-13` | 0,8125 rem (13 px) | Testi secondari brevi (`tiny`), metadati delle card, fatti, chip, contatore del foglio, avvisi, toast, celle di tabella |
+| `--fs-15` | 0,9375 rem (15 px) | Corpo dell interfaccia (`small`), titoli delle card, pulsanti, voci di orari/servizi/sale, controlli segmentati |
+| `--fs-16` | 1 rem (16 px) | Solo campi di input e ricerca (evita lo zoom automatico su iOS) |
+| `--fs-17` | 1,0625 rem (17 px) | Sottotitolo della scheda, enfasi (`empty strong`), testi introduttivi |
+| `--fs-22` | 1,375 rem (22 px) | Titoli del foglio, del marchio, finestre modali e login |
+| `--fs-28` | 1,75 rem (28 px) | Titolo della scheda su telefono, titolo della pagina Info |
+| `--fs-36` | 2,25 rem (36 px) | Numero della valutazione, titolo della scheda su desktop (≥ 1200 px) |
+
+La radice cresce a 16,5 / 17,5 / 18,5 px su schermi ≥ 1600 / 2000 / 2400 px, così l intera scala si adatta ai monitor grandi. All interno della mappa, l attribuzione MapLibre mantiene 11 px nativi.
+
+### Raggi
+
+Sei valori, tutti da token: `--radius-xs` 10 px, `--radius-sm` 12 px, `--radius` 16 px, `--radius-lg` 22 px, `--radius-xl` 28 px, `--radius-pill` 999 px; i cerchi (punti di stato, pulsanti tondi, avatar) usano `50%`. Nessun raggio ad hoc.
 
 ## 7. Proprietà
 

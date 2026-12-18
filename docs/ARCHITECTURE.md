@@ -316,8 +316,8 @@ Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/sty
 ### Token e tipografia
 
 - Colori: `--brick #9a3b26`, `--brick-dark #7a2c1b`, `--brick-soft #f7ebe4`, `--ink #201b17`, `--ink-soft #4c443d`, `--muted #756a60`, `--line #e9e0d5`, `--paper #f8f4ed`, `--surface #fffdfa`, `--surface-2 #f3ede4`; stati `--open #17603f` su `--open-bg #e6f1e9`, `--soon #7a5200` su `--soon-bg #fbf0d8`, `--closed #675e56` su `--closed-bg #efe9e1`, `--unknown #47546a` su `--unknown-bg #edf0f5`.
-- Forme: raggi 8/12/16/22/28; ombre `--shadow-1/2/sheet`; vetro `--glass` con `backdrop-filter` e `-webkit-backdrop-filter`; fallback per `prefers-reduced-transparency`, `prefers-contrast: more`, `prefers-reduced-motion`.
-- Tipografia: `--font-sans` = Inter (variabile, 48 kB), `--font-display` = Instrument Serif (21 kB + 21 kB corsivo); display serif per marchio, titoli dei luoghi, titoli del foglio e numero della valutazione; Inter per il resto. La radice cresce a 16,5/17,5/18,5 px su schermi ≥ 1600/2000/2400 px.
+- Forme: raggi 10/12/16/22/28/999 px (token `--radius-xs/sm/base/lg/xl/pill`, `50%` per i cerchi); ombre `--shadow-1/2/sheet`; vetro `--glass` con `backdrop-filter` e `-webkit-backdrop-filter`; fallback per `prefers-reduced-transparency`, `prefers-contrast: more`, `prefers-reduced-motion`.
+- Tipografia: `--font-sans` = Inter (variabile, 48 kB), `--font-display` = Instrument Serif (21 kB + 21 kB corsivo); display serif per marchio, titoli dei luoghi, titoli del foglio e numero della valutazione; Inter per il resto. **Scala chiusa a 8 dimensioni** con token `--fs-11/13/15/16/17/22/28/36` (16 px solo per input e ricerca; 36 px per valutazione e titolo scheda su desktop; minimo 11 px); la radice cresce a 16,5/17,5/18,5 px su schermi ≥ 1600/2000/2400 px. Dettaglio in `docs/BRAND.md` §6.
 - Tutti i font sono in `public/fonts/` (SIL OFL) con preload in `index.html`; nessuna richiesta a CDN.
 
 ### Layout adattivo

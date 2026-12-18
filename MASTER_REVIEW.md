@@ -1,6 +1,6 @@
 # MASTER_REVIEW — restyling FERRARA_STUDY_MAP
 
-**Revisore:** `master-reviewer-2` (indipendente) · **Data:** 18 dicembre 2026, 12:51–15:16 (Europe/Rome) · **Oggetto:** restyling 18/12; prima revisione sulla build 12:49 (§1–6), re-revisione sulla build 13:50 (§7), terza revisione sulla build 14:30 (§8), **quarta passata / nota finale sulla build 14:56** (`index-D0bV-bKI.js` + `index-Blj4iKWs.css`, §9), servita da `http://127.0.0.1:8787` (`DATA_DIR=.tmp/restyle-data`, `ADMIN_TOKEN=restyle-admin-token-1234567890`) · **Esito: APPROVATO — 9,1/10 confermato** dopo la build 14:56 (era 8,8/10; prima revisione 7,8/10; soglia committente: > 9). **La §9 registra la quarta passata (L1 chiuso, L2–L5 documentati, 159/159 su 14:56, verdetto confermato)**; la §8 contiene la terza revisione (R1–R8, punteggi); §7 e §1–6 restano il verbale delle revisioni precedenti.
+**Revisore:** `master-reviewer-2` (indipendente) · **Data:** 18 dicembre 2026, 12:51–16:00 (Europe/Rome) · **Oggetto:** restyling 18/12; prima revisione build 12:49 (§1–6), re-revisione 13:50 (§7), terza 14:30 (§8), quarta 14:56 (§9), **quinta e finale 15:43** (`index-CjJ0-hVN.js` + `index-DlLCNwbY.css`, §10), servita da `http://127.0.0.1:8787` (`DATA_DIR=.tmp/restyle-data`, `ADMIN_TOKEN=restyle-admin-token-1234567890`) · **Esito: APPROVATO — 9,2/10** (era 9,1; prima revisione 7,8/10; soglia committente: > 9). **La §10 contiene la verifica finale (R8/L2/L5 chiusi, 159/159 su 15:43, 2 errata QA) e il verdetto definitivo**; §9, §8 e §7 restano il verbale delle passate precedenti.
 
 > **Limite di metodo, dichiarato.** Non ho input immagini: **non ho visto** né giudicato screenshot, colori resi o estetica. Tutto ciò che segue è misurato su DOM, computed style, geometria `getBoundingClientRect`, stato MapLibre (`window.__fsmMap`), contrasto calcolato da token/colori compositati, richieste di rete e artefatti PNG salvati (ispezionabili da un umano). Le valutazioni estetiche sono **dedotte** da token, palette e struttura, non osservate. Nessun dispositivo fisico, Safari/iOS, Firefox o Android reali; solo Chromium headless (Playwright 1.66) con emulazione viewport; nessuna misura di FPS/batteria/GPU; nessun test con screen reader o Lighthouse. Le misure di contrasto su foto (crediti hero/lightbox) e su canvas mappa non sono deterministiche e sono escluse dalla scansione.
 
@@ -315,3 +315,74 @@ Non rieseguiti da me (dichiarati coperti da E2E): PWA/offline e manifest, resize
 **Verdetto finale: APPROVATO — 9,1/10 confermato** (soglia committente > 9). L1 chiuso; L2–L5 documentati in `QA.md` §10; L3 ripulito; R8 parziale dichiarato; nessun difetto bloccante, alto o medio aperto. Punteggi aggiornati: (d) Responsive 9,2 → **9,3**; (h) Documentazione 9,0 → **9,1**; altri invariati → media 9,138 → **9,1/10**. Restano solo i limiti dichiarati: nessun device fisico/Safari/Firefox/Android/GPU reali, nessuna visione umana, tema scuro assente, rating dietro tab «Valutazione», tessere non offline, glifi non monitorati, screen reader/Lighthouse non testati, credito hero su foto non campionabile, R8 parziale. Nessuna ulteriore modifica necessaria per la pubblicazione; se il committente esige il 10/10 formale di `PATTERNS` §5, l'unico punto aperto resta R8 (dichiarato).
 
 *Artefatti: `re4-error-320x568.png`, `re4-error-390x844.png`, `re4-error-1440x900.png`, `re4-home-*.png`, `re4-probe.log`, `re4-e2e-8792.log`, `re4-e2e-std.log`, `pw.re4.config.ts` in `.artifacts/master-restyle/measurements/`; `re3-*` per la terza revisione.*
+
+---
+
+## 10. Quinta passata — build 15:43 (R8 chiuso; L2 e L5 chiusi) e verdetto finale
+
+**Build verificata:** `dist/` del 18/12 **15:43:11** — HTML → `assets/index-CjJ0-hVN.js` + `assets/index-DlLCNwbY.css`, servita su `http://127.0.0.1:8787`; modifiche `src/` 15:29 (App/MapCanvas: L5), 15:42 (`MapCanvas`: FIT `var(--fs-11)`), 15:43 (`styles.css`: `.detail-title` 36 px ≥1200); nessuna modifica dopo. Documenti: `QA.md` 15:47 (revisione 4 + build 15:43), `BRAND` 15:36, `ARCHITECTURE` 15:36, `RELEASE_NOTES` 15:36, `MAP_UX_RESEARCH` 15:36, `CHECKLIST` 15:47, `DEVELOPMENT_LOG` 15:47; `README` 15:03 (generico «159 test», nessun hash build). **E2E indipendente: `npx playwright test` con config isolata su 8792 (build 15:43) → 159/159 passed (2,2 min), EXIT=0** (`re6-e2e-8792.log`); anche sulla 15:29: 159/159 (1,9 min); run 9 di QA su 8791: 159/159 (2,6 min). `pwa.spec.ts` confermato port-independent.
+
+### 10.1 R8 — scala tipografica e raggi: CHIUSI
+
+- **Dimensioni effettive** (computed style, unione di mappa 390, dettaglio 390/1440, rating 390/1440, info 390, admin login/autenticato 390, errore 320/390): **esattamente 8 dimensioni** — 11 px (216 elementi), 13 px (577), 15 px (250), 16 px (15), 17 px (4), 22 px (17), 28 px (4), 36 px (2). **Nessun 11,52 px** residuo: label «FIT» 11 px, label «3D» 11 px; `brand-sub`/tab/pillole/crediti/th 11 px. Dettaglio: 390→28 px, 1440→**36 px** (h 38). CSS: uniche `font-size` non-token = radice responsive 16/16,5/17,5/18,5 px, `body` 16 px, attribuzione MapLibre 11 px nativi.
+- **Raggi effettivi** (computed style, app): {10, 12, 16, 22, 28, 999 px} + `50%` per cerchi/punti (+ `0` in colonna); **nessun 13 px**. Primo pulsante zoom: `12px 12px 0px 0px` (era `12px 13px 0 0`); toast 16; sheet 28; card 16; chip/pill 999. CSS: `border-radius` solo token, `50%` e `0`; `13px` compare solo in padding/gap, mai in raggio.
+
+### 10.2 L2 e L5
+
+- **L2 chiuso**: 13 px eliminato (vedi sopra; `var(--radius-sm) var(--radius-sm) 0 0`).
+- **L5 chiuso (messaggio)**: con tutte le richieste OpenFreeMap ritardate 6 s: a 4,2 s «Caricamento della mappa…»; da **5,2 s** «**Caricamento lento della mappa…**» + credito dati, `data-map=loading`; nessun alert; watchdog 8 s non scatta (prime tessere ~6 s); **`ready` a 20 s** (101 POI), attribuzione mappa nascosta fino al ready. Il test E2E «tessere lente (6 s)» passa (poll `ready` 20 s). **Precisazione**: la nota del lead «ready ~6 s» non è vera con 6 s su *tutte* le richieste (a 18 s è ancora `loading`; `ready` a 20 s: ~20 tile su 6 connessioni × 6 s); `QA.md` §6 dice «ready entro 20 s», corretto. Il messaggio «lento» a 5 s funziona come previsto.
+
+### 10.3 Misure sulla build 15:43 (confronto con QA/lead)
+
+| Voce | QA / nota lead | Misura indipendente | Esito |
+| --- | --- | --- | --- |
+| Header 320 / 360 / 375–430 / orizzontale / 768–1440 / 1920 / 2560 | 153 / 213 / 226 / 109 / 231 / 232 / 237 | **153 / 213,3 / 226,3 / 109 / 231,3 / 232,4 / 237** | ✓ (arrotondati) |
+| SheetTop peek 320/360/375/390/414/430 | 290/346/373/550/602/638 | **290,2 / 346 / 373 / 550 / 602 / 638** | ✓ |
+| Prima scheda intera (`fits: true` ovunque) | 320 111,6; 360–430 113,8; 568/667 121,8; 844 102,8; 768 132,8; 1440 113,8; 2560 125,5 | **111,6 / 113,8 / 121,8 / 102,6 / 132,8 / 113,8 / 125,5** (1920: 115,9) | ✓ (844 −0,2: arrotondamento) |
+| 16 viewport: overflow / sovrapposizioni / card in collisione / tap min / chip | 0 / nessuna / 0 / 44 / 3-5 e 2-5 | **0/0 / nessuna / 0 / 44 / 3 su 5 (Dip 19/113); 2 su 5 (Bibl 69/94)** | ✓ |
+| Strip mappa overlay | 390: 324; 320: 137 | **390: 324; 414: 376; 430: 412; 375: 147; 360: 133; 320: 137** | ✓ |
+| 3D 390: header / sheetTop / mappa / edifici / toast | 226 / 550 / 324 / 184 / 469–542 | **226,3 / 550 / 324 / 184 / 469–542** (pitch 57, bearing −21, ritorno 0/none) | ✓ |
+| 3D 1440: edifici / toast | 276 | **276**, toast 825–880 | ✓ |
+| Hero 1440 / 390 | 860×484; 390×219; titolo 508; stato 589; azioni 625; seg 693 | **860×484 (1,778) x=290; 390×219; titolo 508–546 (36 px); stato 589–611; azioni 625–669; seg 693–747** | ✓ |
+| **Segmentato 390×844** | **416** (`QA:134`, `QA:178`, `DEV_LOG:205`, nota lead) | **y = 441–495** (top 441, scroll 0; titolo 239–269, stato 336–359, azioni 373–417) | **ERRATA**: 416 era la build 14:56; con la scala nuova è 441 (comunque sopra la piega di 844). Correggere in QA/DEVLOG/nota |
+| **«Riprova»** | **75×44** (`QA:167`) | **77×44** (320 e 390; font 15 px) | **ERRATA** (2 px; resta ≥44). Correggere `QA:167` |
+| Errore 320: banner / foglio | 163–287 vs 290 (+3) | **163–286,7**; foglio 290,2 → **gap +3,5**; credito 252,1–280,7; Riprova 206,1–250,1 | ✓ |
+| Errore 390 / 1440 | — | 390: alert **236–342,1** (header 226,3; gap 207,9); 1440: 20–126,4; errore in 3309/3242 ms; controlli/zoom/attribuzione `display:none`; 18 card | ✓ |
+| Contrasto UI | 103 / 185 / 120 / 52 / 5; 0 fail; min 4,80 | **103 / 186 (390) e 185 (1440) / 120 / 52 / 5; 0 fail; min 4,80**; admin autenticato 67 elem. min **4,53** (th 11 px); errore 108/109 | ✓ (±1 già dichiarato da QA) |
+| Admin | login, accetta, pending, 0 overflow | creazione 200; token errato; «Accetta» → «Accettata»; pending 0; overflow 0; wrap 352/760 | ✓ |
+| Chip 320 / 568 | 3/5 / 2/5 | 3/5 (Tutti, Aperto ora, Biblioteca) / 2/5 (Tutti, Aperto ora); 5/5 da 360 | ✓ |
+
+### 10.4 Esito documenti
+
+`QA.md` (revisione 4) è ampio e in gran parte allineato: build 15:43 e hash corretti, tabella «Numeri verificati», «Dimensioni di testo effettive», «Raggi effettivi», R8/L2/L5 chiusi, L4 dichiarato, §9 159/159; `BRAND` §6 riporta 8 dimensioni e 6 raggi; `CHECKLIST` dichiara R8 chiuso; `README` 159 test. **Restano 2 errata numeriche** (solo documentazione, nessun impatto sulla build): (1) `QA:134` e `QA:178` (e `DEV_LOG:205`) danno il segmentato a 390×844 a **416**: è **441**; (2) `QA:167` dà «Riprova» **75×44**: è **77×44**. Minori: `QA:118/131` 102,8 vs **102,6** (arrotondamento); `QA` §9 cita il mio 159/159 su 14:56 — ora verificato anche su 15:29 (1,9 min) e 15:43 (2,2 min); la nota «ready ~6 s» per le tessere lente va letta come «ready ~20 s» (QA dice «entro 20 s»).
+
+### 10.5 Punteggi e verdetto finale
+
+| Area | Peso | Voto | Variazione |
+| --- | --- | --- | --- |
+| (a) Design e identità visiva | 15% | **9,2** | da 9,0: scala 8 dimensioni e raggi 6 token, FIT/3D a 11 px, titolo desktop 36 px |
+| (b) Mappa e cartografia (incl. 3D) | 20% | **9,2** | invariato: 276/184 edifici, etichette 5,24–9,80, errori/lenta/online ok |
+| (c) UX e flussi | 15% | **9,2** | da 9,1: messaggio «lento» a 5 s; L4 resta dichiarato |
+| (d) Responsive e adattività | 15% | **9,3** | invariato: 16/16 puliti, prima scheda intera, strip 324 a 390 |
+| (e) Leggibilità e contrasto | 10% | **9,2** | 0 fail, min 4,80 (4,53 admin autenticato), 11 px ≥4,80 |
+| (f) Accessibilità | 10% | **9,2** | invariato: tap ≥44, focus trap, tablist, h1, aria; nessun test SR/Lighthouse |
+| (g) Qualità codice / manutenibilità | 7% | **9,2** | da 9,0: token `--fs-*`/`--radius-*` completi, FIT e titolo corretti, L5 in App, test 159/159 |
+| (h) Documentazione | 8% | **9,0** | da 9,1: QA rev4 e BRAND/CHECKLIST/DEVLOG aggiornati; 2 errata numeriche (416→441; 75→77) + 102,8 |
+
+**Media pesata:** 9,2·0,15 + 9,2·0,20 + 9,2·0,15 + 9,3·0,15 + 9,2·0,10 + 9,2·0,10 + 9,2·0,07 + 9,0·0,08 = **9,199 → 9,2/10** (da 9,1; percorso 7,8 → 8,8 → 9,1 → 9,2).
+
+**VERDETTO FINALE: APPROVATO — 9,2/10** (soglia committente > 9). R8 **chiuso** (8 dimensioni effettive, 6 raggi, nessun 11,52/13 px), L2 **chiuso**, L5 **chiuso** (messaggio «Caricamento lento…» a 5 s, `ready` a 20 s, nessun alert), L4 resta dichiarato; 16/16 viewport puliti, 0 fail di contrasto, prima scheda intera ovunque, 3D 276/184, errore 320 con gap +3,5 px, **159/159 E2E** eseguiti da me sulla build 15:43. **Nessun difetto di prodotto aperto.** Le due errata (segmentato 390: 441 non 416; «Riprova»: 77×44 non 75×44) sono solo nel registro QA/DEVLOG e non cambiano il verdetto sulla build: vanno corrette in un minuto prima di archiviare (`QA:134/178`, `DEVLOG:205`, `QA:167`; facoltativi `QA:118/131` 102,6 e «ready ~20 s»). Restano i limiti dichiarati: nessun device fisico/Safari/Firefox/Android/GPU reali, nessuna visione umana, tema scuro assente, rating dietro tab, tessere non offline, glifi non monitorati, screen reader/Lighthouse non testati, credito hero su foto non campionabile, L4 (input 42 dentro area 44 in orizzontale), lente 6 s → attesa 20 s. **Con questi due refusi corretti, il restyling è pronto per la pubblicazione.**
+
+*Artefatti quinta passata: `re5-layout-*.png`, `re5-detail-*.png`, `re5-rating-*.png`, `re5-home-390x844.png`, `re5-info-390x844.png`, `re5-admin-390x844.png`, `re5-error-*.png`, `re5-slow-390x844.png`, `re5-3d-*.png` e `measurements/re5*.{mjs,json,log}`, `re6-e2e-8792.log`.*
+
+---
+
+## Addendum del lead — chiarimento sulle due segnalazioni documentali (18/12/2026, 16:05)
+
+Non modifica il verdetto del revisore (APPROVATO 9,2/10, §10); registra le verifiche fatte dopo la quinta passata.
+
+- **Segmentato 390×844: 416 e 441 sono entrambi corretti, per sedi diverse.** `biblioteca-architettura` ha il sottotitolo su 1 riga (y 275–300) → stato 312–334, azioni 348–392, segmentato **416–470**. `biblioteca-lettere` (quella misurata dal revisore) ha il sottotitolo su 2 righe (y 275–324) → stato 336–359, azioni 373–417, segmentato **441–495**. Entrambi sopra la piega di 844. `QA.md` §7 e la tabella «Numeri verificati» ora citano entrambi i casi; `DEVELOPMENT_LOG` idem.
+- **«Riprova»: 77×44** (misurato a 320×568 e 390×844, font 15 px; padding 8+12): `QA.md` §6 corretto da 75×44 a 77×44.
+- **Prima scheda a 844×390: 102,6 px** (arrotondato 103): corretto il valore grezzo in `QA.md` §4.
+- **Tessere lente (6 s):** il messaggio «lento» compare a 5 s; con tutte le richieste ritardate 6 s il `ready` arriva intorno ai 20 s (circa 20 richieste su 6 connessioni): `QA.md` §6 e `DEVELOPMENT_LOG` allineati (non «~6 s»).
+- **Verifica E2E**: 159/159 sul 8791 del lead (2,6 min, build 15:43) e 159/159 del revisore su 8792 (2,2 min, build 15:43).

@@ -118,8 +118,9 @@ export function MapCanvas(props: {
     };
     // Il watchdog parte subito, non solo dopo il load: se la rete e cosi lenta
     // che nemmeno il load arriva, la mappa non deve restare per sempre su
-    // "Caricamento..." (dopo 6,5 s senza tessere si mostra l avviso con Riprova).
-    armTileWatchdog(6500);
+    // "Caricamento..." (dopo 8 s senza tessere si mostra l avviso con Riprova;
+    // a 5 s l avviso di caricamento segnala la rete lenta, cfr. App.tsx).
+    armTileWatchdog(8000);
     map.on("sourcedata", (event: { sourceId?: string; tile?: unknown; sourceDataType?: string }) => {
       if (event.sourceId !== "openmaptiles") return;
       if (!event.tile && event.sourceDataType !== "metadata" && event.sourceDataType !== "content") return;
@@ -455,7 +456,7 @@ export function MapCanvas(props: {
           <span className="map-3d-label" aria-hidden="true">3D</span>
         </button>
         <button className="icon-btn" type="button" onClick={fitAll} aria-label="Inquadra tutte le sedi" title="Tutte le sedi">
-          <span aria-hidden="true" style={{ fontSize: "0.72rem", fontWeight: 700 }}>FIT</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--fs-11)", fontWeight: 700 }}>FIT</span>
         </button>
       </div>
     </>

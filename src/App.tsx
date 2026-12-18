@@ -48,6 +48,7 @@ export function App() {
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
   const [mapState, setMapState] = useState<"loading" | "ready" | "error">("loading");
   const [mapKey, setMapKey] = useState(0);
+  const [slowMap, setSlowMap] = useState(false);
 
   useEffect(() => subscribe(() => setRoute(currentRoute())), []);
 
@@ -61,6 +62,18 @@ export function App() {
     const timer = window.setTimeout(() => setToast(null), 2800);
     return () => window.clearTimeout(timer);
   }, [toast]);
+
+  // Se il caricamento dura piu di 5 secondi (rete lenta) lo si dice all utente,
+  // senza bloccare nulla: il credito dati resta nell avviso; a 8 s senza tessere
+  // arriva l avviso di errore con «Riprova» (watchdog in MapCanvas).
+  useEffect(() => {
+    if (mapState !== "loading") {
+      setSlowMap(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setSlowMap(true), 5000);
+    return () => window.clearTimeout(timer);
+  }, [mapState]);
 
   // Se la connessione torna mentre la mappa e in errore, si riprova da soli
   // (oltre al pulsante «Riprova»): l utente non deve ricaricare la pagina.
@@ -229,7 +242,7 @@ export function App() {
         />
         {mapState === "loading" ? (
           <div className="map-status" role="status">
-            <span>Caricamento della mappa…</span>
+            <span>{slowMap ? "Caricamento lento della mappa…" : "Caricamento della mappa…"}</span>
             <span className="map-status-credit">
               <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> ·{" "}
               <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> ·{" "}

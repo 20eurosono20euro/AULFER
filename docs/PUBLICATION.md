@@ -20,7 +20,7 @@ La pubblicazione non è un singolo comando: è una sequenza di cancelli. Ogni vo
 
 | # | Cancello | Stato al 2026-12-18 | Cosa serve | Chi lo chiude |
 | --- | --- | --- | --- | --- |
-| G1 | Approvazione del MASTER alla fase 8 (> 9/10) | **chiuso**: APPROVATO **9,1/10** (`MASTER_REVIEW.md` §8.5, terza revisione del 18/12/2026) | valutazione esplicita | MASTER |
+| G1 | Approvazione del MASTER alla fase 8 (> 9/10) | **chiuso**: APPROVATO **9,2/10** (`MASTER_REVIEW.md` §10, quinta revisione del 18/12/2026, build 15:43; 159/159 E2E rieseguiti dal revisore) | valutazione esplicita | MASTER |
 | G2 | Account Cloudflare dell'utente + accesso al dashboard | **mancante** (non creato) | account, 2FA, email verificata | utente |
 | G3 | Account GitHub e repository pubblico (o privato) con i sorgenti | **mancante** | repo, branch `main` | utente |
 | G4 | File `LICENSE` nella radice (MIT) | **fatto** (15/12/2026) | testo MIT completo; font OFL in `public/fonts/` | sviluppo |

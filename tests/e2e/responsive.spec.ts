@@ -517,16 +517,19 @@ test.describe("mappa: tessere non raggiungibili", () => {
     expect(restored.attribDisplay, "attribuzione di nuovo visibile").not.toBe("none");
   });
 
-  test("tessere lente (4,5 s): la mappa non resta su Caricamento e arriva a ready", async ({ page, request }) => {
+  test("tessere lente (6 s): compare il messaggio «rete lenta» e poi la mappa arriva a ready", async ({ page, request }) => {
     const probe = await request.get("https://tiles.openfreemap.org/planet", { timeout: 12_000 }).catch(() => null);
     test.skip(!probe || !probe.ok(), "tessere OpenFreeMap non raggiungibili: verifica dipendente dalla rete, saltata");
 
     await page.route((url) => url.hostname.endsWith("openfreemap.org"), async (route) => {
-      await new Promise((resolve) => setTimeout(resolve, 4500));
+      await new Promise((resolve) => setTimeout(resolve, 6000));
       await route.continue();
     });
     await page.goto("/#/mappa");
     await expect(page.locator(".card").first()).toBeVisible({ timeout: 20_000 });
+    // Dopo 5 s di attesa l avviso di caricamento segnala la rete lenta (resta loading).
+    await expect(page.locator(".map-status")).toContainText("lento", { timeout: 10_000 });
+    await expect(page.locator(".app")).toHaveAttribute("data-map", "loading");
     await expect.poll(async () => (await readMap(page)).state, { timeout: 20_000 }).toBe("ready");
     await expect(page.locator(".map-status")).toHaveCount(0);
     const m = readMap(page);

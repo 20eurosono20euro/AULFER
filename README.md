@@ -36,7 +36,7 @@ Questo repository è in sviluppo attivo. La tabella riassume che cosa è già pr
 | Test end-to-end | Configurati ed eseguiti | `playwright.config.ts` con profili `mobile` (iPhone SE), `desktop` (1440×900) e `api`: 7 file di test (`app`, `detail`, `a11y`, `pwa`, `responsive`, `api`, `admin`), 159 test; esito finale 159/159. Esiti e storia delle esecuzioni in `docs/QA.md`. |
 | Licenza | MIT | File `LICENSE` presente (testo MIT, 2026); foto e cartografia hanno licenze proprie, documentate in `docs/IMAGE_CREDITS.md`. |
 | Deploy | Non eseguito | È previsto su Cloudflare Pages/Workers/D1, ma nessun ambiente pubblico è stato pubblicato (procedura e cancelli in `docs/PUBLICATION.md`). |
-| Approvazione MASTER | **Approvato** | Revisione indipendente in `MASTER_REVIEW.md`: **9,1/10** (> 9) alla terza revisione del 18/12/2026, con R1–R7 risolti, R8 (scala tipografica/raggi) dichiarato parziale e note minori non bloccanti; restano aperti i cancelli di pubblicazione |
+| Approvazione MASTER | **Approvato** | Revisione indipendente in `MASTER_REVIEW.md`: **9,2/10** (> 9) alla quinta revisione del 18/12/2026 (build 15:43), con R8 (scala tipografica/raggi), L2 e L5 chiusi, L4 dichiarato e nessun difetto di prodotto aperto; restano aperti i cancelli di pubblicazione |
 
 ## Requisiti
 

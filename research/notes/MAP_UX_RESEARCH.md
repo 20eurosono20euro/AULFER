@@ -58,7 +58,7 @@ La ricerca di dettaglio è in [`research/design/COMPARISON.md`](../design/COMPAR
 - **Cinque azioni equivalenti**: una sola CTA primaria; le altre sono secondarie.
 - **Tabella senza mappa**: la mappa è il piano principale; l elenco è integrato nel foglio e ordinabile per distanza.
 - **Occupazione inventata**: non mostriamo percentuali di affollamento; mostriamo solo ciò che le fonti pubblicano.
-- **Controlli sopra il foglio o testo grigio sotto i 14 px**: controlli sopra il foglio mai (verificato su 16 viewport); il testo più piccolo dell interfaccia è 11,2 px solo per etichette di tab, sottotitolo, pillole e crediti, con contrasto ≥ 4,80:1; i testi di contenuto partono da 11,8 px (tiny) con contrasto ≥ 4,80:1; tutte le etichette della mappa sono ≥ 5,2:1.
+- **Controlli sopra il foglio o testo grigio sotto i 14 px**: controlli sopra il foglio mai (verificato su 16 viewport); il testo più piccolo dell interfaccia è 11 px solo per etichette di tab, sottotitolo, pillole, crediti e intestazioni; i testi secondari sono 13 px; il corpo 15 px; la scala è chiusa a 8 dimensioni (11/13/15/16/17/22/28/36 px) e i raggi a 6 valori (10/12/16/22/28/999); contrasto minimo 4,80:1 su tutta la UI; tutte le etichette della mappa sono ≥ 5,2:1.
 
 ## 6. Criteri di valutazione per il MASTER (1–10)
 
