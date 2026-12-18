@@ -234,7 +234,7 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 | --- | --- |
 | `npm run test:unit` | 15/15 passed |
 | `npx playwright test` (suite completa, 13 file, 199 test) | **199/199 passed** (7,4 min, build 22:11); il revisore indipendente ha rieseguito 179/179 (16:43), 181/181 (18:18), 187/187 (18:45 e 19:13) e 195/195 (21:50, 5,9 min), dando **APPROVATO 9,5/10** (`MASTER_REVIEW.md` §15); revisioni 9–12: `ui.spec.ts` (3×2), `map-colors.spec.ts` (2×2), `landmarks3d.spec.ts` (2×2), `attribution.spec.ts` (2×2) |
-| `npm run test:worker` (`wrangler pages dev` + D1 locale, 47 verifiche) | **47/47 passed** su build 21:50: contratto API, media/upsert, rate limit atomico (40/ora, 6/ora, 10/15 min; 12 report paralleli → 6+6; 60 voti paralleli → 40+20), tetto per rete 60/ora, Turnstile (chiave che passa/rifiuta/mancante; fail-open senza secret), moderazione, privacy, retention 180 giorni, nessun IP in chiaro nel DB |
+| `npm run test:worker` (`wrangler pages dev` + D1 locale, 47 verifiche) | **47/47 passed** su build 22:11: contratto API, media/upsert, rate limit atomico (40/ora, 6/ora, 10/15 min; 12 report paralleli → 6+6; 60 voti paralleli → 40+20), tetto per rete 60/ora, Turnstile (chiave che passa/rifiuta/mancante; fail-open senza secret), moderazione, privacy, retention 180 giorni, nessun IP in chiaro nel DB |
 | `npm run test:unit` | 15/15 passed |
 
 Dettaglio della run 17 (revisione 12: credito dati senza cerchio «i»; `npx playwright test`, 18/12/2026, build `dist/` del 22:11, congelata dopo l ultima correzione; run 16: 195/195 su 12 file, build 21:50; run 15: 191/191 su 11 file, build 20:35):
