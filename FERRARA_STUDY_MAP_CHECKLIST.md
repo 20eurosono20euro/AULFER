@@ -102,7 +102,7 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Rilievi revisione §12 (R1–R3, R5–R10) | **Chiusi** | R1 IP admin hash + prune; R2 rate limit atomico (verificato in parallelo); R3 tetto 60/ora per rete; HSTS, notice nel precache, cookie non autenticante, fail-open documentato, doc allineati |
 | Notice licenze (G5) | **Fatto** | `THIRD_PARTY_NOTICES.txt` + copia servita + link in Info |
 | Privacy/retention (G10) | **Fatto lato tecnico** | 180 giorni, contatto cancellato alla moderazione, retention opportunistica su D1; conferma utente sul testo prima del go-live |
-| Account GitHub/Cloudflare (G2–G3) | **GitHub fatto; Cloudflare in corso** | GitHub: repo pubblico **https://github.com/20eurosono20euro/AULFER**, push via SSH (chiave autenticata come `20eurosono20euro`), branch `main` a `dab91e9` (8 commit), CI GitHub Actions avviata. Cloudflare: account/API token o `wrangler login` ancora da fornire |
+| Account GitHub/Cloudflare (G2–G3) | **GitHub fatto; Cloudflare in corso** | GitHub: repo pubblico **https://github.com/20eurosono20euro/AULFER**, push via SSH (chiave autenticata come `20eurosono20euro`), branch `main` con storia completa (progetto + commit iniziale + merge + doc post-push), CI GitHub Actions avviata. Cloudflare: account/API token o `wrangler login` ancora da fornire |
 | Deploy su `*.pages.dev` | **Non eseguito** | Pronto `npm run deploy:pages` / collegamento Git; restano D1 remoto, segreti, widget Turnstile, verifiche §6 |
 | Nessuna pubblicazione prima di completezza, test e approvazione | Rispettato | Nessun deploy eseguito; `docs/PUBLICATION.md` §cancelli |
 
