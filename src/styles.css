@@ -235,43 +235,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .maplibregl-canvas { outline: none; }
 .maplibregl-canvas:focus-visible { outline: none; }
 
-/* Attribuzione: discreta, sempre raggiungibile, sopra il foglio. */
-#map .maplibregl-ctrl-bottom-left {
+/* Credito dati cartografici: riga statica, niente cerchio "i" ne popup da aprire.
+   Sempre visibile sopra il foglio in overlay e in basso a destra in colonna;
+   i tre link restano raggiungibili da tastiera e si leggono sul vetro. */
+.map-credit {
+  position: absolute; z-index: 3;
   left: calc(10px + var(--safe-l)); right: auto;
   bottom: calc(var(--nav-h) + var(--safe-b) + var(--sheet-h, 190px) + 6px);
-  z-index: 2;
-}
-.maplibregl-ctrl-attrib { font-size: 11px; }
-.maplibregl-ctrl-attrib a { color: var(--ink-soft); }
-#map .maplibregl-ctrl-attrib.maplibregl-compact {
-  box-sizing: border-box;
-  width: 44px; height: 44px; min-height: 44px; padding: 0;
+  max-width: calc(100% - 74px);
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 0; row-gap: 0;
+  padding: 2px 7px; border-radius: var(--radius-sm);
   background: var(--glass-strong);
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-1);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
   color: var(--ink-soft);
-  overflow: hidden;
+  font-size: var(--fs-11); line-height: 1.35; font-weight: 500;
+  pointer-events: auto;
 }
-#map .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button {
-  position: absolute; top: 0; right: 0;
-  width: 44px; height: 44px; margin: 0; padding: 0;
-  background-color: transparent; background-size: 18px 18px; background-position: center;
-  border-radius: var(--radius-pill); display: block; box-sizing: border-box;
-}
-#map .maplibregl-ctrl-attrib.maplibregl-compact-show {
-  width: auto; height: auto; min-height: 44px; padding: 0 46px 0 14px;
-  display: flex; align-items: center; border-radius: var(--radius-lg);
-  color: var(--ink-soft);
-}
-#map .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button { background-color: transparent; }
-#map .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { line-height: 1.35; font-size: 11px; }
-#map .maplibregl-ctrl-attrib-button:focus-visible,
-#map .maplibregl-ctrl-attrib summary:focus-visible {
-  outline: 2.5px solid var(--brick); outline-offset: 2px; border-radius: var(--radius-pill);
-}
+.map-credit a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; border-radius: 2px; }
+.map-credit a:hover { color: var(--ink); }
+.map-credit a:focus-visible { outline: 2.5px solid var(--brick); outline-offset: 2px; }
+.map-credit .sep { opacity: 0.65; pointer-events: none; margin: 0 4px; }
+@media (min-width: 380px) { .map-credit { max-width: calc(100% - 14px); } }
+@media (max-width: 359px) { .map-credit { max-width: calc(100% - 70px); } }
 
 /* Zoom nativo: in alto a destra, sotto l intestazione. 44x44 come gli altri bersagli. */
 #map .maplibregl-ctrl-top-right {
@@ -349,10 +337,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Mappa non disponibile: l avviso prende il posto dei controlli, che sarebbero inutili. */
 .app[data-map="error"] .map-controls,
 .app[data-map="error"] #map .maplibregl-ctrl-top-right,
-.app[data-map="error"] #map .maplibregl-ctrl-bottom-left { display: none; }
-/* Durante il caricamento il credito dati e nell avviso: il controllo MapLibre
-   compare quando la mappa e pronta, cosi l attribuzione non e mai doppia. */
-.app[data-map="loading"] #map .maplibregl-ctrl-bottom-left { display: none; }
+.app[data-map="error"] .map-credit { display: none; }
+/* Durante il caricamento e in errore il credito dati e nell avviso: la riga
+   .map-credit compare quando la mappa e pronta, cosi il credito non e mai doppio. */
+.app[data-map="loading"] .map-credit { display: none; }
+/* In overlay il toast 3D occupa la stessa fascia del credito: per i 2,8 s del
+   messaggio la riga lascia il posto al toast; in colonna il toast sta sopra il
+   credito e il credito resta visibile (override nel blocco a colonna). */
+.app:has(.toast) .map-credit { display: none; }
 .app[data-map="error"] .map-controls { display: none; }
 .app[data-map="error"] .map-status {
   top: var(--map-top); bottom: auto; left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r));
@@ -362,7 +354,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .map-status-credit { flex-basis: 100%; order: 3; font-size: var(--fs-11); line-height: 1.3; color: rgba(255, 255, 255, 0.86); }
 .map-status-credit a { color: rgba(255, 255, 255, 0.92); }
 
-/* Icone native di MapLibre (zoom, attribuzione): nel tema scuro diventano chiare. */
+/* Icone native di MapLibre (zoom): nel tema scuro diventano chiare. Il credito
+   dati usa i token del tema, quindi si adatta da solo. */
 :root[data-theme="dark"] #map .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
 :root[data-theme="dark"] #map .maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
   filter: invert(0.92) sepia(0.08);
@@ -906,7 +899,14 @@ input[type="range"] { width: 100%; height: 32px; accent-color: var(--brick); mar
   .app[data-map="error"] .map-status { top: 20px; left: 50%; right: auto; transform: translateX(-50%); max-width: min(72%, 360px); text-align: center; justify-content: center; }
   .map-controls { top: auto; bottom: 22px; left: 20px; right: auto; flex-direction: column; z-index: 4; }
   #map .maplibregl-ctrl-top-right { top: 20px; right: 20px; }
-  #map .maplibregl-ctrl-bottom-left { left: auto; right: 16px; bottom: 14px; }
+  /* Credito dati in basso a destra nella mappa; il toast 3D sta sopra e il
+     credito resta visibile anche durante il toast. */
+  .map-credit {
+    left: auto; right: 14px; bottom: 12px;
+    max-width: min(380px, calc(100% - 110px));
+    justify-content: flex-end;
+  }
+  .app:has(.toast) .map-credit { display: inline-flex; }
   .map-status { top: 18px; bottom: auto; max-width: min(44%, 300px); }
   .detail-head { max-width: 860px; margin: 0 auto; padding-top: calc(var(--safe-t) + 12px); }
   .detail-scroll { width: 100%; }
@@ -1007,10 +1007,10 @@ input[type="range"] { width: 100%; height: 32px; accent-color: var(--brick); mar
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .tabbar, .sheet, .icon-btn, .appbar, #map .maplibregl-ctrl-group button, #map .maplibregl-ctrl-attrib.maplibregl-compact, .map-status, .toast, .consent {
+  .tabbar, .sheet, .icon-btn, .appbar, #map .maplibregl-ctrl-group button, .map-credit, .map-status, .toast, .consent {
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
-  .tabbar, .sheet, .icon-btn, #map .maplibregl-ctrl-group button, #map .maplibregl-ctrl-attrib.maplibregl-compact { background: var(--surface) !important; }
+  .tabbar, .sheet, .icon-btn, #map .maplibregl-ctrl-group button, .map-credit { background: var(--surface) !important; }
   .appbar { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 70%, rgba(248, 244, 237, 0) 100%) !important; }
 }
 @media (prefers-contrast: more) {

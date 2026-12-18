@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AttributionControl, GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } from "maplibre-gl";
+import { GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import type { MapGeoJSONFeature, MapMouseEvent } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { FeatureCollection, Point as GeoPointGeometry } from "geojson";
@@ -150,27 +150,10 @@ export function MapCanvas(props: {
     map.on("move", syncCamera);
     map.on("pitch", syncCamera);
     map.on("rotate", syncCamera);
-    // L attribuzione arriva dal TileJSON di OpenFreeMap (OpenFreeMap · OpenMapTiles · OSM):
-    // nessun customAttribution, cosi non viene mostrata due volte.
-    map.addControl(new AttributionControl({ compact: true }), "bottom-left");
+    // Niente controllo attribuzione MapLibre (il cerchio "i" da aprire): il
+    // credito dati e una riga statica sempre visibile resa sotto (.map-credit),
+    // con i tre link a OpenStreetMap, OpenMapTiles e OpenFreeMap.
     map.addControl(new NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
-
-    // Su schermi stretti MapLibre espande l'attribuzione: la riduciamo
-    // all'icona "i" per non coprire i controlli della mappa.
-    const collapseAttribution = () => {
-      const element = map.getContainer().querySelector(".maplibregl-ctrl-attrib");
-      if (element instanceof HTMLElement) {
-        element.classList.remove("maplibregl-compact-show");
-        element.removeAttribute("open");
-      }
-    };
-    map.once("load", collapseAttribution);
-    map.once("idle", collapseAttribution);
-    // Anche se lo stile non si carica (errore di rete) o durante un ridimensionamento,
-    // l attribuzione resta compatta: si apre solo su richiesta dell utente.
-    map.on("resize", collapseAttribution);
-    map.on("error", collapseAttribution);
-    window.setTimeout(collapseAttribution, 400);
 
     map.on("load", () => {
       loadedRef.current = true;
@@ -491,6 +474,13 @@ export function MapCanvas(props: {
   return (
     <>
       <div id="map" ref={containerRef} aria-label="Mappa interattiva delle sale studio di Ferrara" role="application" />
+      <div className="map-credit" role="note" aria-label="Fonti dei dati cartografici">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        <span className="sep" aria-hidden="true">·</span>
+        <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>
+        <span className="sep" aria-hidden="true">·</span>
+        <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
+      </div>
       <div className="map-controls">
         <button className="icon-btn" type="button" onClick={onLocate} disabled={locating} aria-label={locating ? "Ricerca della posizione in corso" : "Mostra la mia posizione"} title="La mia posizione">
           {locating ? <MapIcon size={20} /> : <LocateIcon size={20} />}

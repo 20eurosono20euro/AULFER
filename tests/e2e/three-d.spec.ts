@@ -166,7 +166,9 @@ test.describe("Vista 3D reale: camera, edifici e gesti", () => {
       const toast = box(".toast");
       const controls = box(".map-controls");
       const sheet = box(".sheet");
-      const attrib = box("#map .maplibregl-ctrl-attrib");
+      // In overlay, durante il toast 3D il credito lascia il posto al messaggio
+      // (display:none): quindi qui attrib e null e non puo sovrapporsi.
+      const attrib = box(".map-credit");
       const header = box(".appbar");
       return { toast, controls, sheet, attrib, header, overlapControls: overlap(toast, controls), overlapAttrib: overlap(toast, attrib), overlapSheet: overlap(toast, sheet) };
     });
@@ -238,20 +240,20 @@ test.describe("Vista 3D reale: camera, edifici e gesti", () => {
     const rects = () => page.evaluate(() => {
       const r = (selector: string) => { const el = document.querySelector(selector); if (!el) return null; const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, right: b.right, bottom: b.bottom }; };
       const overlap = (a: { x: number; y: number; right: number; bottom: number } | null, b: { x: number; y: number; right: number; bottom: number } | null) => Boolean(a && b && a.x < b.right - 0.5 && b.x < a.right - 0.5 && a.y < b.bottom - 0.5 && b.y < a.bottom - 0.5);
-      const toast = r(".toast"); const attrib = r("#map .maplibregl-ctrl-attrib"); const controls = r(".map-controls");
+      const toast = r(".toast"); const attrib = r(".map-credit"); const controls = r(".map-controls");
       return { toast, attrib, controls, overlapAttrib: overlap(toast, attrib), overlapControls: overlap(toast, controls) };
     });
     const tablet = await page.evaluate(() => {
       const m = window.__fsmMap!;
       const panel = document.querySelector(".panel")?.getBoundingClientRect();
       const toast = document.querySelector(".toast")?.getBoundingClientRect();
-      const attrib = document.querySelector("#map .maplibregl-ctrl-attrib")?.getBoundingClientRect();
+      const attrib = document.querySelector(".map-credit")?.getBoundingClientRect();
       return {
         pitch: Math.round(m.getPitch()),
         buildings: m.queryRenderedFeatures({ layers: ["building-3d"] }).length,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         toastInsideMap: Boolean(panel && toast && toast.left >= panel.right - 1),
-        attribVisible: Boolean(attrib && attrib.width >= 44),
+        attribVisible: Boolean(attrib && attrib.width >= 80),
       };
     });
     expect(tablet.pitch).toBeGreaterThanOrEqual(56);

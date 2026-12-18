@@ -67,7 +67,7 @@ async function boxes(page: Page) {
     const overlap = (a: { x: number; y: number; right: number; bottom: number } | null, b: { x: number; y: number; right: number; bottom: number } | null) => !!a && !!b && a.x < b.right - 0.5 && b.x < a.right - 0.5 && a.y < b.bottom - 0.5 && b.y < a.bottom - 0.5;
     const b = {
       app: box(".app"), panel: box(".panel"), mapPane: box(".map-pane"), header: box(".appbar"), sheet: box(".sheet"), sheetGrip: box(".sheet-grip"),
-      tabbar: box(".tabbar"), controls: box(".map-controls"), zoom: box("#map .maplibregl-ctrl-zoom-in"), attrib: box("#map .maplibregl-ctrl-attrib"),
+      tabbar: box(".tabbar"), controls: box(".map-controls"), zoom: box("#map .maplibregl-ctrl-zoom-in"), attrib: box(".map-credit"),
       status: box(".map-status"), search: box(".search"), brand: box(".brand-title"), brandSub: box(".brand-sub"), title: box(".sheet-head h2"), toggle: box(".sheet-toggle"),
     };
     // Prima scheda: deve essere visibile per intero nel foglio.
@@ -103,11 +103,11 @@ async function boxes(page: Page) {
     const tap = (selector: string) => { const el = document.querySelector(selector); if (!el) return null; const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; };
     return {
       b, chips, chipScroll, firstCard, cardIssues,
-      tap: { zoom: tap("#map .maplibregl-ctrl-zoom-in"), zoomOut: tap("#map .maplibregl-ctrl-zoom-out"), attrib: tap("#map .maplibregl-ctrl-attrib"), map3d: tap(".map-3d-btn"), locate: tap(".map-controls .icon-btn"), fit: tap(".map-controls .icon-btn:last-child") },
+      tap: { zoom: tap("#map .maplibregl-ctrl-zoom-in"), zoomOut: tap("#map .maplibregl-ctrl-zoom-out"), map3d: tap(".map-3d-btn"), locate: tap(".map-controls .icon-btn"), fit: tap(".map-controls .icon-btn:last-child") },
       overlaps: {
         controlsHeader: overlap(b.controls, b.header), controlsSheet: overlap(b.controls, b.sheet), controlsZoom: overlap(b.controls, b.zoom),
         zoomHeader: overlap(b.zoom, b.header), zoomSheet: overlap(b.zoom, b.sheet),
-        attribSheet: overlap(b.attrib, b.sheet), attribControls: overlap(b.attrib, b.controls), attribZoom: overlap(b.attrib, b.zoom),
+        attribSheet: overlap(b.attrib, b.sheet), attribControls: overlap(b.attrib, b.controls), attribZoom: overlap(b.attrib, b.zoom), attribHeader: overlap(b.attrib, b.header), attribTabbar: overlap(b.attrib, b.tabbar),
         statusSheet: overlap(b.status, b.sheet), statusControls: overlap(b.status, b.controls), statusAttrib: overlap(b.status, b.attrib),
         sheetTabbar: overlap(b.sheet, b.tabbar), sheetHeader: overlap(b.sheet, b.header), searchSheet: overlap(b.search, b.sheet),
       },
@@ -175,19 +175,17 @@ for (const viewport of MATRIX) {
         expect(t.ch, "icon-btn altezza calcolata").toBeGreaterThanOrEqual(APP_TAP_MIN - 0.51);
       }
 
-      // Zoom, attribuzione e pulsante 3D: tutti >= 44 px (nessuna eccezione).
-      // Con le tessere bloccate l attribuzione MapLibre non esiste (nessun TileJSON):
-      // il credito dati e mostrato nell avviso di caricamento/errore.
-      const attribPresent = (m.tap.attrib?.w ?? 0) >= APP_TAP_MIN && (m.tap.attrib?.h ?? 0) >= APP_TAP_MIN;
+      // Zoom e pulsante 3D: tutti >= 44 px (nessuna eccezione). Il credito dati
+      // e una riga statica con link inline (niente cerchio "i" da aprire),
+      // quindi non e un bersaglio da 44 px (WCAG 2.5.8: link inline esenti).
+      // Quando la mappa e pronta c e; con tessere bloccate il credito e nell avviso.
+      const creditPresent = (m.b.attrib?.w ?? 0) > 40;
       for (const [name, tap] of Object.entries(m.tap)) {
-        if (name === "attrib" && !attribPresent) continue;
         if (!tap) throw new Error("controllo mappa mancante: " + name);
         expect(tap.w, name + " larghezza >= 44").toBeGreaterThanOrEqual(APP_TAP_MIN);
         expect(tap.h, name + " altezza >= 44").toBeGreaterThanOrEqual(APP_TAP_MIN);
       }
-      // L attribuzione e sempre presente: controllo MapLibre quando c e, oppure
-      // nel credito dell avviso di caricamento/errore (tessere non raggiungibili).
-      if (!attribPresent) await expect(page.locator(".map-status-credit")).toContainText("OpenStreetMap");
+      if (!creditPresent) await expect(page.locator(".map-status-credit")).toContainText("OpenStreetMap");
 
       // Ricerca: area di tocco >= 44 e font >= 16 px (niente zoom automatico iOS).
       const search = await page.evaluate(() => {
@@ -229,6 +227,14 @@ for (const viewport of MATRIX) {
         if (m.chipScroll) expect(m.chipScroll.max, "la riga filtri ha contenuto oltre il bordo").toBeGreaterThan(0);
       }
 
+      // Il credito dati non deve mai sovrapporsi a controlli, zoom, intestazione,
+      // foglio o tabbar (in overlay sta sopra il foglio; in colonna in basso a destra).
+      expect(m.overlaps.attribSheet, "credito non coperto dal foglio").toBe(false);
+      expect(m.overlaps.attribControls, "credito non copre i controlli").toBe(false);
+      expect(m.overlaps.attribZoom, "credito non copre lo zoom").toBe(false);
+      expect(m.overlaps.attribHeader, "credito non copre l intestazione").toBe(false);
+      expect(m.overlaps.attribTabbar, "credito non copre la tabbar").toBe(false);
+
       if (side) {
         // ----- Layout a colonna -----
         expect(b.sheet?.position, "foglio statico nel layout a colonna").toBe("relative");
@@ -257,9 +263,11 @@ for (const viewport of MATRIX) {
         expect(b.controls.w, "controlli in colonna (3D con etichetta)").toBeLessThanOrEqual(80);
         expect(b.zoom.x, "zoom in alto a destra nella mappa").toBeGreaterThan(panel.right + (pane.w / 2));
         expect(b.zoom.y, "zoom in alto nella mappa").toBeLessThan(100);
-        if (attribPresent && b.attrib) {
-          expect(b.attrib.x, "attribuzione in basso a destra").toBeGreaterThan(panel.right + pane.w / 2);
-          expect(b.attrib.bottom, "attribuzione sopra il bordo inferiore").toBeLessThanOrEqual(viewport.height + 1);
+        if (creditPresent && b.attrib) {
+          expect(b.attrib.right, "credito dati ancorato a destra").toBeGreaterThan(viewport.width - 30);
+          expect(b.attrib.x, "credito dati dentro la mappa").toBeGreaterThan(panel.right + 10);
+          expect(b.attrib.y, "credito dati in basso nella mappa").toBeGreaterThan(viewport.height * 0.6);
+          expect(b.attrib.bottom, "credito dati sopra il bordo inferiore").toBeLessThanOrEqual(viewport.height + 1);
         }
         if (shortLandscape) {
           // In un telefono in orizzontale il marchio lascia il posto a ricerca e filtri.
@@ -286,7 +294,7 @@ for (const viewport of MATRIX) {
         expect(Math.abs(zoom.y - controls.y), "zoom allineato ai controlli").toBeLessThanOrEqual(3);
         expect(zoom.x, "zoom in alto a destra").toBeGreaterThan(viewport.width / 2);
         expect(zoom.right, "zoom a filo del bordo destro").toBeLessThanOrEqual(viewport.width - 8);
-        if (attrib && attribPresent) expect(attrib.bottom, "attribuzione sopra il foglio").toBeLessThanOrEqual(sheet.y - 4);
+        if (attrib && creditPresent) expect(attrib.bottom, "credito dati sopra il foglio").toBeLessThanOrEqual(sheet.y - 4);
         // Ricerca e controlli realmente raggiungibili (non coperti da altri strati).
         const searchHit = await hitTest(page, ".search input", ".search");
         expect(searchHit.closest, "il centro della ricerca colpisce un campo di ricerca").toBe(true);
@@ -294,12 +302,13 @@ for (const viewport of MATRIX) {
         expect(controlsHit.closest, "il centro dei controlli mappa colpisce un controllo").toBe(true);
       }
 
-      // Zoom e attribuzione cliccabili al centro (non coperti da pannello o foglio).
+      // Zoom cliccabile al centro (non coperto da pannello o foglio) e link del
+      // credito raggiungibili: il centro del primo link colpisce un <a>.
       const zoomHit = await hitTest(page, "#map .maplibregl-ctrl-zoom-in", ".maplibregl-ctrl-group");
       expect(zoomHit.closest, "lo zoom di MapLibre e cliccabile").toBe(true);
-      if (attribPresent) {
-        const attribHit = await hitTest(page, "#map .maplibregl-ctrl-attrib", ".maplibregl-ctrl-attrib");
-        expect(attribHit.closest, "l attribuzione e cliccabile").toBe(true);
+      if (creditPresent) {
+        const creditHit = await hitTest(page, ".map-credit a", "a");
+        expect(creditHit.closest, "i link del credito sono raggiungibili").toBe(true);
       }
     });
   });
@@ -408,11 +417,11 @@ test.describe("telefono in orizzontale", () => {
     expect(labels.join(" | "), "controlli: posizione, 3D, inquadra").toMatch(/3D/i);
     expect(labels.join(" | "), "controlli: posizione, 3D, inquadra").toMatch(/Inquadra/i);
     await expect(page.locator(".map-3d-label")).toHaveText("3D");
-    // Attribuzione: controllo MapLibre se il TileJSON e arrivato, altrimenti credito nell avviso.
-    const attribBox = await page.locator("#map .maplibregl-ctrl-attrib").boundingBox();
-    if (attribBox && attribBox.width >= 44) {
-      const attribHit = await hitTest(page, "#map .maplibregl-ctrl-attrib", ".maplibregl-ctrl-attrib");
-      expect(attribHit.closest, "attribuzione cliccabile in orizzontale").toBe(true);
+    // Credito dati: riga statica se la mappa e pronta, altrimenti nell avviso.
+    const creditBox = await page.locator(".map-credit").boundingBox();
+    if (creditBox && creditBox.width >= 80) {
+      const creditHit = await hitTest(page, ".map-credit a", "a");
+      expect(creditHit.closest, "credito cliccabile in orizzontale").toBe(true);
     } else {
       await expect(page.locator(".map-status-credit")).toContainText("OpenStreetMap");
     }
@@ -462,7 +471,7 @@ async function readMap(page: Page) {
       statusText: status?.textContent?.trim() ?? null,
       controlsDisplay: controlsEl ? getComputedStyle(controlsEl).display : null,
       zoomDisplay: zoomCluster ? getComputedStyle(zoomCluster).display : null,
-      attribDisplay: document.querySelector("#map .maplibregl-ctrl-bottom-left") ? getComputedStyle(document.querySelector("#map .maplibregl-ctrl-bottom-left") as Element).display : null,
+      attribDisplay: (() => { const el = document.querySelector(".map-credit"); return el ? getComputedStyle(el).display : "none"; })(),
       hasMap: !!map,
       styleName: map ? map.getStyle().name : null,
       layers: map ? map.getStyle().layers.length : 0,
@@ -570,16 +579,13 @@ test.describe("mappa 3D: attivazione reale", () => {
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator(".map-3d-label")).toHaveText("3D");
 
-    // Attribuzione: arriva dal TileJSON di OpenFreeMap, senza duplicati; 44x44.
-    const attribBox = await page.locator("#map .maplibregl-ctrl-attrib").boundingBox();
-    expect(Math.round(attribBox?.width ?? 0), "attribuzione larghezza 44").toBe(44);
-    expect(Math.round(attribBox?.height ?? 0), "attribuzione altezza 44").toBe(44);
-    await page.locator("#map .maplibregl-ctrl-attrib-button").click();
-    const attribLinks = await page.locator("#map .maplibregl-ctrl-attrib a").allTextContents();
-    expect(attribLinks.length, "tre link di attribuzione, non sei: " + attribLinks.join(" | ")).toBe(3);
-    expect(attribLinks.join(" | ")).toContain("OpenStreetMap");
-    expect(attribLinks.join(" | ")).not.toMatch(/Data from OpenStreetMap.*OpenStreetMap contributors/);
-    await page.locator("#map .maplibregl-ctrl-attrib-button").click();
+    // Credito dati: riga statica (niente cerchio "i" da aprire), 3 link una volta sola.
+    expect(await page.locator(".maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib-button").count(), "nessun cerchio i").toBe(0);
+    const creditLinks = await page.locator(".map-credit a").evaluateAll((nodes) => nodes.map((a) => ({ text: (a.textContent ?? "").trim(), href: a.getAttribute("href") ?? "" })));
+    expect(creditLinks.length, "tre link di credito, non sei: " + creditLinks.map((l) => l.text).join(" | ")).toBe(3);
+    expect(creditLinks.map((l) => l.text).join(" | ")).toContain("OpenStreetMap");
+    expect(creditLinks.map((l) => l.href)).toEqual(["https://www.openstreetmap.org/copyright", "https://openmaptiles.org/", "https://openfreemap.org/"]);
+    expect(creditLinks.map((l) => l.text).join(" | "), "nessun link duplicato").not.toMatch(/OpenStreetMap.*OpenStreetMap contributors.*OpenStreetMap contributors/);
 
     const plan = await readMap(page);
     expect(plan.layers, "stile + layer applicativi").toBeGreaterThan(55);
