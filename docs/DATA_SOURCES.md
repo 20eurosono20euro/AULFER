@@ -91,7 +91,7 @@ Tre casi da tenere presenti:
 - **Stato dei servizi**: climatizzazione, wifi e accessibilità sono quelli dichiarati dalla fonte. Non c'è una verifica sul campo della copertura wifi o dell'effettiva accessibilità di bagni e percorsi.
 - **Coerenza tra scheda e pagina delle sale studio**: per le biblioteche le due fonti potrebbero non essere allineate (per esempio un'orario aggiornato in scheda e non nella pagina delle sale studio, o viceversa). L'orario settimanale è preso dalla scheda, le aperture straordinarie dall'annuncio; non è stato stabilito con una fonte terza quale versione valga in caso di disaccordo. Un caso noto: l'apertura del sabato della Chimico-Biologica risulta valida dal 1 ottobre 2026 al 1 ottobre 2027, quindi oltre la validità dichiarata dell'orario.
 - **Numeri di telefono ed email**: presi dalle schede, non richiamati per verificarne l'attualità.
-- **Coordinate dei punti di interesse**: derivano da Nominatim o dal JSON-LD, con la stessa avvertenza delle sedi.
+- **Coordinate dei punti di interesse** (6 POI: Duomo, Castello, Palazzo dei Diamanti, Palazzo della Ragione, Palazzo Municipale, Stazione): Duomo, Castello e Stazione da Nominatim/JSON-LD (stessa avvertenza delle sedi); i tre palazzi dal **footprint OSM** usato per i modelli 3D (`data/landmarks.json`, ODbL). Il Lidl di via Oroboni, presente fino alla revisione 13, è stato rimosso il 19/12/2026 su richiesta del committente e sostituito dai tre palazzi.
 
 ## Fonti istituzionali consultate
 

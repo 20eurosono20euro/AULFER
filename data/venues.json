@@ -2756,7 +2756,7 @@
         "precision": "piazza",
         "source": "OpenStreetMap / Nominatim"
       },
-      "note": "Cattedrale di San Giorgio, punto di riferimento del centro storico.",
+      "note": "Cattedrale di San Giorgio Martire, con la facciata marmorea, il rosone e la loggia cieca; affaccia su Piazza Trento e Trieste. Punto di riferimento del centro storico.",
       "photo": {
         "src": "/photos/duomo-1200.webp",
         "thumb": "/photos/duomo-160.webp",
@@ -2783,7 +2783,7 @@
         "precision": "piazza",
         "source": "OpenStreetMap / Nominatim"
       },
-      "note": "Punto di riferimento centrale, a pochi minuti dalle sale studio di Via degli Adelardi.",
+      "note": "Il castello quattrocentesco con le quattro torri e il fossato, al centro di Ferrara; simbolo della città e punto di riferimento per orientarsi in centro.",
       "photo": {
         "src": "/photos/castello-estense-1200.webp",
         "thumb": "/photos/castello-estense-160.webp",
@@ -2800,6 +2800,48 @@
       }
     },
     {
+      "id": "palazzo-diamanti",
+      "name": "Palazzo dei Diamanti",
+      "subtype": "monumento",
+      "address": "Corso Ercole I d'Este, 21 — 44121 Ferrara",
+      "geo": {
+        "lat": 44.8421585,
+        "lng": 11.6210704,
+        "precision": "edificio",
+        "source": "OpenStreetMap (footprint del modello 3D)"
+      },
+      "note": "Palazzo rinascimentale famoso per le bugne a punta di diamante su tutte le facciate, in corso Ercole I d'Este; uno dei simboli di Ferrara.",
+      "photo": null
+    },
+    {
+      "id": "palazzo-della-ragione",
+      "name": "Palazzo della Ragione",
+      "subtype": "monumento",
+      "address": "Piazza Trento e Trieste — 44121 Ferrara",
+      "geo": {
+        "lat": 44.835166,
+        "lng": 11.619504,
+        "precision": "edificio",
+        "source": "OpenStreetMap (footprint del modello 3D)"
+      },
+      "note": "Palazzo storico con il porticato e la Torre dei Ribelli, tra il Duomo e il Palazzo Municipale, su Piazza Trento e Trieste.",
+      "photo": null
+    },
+    {
+      "id": "palazzo-municipale",
+      "name": "Palazzo Municipale",
+      "subtype": "monumento",
+      "address": "Piazza Municipale, 2 — 44121 Ferrara",
+      "geo": {
+        "lat": 44.8363856,
+        "lng": 11.6188716,
+        "precision": "edificio",
+        "source": "OpenStreetMap (footprint del modello 3D)"
+      },
+      "note": "Sede del Comune di Ferrara, con il cortile interno e le torri della Vittoria e dell'Orologio; affaccia su Piazza Municipale.",
+      "photo": null
+    },
+    {
       "id": "stazione",
       "name": "Stazione ferroviaria di Ferrara",
       "subtype": "trasporti",
@@ -2810,7 +2852,7 @@
         "precision": "edificio",
         "source": "OpenStreetMap / Nominatim"
       },
-      "note": "Stazione FS di Ferrara, collegamenti regionali e nazionali.",
+      "note": "Stazione di Ferrara, a nord del centro storico: collegamenti regionali e nazionali; riferimento per chi arriva in città.",
       "photo": {
         "src": "/photos/stazione-1200.webp",
         "thumb": "/photos/stazione-160.webp",
@@ -2825,20 +2867,6 @@
         "credit": "Palickap — CC BY-SA 4.0",
         "changes": "Ridimensionata e convertita in WebP per il web."
       }
-    },
-    {
-      "id": "lidl-oroboni",
-      "name": "Lidl — Via Oroboni",
-      "subtype": "servizi",
-      "address": "Via Antonio Fortunato Oroboni, 3 — 44122 Ferrara",
-      "geo": {
-        "lat": 44.8458288,
-        "lng": 11.6069178,
-        "precision": "edificio",
-        "source": "OpenStreetMap / Nominatim"
-      },
-      "note": "Supermercato in zona stazione, punto di riferimento per chi studia nei dintorni.",
-      "photo": null
     }
   ]
 }

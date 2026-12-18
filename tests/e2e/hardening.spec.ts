@@ -26,6 +26,26 @@ async function openMap(page: Page): Promise<void> {
 test.describe("Hardening pre-pubblicazione: ricerca, filtri e copy", () => {
   test("ricerca tollerante e filtri coerenti tra Mappa e Aperto", async ({ page }) => {
     await openMap(page);
+    // Punti salienti sulla mappa (revisione 14): niente Lidl, ci sono i 5
+    // monumenti (di cui 3 nuovi: Diamanti, Ragione, Municipale) + la stazione.
+    await page.waitForFunction(() => Boolean(window.__fsmMap?.getSource?.("pois")), undefined, { timeout: 20_000 });
+    const poiNames = await page.evaluate(() => {
+      const m = window.__fsmMap!;
+      // serialize().data e la GeoJSON sorgente dei punti salienti (indipendente
+      // dalle tessere caricate): elenca esattamente i POI dell'app.
+      const source = m.getSource("pois") as unknown as { serialize?: () => { data?: { features?: Array<{ properties?: { name?: string } }> } } };
+      const data = source?.serialize?.().data;
+      return Array.from(new Set((data?.features ?? []).map((f) => f.properties?.name ?? ""))).sort();
+    });
+    expect(poiNames, "punti salienti sulla mappa").toEqual([
+      "Castello Estense",
+      "Duomo di Ferrara",
+      "Palazzo Municipale",
+      "Palazzo dei Diamanti",
+      "Palazzo della Ragione",
+      "Stazione ferroviaria di Ferrara",
+    ]);
+    expect(poiNames.join(" | "), "nessun Lidl tra i punti salienti").not.toMatch(/lidl/i);
     const cards = page.locator(".card");
     const titles = () => page.locator(".card .card-title").allTextContents();
     const search = page.locator(".search input");
@@ -124,8 +144,36 @@ test.describe("Hardening pre-pubblicazione: ricerca, filtri e copy", () => {
     const root = process.cwd();
     const raw = readFileSync(join(root, "data/venues.json"), "utf8");
     expect(raw, "nessun riferimento al prompt nei dati").not.toMatch(/prompt/i);
-    expect(raw, "nota POI Lidl ripulita").toContain("Supermercato in zona stazione");
-    const data = JSON.parse(raw) as { venues: Array<{ photo: { thumb: string } | null }>; pois: Array<{ photo: { thumb: string } | null }> };
+    expect(raw, "Lidl rimosso dai punti salienti").not.toMatch(/lidl/i);
+    const data = JSON.parse(raw) as {
+      venues: Array<{ photo: { thumb: string } | null }>;
+      pois: Array<{ id: string; name: string; subtype: string; address: string; note: string; geo: { lat: number; lng: number }; photo: { thumb: string } | null }>;
+    };
+    expect(data.pois.map((p) => p.id), "punti salienti: 5 monumenti + stazione").toEqual([
+      "duomo",
+      "castello-estense",
+      "palazzo-diamanti",
+      "palazzo-della-ragione",
+      "palazzo-municipale",
+      "stazione",
+    ]);
+    for (const poi of data.pois) {
+      expect(poi.subtype, "sottotipo di " + poi.id).toMatch(/^(monumento|trasporti)$/);
+      expect(poi.note.length, "nota utile per " + poi.id).toBeGreaterThan(40);
+      expect(poi.address, "indirizzo di " + poi.id).toMatch(/Ferrara/);
+      expect(poi.geo.lat, "lat " + poi.id).toBeGreaterThan(44.83);
+      expect(poi.geo.lat).toBeLessThan(44.848);
+      expect(poi.geo.lng, "lng " + poi.id).toBeGreaterThan(11.6);
+      expect(poi.geo.lng).toBeLessThan(11.63);
+    }
+    // I tre palazzi nuovi usano le coordinate del footprint OSM dei modelli 3D.
+    const marksRaw = JSON.parse(readFileSync(join(root, "data/landmarks.json"), "utf8")) as { landmarks: Array<{ id: string; origin: [number, number] }> };
+    for (const id of ["palazzo-diamanti", "palazzo-della-ragione", "palazzo-municipale"]) {
+      const poi = data.pois.find((p) => p.id === id)!;
+      const origin = marksRaw.landmarks.find((l) => l.id === id)!.origin;
+      expect([poi.geo.lat, poi.geo.lng], "coordinate " + id + " = origin del modello 3D").toEqual([origin[0], origin[1]]);
+    }
+    expect(data.pois.filter((p) => p.photo !== null).length, "foto dei POI: Duomo, Castello, Stazione").toBe(3);
     const photos = [...data.venues, ...data.pois].map((item) => item.photo).filter((photo): photo is { thumb: string } => Boolean(photo));
     expect(photos.length, "foto con miniatura").toBeGreaterThanOrEqual(12);
     for (const photo of photos) {

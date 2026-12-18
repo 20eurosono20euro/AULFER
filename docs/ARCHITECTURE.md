@@ -118,7 +118,7 @@ All'evento load vengono aggiunte tre sorgenti GeoJSON:
 | Sorgente | Contenuto | Uso |
 | --- | --- | --- |
 | venues | 18 sedi con id, name, shortName, category, status, seats | Marker e etichette |
-| pois | 4 punti di interesse con id, name, subtype | Riferimenti urbani |
+| pois | 6 punti di interesse con id, name, subtype (5 monumenti + stazione) | Riferimenti urbani |
 | user | Posizione dell'utente, vuota finché non viene richiesta | Punto con alone |
 
 Gli stili sono espressi in MapLibre expression language: colore del marker in base a status, raggio maggiore per l'elemento selezionato tramite feature-state, alone semitrasparente, bordo bianco per il contrasto sul fondo. Le etichette delle sedi compaiono da zoom 13,7 (con collision detection: a zoom 14,1 se ne leggono 11 su 15 visibili sul desktop), quelle dei POI da 12,8. La selezione aggiorna feature-state senza ricostruire la mappa.
@@ -297,12 +297,12 @@ Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 | Voce | Valore |
 | --- | --- |
 | Moduli trasformati | 45 |
-| JavaScript | chunk principale `index-CouS5dcr.js` da 1.436.851 byte (395.777 byte gzip) |
+| JavaScript | chunk principale `index-BIFatkVu.js` da 1.437.900 byte (396.058 byte gzip) |
 | Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
 | CSS | `index-DXsYBLiJ.css` da 112.323 byte (19.006 byte gzip), MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
 | Stile mappa | `map-style.json` 60,5 kB + `map-style-dark.json` 60,5 kB (gzip 4,2 + 4,2 kB; palette colorata, POI per categoria) |
-| Precache del service worker | 22 voci uniche, ~2.610,10 KiB effettivi (incl. 3 icone app ~249 KB; il log di build riporta 25 voci / 2.366,93 KiB per 3 duplicati e senza le icone del manifest; include le notice) |
+| Precache del service worker | 22 voci uniche, ~2.611,10 KiB effettivi (incl. 3 icone app ~249 KB; il log di build riporta 25 voci / 2.367,96 KiB per 3 duplicati e senza le icone del manifest; include le notice) |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
@@ -369,7 +369,7 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 - `icons.tsx`: `BrandMark` (libro-segnaposto, varianti `tile`/`mono`, maschera per foro e costola).
 - `src/lib/router.ts`: `navigate()` canonico con `#/`.
 
-### Hardening pre-pubblicazione (revisione 13, build 23:51)
+### Hardening pre-pubblicazione (revisione 13, build 19/12 00:03)
 
 - **Ricerca e filtri** (`src/App.tsx`, `src/components/AppBar.tsx`): `foldSearch()` normalizza minuscole e accenti («universita» → 18 sedi); la ricerca copre nome, nome breve, via, ente, categoria (anche «sede esterna»), id e i sinonimi «aula sala studio posti»; categorie e ricerca valgono su entrambe le tab (Mappa/Aperto), il filtro persiste su Mappa, «Tutti» azzera, «Aperto ora» è un toggle su Mappa e un chip nascosto su «Aperto» (4 chip); empty state «Aperto» invariato. Nota POI Lidl ripulita in `data/venues.json`. Test: `hardening.spec.ts` 2×2 = 4.
 - **Privacy e copy** (`src/pages/InfoPage.tsx`, `src/components/RatingPanel.tsx`): Info → Privacy riscritta — Cloudflare (hosting) e Turnstile (anti-spam) ricevono la richiesta e l'IP in chiaro; il DB dell'app conserva solo hash con sale (IP 24 h per il limite di frequenza, 180 gg nelle segnalazioni); voti anonimi con hash tecnico del dispositivo; cookie tecnico `fsm_admin`; titolare e contatti per i diritti via issue GitHub (`https://github.com/20eurosono20euro/AULFER/issues`). `RatingPanel`: «Non chiediamo dati personali: il voto è anonimo… hash temporaneo 24 ore». Info → Accessibilità: link del credito inline esenti da 44 px (WCAG 2.5.8), niente «pulsante dell'attribuzione», nessun testo informativo lungo in maiuscolo. Info → «Da dove vengono i dati» elenca anche OpenMapTiles e OpenFreeMap; ordine del credito unificato (`© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap`) anche in loading/errore; rimosso il CSS morto del vecchio pulsante attribuzione.
@@ -379,7 +379,7 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 
 ### Verifica
 
-Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (8 s), ritorno automatico su evento `online`, credito dati statico `.map-credit` (3 link, nessun cerchio «i») con credito nell'avviso in caricamento/errore, **203 test E2E** (14 file, build 23:51). Revisione indipendente in `MASTER_REVIEW.md`; audit in `docs/reviews/README.md`.
+Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (8 s), ritorno automatico su evento `online`, credito dati statico `.map-credit` (3 link, nessun cerchio «i») con credito nell'avviso in caricamento/errore, **203 test E2E** (14 file, build 19/12 00:03). Revisione indipendente in `MASTER_REVIEW.md`; audit in `docs/reviews/README.md`.
 
 ---
 
