@@ -29,6 +29,7 @@ async function newPage(browser: Browser, options: { width: number; height: numbe
 
 async function ready(page: Page): Promise<void> {
   await page.waitForSelector(".card");
+  await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => Boolean(window.__fsmMap && window.__fsmMap.loaded()), undefined, { timeout: 35_000 });
   await page.waitForTimeout(1200);
 }

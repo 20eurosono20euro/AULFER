@@ -324,6 +324,7 @@ test.describe("Tema chiaro/scuro e 3D", () => {
       await page.setViewportSize(viewport);
       await page.goto("/#/mappa");
       await page.waitForSelector(".card");
+      await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(400);
       const m = await page.evaluate(() => {
         const select = (selector: string) => document.querySelector(selector);

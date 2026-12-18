@@ -52,6 +52,9 @@ async function openMap(page: Page): Promise<void> {
   await page.goto("/#/mappa");
   await expect(page.locator(".app")).toBeVisible();
   await expect(page.locator(".card").first()).toBeVisible({ timeout: 20_000 });
+  // Attende i font locali: le misure di altezza delle schede non devono
+  // dipendere dal fallback (su CI il primo paint puo usare un font di sistema).
+  await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(250);
 }
 
