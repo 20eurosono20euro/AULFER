@@ -1,0 +1,674 @@
+[
+  {
+    "slug": "architettura",
+    "nome": "Biblioteca di Architettura «Mario Zaffagnini»",
+    "tipo": "biblioteca_unife",
+    "address": "Via Quartieri 8, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8283465,
+      "lon": 11.6222754,
+      "display_name": "Biblioteca di Architettura Mario Zaffagnini dell'Università degli studi di Ferrara, 8, Via Quartieri, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 9820095793,
+      "query": "Via Quartieri 8, 44121 Ferrara"
+    },
+    "google": {
+      "lat": 44.8283179,
+      "lng": 11.6223367
+    },
+    "unife_jsonld": {
+      "lat": 44.8283179,
+      "lon": 11.6223367
+    },
+    "chosen": {
+      "lat": 44.8283179,
+      "lng": 11.6223367
+    },
+    "chosen_source": "JSON-LD schema.org della pagina Unife (identico alle coordinate Google)",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": 5.8,
+    "delta_nominatim_vs_jsonld_m": 5.8,
+    "delta_chosen_vs_google_m": 0.0,
+    "note": "Il nodo OSM della biblioteca e le coordinate ufficiali Unife coincidono entro 5,8 m; il nodo del civico 8 è 12 m più a sud. Nessuna discrepanza di indirizzo."
+  },
+  {
+    "slug": "chimico-biologica",
+    "nome": "Biblioteca Chimico-Biologica «S. Maria delle Grazie»",
+    "tipo": "biblioteca_unife",
+    "address": "Piazzetta Giuseppe Sgarbi 2, 44121 Ferrara (pagina Unife) — OSM: Via Fossato di Mortara 17, 44121",
+    "nominatim": {
+      "lat": 44.8375073,
+      "lon": 11.6315079,
+      "display_name": "Biblioteca Chimico-Biologica S. Maria delle Grazie, 17, Via Fossato di Mortara, Centro cittadino, Borgo Punta, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 9819804059,
+      "query": "Via Fossato di Mortara 17, Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": {
+      "lat": 44.8374468,
+      "lon": 11.6314165
+    },
+    "chosen": {
+      "lat": 44.8374468,
+      "lng": 11.6314165
+    },
+    "chosen_source": "JSON-LD schema.org della pagina Unife",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": 9.9,
+    "delta_chosen_vs_google_m": null,
+    "note": "DISCREPANZA DI INDIRIZZO da non correggere in silenzio: la pagina Unife scrive «Piazzetta Giuseppe Sgarbi, 2», mentre OSM mappa la biblioteca al civico 17 di Via Fossato di Mortara e il link Google della stessa pagina Unife punta a Via Fossato di Mortara 19 (44.8372928/11.631244). Tutte le fonti cadono entro ~35 m (nodo del civico Sgarbi 2: 44.8374227/11.6314099, a 14 m dal JSON-LD): è lo stesso complesso dell'ex convento di S. Maria delle Grazie. Coordinate affidabili; l'indirizzo va riconciliato in app."
+  },
+  {
+    "slug": "economia",
+    "nome": "Biblioteca di Economia",
+    "tipo": "biblioteca_unife",
+    "address": "Via Voltapaletto 11, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8353988,
+      "lon": 11.6224602,
+      "display_name": "Biblioteca di Economia dell'Università degli Studi di Ferrara, 11, Via Voltapaletto, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 9822262546,
+      "query": "Via Voltapaletto 11, 44121 Ferrara"
+    },
+    "google": {
+      "lat": 44.8354275,
+      "lng": 11.6224683
+    },
+    "unife_jsonld": {
+      "lat": 44.8356262,
+      "lon": 11.6224743
+    },
+    "chosen": {
+      "lat": 44.8356262,
+      "lng": 11.6224743
+    },
+    "chosen_source": "JSON-LD schema.org della pagina Unife",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": 3.3,
+    "delta_nominatim_vs_jsonld_m": 25.3,
+    "delta_chosen_vs_google_m": 22.1,
+    "note": "Biblioteca e Dipartimento di Economia occupano lo stesso stabile di Via Voltapaletto 11. Nodo OSM della biblioteca a 25,1 m dal JSON-LD e a 3,3 m dalle coordinate Google; JSON-LD vs Google 22,1 m. Tutte le fonti entro la soglia alta."
+  },
+  {
+    "slug": "giurisprudenza",
+    "nome": "Biblioteca di Giurisprudenza",
+    "tipo": "biblioteca_unife",
+    "address": "Corso Ercole I d'Este 37, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8448192,
+      "lon": 11.6224436,
+      "display_name": "Biblioteca di Giurisprudenza dell'Università degli Studi di Ferrara, 37, Corso Ercole I d'Este, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 9822187687,
+      "query": "Corso Ercole I d'Este 37, 44121 Ferrara"
+    },
+    "google": {
+      "lat": 44.844604,
+      "lng": 11.6225333
+    },
+    "unife_jsonld": {
+      "lat": 44.8448027,
+      "lon": 11.6223946
+    },
+    "chosen": {
+      "lat": 44.8448027,
+      "lng": 11.6223946
+    },
+    "chosen_source": "JSON-LD schema.org della pagina Unife",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": 25.0,
+    "delta_nominatim_vs_jsonld_m": 4.3,
+    "delta_chosen_vs_google_m": 24.7,
+    "note": "Nodo OSM della biblioteca (civico 37) a 4,3 m dal JSON-LD; le coordinate Google sono 25,0 m più a sud-est (JSON-LD vs Google 24,7 m). L'edificio ospita anche il Centro di documentazione sull'UE (node 9822268457, a 3 m)."
+  },
+  {
+    "slug": "lettere",
+    "nome": "Biblioteca di Lettere e Filosofia",
+    "tipo": "biblioteca_unife",
+    "address": "Via Savonarola 27, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8326461,
+      "lon": 11.6276256,
+      "display_name": "Biblioteca di Lettere e Filosofia, 27, Via Savonarola, Centro cittadino, Quacchio, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 9820146217,
+      "query": "Via Savonarola 27, 44121 Ferrara"
+    },
+    "google": {
+      "lat": 44.8325989,
+      "lng": 11.6276149
+    },
+    "unife_jsonld": {
+      "lat": 44.8325989,
+      "lon": 11.6276149
+    },
+    "chosen": {
+      "lat": 44.8325989,
+      "lng": 11.6276149
+    },
+    "chosen_source": "JSON-LD schema.org della pagina Unife (identico alle coordinate Google)",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": 5.3,
+    "delta_nominatim_vs_jsonld_m": 5.3,
+    "delta_chosen_vs_google_m": 0.0,
+    "note": "Massima convergenza: nodo OSM della biblioteca a 5,3 m dal punto ufficiale, che è identico alle coordinate Google."
+  },
+  {
+    "slug": "matematica",
+    "nome": "Biblioteca di Matematica",
+    "tipo": "biblioteca_unife",
+    "address": "Via Machiavelli 30 (piano ammezzato), 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8387597,
+      "lon": 11.6303596,
+      "display_name": "Via Niccolò Machiavelli, Centro cittadino, Borgo Punta, Ferrara, Emilia-Romagna, 44123, Italia",
+      "importance": 0.053405,
+      "osm_type": "way",
+      "osm_id": 23868111,
+      "query": "Via Niccolò Machiavelli 30, Ferrara"
+    },
+    "google": {
+      "lat": 44.8386137,
+      "lng": 11.6298936
+    },
+    "unife_jsonld": {
+      "lat": 44.8386137,
+      "lon": 11.6298936
+    },
+    "chosen": {
+      "lat": 44.8386137,
+      "lng": 11.6298936
+    },
+    "chosen_source": "JSON-LD schema.org della pagina Unife (identico alle coordinate Google)",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": 40.2,
+    "delta_nominatim_vs_jsonld_m": 40.2,
+    "delta_chosen_vs_google_m": 0.0,
+    "note": "Nominatim non ha un civico 30 mappato: restituisce il centroide della via (way 23868111), 40,2 m a nord-est. Il punto ufficiale Unife è identico alle coordinate Google, quindi la scelta è solida; il centroide stradale è solo un riscontro approssimativo."
+  },
+  {
+    "slug": "scientifico-tecnologica",
+    "nome": "Biblioteca Scientifico-Tecnologica",
+    "tipo": "biblioteca_unife",
+    "address": "Via Saragat 1, 44122 Ferrara",
+    "nominatim": {
+      "lat": 44.8340884,
+      "lon": 11.5984003,
+      "display_name": "Polo Scientifico e Tecnologico, 1, Via Giuseppe Saragat, Giardino, Ferrara, Emilia-Romagna, 44122, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 1956436874,
+      "query": "Via Saragat 1, 44122 Ferrara"
+    },
+    "google": {
+      "lat": 44.8338625,
+      "lng": 11.5992251
+    },
+    "unife_jsonld": {
+      "lat": 44.83275,
+      "lon": 11.597264
+    },
+    "chosen": {
+      "lat": 44.8338625,
+      "lng": 11.5992251
+    },
+    "chosen_source": "Google (coordinate fornite da lead), confermate dal nodo OSM del Polo a 69,7 m",
+    "confidence": "bassa",
+    "delta_nominatim_vs_google_m": 69.7,
+    "delta_nominatim_vs_jsonld_m": 173.7,
+    "delta_chosen_vs_google_m": 0.0,
+    "note": "CASO CRITICO: le tre fonti divergono di circa 200 m pur concordando sul campus di Via Saragat 1 — JSON-LD Unife 44.8327500/11.5972640, Google 44.8338625/11.5992251, nodo OSM «Polo Scientifico e Tecnologico» 44.8340884/11.5984003 (69,7 m da Google; 173,7 m dal JSON-LD). Scelto Google perché OSM e Google convergono; il JSON-LD ufficiale resta un outlier di 198 m rispetto a Google. Da verificare sul campo: possibile che il JSON-LD si riferisca a un edificio diverso del campus."
+  },
+  {
+    "slug": "dip.architettura",
+    "nome": "Dipartimento di Architettura (sala studio)",
+    "tipo": "dipartimento_unife",
+    "address": "Via della Ghiara 36, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.829432,
+      "lon": 11.621783,
+      "display_name": "36, Via della Ghiara, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44100, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 4761953287,
+      "query": "Via della Ghiara 36, 44121 Ferrara"
+    },
+    "google": {
+      "lat": 44.8291316,
+      "lng": 11.6216312
+    },
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.829432,
+      "lng": 11.621783
+    },
+    "chosen_source": "Nominatim/OSM (nodo del civico 36)",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": 35.5,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": 35.5,
+    "note": "Nominatim risolve il civico esatto; le coordinate Google sono 35,5 m più a sud-ovest, differenza entro la soglia dei 40 m ma ai limiti, coerente con la dimensione dell'isolato. Nessun dato ufficiale pubblicato per i dipartimenti."
+  },
+  {
+    "slug": "dip.economia",
+    "nome": "Dipartimento di Economia e Management (sala studio)",
+    "tipo": "dipartimento_unife",
+    "address": "Via Voltapaletto 11, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8354358,
+      "lon": 11.6223043,
+      "display_name": "Dipartimento di economia e management, 11, Via Voltapaletto, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 1251278730,
+      "query": "Via Voltapaletto 11, 44121 Ferrara"
+    },
+    "google": {
+      "lat": 44.8354275,
+      "lng": 11.6224683
+    },
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8354358,
+      "lng": 11.6223043
+    },
+    "chosen_source": "Nominatim/OSM (nodo del dipartimento)",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": 13.0,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": 13.0,
+    "note": "Nodo OSM «Dipartimento di economia e management» sullo stesso stabile della Biblioteca di Economia; coordinate Google a 13,0 m."
+  },
+  {
+    "slug": "dip.giurisprudenza",
+    "nome": "Dipartimento di Giurisprudenza (sala studio)",
+    "tipo": "dipartimento_unife",
+    "address": "Corso Ercole I d'Este 44, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8446599,
+      "lon": 11.6226357,
+      "display_name": "44, Corso Ercole I d'Este, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 4761879440,
+      "query": "Corso Ercole I d'Este 44, 44121 Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8446599,
+      "lng": 11.6226357
+    },
+    "chosen_source": "Nominatim/OSM (nodo del civico 44)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Fonte geografica unica: nessuna coordinata Google fornita e nessun JSON-LD per i dipartimenti. Il punto è 25 m a sud della Biblioteca di Giurisprudenza (civico 37), coerente con la numerazione del corso; negli stessi 30 m ricade anche il Centro di documentazione sull'UE."
+  },
+  {
+    "slug": "dip.matematica",
+    "nome": "Dipartimento di Matematica e Informatica (sala studio)",
+    "tipo": "dipartimento_unife",
+    "address": "Via Machiavelli 30, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8387597,
+      "lon": 11.6303596,
+      "display_name": "Via Niccolò Machiavelli, Centro cittadino, Borgo Punta, Ferrara, Emilia-Romagna, 44123, Italia",
+      "importance": 0.053405,
+      "osm_type": "way",
+      "osm_id": 23868111,
+      "query": "Via Machiavelli 30, 44121 Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8387597,
+      "lng": 11.6303596
+    },
+    "chosen_source": "Nominatim/OSM (centroide della via)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Stesso stabile della Biblioteca di Matematica, Via Machiavelli 30. Nominatim ha solo il centroide della via, 40,2 m a nord-est del punto ufficiale Unife/Google della biblioteca: per la precisione a livello di edificio usare 44.8386137/11.6298936."
+  },
+  {
+    "slug": "dip.studi-umanistici",
+    "nome": "Dipartimento di Studi Umanistici (sala studio)",
+    "tipo": "dipartimento_unife",
+    "address": "Via delle Scienze 41b, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8322855,
+      "lon": 11.6201619,
+      "display_name": "41b, Via delle Scienze, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44120, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 4761954232,
+      "query": "Via delle Scienze 41b, 44121 Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8322855,
+      "lng": 11.6201619
+    },
+    "chosen_source": "Nominatim/OSM (nodo del civico 41b)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Nominatim risolve esattamente il civico 41b; i civici 41a (44.8323239/11.6202106) e 41c (44.8322622/11.6201107) sono mappati a 5-7 m, a conferma della scala dell'edificio. Nessuna coordinata Google fornita. Attenzione a non confonderlo con la Biblioteca Ariostea, che è in Via delle Scienze 17, circa 130 m più a est."
+  },
+  {
+    "slug": "polo-chimico-biomedico",
+    "nome": "Polo chimico-biomedico (sala studio)",
+    "tipo": "polo_unife",
+    "address": "Via Borsari 46, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8386517,
+      "lon": 11.6336293,
+      "display_name": "46, Via Luigi Borsari, Centro cittadino, Borgo Punta, Ferrara, Emilia-Romagna, 44123, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 4761942310,
+      "query": "Via Borsari 46, 44121 Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8386517,
+      "lng": 11.6336293
+    },
+    "chosen_source": "Nominatim/OSM (nodo del civico 46)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Nominatim risolve il civico 46 di Via Luigi Borsari (nodo casa). Nessuna coordinata Google fornita. Il polo è adiacente al complesso di S. Maria delle Grazie (biblioteca chimico-biologica, circa 200 m a ovest)."
+  },
+  {
+    "slug": "polo-adelardi",
+    "nome": "Polo degli Adelardi (sala studio)",
+    "tipo": "polo_unife",
+    "address": "Via degli Adelardi 33, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8357011,
+      "lon": 11.6209243,
+      "display_name": "33, Via Guglielmo degli Adelardi, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 4500846112,
+      "query": "Via degli Adelardi 33, 44121 Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8357011,
+      "lng": 11.6209243
+    },
+    "chosen_source": "Nominatim/OSM (nodo del civico 33)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Nominatim risolve il civico 33 (nodo casa) a poche decine di metri da Piazza Trento e Trieste. Nessuna coordinata Google fornita."
+  },
+  {
+    "slug": "polo-cona",
+    "nome": "Polo didattico di Cona (sala studio)",
+    "tipo": "polo_unife",
+    "address": "Via Aldo Moro 22, 44124 Ferrara (Cona)",
+    "nominatim": {
+      "lat": 44.8005107,
+      "lon": 11.700725,
+      "display_name": "Via Aldo Moro, Cona, Cocomaro di Focomorto, Ferrara, Emilia-Romagna, 44124, Italia",
+      "importance": 0.053405,
+      "osm_type": "way",
+      "osm_id": 1064288891,
+      "query": "Via Aldo Moro, Cona, Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8005107,
+      "lng": 11.700725
+    },
+    "chosen_source": "Nominatim/OSM (centroide di Via Aldo Moro a Cona)",
+    "confidence": "bassa",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Indirizzo non risolvibile con precisione: la query «Via Aldo Moro 22, 44121 Ferrara» restituisce il civico 22 di Poggio Renatico (44.7609310/11.4890586) e di Terre del Reno (44.8194445/11.4491480), comuni sbagliati; solo la query con «Cona» dà il centroide della via (44.8005107/11.7007250). Il polo didattico è nella zona universitaria di Cona, fuori dal centro storico: coordinate solo stradali, da verificare sul campo."
+  },
+  {
+    "slug": "polo-scientifico-tecnologico",
+    "nome": "Polo scientifico-tecnologico (sala studio)",
+    "tipo": "polo_unife",
+    "address": "Via Saragat 1, 44122 Ferrara",
+    "nominatim": {
+      "lat": 44.8340884,
+      "lon": 11.5984003,
+      "display_name": "Polo Scientifico e Tecnologico, 1, Via Giuseppe Saragat, Giardino, Ferrara, Emilia-Romagna, 44122, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 1956436874,
+      "query": "Via Saragat 1, 44122 Ferrara"
+    },
+    "google": {
+      "lat": 44.8338625,
+      "lng": 11.5992251
+    },
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8340884,
+      "lng": 11.5984003
+    },
+    "chosen_source": "Nominatim/OSM (nodo del Polo)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": 69.7,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": 69.7,
+    "note": "Nodo OSM dell'area «Polo Scientifico e Tecnologico» a 69,7 m dalle coordinate Google: campus ampio, stessa struttura della Biblioteca Scientifico-Tecnologica. Per quella sede il JSON-LD Unife è un outlier di circa 200 m (vedi slug scientifico-tecnologica)."
+  },
+  {
+    "slug": "santa-maria-consolazione",
+    "nome": "Sede di Santa Maria della Consolazione (sala studio)",
+    "tipo": "sede_esterna_unife",
+    "address": "Via Mortara 94, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8373112,
+      "lon": 11.6311027,
+      "display_name": "Via Mortara, Centro cittadino, Borgo Punta, Malborghetto di Boara, Ferrara, Emilia-Romagna, 44123, Italia",
+      "importance": 0.053405,
+      "osm_type": "way",
+      "osm_id": 23868101,
+      "query": "Via Mortara 94, 44121 Ferrara"
+    },
+    "google": {
+      "lat": 44.8403149,
+      "lng": 11.6329216
+    },
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8403149,
+      "lng": 11.6329216
+    },
+    "chosen_source": "Google (coordinate fornite da lead), compatibili con l'estensione di Via Mortara",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": 363.5,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": 0.0,
+    "note": "Nominatim NON risolve il civico 94: restituisce il centroide di Via Mortara (way 23868101, bounding box 44.8336559-44.8409664 / 11.6291077-11.6330982), 363,5 m a sud-ovest di Google. Il punto Google cade entro l'estensione della via, dove stanno i civici alti, ed è quindi compatibile con il nº 94; il centroide no. Scelto Google, ma resta un dato da verificare sul campo. La pagina Sale Studio Unife indica «via Mortara 94»."
+  },
+  {
+    "slug": "darsena",
+    "nome": "Darsena City (sala studio)",
+    "tipo": "sede_esterna_unife",
+    "address": "Via Darsena 73, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8364374,
+      "lon": 11.6027098,
+      "display_name": "73, Via Darsena, Doro, Giardino, Ferrara, Emilia-Romagna, 44122, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "node",
+      "osm_id": 4761871410,
+      "query": "Via Darsena 73, 44121 Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8364374,
+      "lng": 11.6027098
+    },
+    "chosen_source": "Nominatim/OSM (nodo del civico 73)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Nominatim risolve il civico 73 di Via Darsena (nodo casa). Nessuna coordinata Google fornita. CAP: 44122 secondo OSM, 44121 nella lista di lead — discrepanza da non correggere d'ufficio."
+  },
+  {
+    "slug": "duomo-ferrara",
+    "nome": "Cattedrale di San Giorgio Martire (Duomo)",
+    "tipo": "poi",
+    "address": "Piazza Trento e Trieste, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.835619,
+      "lon": 11.6202432,
+      "display_name": "Cattedrale di San Giorgio Martire, Piazza Trento e Trieste, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44120, Italia",
+      "importance": 0.427135,
+      "osm_type": "way",
+      "osm_id": 338822833,
+      "query": "Cattedrale di San Giorgio, Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.835619,
+      "lng": 11.6202432
+    },
+    "chosen_source": "Nominatim/OSM (way dell'edificio)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Way OSM dell'edificio con importance alta (0,427). L'indirizzo ufficiale è Piazza Trento e Trieste: usare questo toponimo e non «Piazza della Cattedrale». Fonte singola, ma il POI è inequivocabile."
+  },
+  {
+    "slug": "castello-estense",
+    "nome": "Castello Estense",
+    "tipo": "poi",
+    "address": "Largo Castello 1, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8375096,
+      "lon": 11.6198419,
+      "display_name": "Castello Estense, 1, Largo Castello, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 0.444466,
+      "osm_type": "relation",
+      "osm_id": 1549744,
+      "query": "Castello Estense, Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8375096,
+      "lng": 11.6198419
+    },
+    "chosen_source": "Nominatim/OSM (relation dell'edificio)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Relation OSM del monumento, importance 0,444 (la più alta tra i POI richiesti). Ingresso da Largo Castello 1. Fonte singola."
+  },
+  {
+    "slug": "stazione-ferrara",
+    "nome": "Stazione ferroviaria di Ferrara",
+    "tipo": "poi",
+    "address": "Piazzale della Stazione, 44122 Ferrara",
+    "nominatim": {
+      "lat": 44.8428777,
+      "lon": 11.6039031,
+      "display_name": "Ferrara, Piazzale della Stazione, Doro, Giardino, Ferrara, Emilia-Romagna, 44122, Italia",
+      "importance": 0.406736,
+      "osm_type": "node",
+      "osm_id": 2121919441,
+      "query": "Stazione di Ferrara, Piazzale della Stazione, Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8428777,
+      "lng": 11.6039031
+    },
+    "chosen_source": "Nominatim/OSM (nodo railway=station)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Nodo railway=station con importance 0,407. Alternative OSM entro 20 m: edificio viaggiatori way1339844897 (44.8428931/11.6040481) e banchina node6856168730 (44.8430403/11.6035441). Fonte singola; le differenze sono irrilevanti per la mappa."
+  },
+  {
+    "slug": "lidl-oroboni",
+    "nome": "Lidl Via Oroboni",
+    "tipo": "poi",
+    "address": "Via Antonio Fortunato Oroboni 3, 44122 Ferrara",
+    "nominatim": {
+      "lat": 44.8458288,
+      "lon": 11.6069178,
+      "display_name": "Lidl, 3, Via Antonio Fortunato Oroboni, Doro, Ferrara, Emilia-Romagna, 44122, Italia",
+      "importance": 7.2e-05,
+      "osm_type": "way",
+      "osm_id": 167042137,
+      "query": "Lidl, Via Oroboni, Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8458288,
+      "lng": 11.6069178
+    },
+    "chosen_source": "Nominatim/OSM (way dello stabile commerciale)",
+    "confidence": "media",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "CIVICO CONFERMATO: Via Antonio Fortunato Oroboni 3, 44122 Ferrara — il risultato OSM contiene addr:housenumber «3» nel display_name. Way dello stabile commerciale (way167042137) con brand Lidl, quindi l'identificazione del marchio è certa. Fonte singola."
+  },
+  {
+    "slug": "biblioteca-ariostea",
+    "nome": "Biblioteca Comunale Ariostea",
+    "tipo": "poi",
+    "address": "Via delle Scienze 17, 44121 Ferrara",
+    "nominatim": {
+      "lat": 44.8326967,
+      "lon": 11.621702,
+      "display_name": "Biblioteca Ariostea, 17, Via delle Scienze, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+      "importance": 0.372443,
+      "osm_type": "node",
+      "osm_id": 259171432,
+      "query": "Biblioteca Ariostea, Ferrara"
+    },
+    "google": null,
+    "unife_jsonld": null,
+    "chosen": {
+      "lat": 44.8326967,
+      "lng": 11.621702
+    },
+    "chosen_source": "Nominatim/OSM (nodo amenity=library)",
+    "confidence": "alta",
+    "delta_nominatim_vs_google_m": null,
+    "delta_nominatim_vs_jsonld_m": null,
+    "delta_chosen_vs_google_m": null,
+    "note": "Nodo OSM amenity=library (node259171432, wikidata Q1117857) con extratags coerenti con il sito comunale: tel. +39 0532 418200, info.ariostea@comune.fe.it, opening_hours «Mo-Fr 09:00-19:00; Sa 09:00-13:00», operator Comune di Ferrara. Il nodo indipendente del civico 17 (node4761938620) è 24 m più a nord, quindi due elementi OSM convergono; indirizzo confermato dalla pagina ufficiale «Via Scienze, 17 - 44121 Ferrara». La query lunga «Biblioteca Comunale Ariostea, Via delle Scienze 17, Ferrara» non dà risultati: usare la forma breve «Biblioteca Ariostea»."
+  }
+]

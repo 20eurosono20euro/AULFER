@@ -1,0 +1,201 @@
+# Registro di sviluppo — Ferrara Study Map
+
+Registro tecnico del lavoro svolto, in ordine cronologico. Serve a ricostruire le decisioni e il perché di alcune scelte, non a raccontare il progetto: la descrizione del prodotto è in `README.md`, l'architettura in `docs/ARCHITECTURE.md`, lo schema dati in `docs/DATABASE.md`.
+
+**Avvertenza sulla fonte della cronologia.** Il progetto non è un repository Git (nessuna directory `.git`), quindi non esistono commit da citare. Le date e gli orari riportati qui sotto derivano dalle date di modifica dei file (`stat`/`find -newermt`), dai documenti prodotti e dal contenuto del codice al 15 dicembre 2026. Dove la ricostruzione è incerta viene scritto esplicitamente; non sono state inventate attività.
+
+---
+
+## 14 dicembre 2026 — dati, orari e impianto dell'applicazione
+
+### Pomeriggio: ricerca delle foto e delle fonti
+
+- Raccolta delle fotografie da Wikimedia Commons con verifica di autore, licenza e pagina originale. Materiale grezzo in `research/photos/raw/`, metadati in `research/photos/PHOTOS.json`, note in `research/photos/PHOTO_NOTES.md` (18:49-19:39).
+- Conversione in WebP a due misure (640 e 1200 px) con lo script Python `scripts/build_photos.py`; output in `public/photos/` (26 file per 13 soggetti) e indice `photo`/`thumb`/crediti dentro il dataset.
+- Raccolta delle fonti ufficiali per orari e servizi (pagine SBA/MyBiblioUnife, pagine dei dipartimenti e dei poli) e dei riferimenti cartografici: `research/geo/SOURCES.md`, `research/geo/nominatim.json`, `research/geo/GEO.json`, `research/geo/EXTRA_VENUES.json`.
+- Copia locale dello stile OpenFreeMap `liberty` (`research/liberty-style.json`, 18:52) per poter ispezionare layer, glifi e attribuzione senza dipendere dalla rete durante lo sviluppo.
+
+### Sera: motore degli orari, dataset e prima interfaccia
+
+- `src/lib/time.ts` (19:30): fuso `Europe/Rome`, conversione delle date locali, festività italiane 2026, gestione dell'ora legale.
+- `src/lib/hours.ts` (19:41) e `tests/unit/hours.test.ts` (19:41): motore di calcolo dello stato con la precedenza aperture straordinarie → chiusure → periodi → orario settimanale; gestione delle fasce che superano la mezzanotte e della validità scaduta. Il test unitario nasce insieme al motore, non dopo.
+- `data/venues.json` (20:16): prima versione completa del dataset — 18 sedi, sale con capienza e piano, servizi, contatti, 4 punti di interesse, orari settimanali, periodi, chiusure, aperture straordinarie, fonti con data di accesso, metadati.
+- `src/data/dataset.ts` e `src/lib/router.ts` (20:30): caricamento del dataset tipizzato e routing hash (`#/`, `#/aperto`, `#/info`, `#/sede/<id>`, `#/admin`) con le sole schede Mappa e Aperto come tab principali.
+- `src/components/icons.tsx` e `StatusPill.tsx` (20:38): set di icone SVG inline (nessuna libreria, nessun font di icone) e pill di stato con etichetta testuale oltre al colore.
+- `src/components/RatingPanel.tsx` e `src/lib/api.ts` (21:01): voto 0-10 con passo 0,5, media e conteggio dal backend, gestione degli errori di rete senza bloccare la consultazione.
+- `src/components/ReportForm.tsx` (21:05): modulo di segnalazione con validazione minima (10 caratteri), contatto facoltativo, stato di invio e testo privacy.
+- `src/types.ts` (21:14): tipi del dominio, con il campo `geo` (lat, lng, precisione, fonte) e il campo `access` distinto da `accessible`.
+- `PoiDetail.tsx` e `VenueList.tsx` (21:23), `InfoPage.tsx` (21:36), `AdminPage.tsx` (22:10): schede dei punti di interesse, elenco con stati vuoti dedicati, pagina informativa e pannello di moderazione delle segnalazioni protetto da token.
+- `src/main.tsx` (22:21): bootstrap React e registrazione del service worker con `registerSW({ immediate: true })`; evento `fsm:offline-ready` emesso alla prima disponibilità offline.
+- `src/lib/format.ts` e `src/lib/geo.ts` (22:56): formattazione italiana di numeri, date e distanze; calcolo della distanza in metri per l'ordinamento per vicinanza.
+
+### Notte: backend e icone
+
+- `server/db.ts` (23:31) e `server/index.ts` (23:45): API locale con `node:http` e `node:sqlite` (`DatabaseSync`). Tabelle `impostazioni`, `valutazioni`, `segnalazioni`, `registro_admin`; WAL e chiavi esterne attive; sale SHA-256 per IP e dispositivo; limiti di frequenza; token amministrativo confrontato con `timingSafeEqual`.
+- `scripts/generate_icons.py` (23:57): generazione delle icone PWA (192, 512, maskable 512) e delle icone del browser a partire dal marchio.
+
+---
+
+## 15 dicembre 2026 — PWA, correzioni, misure e documentazione
+
+### Notte e prima mattina: prova end-to-end, misure, documentazione
+
+- `scripts/smoke.mjs` (00:29): prima prova Playwright su viewport mobile (375×667, DPR 2, touch) contro il server locale alla porta 8787, con raccolta di errori di pagina, console e richieste fallite in `.artifacts/`.
+- `docs/DATABASE.md` (00:39) e `docs/ARCHITECTURE.md` (00:45): documentazione dello schema e dell'architettura; `README.md` (00:48). Questi documenti sono stati riscritti e verificati contro il codice il 15 dicembre.
+- `VenueCard.tsx` (00:40) e `AppBar.tsx` (00:52): rifiniture di card (foto 62×62, fatti in linea) e barra superiore.
+- `playwright.config.ts` (01:29) e `tests/e2e/app.spec.ts` (01:47): configurazione Playwright con tre progetti (`mobile`, `desktop`, `api`), server avviato da Playwright stesso su porta 8791 con `DATA_DIR=.tmp/e2e-data` e `ADMIN_TOKEN` di test; cinque scenari su mappa, ricerca/filtri, scheda, tab e hash sconosciuto.
+- `scripts/measure-layout.mjs` (01:51): matrice di misure DOM su sette viewport (320×568, 375×667, 390×844, 414×896, 768×1024, 1024×768, 1440×900) per verificare overflow orizzontale, altezze di pannello, barra tab e bersagli tattili; risultati in `.artifacts/layout.json`.
+
+### Mattina: correzioni di interfaccia
+
+Le ultime modifiche a questi file risalgono alla mattina del 15 dicembre; gli interventi corrispondono ai problemi trovati con le misure e con la prova end-to-end.
+
+- `src/App.tsx` (08:22): ricalcolo dello stato ogni 30 secondi con un solo timer, filtro «solo aperti» (aperto e in chiusura imminente), ricerca su nome, nome breve, via ed ente, ordinamento per distanza quando la posizione è nota, dialog di consenso alla geolocalizzazione, toast con `role="status"`, conteggio accessibile delle sedi aperte.
+- `src/components/VenueDetail.tsx` (09:12): scheda come dialog con `aria-modal`, foto hero con credito, blocco licenza e modifiche, lightbox con titolo accessibile e pulsante di chiusura etichettato.
+- `src/components/BottomSheet.tsx` (10:30): pannello a tre scatti (peek 168 px, metà 46vh, pieno) con trascinamento su pointer events, `--sheet-h` propagato alla radice così i controlli della mappa restano sopra il pannello, maniglia e pulsante «Espandi/Riduci» con etichette che cambiano con lo stato.
+- `src/styles.css` (12:07): token del tema (mattone `#9a3b26`, carta `#faf7f4`, stati verde/ambra/grigio/blu), contrasto corretto per lo stato chiuso, bersagli da 44×44 per i pulsanti icona, `:focus-visible` a 2 px, aree sicure `--safe-t`/`--safe-b`, `prefers-reduced-motion`.
+- `scripts/capture-master.mjs` (13:24): cattura degli screenshot delle viste principali per la revisione, salvati in `.artifacts/screenshots/` (mappa nei tre scatti, Aperto, Info, scheda, lightbox, login admin, caricamento mappa).
+
+### Pomeriggio: worker MapLibre, e2e e documentazione finale
+
+- `src/components/MapCanvas.tsx` e `src/lib/mapStyle.ts` (14:37): il worker di MapLibre viene indicato esplicitamente con `setWorkerUrl(workerUrl)` e lo stile è importato da un modulo dedicato, per evitare che il bundler Vite serva il worker da un percorso non previsto (errore che impediva il caricamento della mappa in build).
+- `package.json` (14:37): aggiunto `pretest:e2e` (`npm run build`) così `npm run test:e2e` verifica prima il typecheck e la build di produzione, come richiede il webServer di Playwright che serve `dist` — se la build manca, il test fallisce. `index.html` (14:37): rifiniture di head e meta.
+- `docs/DATA_SOURCES.md` (15:51), `docs/EXTERNAL_SERVICES.md` (15:57), `docs/IMAGE_CREDITS.md` (15:59): aggiornati da altri ricercatori del progetto con le verifiche di fonti, servizi e crediti; non sono stati modificati durante la chiusura della documentazione.
+- Chiusura della documentazione: `LICENSE` (MIT), `docs/RELEASE_NOTES.md`, questo registro, `FERRARA_STUDY_MAP_CHECKLIST.md` e revisione di `README.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`.
+
+---
+
+## Correzioni tecniche che vale la pena ricordare
+
+Elenco dei problemi realmente incontrati e di come sono stati risolti nel codice; ogni voce indica il file da guardare, non una data certa.
+
+| Problema | Soluzione nel codice |
+| --- | --- |
+| Il worker di MapLibre non veniva risolto nella build Vite, la mappa restava vuota | `setWorkerUrl(workerUrl)` in `src/components/MapCanvas.tsx` con URL importato da `src/lib/mapStyle.ts` |
+| Il grigio dello stato «chiuso» era troppo tenue sul fondo carta | token `--closed` portato a `#6b625c` e uso della variante scura per il testo, in `src/styles.css` |
+| Alcuni pulsanti icona erano sotto la dimensione minima di tocco | regola `.icon-btn` 44×44 px e spaziatura tra i controlli in `src/styles.css`; restano sotto soglia il chip dei filtri (36 px) e la maniglia del pannello (22 px), da correggere |
+| Il pannello mobile copriva i controlli della mappa | `--sheet-h` scritto anche su `document.documentElement` in `BottomSheet.tsx` e controlli posizionati con quella variabile |
+| Su desktop il pannello e la lista potevano allargare la pagina | layout a colonna con pannello a larghezza fissa e contenitori con `min-width: 0`; misurato su 1024×768 e 1440×900 con `docScrollW == innerW` |
+| L'attribuzione cartografica occupava troppo spazio su mobile | attribuzione disattivata nel controllo MapLibre e reinserita in forma compatta con `collapseAttribution()` |
+| La scheda e il dettaglio foto non erano annunciati correttamente | `role="dialog"`, `aria-modal`, `aria-labelledby`/`aria-label` e chiusura con Escape nella scheda |
+| La selezione di un marker era difficile sul telefono | query dei layer in un riquadro di ±9 px attorno al tocco, invece del solo punto esatto |
+| Il click su un punto di interesse poteva aprire la scheda sbagliata | identificativi con prefisso `poi:` e gestione separata in `MapCanvas.tsx` e `App.tsx` |
+| `node --test tests/unit/hours.test.ts` falliva per import senza estensione | esecuzione tramite `tsx --test` nello script `test:unit`; il comando diretto è documentato come non funzionante |
+| L'API senza `ADMIN_TOKEN` non doveva rompersi | `/api/admin/*` risponde 503 con messaggio esplicito se il token non è configurato; il resto delle API funziona normalmente |
+
+---
+
+## Verifiche eseguite e loro esito
+
+Al 15 dicembre 2026, in locale:
+
+| Verifica | Comando | Esito |
+| --- | --- | --- |
+| Typecheck | `npm run typecheck` | verde, nessun errore |
+| Build di produzione | `npm run build` | verde: 43 moduli; `index-*.js` 1.416.006 byte (389.017 gzip), `index-*.css` 86.614 byte, worker MapLibre separato `maplibre-gl-worker-*.mjs` 524.620 byte; avviso di dimensione del chunk (non bloccante) |
+| Test unitari | `npm run test:unit` | 15/15 verdi: fuso e ora legale, festività, apertura e chiusura imminente, precedenza chiusure/aperture straordinarie, periodi, stato scaduto e non indicato, raggruppamento settimanale, panoramica della settimana |
+| Test end-to-end | `npm run test:e2e` (dopo `npm run build`) | 5 scenari Playwright su Chromium nei profili `mobile` (iPhone SE) e `desktop` (1440×900), quindi 10 esecuzioni; ultimo esito registrato in `test-results/.last-run.json`: `passed`. Il profilo `api` esiste in configurazione ma non ha ancora un file `api.spec.ts`, quindi non esegue test |
+| Layout | `node scripts/measure-layout.mjs` | sette viewport, nessun overflow orizzontale (`docScrollW` uguale alla larghezza della finestra), pannello e barra tab sempre dentro la finestra; i bersagli sotto 44 px sono due: maniglia del pannello (22 px) e chip dei filtri (36 px) |
+| Backend | `curl http://127.0.0.1:8787/api/health` con `npm run serve` | `{"ok":true,"time":"..."}`; senza sessione amministrativa `/api/admin/reports` risponde 401, e da codice risponde 503 quando `ADMIN_TOKEN` non è configurato |
+
+**Non verificato**: Safari e iOS/Android su dispositivo fisico, Lighthouse, prova di carico, comportamento dietro un proxy reale, deploy su Cloudflare, comportamento offline su rete mobile reale.
+
+---
+
+## Lacune emerse durante la stesura della documentazione
+
+Registrate qui perché vanno chiuse prima di una pubblicazione; le stesse voci ricompaiono nella checklist.
+
+1. L'interfaccia dichiara una conservazione delle segnalazioni di 180 giorni (`ReportForm.tsx`, `InfoPage.tsx`) ma `server/` non contiene alcuna cancellazione automatica: le segnalazioni restano a tempo indeterminato.
+2. `index.html` (meta description, `og:description`) e `package.json` (`description`) parlano di stato «in tempo reale», mentre il progetto calcola lo stato da orari pubblicati e non riceve aggiornamenti live: incoerenza da correggere.
+3. `docs/ARCHITECTURE.md` e `InfoPage.tsx` dichiarano bersagli tattili di almeno 44 px; le misure registrate mostrano chip a 36 px e maniglia a 22 px.
+4. `research/geo/SOURCES.md` parla di 5 punti di interesse, il dataset ne contiene 4.
+5. Il campo `access` (condizioni di accesso) è `unknown` per tutte le 18 sedi; `power` (prese) è `unknown` per tutte.
+6. Nessun aspetto di pubblicazione è stato affrontato: niente repository pubblico, niente hosting, niente dominio, niente database online.
+
+---
+
+## Convenzioni di questo registro
+
+- Date assolute, formato italiano (giorno mese anno), fuso `Europe/Rome`.
+- Le ore sono indicative e servono solo a ordinare le attività della stessa giornata.
+- Nessuna voce viene aggiunta «perché il codice esiste»: se un lavoro è stato fatto ma non verificato, è scritto.
+- Il registro non sostituisce la checklist (`FERRARA_STUDY_MAP_CHECKLIST.md`), che è lo strumento di verifica voce per voce.
+
+---
+
+## 16–18 dicembre 2026 — restyling completo, mappa 3D, logo, font locali, layout adattivo
+
+Richiesta del committente: rifare l'interfaccia in modo sostanziale (non ritocchi), con palette elegante e coerente, mappa in stile Apple Mappe, logo originale, tipografia moderna, layout ordinato e **adatto a tutti i telefoni e i computer** (non più tarato su iPhone SE), più la mappa 3D. Il restyling non doveva introdurre regressioni funzionali.
+
+### 16 dicembre — ricerca, font, prime proposte
+
+- Ricerca comparativa su Apple Maps (web, DOM a 1440×900 e 390×844, linee guida HIG), Google Maps, Unife, Unipd, Affluences, Comune di Ferrara e base `liberty`: output in `research/design/COMPARISON.md` e `research/design/PATTERNS.md` (10 pattern, 5 anti-pattern, design system, checklist). Nessun input immagini disponibile: osservazioni solo da DOM e computed style, limite dichiarato.
+- Font scelti: Inter (variabile) e Instrument Serif, SIL OFL. Scaricati i subset latini woff2 (48 kB + 21 kB + 21 kB) e i testi di licenza; rimossi i file variabili completi (388/352 kB) non necessari.
+- Primi candidati di marchio (libro-segnaposto su tessera terracotta) esplorati in `.tmp/logo-designer/candidates.html`; il primo agente logo si è esaurito prima di consegnare e il secondo non ha prodotto file: il marchio finale è stato definito e realizzato dal lead il 18/12.
+- `map-restyler` ha prodotto `public/map-style.json` (61 layer, palette Apple-like, layer `building-3d` con `render_height`), riscritto `MapCanvas.tsx` e aggiornato `mapStyle.ts`; verificato poi dal lead con sonda live (2D/3D).
+- `e2e-tester` ha scritto `responsive/a11y/pwa/api/detail.spec.ts` ma si è esaurito prima di eseguirli; `e2e-tester-2` li ha estesi e compilati (145 test); il lead ha corretto i test fragili e aggiunto `admin.spec.ts`.
+
+### 18 dicembre — realizzazione
+
+- **Font**: `@font-face` locali in `styles.css`, preload in `index.html`, licenze OFL in `public/fonts/`.
+- **Marchio**: `BrandMark` riscritto (libro aperto che si chiude in punta di segnaposto, maschera per foro e costola, varianti `tile`/`mono`), `public/favicon.svg`, icone 32/192/512/maskable/apple-touch-180 e `og-image.png` generate con `scripts/generate-icons.mjs` (Playwright) e `.tmp/og.mjs`; `scripts/generate_icons.py` rimosso; `docs/BRAND.md`.
+- **CSS**: `src/styles.css` riscritto da zero (780 righe): token (terracotta/carta/inchiostro/ottone/stati), tipografia display+sans, vetro con fallback, raggi/ombre, tutte le viste, stampa, `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more`.
+- **Layout adattivo**: overlay sotto 760 px in verticale; colonna da 760 px o in orizzontale con altezza ≤ 620 px; header misurato con `ResizeObserver` (`--header-h`); foglio a tre snap con altezze fluide e `useLayoutEffect` (`--sheet-h`); nessuna funzione nascosta sui piccoli schermi; `layout` verificato su 16 viewport.
+- **Mappa**: stile locale `/map-style.json`; marker con colori allineati ai token; etichette sedi da zoom 13,7 (11 su 15 leggibili a 14,1); attribuzione compatta e ricompattata anche su `resize`/`error`; zoom 40×40 allineato ai controlli; scoperto e corretto un difetto di posizionamento (margini MapLibre).
+- **Mappa 3D**: `applySceneTuning` + `setThreeD`; toggle reale verificato: pitch 57°, bearing −21°, `building-3d` visibile con 275–276 edifici; ritorno a pitch 0 e layer nascosto; `window.__fsmMap` e `#map[data-pitch]` esposti per i test; descrizione in `research/map/MAP_STYLE_NOTES.md` e nella pagina Info.
+- **Componenti**: `AppBar` (nuovo header, ResizeObserver), `BottomSheet` (snap fluidi, maniglia 44, aria), `VenueCard` (foto 64 o segnaposto), `PoiDetail` (classi proprie), `VenueDetail` (pulsante «Chiudi la scheda», segmented control con tablist/frecce/tabpanel, lightbox con focus trap e ripristino, classi per servizi/sale), `InfoPage` (hero, card 3D, fonti con data, footer a badge), `AdminPage` (tabella in wrapper scorrevole, pulsanti 44), `ReportForm` (`var(--surface-2)`), `App.tsx` (h1 sr-only, stato mappa loading/ready/error con Riprova, `data-map`, `data-tab`, snap iniziale adattivo), `router.ts` (hash canonico `#/`).
+- **Difetti corretti**: `adminSession` usava GET invece di POST → accesso moderazione impossibile dalla UI (405); attribuzione MapLibre espansa in errore; toggle attribuzione senza focus visibile; URL `#mappa` vs `#/mappa`; doppio nome accessibile «Torna alla mappa»; transizioni a 0,01 ms con reduced-motion che lasciavano il foglio al frame precedente. Dettaglio in `docs/QA.md` §3.
+- **Dati**: URL SALE-STUDIO non più valido sostituito in 41 punti di `venues.json` e in `meta.primarySources`; aggiunte le chiusure natalizie di Dipartimento di Giurisprudenza (25–27/12, 1–3/1, 6/1) e Complesso S. Maria (25–27/12, 1/1, 6/1); `generatedAt` e `meta.version` allineati (2026-12-15, 1.1.0); `sources.json` aggiornato (nota avviso 1116, date di accesso); `docs/DATA_SOURCES.md`, README e InfoPage aggiornati.
+- **Test**: suite E2E portata a 7 file / 147 test; `responsive.spec.ts` riscritto per il contratto adattivo (16 viewport, due modalità, foglio, orizzontale, resize, 3D con pitch reale); `a11y.spec.ts` senza `test.fail` (h1 e focus trap risolti); `admin.spec.ts` nuovo; `api.spec.ts` corretto (header dispositivo, regex worker). Storia delle esecuzioni e difetti in `docs/QA.md`.
+- **Documenti**: `docs/QA.md`, `docs/BRAND.md`, `research/map/MAP_STYLE_NOTES.md`, `research/notes/MAP_UX_RESEARCH.md`, `FERRARA_STUDY_MAP_CHECKLIST.md` aggiornata, `MASTER_REVIEW.md` (revisione indipendente), `docs/RELEASE_NOTES.md` 1.1.0, questo registro, `README.md`, `docs/ARCHITECTURE.md`, `docs/EXTERNAL_SERVICES.md` §8.
+- **Verifiche**: build verde (tsc 0 errori), 15/15 test unitari, suite E2E completa (esito in `docs/QA.md` §9), 16 viewport senza overflow/sovrapposizioni, contrasto minimo 4,80:1, 3D verificata, errore mappa con retry, admin con login e moderazione. Non verificati: dispositivi fisici, Safari/WebKit, Firefox, screen reader, Lighthouse, Cloudflare.
+
+
+
+### 18 dicembre, pomeriggio — revisione MASTER indipendente e correzioni (revisione 2)
+
+La revisione indipendente (MASTER_REVIEW.md, master-reviewer-2) ha dato 7,8/10 — NON APPROVATO, con 16 difetti misurati (D1–D16). Correzioni applicate e verificate:
+
+- D1 errore tessere: MapCanvas sorveglia "sourcedata" di openmaptiles; se dopo il load non arriva nessuna tessera entro 3 secondi passa a data-map="error" con avviso role=alert e pulsante «Riprova»; se le tessere arrivano dopo l errore torna a ready; «Riprova» rimonta la mappa. Test E2E dedicato con blocco/sblocco di openfreemap.
+- D2 card: la pillola di stato e stata spostata in una riga sotto (.card-foot, pill + fatti); titolo con overflow-wrap:anywhere; card compatte in orizzontale (foto 52, padding 9). Verifica: 0 sovrapposizioni titolo/pillola su tutte le 18 card in 6 viewport.
+- D3 filtri: chip a capo (tutte e 5 visibili da 360 px e in colonna), riga singola con sfumatura, rotella, tastiera e swipe a <=359 px e in orizzontale; ordine: Tutti, Aperto ora, Biblioteca, Dipartimento, Sede esterna.
+- D4–D5 foglio: offset del trascinamento in un ref e soppressione del click dopo il drag (sequenza peek→half→full→half→peek verificata col mouse); «Espandi» nascosto in colonna; in orizzontale niente riga marchio ne intestazione del foglio, prima scheda intera (140/140 px a 568×320); peek portato a 227 px a 320×568 con prima scheda intera; rimosso il riepilogo ridondante dal foglio, conteggi nel sottotitolo.
+- D6: controllo Informazioni/Valutazione spostato in alto (390×844: y 415).
+- D7: zoom 44×44, attribuzione compatta 44×44, clear ricerca 44×44, pulsante 3D 64×44 con etichetta «3D» visibile.
+- D8: etichette mappa scurite (strade 6,58/6,10; quartieri 6,26; acqua 5,56; parchi 5,24).
+- D9: numeri di contrasto ricalcolati e corretti in QA e BRAND (terracotta 6,33/6,83; bianco su terracotta 6,94; minimo gradiente 6,00; brick-dark 9,53; aperto 6,52); «61 layer» = 54 JSON + 7 runtime; 25 classi POI; QA §9 compilata con l esito reale.
+- D10: admin.spec.ts con IP finto casuale 198.51.100.x e device univoco per run (idempotente).
+- D11: 3D su telefono: attivandolo il foglio scende a peek e un toast spiega come ruotare; test E2E dedicato a 390×844 (nella revisione 3, con il default peek, la mappa visibile a 390×844 e 320 px).
+- D12: returnTab per tornare al tab di provenienza (Aperto) chiudendo la scheda.
+- D13: grammatica «1 luogo»/«N luoghi», «1 sede aperta»/«N sedi aperte»; migliaia con punto in formatInteger (Intl in questo ambiente non raggruppava); rimosso il doppio «posti» in scheda e card.
+- D14: rimosso il cielo blu morto in map3d.ts e il doppio hide del layer; applySceneTuning non forza piu la visibilita.
+- D15–D16: testo minimo 11,2 px; raggi 10/12/16/22/28/999; hero 16:9 (390×844: 390×219; 1440: 860×484); pannello 320–420 px (nella revisione 3 il massimo resta 420 anche a >=1800).
+- Test: nuovi casi per errore tessere, drag, filtri a 320 px, 3D su telefono; aspettative aggiornate per pannello in orizzontale e chip a capo. Suite completa: 155/155 passed (2,1 min), unit 15/15.
+- Documenti aggiornati: QA.md (riscritto), BRAND.md, MAP_STYLE_NOTES.md, ARCHITECTURE.md, README.md, RELEASE_NOTES.md, DATA_SOURCES.md, EXTERNAL_SERVICES.md, CHECKLIST, questo registro. Seconda revisione richiesta a master-reviewer-2 per il verdetto definitivo.
+
+
+
+### 18 dicembre, sera — terza revisione (dopo la re-revisione MASTER a 8,8/10)
+
+La re-revisione indipendente (MASTER_REVIEW.md §7, build 13:50) ha confermato risolti tutti i difetti alto/medio della prima revisione e ha dato 8,8/10, elencando i residui R1–R8. Correzioni:
+
+- R1 hero desktop: su desktop il hero e ora largo quanto il corpo (max 860 px, centrato) invece di 1440 px: 860×484 (16:9). A 1440×900 titolo y 508, stato y 584, azioni y 621, segmentato y 689: tutto entro la piega (prima stato 910, azioni 947, tab 1015). A 390×844 hero 390×219 (1,78).
+- R2 numeri: rimisurati sulla build 14:56 e riscritti in QA, BRAND, ARCHITECTURE, README, RELEASE_NOTES, MAP_STYLE_NOTES, CHECKLIST e questo registro: 390 3D sheetTop 550 e mappa 320 px (non 572/393); peek 320 = 216 px; prima scheda intera 110/110 (320), 114/114 (360–430), 119/119 (568×320 e 667×375), 101/101 (844×390), 132/132 (768×1024), 114/114 (1440); hero 860×484; contrasto 103/185/120/52/5 elementi, 0 fail, minimo 4,80 (scansione del revisore: minimo 4,53 sull admin autenticato); «Aperto ora» visibile a 320 (3/5); breakdown suite = 159 test; build 14:56.
+- R3 mappa protagonista: in overlay il foglio parte sempre da peek (non piu half sotto 720 px). A 390×844: header 230, foglio 232, sheetTop 550 → 320 px di mappa visibile (prima 122). 414×896: 372 px; 430×932: 408 px; 375×667: 143 px; 320×568: 137 px. Il foglio si allarga con il chip o la maniglia.
+- R4 watchdog: armato alla creazione della mappa (6,5 s) oltre che dopo il load (3 s); lo stato ready richiede almeno una tessera di base; con tessere ritardate 4,5 s la mappa arriva a ready (test E2E); se arriva l evento online mentre la mappa e in errore, la mappa viene ricreata da sola (test E2E); se una tessera di base arriva dopo il load, lo stato torna ready. Durante il caricamento e in errore l attribuzione MapLibre e nascosta e il credito dati e nell avviso.
+- R5 brand-sub: «Sale studio · 1 luogo» / «N luoghi» (pluralizzazione anche in AppBar).
+- R6 attribuzione: rimossa customAttribution; l attribuzione arriva dal solo TileJSON di OpenFreeMap (3 link: OpenFreeMap, © OpenMapTiles, OpenStreetMap), niente doppioni. In caricamento: credito compatto a 3 link nell avviso (OpenFreeMap · OpenMapTiles · OSM con nome esteso per screen reader); in errore: credito esteso con «Dati:». Test E2E verifica 3 link espansi e box 44×44.
+- R7 toast: spostato dentro .map-pane, sopra il foglio (bottom = nav + sheet + 8 px; max-width 64vw/340 px; con foglio full torna sopra la barra). A 390×844 in 3D: toast y 468–542, foglio a 550, non copre le schede; test E2E verifica toast.bottom <= sheetTop.
+- R8 parziale: pannello max 420 px anche a >=1800 (rimosso il 440); thumb 62 px (56 a <=359, 52 in orizzontale); scala tipografica e raggi: minimo 11,2 px e raggi 10/12/16/22/28/999 ma restano ~14 dimensioni di testo e valori puntuali: dichiarato come parziale in CHECKLIST (PATTERNS §5: 9 pieni, 2 parziali, 1 fallito — la scala tipografica).
+- Test: aggiunti «tessere lente (4,5 s)» e «se la connessione torna (evento online)» (2 test × 2 profili); suite completa 159/159 passed (2,4 min), unit 15/15. Aggiornate le aspettative: snap iniziale peek su tutti gli overlay, attribuzione condizionale (controllo MapLibre o credito nell avviso), 3D telefono da peek con 320 px di mappa e toast sopra il foglio.
+- Documenti: QA riscritto (revisione 3) con tabella «Numeri verificati sulla build 14:56»; aggiornati BRAND, ARCHITECTURE, README, RELEASE_NOTES, MAP_STYLE_NOTES, DATA_SOURCES, EXTERNAL_SERVICES, CHECKLIST. Terza revisione richiesta a master-reviewer-2 per il verdetto definitivo.
+
+**Esito: APPROVATO — 9,1/10** (terza revisione indipendente, MASTER_REVIEW.md §8.5, 18/12/2026; percorso 7,8 → 8,8 → 9,1). R1–R7 risolti e verificati; R8 (scala tipografica/raggi) dichiarato parziale. Rilievi minori bassi L1–L5: L1 (0,7 px in errore a 320) corretto con padding 6 px nella build 14:56 (banner 163–287, foglio 290); L3 ripulito (y 415; niente 393/440); L2 documentato (raggio 13 px sul primo pulsante dello zoom); L4 (input ricerca 42 px dentro area 44 in orizzontale) e L5 (tessere artificialmente lente: ~16 s di caricamento) dichiarati in QA §10. `pwa.spec.ts` reso indipendente dalla porta: la suite passa anche con configurazioni Playwright su porte diverse (verificato dal revisore su 8792: 159/159). Quarto giro del revisore sulla build 14:56: 159/159, verdetto confermato.
+
+### Cosa non è stato fatto (e perché)
+
+- Nessun test su hardware fisico né giudizio visivo umano: il modello non ha input immagini. Le scelte estetiche sono motivate da riferimenti, palette e misure; gli screenshot sono salvati per un controllo umano.
+- Tema scuro: non richiesto e non introdotto; il marchio funziona su entrambi i fondi.
+- Code-splitting di MapLibre: non fatto per non rimandare la mappa; l'avviso di chunk > 500 kB resta documentato.
+- Pubblicazione: non eseguita (richiede credenziali GitHub/Cloudflare del committente); procedura in `docs/PUBLICATION.md`.

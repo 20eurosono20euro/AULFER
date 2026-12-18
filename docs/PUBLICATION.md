@@ -1,0 +1,328 @@
+# Pubblicazione su Cloudflare — procedura operativa
+
+> **Stato: NON eseguita.** Questo documento descrive *come* pubblicare la PWA, non pubblica nulla. Non sono stati creati account, progetti, database o credenziali. La pubblicazione è la **fase 8** del progetto e richiede l'approvazione del MASTER (punteggio **> 9/10**, come richiesto dal committente) e l'**account Cloudflare e GitHub dell'utente**, con le sue credenziali. Nessun segreto va scritto in questo file o nel repository.
+
+| Campo | Valore |
+| --- | --- |
+| Progetto | Ferrara Study Map (`FERRARA_STUDY_MAP/`) |
+| Obiettivo del deploy | PWA statica + API minima per voti e segnalazioni |
+| Piattaforma prevista | Cloudflare Pages (statico) + Pages Functions/Worker (`/api/*`) + D1 |
+| Dominio previsto | sottodominio gratuito `<progetto>.pages.dev` (dominio custom opzionale) |
+| Costo atteso | 0 € entro i limiti Free, **senza alcuna garanzia di gratuità perpetua** |
+| Documento di riferimento per i limiti | [`EXTERNAL_SERVICES.md`](./EXTERNAL_SERVICES.md) |
+| Ultima verifica delle fonti | 2026-12-14; integrazioni 2026-12-15; restyling 2026-12-18 |
+
+---
+
+## 1. Cosa deve essere vero prima di iniziare
+
+La pubblicazione non è un singolo comando: è una sequenza di cancelli. Ogni voce della tabella è **bloccante** finché non è chiusa.
+
+| # | Cancello | Stato al 2026-12-18 | Cosa serve | Chi lo chiude |
+| --- | --- | --- | --- | --- |
+| G1 | Approvazione del MASTER alla fase 8 (> 9/10) | **chiuso**: APPROVATO **9,1/10** (`MASTER_REVIEW.md` §8.5, terza revisione del 18/12/2026) | valutazione esplicita | MASTER |
+| G2 | Account Cloudflare dell'utente + accesso al dashboard | **mancante** (non creato) | account, 2FA, email verificata | utente |
+| G3 | Account GitHub e repository pubblico (o privato) con i sorgenti | **mancante** | repo, branch `main` | utente |
+| G4 | File `LICENSE` nella radice (MIT) | **fatto** (15/12/2026) | testo MIT completo; font OFL in `public/fonts/` | sviluppo |
+| G5 | Notice delle licenze di terze parti (MapLibre BSD-3-Clause, React/Vite/Workbox MIT) | **mancante** | pagina “Licenze” o `THIRD_PARTY_NOTICES.txt` (§8.2 di `EXTERNAL_SERVICES.md`) | sviluppo |
+| G6 | Backend portabile su runtime serverless (niente `node:sqlite`, niente filesystem persistente) | **mancante** | Functions/Worker + D1 | sviluppo |
+| G7 | Schema D1 e migrazioni | **mancante** | migrazioni SQL derivate da `server/db.ts` | sviluppo |
+| G8 | Turnstile sui form pubblici | **mancante** (previsto, non implementato) | widget + verifica server-side | sviluppo |
+| G9 | Rate limiting affidabile su runtime distribuito | **mancante** | storage condiviso (D1/KV) o limite a monte | sviluppo |
+| G10 | Privacy e dati personali rivisti per il pubblico | **da fare** | pagina privacy, base giuridica, retention | MASTER + utente |
+| G11 | Build di produzione verde e artefatto `dist/` verificato in locale | **fatto** (build del 2026-12-18: tsc 0 errori, 15/15 unitari, 159 test E2E (159/159), 16 viewport, 3D verificata; `docs/QA.md`) | `npm run build`, `npm run preview` | sviluppo |
+| G12 | Nessun segreto nel repository (`.env`, token, chiavi) | **da verificare a ogni push** | `.gitignore`, scansione | sviluppo |
+
+Se anche uno solo dei cancelli G1–G10 è aperto, **la pubblicazione non va eseguita**. È preferibile un sito non pubblicato a un sito pubblicato con licenze o dati personali non sistemati. Al 18/12/2026 G1 (approvazione MASTER, 9,1/10), G4 (`LICENSE`) e G11 (build verificata) sono chiusi; restano aperti G2, G3, G5, G6, G7, G8, G9 e G10. La pubblicazione non è eseguita.
+
+---
+
+## 2. Architettura prevista del deploy
+
+```
+utente ──► https://<progetto>.pages.dev
+             │
+             ├─ asset statici (dist/): HTML, JS, CSS, icone, service worker
+             │     └─ nessuna funzione: richieste gratuite e illimitate
+             │
+             └─ /api/*  ──► Pages Function / Worker
+                              ├─ POST /api/ratings      ──► D1
+                              ├─ POST /api/reports      ──► D1 (+ Turnstile)
+                              ├─ GET  /api/health       ──► risposta statica
+                              └─ POST /api/admin/*      ──► D1 + ADMIN_TOKEN
+```
+
+La PWA è **static-first**: senza API la mappa resta consultabile. Questo è deliberato e va mantenuto anche in produzione: se la quota o il servizio delle funzioni si rompe, la consultazione non deve rompersi.
+
+### 2.1 Pages o Workers?
+
+La documentazione Cloudflare per i nuovi progetti suggerisce Workers (“For new static sites and full-stack applications, start with Cloudflare Workers”, §2.5 di `EXTERNAL_SERVICES.md`). Pages resta perfettamente adatto a un sito statico con poche funzioni e ha un flusso Git-integration molto semplice. Due percorsi possibili:
+
+| | Percorso A — Pages (consigliato per semplicità) | Percorso B — Workers con asset statici |
+| --- | --- | --- |
+| Statico | `dist/` su Pages | asset binding del Worker |
+| API | Pages Functions | Worker `fetch` |
+| Build | build automatica da Git (500/mese) | build locale o CI, poi `wrangler deploy` |
+| Cron | **non disponibile** su Pages | 5 Cron Trigger/account sul piano Free |
+| Limite file | 20.000 file/progetto | 20.000 file/versione |
+| Quando sceglierlo | si vuole il percorso più breve e non serve cron | servono cron, più controllo, o si vuole seguire la raccomandazione attuale |
+
+La procedura seguente descrive il **percorso A**. Il percorso B riusa gli stessi passi per dominio, segreti, D1 e verifiche.
+
+---
+
+## 3. Procedura passo per passo (Pages)
+
+### Fase A — Credenziali e accessi (solo utente)
+
+1. Creare o usare un account **Cloudflare** (email verificata, 2FA attiva). L'account è la titolarità del progetto: non va condiviso con terzi.
+2. Creare o usare un account **GitHub** e un repository con il codice. Se il repository è pubblico, chiunque può leggerlo: va verificato che non contenga dati personali, `data/app/app.db`, `.env`, token o screenshot con dati di terzi.
+3. Autenticare `wrangler` in locale, se si usa la CLI: il login apre il browser e salva le credenziali nella macchina dell'utente, **non nel repository**.
+
+> Nota: nessuna di queste azioni è stata eseguita. Non esistono credenziali condivise, né token in questo documento.
+
+### Fase B — Preparazione del repository
+
+1. Aggiungere il file `LICENSE` (MIT) alla radice.
+2. Aggiungere le notice di terze parti (G5).
+3. Verificare `.gitignore`: `node_modules/`, `dist/`, `data/`, `.env*`, `.artifacts/`, `test-results/`, `*.db`, `*.db-wal`, `*.db-shm` non devono essere versionati.
+4. Fissare la versione di Node: il progetto richiede **Node ≥ 22** (`engines.node` in `package.json`). In Cloudflare si imposta la variabile di build `NODE_VERSION=22` (il valore esatto va verificato nel dashboard al momento).
+5. Verificare che `npm ci` e `npm run build` siano verdi su una macchina pulita.
+6. Confermare che `package-lock.json` sia versionato: il deploy deve essere riproducibile.
+
+### Fase C — Creazione del progetto Pages
+
+1. Dashboard Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Autorizzare Cloudflare sul repository scelto. Concedere l'accesso al **solo** repository necessario, non a tutti.
+3. Compilare i campi di build:
+
+| Campo | Valore |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | `Vite` (se disponibile) oppure `None` |
+| Build command | `npm run build` (esegue `tsc --noEmit && vite build`) |
+| Build output directory | `dist` |
+| Root directory | `/` (la radice del repo) |
+| Variabili di build | `NODE_VERSION=22` |
+
+4. Primo deploy: al termine viene mostrato l'URL `<progetto>.pages.dev` (se il nome è occupato Cloudflare aggiunge caratteri casuali). L'URL **non è scelto in anticipo** e non è un dominio acquistato: è un sottodominio gratuito (§6 di `EXTERNAL_SERVICES.md`).
+
+Limiti che riguardano questa fase (piano Free, verificati il 2026-12-14): 500 build/mese, 1 build concorrente, timeout di build 20 minuti. Un build del progetto dura pochi secondi in locale; il dato di durata su Cloudflare **non è stato misurato**.
+
+### Fase D — Variabili d'ambiente, segreti e ciò che NON va impostato
+
+| Variabile | Dove | Valore | Note |
+| --- | --- | --- | --- |
+| `NODE_VERSION` | build | `22` | solo fase di build |
+| `ADMIN_TOKEN` | runtime Functions/Worker | segreto di almeno 16 caratteri | **mai** in chiaro nel repo; se assente o < 16 caratteri la moderazione risponde 503 |
+| `STATIC_DIR` | solo server Node locale | `dist` | su Pages non serve: gli asset li serve la piattaforma |
+| `PORT` | solo server Node locale | `8787` | irrilevante su Pages |
+| `DATA_DIR` / `DB_PATH` | **solo locale** | `data/app`, `data/app/app.db` | **non funzionano** su Pages: il filesystem non è persistente; in produzione la persistenza è D1 |
+| `TURNSTILE_SECRET_KEY` | runtime Functions | segreto | previsto, non ancora implementato |
+| `VITE_TURNSTILE_SITE_KEY` | build (pubblico) | chiave pubblica del widget | previsto, non ancora implementato |
+
+Regole: i segreti si impostano nel dashboard (**Settings → Variables and Secrets**, tipo *Secret*), non in `wrangler.toml` versionato e non in `.env` committato. `ADMIN_TOKEN` va generato con un CSPRNG (es. `openssl rand -hex 32`), conservato in un password manager e ruotato se esposto. La chiave pubblica di Turnstile è pubblica per definizione; quella segreta no.
+
+### Fase E — D1: database e schema
+
+Il backend locale usa `node:sqlite` su `data/app/app.db` (`server/db.ts`), con tabelle `impostazioni`, `valutazioni`, `segnalazioni`, `registro_admin` e indice `idx_segnalazioni_stato`. In produzione lo stesso modello va su **D1**.
+
+1. Creare il database D1 dal dashboard (Workers & Pages → D1) o con `wrangler d1 create <nome>`.
+2. Scrivere le migrazioni SQL nella cartella `migrations/`: un file per migrazione, con numero progressivo nel nome. I comandi documentati sono `wrangler d1 migrations create`, `wrangler d1 migrations list`, `wrangler d1 migrations apply` (`cf` per i nuovi progetti). Le migrazioni **non esistono ancora** (`docs/DATABASE.md`).
+3. Nello schema D1 **non** usare `PRAGMA journal_mode` e `PRAGMA foreign_keys` come in locale: in D1 non si eseguono allo stesso modo (`docs/DATABASE.md`, riga 455).
+4. Applicare le migrazioni all'ambiente remoto e verificare le tabelle.
+5. Collegare il database al progetto Pages come **binding D1** (dashboard o configurazione Wrangler). La documentazione Pages conferma il supporto ai binding D1 e che Pages Functions supportano solo un sottoinsieme dei binding Workers; la sintassi esatta del file di configurazione va verificata al momento, perché non è stata reperita in forma testuale.
+6. Definire le migrazioni anche per i **preview deployment**, se si vuole testare l'API prima della produzione.
+
+Limiti D1 Free (2026-12-14): 10 database, 500 MB per database, 5 GB totali, 5 milioni di righe lette/giorno, 100.000 righe scritte/giorno, Time Travel 7 giorni. Per un progetto di quartiere sono ampi, ma **non sono una garanzia**: vanno monitorati.
+
+### Fase F — Portare l'API su Pages Functions / Worker
+
+Questa è la parte di sviluppo più delicata. Il server locale (`server/index.ts`) **non gira così com'è** su Pages: usa `node:http`, `node:fs` e `node:sqlite`.
+
+| Funzione locale | Traduzione serverless | Note |
+| --- | --- | --- |
+| `node:http` server + routing | Pages Function/Worker `fetch` | riscrivere il routing, non il contratto API |
+| `node:sqlite` | binding D1 | query SQL riutilizzabili, driver diverso |
+| `node:fs` per `dist/` | asset della piattaforma | non serve leggerli dal Worker |
+| `x-forwarded-for` per l'IP | header fornito dalla piattaforma (es. `CF-Connecting-IP`) | **da verificare** e normalizzare prima di usarlo per i rate limit |
+| rate limit con `Map` in memoria | storage condiviso (D1/KV) o regola a monte | la memoria non è condivisa tra istanze |
+| cookie `fsm_admin` | invariato | HttpOnly, Secure, SameSite; verificare il comportamento su HTTPS |
+| body massimo 8 KiB | invariato | rifiutare i body più grandi |
+
+Contratto API da preservare (documentato in `docs/ARCHITECTURE.md`):
+
+| Metodo e percorso | Comportamento |
+| --- | --- |
+| `GET /api/health` | stato del servizio |
+| `GET /api/ratings/:venueId` | riepilogo voti, 404 se il locale non esiste |
+| `POST /api/ratings` | voto 0–10 arrotondato a 0,5, richiede `x-device-id`, 40/ora per dispositivo |
+| `POST /api/reports` | segnalazione 10–1200 caratteri, 6/ora per IP, 429 oltre |
+| `POST /api/admin/session` | login moderazione, 503 se `ADMIN_TOKEN` assente, 10 tentativi/15 min |
+| `GET /api/admin/reports` | elenco segnalazioni (richiede sessione admin) |
+| altro `/api/*` | 404 `{“error”: “Endpoint non trovato.”}` |
+
+Errori: sempre JSON `{“error”: “messaggio in italiano”}`, senza stack trace o dettagli interni. Le segnalazioni non modificano mai i dati ufficiali: restano in moderazione.
+
+Turnstile (quando implementato) va verificato **lato server** sul `POST /api/reports`: il token del widget viene inviato al Worker, che chiama l'endpoint di verifica e rifiuta i token mancanti o non validi. Non basta nascondere il form lato client.
+
+### Fase G — Primo deploy e verifiche
+
+1. Deploy del branch `main`; attendere la fine del build.
+2. Aprire l'URL `*.pages.dev` e percorrere la checklist della sezione 6.
+3. Se qualcosa non funziona: **non** correggere in produzione. Rollback (sezione 7) e nuovo deploy.
+
+### Fase H — Dominio (opzionale)
+
+Il sottodominio `pages.dev` è sufficiente. Un dominio custom è opzionale (fino a 100 domini per progetto): richiede un dominio proprio, un record CNAME verso `<progetto>.pages.dev`, e non è necessario che il dominio sia su Cloudflare. Nessun dominio è stato acquistato o configurato.
+
+### Fase I — Aggiornamenti successivi
+
+Ogni push sul branch di produzione avvia una build (500/mese, 1 concorrente). I deployment vecchi vengono conservati 30 giorni e comunque i 100 più recenti (più quello di produzione corrente). Se una build fallisce, va verificato che la produzione sia rimasta la precedente: non darlo per scontato senza averlo visto.
+
+---
+
+## 4. Cosa non è possibile su Pages Free (e come si aggira)
+
+| Esigenza | Pages Free | Alternativa |
+| --- | --- | --- |
+| Filesystem persistente (`data/app/app.db`) | **no**: nessun disco persistente; su Workers `/tmp` è per-richiesta e non persistente | D1 (dati relazionali), KV (chiave-valore), R2 (oggetti) |
+| `node:sqlite` | **no** sul runtime | D1; `node:sqlite` resta per lo sviluppo locale |
+| Cron / job schedulati | **no** su Pages | Workers Cron Triggers: 5 per account sul piano Free |
+| Code e messaggistica | **da verificare** | il piano Free di Workers include solo un sottoinsieme di servizi; verificare prima di progettare |
+| Processo lungo o stato in memoria | **no** | richieste brevi e stato su storage condiviso |
+| Rate limit in memoria | **inaffidabile** | D1/KV/Durable Objects o limite per IP a monte |
+| WebSocket | **da verificare** | non necessario per questo progetto |
+| SSH o comandi sul server | **no** | non serve: sito statico |
+
+Nota importante: la quota delle **Functions** è la stessa dei Workers: 100.000 richieste/giorno sul piano Free, con CPU 10 ms per invocazione. Le richieste agli **asset statici** sono gratuite e illimitate. Per questo la mappa e i contenuti devono restare statici.
+
+---
+
+## 5. Costi: cosa aspettarsi e cosa non promettere
+
+**Atteso: 0 €** entro i limiti Free documentati in `EXTERNAL_SERVICES.md`.
+
+- Non esiste una promessa di gratuità perpetua: Cloudflare può terminare i Free Services a sua discrezione e cambiare i prezzi con almeno 30 giorni di preavviso (clausole 2.6 e 4.2 dei Terms).
+- Non esiste SLA sul piano gratuito: nessuna garanzia di uptime.
+- Il superamento della quota Workers produce errori (Error 1027) e le richieste API falliscono; gli asset statici continuano a essere serviti.
+- D1 oltre i limiti giornalieri rifiuta le query; oltre lo storage i dati vanno rimossi o si passa al piano a pagamento.
+- I limiti citati sono quelli pubblicati al 2026-12-14: vanno riverificati prima di ogni pubblicazione.
+
+Da configurare prima del go-live: un promemoria/controllo periodico delle quote (sezione 9 di `EXTERNAL_SERVICES.md`) e un export periodico del database. Gli avvisi di spesa di Cloudflare non sono stati verificati in questa sede: **da verificare** nel dashboard.
+
+---
+
+## 6. Verifiche post-deploy (da eseguire dopo la pubblicazione)
+
+Ogni voce va provata sull'URL pubblico, da rete mobile e desktop, con cache svuotata. Il risultato va annotato con data.
+
+**Statico e PWA**
+1. La home carica e la mappa mostra i tile; nessun errore di licenza/attribuzione.
+2. Le 18 sale studio sono raggiungibili; i filtri funzionano; i link profondi (`/#/aperto`) aprono la vista corretta (fallback SPA).
+3. Manifest e icone corretti; installazione PWA disponibile; service worker attivo; `start_url` con `?fonte=pwa`.
+4. Prova offline: dopo una prima visita, la shell e i contenuti in cache si aprono senza rete; le foto non bloccano l'avvio.
+5. Cache: dopo un deploy, la nuova versione viene servita (autoUpdate) senza restare bloccati sulla vecchia.
+6. Header: `Content-Type` corretti; nessun `no-store` sugli asset statici; HTTPS valido.
+
+**API e dati**
+7. `GET /api/health` risponde 200 con JSON.
+8. Un voto valido viene registrato e il riepilogo lo riflette; un voto senza `x-device-id` viene rifiutato; oltre 40/ora scatta 429.
+9. Una segnalazione valida entra in moderazione; oltre 6/ora per IP scatta 429; testo troppo corto/lungo rifiutato.
+10. `/api/admin/reports` senza sessione è negato; con `ADMIN_TOKEN` corretto la sessione funziona; con token errato è negata.
+11. Nessun dato personale nelle risposte; i log non contengono IP in chiaro né token.
+12. Persistenza: i dati sopravvivono a un nuovo deployment e a un riavvio dell'istanza.
+
+**Anti-abuso e sicurezza**
+13. Turnstile (se attivo): submit senza token rifiutato; token valido accettato una sola volta.
+14. Body > 8 KiB rifiutato; metodi non previsti rispondono 405/404 coerenti.
+15. Nessun segreto nel bundle pubblico (ricerca di `ADMIN_TOKEN`, chiavi, token).
+16. `ADMIN_TOKEN` non appare in URL, log o messaggi di errore.
+
+**Contenuti e legale**
+17. Attribuzione OpenFreeMap/OSM visibile; pagina “Licenze” con le notice di terze parti raggiungibile.
+18. Crediti fotografici con autore, licenza e indicazione di modifica; nessuna foto usata con licenza incompatibile.
+19. Pagina privacy aggiornata (se pubblicata), con contatti e trattamento dei dati (voti anonimi, segnalazioni, log).
+20. Nessun dato reale di persone terze (nomi, contatti) pubblicato senza consenso.
+
+---
+
+## 7. Rollback
+
+1. **Statico**: dashboard Pages → progetto → **Deployments** → scegliere un deployment precedente → **Rollback to this deployment**. La retention copre 30 giorni e i 100 deployment più recenti; oltre, il deployment non è più disponibile.
+2. **D1**: prima di ogni migrazione eseguire un export (`wrangler d1 export`) e conservarlo. In caso di errore, Time Travel consente il ripristino entro 7 giorni (piano Free), con un massimo di 10 ripristini ogni 10 minuti per database.
+3. **Segreti**: se un token viene esposto, ruotarlo nel dashboard e ridistribuire; ruotare `ADMIN_TOKEN` invalida le sessioni admin.
+4. **Configurazione**: un rollback dello statico non ripristina lo schema D1: le due cose vanno coordinate.
+
+---
+
+## 8. Checklist finale pre-pubblicazione (firma)
+
+- [ ] G1 approvazione MASTER ≥ 9/10 registrata.
+- [ ] G2–G3 account e repository dell'utente pronti.
+- [ ] G4 `LICENSE` MIT presente nella radice.
+- [ ] G5 notice di terze parti pubblicate e linkate.
+- [ ] G6–G9 backend portato su Functions/Worker + D1, Turnstile e rate limit affidabili.
+- [ ] G10 privacy e dati personali rivisti.
+- [ ] G11 build verde e `dist/` verificato in locale (`npm run build`, `npm run preview`).
+- [ ] G12 nessun segreto o dato personale nel repository.
+- [ ] Migrazioni D1 applicate e backup eseguito.
+- [ ] Checklist della sezione 6 eseguita sull'URL pubblico, con esito annotato.
+- [ ] Rollback provato almeno una volta (statico e D1).
+- [ ] Limiti Free riverificati alla data del go-live.
+
+Solo quando tutte le caselle sono spuntate la pubblicazione può essere eseguita. **Questo documento non autorizza nulla: l'autorizzazione è del MASTER.**
+
+---
+
+## 9. Comandi di riferimento (locale; non eseguiti in questa fase)
+
+```bash
+# verifica locale
+npm ci
+npm run typecheck
+npm run test
+npm run build
+npm run preview          # http://localhost:4173
+npm run serve            # server Node locale, porta 8787, serve dist/
+
+# solo quando si pubblica davvero (richiede login Cloudflare dell'utente)
+npx wrangler login
+npx wrangler d1 create <nome-db>
+npx wrangler d1 migrations apply <nome-db> --remote
+npx wrangler pages deploy dist --project-name <progetto>
+npx wrangler d1 export <nome-db> --remote --output backup.sql
+```
+
+Avvertenza: i comandi `wrangler` e le loro opzioni non sono stati eseguiti né verificati in questa fase. Prima dell'uso vanno controllati con `npx wrangler --help` e con la documentazione corrente: le interfacce CLI cambiano. Il deploy da dashboard (Fase C) non richiede la CLI.
+
+---
+
+## 10. Cosa non è stato fatto e rischi residui
+
+1. **Nessuna pubblicazione**: non esistono progetto Pages, database D1, dominio o URL pubblico.
+2. **Nessuna credenziale**: nessun account o token è stato creato o usato.
+3. **Nessun test su Cloudflare**: il comportamento del runtime (header IP, cookie, limiti reali, tempi di build) non è stato misurato. Le stime e i limiti citati provengono solo dalla documentazione ufficiale.
+4. **Turnstile non implementato** e non testato end-to-end.
+5. **Nessuna migrazione D1**: lo schema di produzione non esiste.
+6. **Nessun load test**: il carico atteso non è quantificato; il progetto non è mai stato testato sotto traffico.
+7. **Licenze incomplete**: manca `LICENSE` e mancano le notice di terze parti.
+8. **Privacy da rivedere** per un sito pubblico (voti anonimi, segnalazioni, log, cookie di moderazione).
+9. **Nessuna garanzia di gratuità o disponibilità**: vedi §7 e “Cosa NON possiamo promettere all'utente” in `EXTERNAL_SERVICES.md`.
+
+---
+
+## 11. Fonti consultate
+
+- Limiti Pages: <https://developers.cloudflare.com/pages/platform/limits/> (consultato il 2026-12-14).
+- Prezzi e quota Functions: <https://developers.cloudflare.com/pages/functions/pricing/> (2026-12-14).
+- Configurazione build: <https://developers.cloudflare.com/pages/configuration/build-configuration/> (2026-12-15).
+- Binding D1 nelle Functions: <https://developers.cloudflare.com/pages/functions/bindings/> (2026-12-15).
+- Limiti Workers: <https://developers.cloudflare.com/workers/platform/limits/> (2026-12-14).
+- Limiti e prezzi D1: <https://developers.cloudflare.com/d1/platform/limits/> e <https://developers.cloudflare.com/d1/platform/pricing/> (2026-12-14).
+- Migrazioni D1: <https://developers.cloudflare.com/d1/reference/migrations/> (2026-12-15).
+- Turnstile: <https://developers.cloudflare.com/turnstile/plans/> (2026-12-14).
+- Filesystem su Workers: <https://developers.cloudflare.com/workers/runtime-apis/nodejs/fs/> (2026-12-14).
+- Termini Cloudflare: <https://www.cloudflare.com/terms/> (2026-12-14).
+
+Per l'analisi completa di ogni servizio, dei limiti e delle clausole: [`EXTERNAL_SERVICES.md`](./EXTERNAL_SERVICES.md).

@@ -1,0 +1,167 @@
+{
+ "dip-giurisprudenza": [
+  {
+   "lat": "44.8446599",
+   "lon": "11.6226357",
+   "name": "44, Corso Ercole I d'Este, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+   "type": "house",
+   "class": null
+  },
+  {
+   "lat": "44.8446812",
+   "lon": "11.6226972",
+   "name": "Centro di documentazione e studi sull'Unione europea dell'Università di Ferrara, 44, Corso Ercole I d'Este, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+   "type": "library",
+   "class": null
+  }
+ ],
+ "dip-umanistici": [
+  {
+   "lat": "44.8322855",
+   "lon": "11.6201619",
+   "name": "41b, Via delle Scienze, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44120, Italia",
+   "type": "house",
+   "class": null
+  }
+ ],
+ "polo-borsari": [
+  {
+   "lat": "44.8386517",
+   "lon": "11.6336293",
+   "name": "46, Via Luigi Borsari, Centro cittadino, Borgo Punta, Ferrara, Emilia-Romagna, 44123, Italia",
+   "type": "house",
+   "class": null
+  }
+ ],
+ "polo-adelardi": [
+  {
+   "lat": "44.8357011",
+   "lon": "11.6209243",
+   "name": "33, Via Guglielmo degli Adelardi, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+   "type": "house",
+   "class": null
+  }
+ ],
+ "polo-cona": [
+  {
+   "lat": "44.7609310",
+   "lon": "11.4890586",
+   "name": "22, Via Aldo Moro, Poggio Renatico, Unione Alto Ferrarese, Ferrara, Emilia-Romagna, 44028, Italia",
+   "type": "house",
+   "class": null
+  },
+  {
+   "lat": "44.7973353",
+   "lon": "11.7895606",
+   "name": "22, Via Aldo Moro, Possessione Cremona, Masi Torello, Ferrara, Emilia-Romagna, 44020, Italia",
+   "type": "house",
+   "class": null
+  },
+  {
+   "lat": "44.8824920",
+   "lon": "11.9817911",
+   "name": "22, Via Aldo Moro, Torino, Jolanda di Savoia, Ferrara, Emilia-Romagna, 44037, Italia",
+   "type": "house",
+   "class": null
+  }
+ ],
+ "darsena": [
+  {
+   "lat": "44.8364374",
+   "lon": "11.6027098",
+   "name": "73, Via Darsena, Doro, Giardino, Ferrara, Emilia-Romagna, 44122, Italia",
+   "type": "house",
+   "class": null
+  }
+ ],
+ "duomo": [
+  {
+   "lat": "44.8357984",
+   "lon": "11.6194942",
+   "name": "Piazza della Cattedrale, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44141, Italia",
+   "type": "pedestrian",
+   "class": null
+  },
+  {
+   "lat": "44.8360084",
+   "lon": "11.6196108",
+   "name": "Piazza della Cattedrale, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44141, Italia",
+   "type": "residential",
+   "class": null
+  },
+  {
+   "lat": "44.8357704",
+   "lon": "11.6196611",
+   "name": "Piazza della Cattedrale, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44141, Italia",
+   "type": "footway",
+   "class": null
+  }
+ ],
+ "castello": [
+  {
+   "lat": "44.8381035",
+   "lon": "11.6201086",
+   "name": "Largo Castello, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+   "type": "tertiary",
+   "class": null
+  },
+  {
+   "lat": "44.8376453",
+   "lon": "11.6194837",
+   "name": "Largo Castello, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+   "type": "pedestrian",
+   "class": null
+  },
+  {
+   "lat": "44.8378146",
+   "lon": "11.6186885",
+   "name": "Largo Castello, Centro storico, Giardino, Ferrara, Emilia-Romagna, 44141, Italia",
+   "type": "residential",
+   "class": null
+  }
+ ],
+ "stazione": [],
+ "lidl-oroboni": [
+  {
+   "lat": "44.8458288",
+   "lon": "11.6069178",
+   "name": "Lidl, 3, Via Antonio Fortunato Oroboni, Doro, Giardino, Ferrara, Emilia-Romagna, 44122, Italia",
+   "type": "supermarket",
+   "class": null
+  }
+ ],
+ "biblioteca-ariostea": [
+  {
+   "lat": "44.8326967",
+   "lon": "11.6217020",
+   "name": "Biblioteca Ariostea, 17, Via delle Scienze, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44121, Italia",
+   "type": "library",
+   "class": null
+  },
+  {
+   "lat": "44.8329126",
+   "lon": "11.6217356",
+   "name": "17, Via delle Scienze, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44120, Italia",
+   "type": "house",
+   "class": null
+  }
+ ],
+ "santa-maria": [
+  {
+   "lat": "44.8373112",
+   "lon": "11.6311027",
+   "name": "Via Mortara, Centro cittadino, Borgo Punta, Malborghetto di Boara, Ferrara, Emilia-Romagna, 44123, Italia",
+   "type": "residential",
+   "class": null
+  }
+ ],
+ "architettura-ghiara": [
+  {
+   "lat": "44.8294320",
+   "lon": "11.6217830",
+   "name": "36, Via della Ghiara, Centro cittadino, Giardino, Ferrara, Emilia-Romagna, 44100, Italia",
+   "type": "house",
+   "class": null
+  }
+ ]
+}

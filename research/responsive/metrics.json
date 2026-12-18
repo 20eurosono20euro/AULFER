@@ -1,0 +1,4069 @@
+{
+  "generatedAt": "2026-12-15T18:16:30.147Z",
+  "baseUrl": "http://127.0.0.1:8802/",
+  "method": {
+    "zoom": "Proxy dello zoom testo 200%: viewport CSS dimezzato (187x333 ≈ 375x667/2, 640x400 ≈ 1280x800/2) con deviceScaleFactor 2/1. Non è uno zoom nativo del browser.",
+    "orientation": "Per ogni misura della matrice è stata provata anche la rotazione (w/h scambiati).",
+    "thresholds": {
+      "touch": "44x44 px (WCAG 2.5.5 AAA / Apple HIG), minimo assoluto 24x24 (WCAG 2.5.8 AA)",
+      "truncation": "scrollWidth > clientWidth + 2 su testo nowrap/ellipsis",
+      "overlap": "area di intersezione > 0"
+    },
+    "serviceWorkers": "bloccati per determinismo"
+  },
+  "results": [
+    {
+      "label": "320x568",
+      "w": 320,
+      "h": 568,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/320x568.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 320,
+        "h": 568,
+        "dpr": 1
+      },
+      "docScrollWidth": 320,
+      "docClientWidth": 320,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 21,
+      "clippedOverflowSample": [
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Sede esterna",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Aperto ora",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "dot",
+          "text": "",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 320,
+            "w": 320,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 249,
+            "bottom": 510,
+            "left": 0,
+            "right": 320,
+            "w": 320,
+            "h": 261
+          },
+          "tabbar": {
+            "top": 510,
+            "bottom": 568,
+            "left": 0,
+            "right": 320,
+            "w": 320,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 293,
+            "bottom": 353,
+            "left": 0,
+            "right": 320,
+            "w": 320,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 306,
+            "w": 292,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 320,
+          "h": 568
+        },
+        "canvas": {
+          "w": 320,
+          "h": 568
+        },
+        "cssW": "320px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "568x320",
+      "w": 568,
+      "h": 320,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/568x320.png",
+      "verdict": "FAIL",
+      "fail": [
+        "appbar/sheet sovrapposti 34169px²"
+      ],
+      "viewport": {
+        "w": 568,
+        "h": 320,
+        "dpr": 1
+      },
+      "docScrollWidth": 568,
+      "docClientWidth": 568,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 7,
+      "clippedOverflowSample": [
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 34169,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 568,
+            "w": 568,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 115,
+            "bottom": 262,
+            "left": 0,
+            "right": 568,
+            "w": 568,
+            "h": 147
+          },
+          "tabbar": {
+            "top": 262,
+            "bottom": 320,
+            "left": 0,
+            "right": 568,
+            "w": 568,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 159,
+            "bottom": 219,
+            "left": 0,
+            "right": 568,
+            "w": 568,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 554,
+            "w": 540,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 568,
+          "h": 320
+        },
+        "canvas": {
+          "w": 568,
+          "h": 320
+        },
+        "cssW": "568px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "360x640",
+      "w": 360,
+      "h": 640,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/360x640.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 360,
+        "h": 640,
+        "dpr": 1
+      },
+      "docScrollWidth": 360,
+      "docClientWidth": 360,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 21,
+      "clippedOverflowSample": [
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Sede esterna",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Aperto ora",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "dot",
+          "text": "",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 360,
+            "w": 360,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 288,
+            "bottom": 582,
+            "left": 0,
+            "right": 360,
+            "w": 360,
+            "h": 294
+          },
+          "tabbar": {
+            "top": 582,
+            "bottom": 640,
+            "left": 0,
+            "right": 360,
+            "w": 360,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 332,
+            "bottom": 392,
+            "left": 0,
+            "right": 360,
+            "w": 360,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 346,
+            "w": 332,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 360,
+          "h": 640
+        },
+        "canvas": {
+          "w": 360,
+          "h": 640
+        },
+        "cssW": "360px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "640x360",
+      "w": 640,
+      "h": 360,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/640x360.png",
+      "verdict": "FAIL",
+      "fail": [
+        "appbar/sheet sovrapposti 24680px²"
+      ],
+      "viewport": {
+        "w": 640,
+        "h": 360,
+        "dpr": 1
+      },
+      "docScrollWidth": 640,
+      "docClientWidth": 640,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 6,
+      "clippedOverflowSample": [
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 24680,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 136,
+            "bottom": 302,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 166
+          },
+          "tabbar": {
+            "top": 302,
+            "bottom": 360,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 180,
+            "bottom": 240,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 626,
+            "w": 612,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 640,
+          "h": 360
+        },
+        "canvas": {
+          "w": 640,
+          "h": 360
+        },
+        "cssW": "640px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "375x667",
+      "w": 375,
+      "h": 667,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/375x667.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 375,
+        "h": 667,
+        "dpr": 1
+      },
+      "docScrollWidth": 375,
+      "docClientWidth": 375,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 21,
+      "clippedOverflowSample": [
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Sede esterna",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Aperto ora",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "dot",
+          "text": "",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 375,
+            "w": 375,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 302,
+            "bottom": 609,
+            "left": 0,
+            "right": 375,
+            "w": 375,
+            "h": 307
+          },
+          "tabbar": {
+            "top": 609,
+            "bottom": 667,
+            "left": 0,
+            "right": 375,
+            "w": 375,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 346,
+            "bottom": 406,
+            "left": 0,
+            "right": 375,
+            "w": 375,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 361,
+            "w": 347,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 375,
+          "h": 667
+        },
+        "canvas": {
+          "w": 375,
+          "h": 667
+        },
+        "cssW": "375px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "667x375",
+      "w": 667,
+      "h": 375,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/667x375.png",
+      "verdict": "FAIL",
+      "fail": [
+        "appbar/sheet sovrapposti 20323px²"
+      ],
+      "viewport": {
+        "w": 667,
+        "h": 375,
+        "dpr": 1
+      },
+      "docScrollWidth": 667,
+      "docClientWidth": 667,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 4,
+      "clippedOverflowSample": [
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 20323,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 667,
+            "w": 667,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 145,
+            "bottom": 317,
+            "left": 0,
+            "right": 667,
+            "w": 667,
+            "h": 173
+          },
+          "tabbar": {
+            "top": 317,
+            "bottom": 375,
+            "left": 0,
+            "right": 667,
+            "w": 667,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 189,
+            "bottom": 249,
+            "left": 0,
+            "right": 667,
+            "w": 667,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 653,
+            "w": 639,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 667,
+          "h": 375
+        },
+        "canvas": {
+          "w": 667,
+          "h": 375
+        },
+        "cssW": "667px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "390x844",
+      "w": 390,
+      "h": 844,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/390x844.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 20,
+      "clippedOverflowSample": [
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Sede esterna",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Aperto ora",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "dot",
+          "text": "",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 390,
+            "w": 390,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 398,
+            "bottom": 786,
+            "left": 0,
+            "right": 390,
+            "w": 390,
+            "h": 388
+          },
+          "tabbar": {
+            "top": 786,
+            "bottom": 844,
+            "left": 0,
+            "right": 390,
+            "w": 390,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 442,
+            "bottom": 502,
+            "left": 0,
+            "right": 390,
+            "w": 390,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 376,
+            "w": 362,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 390,
+          "h": 844
+        },
+        "canvas": {
+          "w": 390,
+          "h": 844
+        },
+        "cssW": "390px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "844x390",
+      "w": 844,
+      "h": 390,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/844x390.png",
+      "verdict": "FAIL",
+      "fail": [
+        "appbar/sheet sovrapposti 18871px²"
+      ],
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 1
+      },
+      "docScrollWidth": 844,
+      "docClientWidth": 844,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 18871,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 844,
+            "w": 844,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 153,
+            "bottom": 332,
+            "left": 0,
+            "right": 844,
+            "w": 844,
+            "h": 179
+          },
+          "tabbar": {
+            "top": 332,
+            "bottom": 390,
+            "left": 0,
+            "right": 844,
+            "w": 844,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 197,
+            "bottom": 257,
+            "left": 0,
+            "right": 844,
+            "w": 844,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 830,
+            "w": 816,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 844,
+          "h": 390
+        },
+        "canvas": {
+          "w": 844,
+          "h": 390
+        },
+        "cssW": "844px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "414x896",
+      "w": 414,
+      "h": 896,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/414x896.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 414,
+        "h": 896,
+        "dpr": 1
+      },
+      "docScrollWidth": 414,
+      "docClientWidth": 414,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 16,
+      "clippedOverflowSample": [
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Sede esterna",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Aperto ora",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "dot",
+          "text": "",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 414,
+            "w": 414,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 426,
+            "bottom": 838,
+            "left": 0,
+            "right": 414,
+            "w": 414,
+            "h": 412
+          },
+          "tabbar": {
+            "top": 838,
+            "bottom": 896,
+            "left": 0,
+            "right": 414,
+            "w": 414,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 470,
+            "bottom": 530,
+            "left": 0,
+            "right": 414,
+            "w": 414,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 400,
+            "w": 386,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 414,
+          "h": 896
+        },
+        "canvas": {
+          "w": 414,
+          "h": 896
+        },
+        "cssW": "414px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "896x414",
+      "w": 896,
+      "h": 414,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/896x414.png",
+      "verdict": "FAIL",
+      "fail": [
+        "appbar/sheet sovrapposti 8428px²"
+      ],
+      "viewport": {
+        "w": 896,
+        "h": 414,
+        "dpr": 1
+      },
+      "docScrollWidth": 896,
+      "docClientWidth": 896,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 8428,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 896,
+            "w": 896,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 166,
+            "bottom": 356,
+            "left": 0,
+            "right": 896,
+            "w": 896,
+            "h": 190
+          },
+          "tabbar": {
+            "top": 356,
+            "bottom": 414,
+            "left": 0,
+            "right": 896,
+            "w": 896,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 210,
+            "bottom": 270,
+            "left": 0,
+            "right": 896,
+            "w": 896,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 882,
+            "w": 868,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 896,
+          "h": 414
+        },
+        "canvas": {
+          "w": 896,
+          "h": 414
+        },
+        "cssW": "896px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "430x932",
+      "w": 430,
+      "h": 932,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/430x932.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 430,
+        "h": 932,
+        "dpr": 1
+      },
+      "docScrollWidth": 430,
+      "docClientWidth": 430,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 15,
+      "clippedOverflowSample": [
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Aperto ora",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "dot",
+          "text": "",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 430,
+            "w": 430,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 445,
+            "bottom": 874,
+            "left": 0,
+            "right": 430,
+            "w": 430,
+            "h": 429
+          },
+          "tabbar": {
+            "top": 874,
+            "bottom": 932,
+            "left": 0,
+            "right": 430,
+            "w": 430,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 489,
+            "bottom": 549,
+            "left": 0,
+            "right": 430,
+            "w": 430,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 416,
+            "w": 402,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 430,
+          "h": 932
+        },
+        "canvas": {
+          "w": 430,
+          "h": 932
+        },
+        "cssW": "430px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "932x430",
+      "w": 932,
+      "h": 430,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/932x430.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 932,
+        "h": 430,
+        "dpr": 1
+      },
+      "docScrollWidth": 932,
+      "docClientWidth": 932,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 226,
+            "bottom": 374,
+            "left": 432,
+            "right": 476,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 430,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 191
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 389,
+            "w": 371,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 524,
+          "h": 430
+        },
+        "canvas": {
+          "w": 524,
+          "h": 430
+        },
+        "cssW": "524px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "768x1024",
+      "w": 768,
+      "h": 1024,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/768x1024.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 768,
+        "h": 1024,
+        "dpr": 1
+      },
+      "docScrollWidth": 768,
+      "docClientWidth": 768,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 495,
+            "bottom": 966,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 471
+          },
+          "tabbar": {
+            "top": 966,
+            "bottom": 1024,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 539,
+            "bottom": 599,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 754,
+            "w": 740,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 768,
+          "h": 1024
+        },
+        "canvas": {
+          "w": 768,
+          "h": 1024
+        },
+        "cssW": "768px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1024x768",
+      "w": 1024,
+      "h": 768,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1024x768.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1024,
+        "h": 768,
+        "dpr": 1
+      },
+      "docScrollWidth": 1024,
+      "docClientWidth": 1024,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 564,
+            "bottom": 712,
+            "left": 432,
+            "right": 476,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 768,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 529
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 389,
+            "w": 371,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 616,
+          "h": 768
+        },
+        "canvas": {
+          "w": 616,
+          "h": 768
+        },
+        "cssW": "616px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "834x1112",
+      "w": 834,
+      "h": 1112,
+      "orientation": "ritratto",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/834x1112.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 834,
+        "h": 1112,
+        "dpr": 1
+      },
+      "docScrollWidth": 834,
+      "docClientWidth": 834,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 834,
+            "w": 834,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 542,
+            "bottom": 1054,
+            "left": 0,
+            "right": 834,
+            "w": 834,
+            "h": 512
+          },
+          "tabbar": {
+            "top": 1054,
+            "bottom": 1112,
+            "left": 0,
+            "right": 834,
+            "w": 834,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 586,
+            "bottom": 646,
+            "left": 0,
+            "right": 834,
+            "w": 834,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 820,
+            "w": 806,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 834,
+          "h": 1112
+        },
+        "canvas": {
+          "w": 834,
+          "h": 1112
+        },
+        "cssW": "834px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1112x834",
+      "w": 1112,
+      "h": 834,
+      "orientation": "orizzontale",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1112x834.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1112,
+        "h": 834,
+        "dpr": 1
+      },
+      "docScrollWidth": 1112,
+      "docClientWidth": 1112,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 630,
+            "bottom": 778,
+            "left": 432,
+            "right": 476,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 834,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 595
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 389,
+            "w": 371,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 704,
+          "h": 834
+        },
+        "canvas": {
+          "w": 704,
+          "h": 834
+        },
+        "cssW": "704px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1024x768",
+      "w": 1024,
+      "h": 768,
+      "orientation": "orizzontale",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1024x768.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1024,
+        "h": 768,
+        "dpr": 1
+      },
+      "docScrollWidth": 1024,
+      "docClientWidth": 1024,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 564,
+            "bottom": 712,
+            "left": 432,
+            "right": 476,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 768,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 529
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 389,
+            "w": 371,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 616,
+          "h": 768
+        },
+        "canvas": {
+          "w": 616,
+          "h": 768
+        },
+        "cssW": "616px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "768x1024",
+      "w": 768,
+      "h": 1024,
+      "orientation": "ritratto",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/768x1024.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 768,
+        "h": 1024,
+        "dpr": 1
+      },
+      "docScrollWidth": 768,
+      "docClientWidth": 768,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 495,
+            "bottom": 966,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 471
+          },
+          "tabbar": {
+            "top": 966,
+            "bottom": 1024,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 539,
+            "bottom": 599,
+            "left": 0,
+            "right": 768,
+            "w": 768,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 754,
+            "w": 740,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 768,
+          "h": 1024
+        },
+        "canvas": {
+          "w": 768,
+          "h": 1024
+        },
+        "cssW": "768px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1280x800",
+      "w": 1280,
+      "h": 800,
+      "orientation": "orizzontale",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1280x800.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1280,
+        "h": 800,
+        "dpr": 1
+      },
+      "docScrollWidth": 1280,
+      "docClientWidth": 1280,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 596,
+            "bottom": 744,
+            "left": 464,
+            "right": 508,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 800,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 561
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 421,
+            "w": 403,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 840,
+          "h": 800
+        },
+        "canvas": {
+          "w": 840,
+          "h": 800
+        },
+        "cssW": "840px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "800x1280",
+      "w": 800,
+      "h": 1280,
+      "orientation": "ritratto",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/800x1280.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 800,
+        "h": 1280,
+        "dpr": 1
+      },
+      "docScrollWidth": 800,
+      "docClientWidth": 800,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 800,
+            "w": 800,
+            "h": 175
+          },
+          "mapControls": {
+            "top": 178,
+            "bottom": 222,
+            "left": 12,
+            "right": 160,
+            "w": 148,
+            "h": 44
+          },
+          "sheet": {
+            "top": 633,
+            "bottom": 1222,
+            "left": 0,
+            "right": 800,
+            "w": 800,
+            "h": 589
+          },
+          "tabbar": {
+            "top": 1222,
+            "bottom": 1280,
+            "left": 0,
+            "right": 800,
+            "w": 800,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 677,
+            "bottom": 737,
+            "left": 0,
+            "right": 800,
+            "w": 800,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 786,
+            "w": 772,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 800,
+          "h": 1280
+        },
+        "canvas": {
+          "w": 800,
+          "h": 1280
+        },
+        "cssW": "800px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1440x900",
+      "w": 1440,
+      "h": 900,
+      "orientation": "orizzontale",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1440x900.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "docScrollWidth": 1440,
+      "docClientWidth": 1440,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 696,
+            "bottom": 844,
+            "left": 464,
+            "right": 508,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 900,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 661
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 421,
+            "w": 403,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 1000,
+          "h": 900
+        },
+        "canvas": {
+          "w": 1000,
+          "h": 900
+        },
+        "cssW": "1000px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "900x1440",
+      "w": 900,
+      "h": 1440,
+      "orientation": "ritratto",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/900x1440.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 900,
+        "h": 1440,
+        "dpr": 1
+      },
+      "docScrollWidth": 900,
+      "docClientWidth": 900,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 1236,
+            "bottom": 1384,
+            "left": 432,
+            "right": 476,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 1440,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 1201
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 389,
+            "w": 371,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 492,
+          "h": 1440
+        },
+        "canvas": {
+          "w": 492,
+          "h": 1440
+        },
+        "cssW": "492px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1920x1080",
+      "w": 1920,
+      "h": 1080,
+      "orientation": "orizzontale",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1920x1080.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1920,
+        "h": 1080,
+        "dpr": 1
+      },
+      "docScrollWidth": 1920,
+      "docClientWidth": 1920,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 876,
+            "bottom": 1024,
+            "left": 464,
+            "right": 508,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 1080,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 841
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 421,
+            "w": 403,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 1480,
+          "h": 1080
+        },
+        "canvas": {
+          "w": 1480,
+          "h": 1080
+        },
+        "cssW": "1480px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1080x1920",
+      "w": 1080,
+      "h": 1920,
+      "orientation": "ritratto",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1080x1920.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1080,
+        "h": 1920,
+        "dpr": 1
+      },
+      "docScrollWidth": 1080,
+      "docClientWidth": 1080,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 1716,
+            "bottom": 1864,
+            "left": 432,
+            "right": 476,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 1920,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 1681
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 407,
+            "w": 407,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 389,
+            "w": 371,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 672,
+          "h": 1920
+        },
+        "canvas": {
+          "w": 672,
+          "h": 1920
+        },
+        "cssW": "672px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "2560x1440",
+      "w": 2560,
+      "h": 1440,
+      "orientation": "orizzontale",
+      "rotated": false,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/2560x1440.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 2560,
+        "h": 1440,
+        "dpr": 1
+      },
+      "docScrollWidth": 2560,
+      "docClientWidth": 2560,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 1236,
+            "bottom": 1384,
+            "left": 464,
+            "right": 508,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 1440,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 1201
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 421,
+            "w": 403,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 2120,
+          "h": 1440
+        },
+        "canvas": {
+          "w": 2120,
+          "h": 1440
+        },
+        "cssW": "2120px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "1440x2560",
+      "w": 1440,
+      "h": 2560,
+      "orientation": "ritratto",
+      "rotated": true,
+      "zoom": null,
+      "deviceScaleFactor": 1,
+      "shot": "shots/1440x2560.png",
+      "verdict": "PASS",
+      "fail": [],
+      "viewport": {
+        "w": 1440,
+        "h": 2560,
+        "dpr": 1
+      },
+      "docScrollWidth": 1440,
+      "docClientWidth": 1440,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 0,
+      "clippedOverflowSample": [],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 0,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 56,
+            "bottom": 239,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 183
+          },
+          "mapControls": {
+            "top": 2356,
+            "bottom": 2504,
+            "left": 464,
+            "right": 508,
+            "w": 44,
+            "h": 148
+          },
+          "sheet": {
+            "top": 239,
+            "bottom": 2560,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 2321
+          },
+          "tabbar": {
+            "top": 0,
+            "bottom": 56,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 56
+          },
+          "sheetHead": {
+            "top": 239,
+            "bottom": 305,
+            "left": 0,
+            "right": 439,
+            "w": 439,
+            "h": 66
+          },
+          "search": {
+            "top": 123,
+            "bottom": 169,
+            "left": 18,
+            "right": 421,
+            "w": 403,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 1000,
+          "h": 2560
+        },
+        "canvas": {
+          "w": 1000,
+          "h": 2560
+        },
+        "cssW": "1000px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "187x333 (zoom 200% su 375x667)",
+      "w": 187,
+      "h": 333,
+      "rotated": false,
+      "zoom": "200%",
+      "deviceScaleFactor": 2,
+      "shot": "shots/187x333-zoom200.png",
+      "verdict": "FAIL",
+      "fail": [
+        "appbar/sheet sovrapposti 17224px²"
+      ],
+      "viewport": {
+        "w": 187,
+        "h": 333,
+        "dpr": 2
+      },
+      "docScrollWidth": 187,
+      "docClientWidth": 187,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 29,
+      "clippedOverflowSample": [
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Dipartimento",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Sede esterna",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "button",
+          "cls": "chip",
+          "text": "Aperto ora",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "dot",
+          "text": "",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "chips",
+            "text": "TuttiBibliotecaDipartimentoSede esternaA",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 17224,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 214,
+            "left": 0,
+            "right": 187,
+            "w": 187,
+            "h": 214
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 122,
+            "bottom": 275,
+            "left": 0,
+            "right": 187,
+            "w": 187,
+            "h": 153
+          },
+          "tabbar": {
+            "top": 275,
+            "bottom": 333,
+            "left": 0,
+            "right": 187,
+            "w": 187,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 166,
+            "bottom": 268,
+            "left": 0,
+            "right": 187,
+            "w": 187,
+            "h": 102
+          },
+          "search": {
+            "top": 98,
+            "bottom": 144,
+            "left": 14,
+            "right": 173,
+            "w": 159,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 187,
+          "h": 333
+        },
+        "canvas": {
+          "w": 187,
+          "h": 333
+        },
+        "cssW": "187px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    },
+    {
+      "label": "640x400 (zoom 200% su 1280x800)",
+      "w": 640,
+      "h": 400,
+      "rotated": false,
+      "zoom": "200%",
+      "deviceScaleFactor": 1,
+      "shot": "shots/640x400-zoom200.png",
+      "verdict": "FAIL",
+      "fail": [
+        "appbar/sheet sovrapposti 10860px²"
+      ],
+      "viewport": {
+        "w": 640,
+        "h": 400,
+        "dpr": 1
+      },
+      "docScrollWidth": 640,
+      "docClientWidth": 640,
+      "overflowX": 0,
+      "bodyOverflowX": 0,
+      "outOfViewportCount": 0,
+      "outOfViewport": [],
+      "clippedOverflowCount": 6,
+      "clippedOverflowSample": [
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        },
+        {
+          "tag": "span",
+          "cls": "card-meta",
+          "text": "Università degli Studi di Ferrara — Sist",
+          "id": null,
+          "clipper": {
+            "tag": "div",
+            "cls": "sheet-body",
+            "text": "6 aperte ora 12 chiusePosti censiti: 163",
+            "id": null
+          }
+        }
+      ],
+      "overlaps": {
+        "appbar_mapControls": 0,
+        "appbar_sheet": 10860,
+        "mapControls_sheet": 0,
+        "tabbar_sheet": 0,
+        "mapControls_search": 0,
+        "rects": {
+          "appbar": {
+            "top": 0,
+            "bottom": 175,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 175
+          },
+          "mapControls": null,
+          "sheet": {
+            "top": 158,
+            "bottom": 342,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 184
+          },
+          "tabbar": {
+            "top": 342,
+            "bottom": 400,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 58
+          },
+          "sheetHead": {
+            "top": 202,
+            "bottom": 262,
+            "left": 0,
+            "right": 640,
+            "w": 640,
+            "h": 60
+          },
+          "search": {
+            "top": 59,
+            "bottom": 105,
+            "left": 14,
+            "right": 626,
+            "w": 612,
+            "h": 46
+          }
+        }
+      },
+      "targetsUnder44": 2,
+      "targetsUnder44Worst": [
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom in"
+        },
+        {
+          "tag": "button",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "text": "",
+          "id": null,
+          "w": 40,
+          "h": 40,
+          "area": 1600,
+          "aria": "Zoom out"
+        }
+      ],
+      "targetsUnder24": 0,
+      "targetCount": 39,
+      "truncatedCount": 0,
+      "truncatedWorst": [],
+      "map": {
+        "present": true,
+        "container": {
+          "w": 640,
+          "h": 400
+        },
+        "canvas": {
+          "w": 640,
+          "h": 400
+        },
+        "cssW": "640px"
+      },
+      "sheetVar": "46vh",
+      "snap": "half"
+    }
+  ],
+  "consoleIssues": []
+}

@@ -1,0 +1,2267 @@
+{
+  "generatedAt": "2026-12-15T18:26:10.922Z",
+  "method": {
+    "chips": "Hit-test (elementFromPoint) al centro di ogni chip: se il punto colpisce un elemento che non è un chip/button, il filtro è occluso e non cliccabile.",
+    "layout": "desktop-2col se .app ha display:grid (breakpoint CSS min-width:900px), altrimenti mobile-sheet."
+  },
+  "results": [
+    {
+      "w": 320,
+      "h": 568,
+      "kind": "normal",
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 48
+      },
+      "sheet": {
+        "t": 249,
+        "b": 510,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 261
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 2,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "none",
+      "mapControlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 260,
+        "r": 310,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 197,
+        "b": 241,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 320,
+      "canvas": {
+        "t": 0,
+        "b": 568,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 568
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "kind": "normal",
+      "viewport": {
+        "w": 360,
+        "h": 640
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 346,
+        "w": 332,
+        "h": 48
+      },
+      "sheet": {
+        "t": 288,
+        "b": 582,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 294
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 2,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "none",
+      "mapControlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 300,
+        "r": 350,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 236,
+        "b": 280,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 360,
+      "canvas": {
+        "t": 0,
+        "b": 640,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 640
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "kind": "normal",
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 48
+      },
+      "sheet": {
+        "t": 302,
+        "b": 609,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 307
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 1,
+      "chipDetail": [
+        {
+          "text": "Sede esterna",
+          "hit": {
+            "tag": "header",
+            "cls": "appbar",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": true,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 315,
+        "r": 365,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 250,
+        "b": 294,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 375,
+      "canvas": {
+        "t": 0,
+        "b": 667,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 667
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "kind": "normal",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 48
+      },
+      "sheet": {
+        "t": 398,
+        "b": 786,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 388
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 1,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 330,
+        "r": 380,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 346,
+        "b": 390,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 390,
+      "canvas": {
+        "t": 0,
+        "b": 844,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 844
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "kind": "normal",
+      "viewport": {
+        "w": 414,
+        "h": 896
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 400,
+        "w": 386,
+        "h": 48
+      },
+      "sheet": {
+        "t": 426,
+        "b": 838,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 412
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 1,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 354,
+        "r": 404,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 374,
+        "b": 418,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 414,
+      "canvas": {
+        "t": 0,
+        "b": 896,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 896
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "kind": "normal",
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 416,
+        "w": 402,
+        "h": 48
+      },
+      "sheet": {
+        "t": 445,
+        "b": 874,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 429
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 1,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 370,
+        "r": 420,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 393,
+        "b": 437,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 430,
+      "canvas": {
+        "t": 0,
+        "b": 932,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 932
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "kind": "normal",
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 48
+      },
+      "sheet": {
+        "t": 495,
+        "b": 966,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 471
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 0,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 708,
+        "r": 758,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 443,
+        "b": 487,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 768,
+      "canvas": {
+        "t": 0,
+        "b": 1024,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 1024
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 834,
+      "h": 1112,
+      "kind": "normal",
+      "viewport": {
+        "w": 834,
+        "h": 1112
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 820,
+        "w": 806,
+        "h": 48
+      },
+      "sheet": {
+        "t": 542,
+        "b": 1054,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 512
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 0,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 774,
+        "r": 824,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 490,
+        "b": 534,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 834,
+      "canvas": {
+        "t": 0,
+        "b": 1112,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 1112
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "kind": "normal",
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "chips": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "sheet": {
+        "t": 239,
+        "b": 768,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 529
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 0,
+      "chipDetail": [
+        {
+          "text": "Aperto ora",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 564,
+        "b": 712,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "navCtrl": {
+        "t": 24,
+        "b": 114,
+        "l": 950,
+        "r": 1000,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 712,
+        "b": 756,
+        "l": 420,
+        "r": 464,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "desktop-2col",
+      "panelWidth": 408,
+      "canvas": {
+        "t": 0,
+        "b": 768,
+        "l": 408,
+        "r": 1024,
+        "w": 616,
+        "h": 768
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "kind": "normal",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "chips": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "sheet": {
+        "t": 239,
+        "b": 800,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 561
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 0,
+      "chipDetail": [
+        {
+          "text": "Aperto ora",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 596,
+        "b": 744,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "navCtrl": {
+        "t": 24,
+        "b": 114,
+        "l": 1206,
+        "r": 1256,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 744,
+        "b": 788,
+        "l": 452,
+        "r": 496,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "desktop-2col",
+      "panelWidth": 440,
+      "canvas": {
+        "t": 0,
+        "b": 800,
+        "l": 440,
+        "r": 1280,
+        "w": 840,
+        "h": 800
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "kind": "normal",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "chips": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "sheet": {
+        "t": 239,
+        "b": 900,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 661
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 0,
+      "chipDetail": [
+        {
+          "text": "Aperto ora",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 696,
+        "b": 844,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "navCtrl": {
+        "t": 24,
+        "b": 114,
+        "l": 1366,
+        "r": 1416,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 844,
+        "b": 888,
+        "l": 452,
+        "r": 496,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "desktop-2col",
+      "panelWidth": 440,
+      "canvas": {
+        "t": 0,
+        "b": 900,
+        "l": 440,
+        "r": 1440,
+        "w": 1000,
+        "h": 900
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "kind": "normal",
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "chips": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1080,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 841
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 0,
+      "chipDetail": [
+        {
+          "text": "Aperto ora",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 876,
+        "b": 1024,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "navCtrl": {
+        "t": 24,
+        "b": 114,
+        "l": 1846,
+        "r": 1896,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 1024,
+        "b": 1068,
+        "l": 452,
+        "r": 496,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "desktop-2col",
+      "panelWidth": 440,
+      "canvas": {
+        "t": 0,
+        "b": 1080,
+        "l": 440,
+        "r": 1920,
+        "w": 1480,
+        "h": 1080
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "kind": "normal",
+      "viewport": {
+        "w": 2560,
+        "h": 1440
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "chips": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1440,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 1201
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 0,
+      "chipDetail": [
+        {
+          "text": "Aperto ora",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 1236,
+        "b": 1384,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "navCtrl": {
+        "t": 24,
+        "b": 114,
+        "l": 2486,
+        "r": 2536,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 1384,
+        "b": 1428,
+        "l": 452,
+        "r": 496,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "desktop-2col",
+      "panelWidth": 440,
+      "canvas": {
+        "t": 0,
+        "b": 1440,
+        "l": 440,
+        "r": 2560,
+        "w": 2120,
+        "h": 1440
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "kind": "normal",
+      "viewport": {
+        "w": 568,
+        "h": 320
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 554,
+        "w": 540,
+        "h": 48
+      },
+      "sheet": {
+        "t": 115,
+        "b": 262,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 147
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 0,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": true,
+      "mapControlsDisplay": "none",
+      "mapControlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 508,
+        "r": 558,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 63,
+        "b": 107,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 568,
+      "canvas": {
+        "t": 0,
+        "b": 320,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 320
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "kind": "normal",
+      "viewport": {
+        "w": 667,
+        "h": 375
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 653,
+        "w": 639,
+        "h": 48
+      },
+      "sheet": {
+        "t": 145,
+        "b": 317,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 173
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 0,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": true,
+      "mapControlsDisplay": "none",
+      "mapControlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 607,
+        "r": 657,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 93,
+        "b": 137,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 667,
+      "canvas": {
+        "t": 0,
+        "b": 375,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 375
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "kind": "normal",
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 830,
+        "w": 816,
+        "h": 48
+      },
+      "sheet": {
+        "t": 153,
+        "b": 332,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 179
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 0,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": true,
+      "mapControlsDisplay": "none",
+      "mapControlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 784,
+        "r": 834,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 101,
+        "b": 145,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 844,
+      "canvas": {
+        "t": 0,
+        "b": 390,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 390
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 896,
+      "h": 414,
+      "kind": "normal",
+      "viewport": {
+        "w": 896,
+        "h": 414
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 175
+      },
+      "chips": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 882,
+        "w": 868,
+        "h": 48
+      },
+      "sheet": {
+        "t": 166,
+        "b": 356,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 190
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 0,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "none",
+      "mapControlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 836,
+        "r": 886,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 114,
+        "b": 158,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": false,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 896,
+      "canvas": {
+        "t": 0,
+        "b": 414,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 414
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 932,
+      "h": 430,
+      "kind": "normal",
+      "viewport": {
+        "w": 932,
+        "h": 430
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "chips": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "sheet": {
+        "t": 239,
+        "b": 430,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 191
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 0,
+      "chipDetail": [
+        {
+          "text": "Aperto ora",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 226,
+        "b": 374,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "navCtrl": {
+        "t": 24,
+        "b": 114,
+        "l": 858,
+        "r": 908,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 374,
+        "b": 418,
+        "l": 420,
+        "r": 464,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "desktop-2col",
+      "panelWidth": 408,
+      "canvas": {
+        "t": 0,
+        "b": 430,
+        "l": 408,
+        "r": 932,
+        "w": 524,
+        "h": 430
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "kind": "textzoom200",
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 246,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 246
+      },
+      "chips": {
+        "t": 186,
+        "b": 234,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 48
+      },
+      "sheet": {
+        "t": 302,
+        "b": 609,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 307
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 2,
+      "chipsBelowFold": 2,
+      "chipDetail": [
+        {
+          "text": "Tutti",
+          "hit": {
+            "tag": "div",
+            "cls": "map-controls",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": true
+          }
+        },
+        {
+          "text": "Dipartimento",
+          "hit": {
+            "tag": "header",
+            "cls": "appbar",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": true,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 315,
+        "r": 365,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 250,
+        "b": 294,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": true,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 375,
+      "canvas": {
+        "t": 0,
+        "b": 667,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 667
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "kind": "textzoom200",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 246,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 246
+      },
+      "chips": {
+        "t": 186,
+        "b": 234,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 48
+      },
+      "sheet": {
+        "t": 398,
+        "b": 786,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 388
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 1,
+      "chipsBelowFold": 2,
+      "chipDetail": [
+        {
+          "text": "Tutti",
+          "hit": {
+            "tag": "div",
+            "cls": "map-controls",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": true
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 330,
+        "r": 380,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 346,
+        "b": 390,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": true,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 390,
+      "canvas": {
+        "t": 0,
+        "b": 844,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 844
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "kind": "textzoom200",
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 214,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 214
+      },
+      "chips": {
+        "t": 154,
+        "b": 202,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 48
+      },
+      "sheet": {
+        "t": 495,
+        "b": 966,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 471
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 1,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 708,
+        "r": 758,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 443,
+        "b": 487,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": true,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 768,
+      "canvas": {
+        "t": 0,
+        "b": 1024,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 1024
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "kind": "textzoom200",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 278,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 222
+      },
+      "chips": {
+        "t": 218,
+        "b": 266,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "sheet": {
+        "t": 278,
+        "b": 800,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 522
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 2,
+      "chipsBelowFold": 0,
+      "chipDetail": [
+        {
+          "text": "Sede esterna",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        },
+        {
+          "text": "Aperto ora",
+          "hit": {
+            "tag": "canvas",
+            "cls": "maplibregl-canvas",
+            "inChips": false,
+            "inSheet": false,
+            "inAppbar": false,
+            "inMapCtrl": false
+          }
+        }
+      ],
+      "chipsOverlappedBySheet": false,
+      "mapControlsDisplay": "flex",
+      "mapControlsRect": {
+        "t": 596,
+        "b": 744,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "navCtrl": {
+        "t": 24,
+        "b": 114,
+        "l": 1206,
+        "r": 1256,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 744,
+        "b": 788,
+        "l": 452,
+        "r": 496,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": false,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "desktop-2col",
+      "panelWidth": 440,
+      "canvas": {
+        "t": 0,
+        "b": 800,
+        "l": 440,
+        "r": 1280,
+        "w": 840,
+        "h": 800
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "kind": "textzoom200",
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 292,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 292
+      },
+      "chips": {
+        "t": 232,
+        "b": 280,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 48
+      },
+      "sheet": {
+        "t": 249,
+        "b": 510,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 261
+      },
+      "chipsVisible": true,
+      "chipsTotal": 5,
+      "chipsOccluded": 0,
+      "chipsBelowFold": 3,
+      "chipDetail": [],
+      "chipsOverlappedBySheet": true,
+      "mapControlsDisplay": "none",
+      "mapControlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "navCtrl": {
+        "t": 178,
+        "b": 268,
+        "l": 260,
+        "r": 310,
+        "w": 50,
+        "h": 90
+      },
+      "attrib": {
+        "t": 197,
+        "b": 241,
+        "l": 10,
+        "r": 54,
+        "w": 44,
+        "h": 44
+      },
+      "navCtrlOverlapsAppbar": true,
+      "navCtrlOverlapsChips": true,
+      "smallTargets": {
+        "maplibregl-ctrl-zoom-in|40x40": 1,
+        "maplibregl-ctrl-zoom-out|40x40": 1
+      },
+      "smallTargetCount": 2,
+      "layoutMode": "mobile-sheet",
+      "panelWidth": 320,
+      "canvas": {
+        "t": 0,
+        "b": 568,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 568
+      },
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    }
+  ]
+}

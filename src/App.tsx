@@ -1,0 +1,372 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Poi, VenueCategory } from "./types";
+import { pois, venues } from "./data/dataset";
+import { getStatus, type Status } from "./lib/hours";
+import { distanceMeters, type LatLng } from "./lib/geo";
+import { currentRoute, navigate, subscribe, type Route } from "./lib/router";
+import { formatInteger } from "./lib/format";
+import { AppBar, type Filters } from "./components/AppBar";
+import { BottomSheet, type Snap } from "./components/BottomSheet";
+import { MapCanvas } from "./components/MapCanvas";
+import { PoiDetail } from "./components/PoiDetail";
+import { VenueDetail } from "./components/VenueDetail";
+import { VenueList, type VenueListItem } from "./components/VenueList";
+import { ClockIcon, InfoIcon, LocateIcon, MapIcon } from "./components/icons";
+import { InfoPage } from "./pages/InfoPage";
+import { AdminPage } from "./pages/AdminPage";
+
+function routeTab(route: Route): "mappa" | "aperto" | "info" | "admin" {
+  if (route.name === "admin") return "admin";
+  if (route.name === "sede") return "mappa";
+  return route.name;
+}
+
+/**
+ * Punto di partenza del foglio: sui telefoni bassi si apre su una sola scheda
+ * (la mappa resta protagonista), su schermi piu alti e sul layout a colonna
+ * si apre a meta. Il valore persevera finche l utente non lo cambia.
+ */
+function initialSnap(): Snap {
+  if (typeof window === "undefined") return "peek";
+  // In overlay il foglio parte da peek: la mappa resta protagonista a ogni altezza
+  // (a 390x844: 320 px di mappa visibile). Si allarga con il chip o la maniglia.
+  const side = window.matchMedia("(min-width: 760px), (orientation: landscape) and (max-height: 620px)").matches;
+  return side ? "half" : "peek";
+}
+
+export function App() {
+  const [route, setRoute] = useState<Route>(() => currentRoute());
+  const [now, setNow] = useState(() => new Date());
+  const [filters, setFilters] = useState<Filters>({ query: "", categories: [], onlyOpen: false });
+  const [snap, setSnap] = useState<Snap>(() => initialSnap());
+  const [selectedPoi, setSelectedPoi] = useState<Poi | null>(null);
+  // Da quale elenco si e aperta la scheda: chiudendola si torna li (mappa o Aperto).
+  const [returnTab, setReturnTab] = useState<"mappa" | "aperto">("mappa");
+  const [user, setUser] = useState<LatLng | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [askLocation, setAskLocation] = useState(false);
+  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
+  const [mapState, setMapState] = useState<"loading" | "ready" | "error">("loading");
+  const [mapKey, setMapKey] = useState(0);
+
+  useEffect(() => subscribe(() => setRoute(currentRoute())), []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 2800);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  // Se la connessione torna mentre la mappa e in errore, si riprova da soli
+  // (oltre al pulsante «Riprova»): l utente non deve ricaricare la pagina.
+  useEffect(() => {
+    if (mapState !== "error") return;
+    const onOnline = () => {
+      setMapState("loading");
+      setMapKey((value) => value + 1);
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [mapState]);
+
+  const showToast = useCallback((text: string) => setToast({ id: Date.now(), text }), []);
+
+  const tab = routeTab(route);
+  const detailId = route.name === "sede" ? route.id : null;
+  const detailVenue = detailId ? venues.find((venue) => venue.id === detailId) ?? null : null;
+
+  const statuses = useMemo(() => {
+    const map = new Map<string, Status>();
+    for (const venue of venues) map.set(venue.id, getStatus(venue.hours, now));
+    return map;
+  }, [now]);
+
+  const statusKinds = useMemo(() => {
+    const map = new Map<string, Status["kind"]>();
+    for (const [id, status] of statuses) map.set(id, status.kind);
+    return map;
+  }, [statuses]);
+
+  const skipFilter = tab === "aperto";
+
+  const filtered = useMemo(() => {
+    const query = filters.query.trim().toLowerCase();
+    const list: VenueListItem[] = [];
+    for (const venue of venues) {
+      const status = statuses.get(venue.id);
+      if (!status) continue;
+      if (!skipFilter) {
+        if (filters.categories.length > 0 && !filters.categories.includes(venue.category)) continue;
+        if (filters.onlyOpen && status.kind !== "open" && status.kind !== "closing-soon") continue;
+      }
+      if (query) {
+        const haystack = (venue.name + " " + venue.shortName + " " + venue.address.street + " " + venue.operator).toLowerCase();
+        if (!haystack.includes(query)) continue;
+      }
+      list.push({
+        venue,
+        status,
+        distance: user ? distanceMeters(user, venue.geo) : null,
+      });
+    }
+    if (user) {
+      list.sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0));
+    } else {
+      const order: Record<VenueCategory, number> = { biblioteca: 0, dipartimento: 1, "sede-esterna": 2, altro: 3 };
+      list.sort((a, b) => order[a.venue.category] - order[b.venue.category] || a.venue.name.localeCompare(b.venue.name, "it"));
+    }
+    return list;
+  }, [filters, statuses, user, skipFilter]);
+
+  const openNow = useMemo(
+    () => filtered.filter((item) => item.status.kind === "open" || item.status.kind === "closing-soon"),
+    [filtered],
+  );
+  const closedNow = useMemo(
+    () => filtered.filter((item) => item.status.kind !== "open" && item.status.kind !== "closing-soon"),
+    [filtered],
+  );
+
+  const selectedId = detailId;
+
+  const openVenue = useCallback(
+    (id: string) => {
+      setReturnTab(tab === "aperto" ? "aperto" : "mappa");
+      navigate("sede/" + id);
+    },
+    [tab],
+  );
+
+  const closeDetail = useCallback(() => {
+    navigate(returnTab);
+  }, [returnTab]);
+
+  const onSelectFromMap = useCallback(
+    (id: string) => {
+      if (id.startsWith("poi:")) {
+        const poi = pois.find((item) => item.id === id.slice(4)) ?? null;
+        setSelectedPoi(poi);
+        return;
+      }
+      setSelectedPoi(null);
+      setReturnTab("mappa");
+      navigate("sede/" + id);
+    },
+    [],
+  );
+
+  const locate = () => {
+    if (!("geolocation" in navigator)) {
+      showToast("Questo browser non supporta la geolocalizzazione");
+      return;
+    }
+    setAskLocation(false);
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUser({ lat: position.coords.latitude, lng: position.coords.longitude });
+        setLocating(false);
+        showToast("Posizione rilevata: le distanze sono ora in ordine di vicinanza");
+      },
+      (error) => {
+        setLocating(false);
+        showToast(
+          error.code === error.PERMISSION_DENIED
+            ? "Permesso negato: puoi riattivarlo dalle impostazioni del browser"
+            : "Posizione non disponibile, riprova tra poco",
+        );
+      },
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 120_000 },
+    );
+  };
+
+  const requestLocate = () => {
+    if (user) {
+      locate();
+      return;
+    }
+    setAskLocation(true);
+  };
+
+  const totalSeats = useMemo(() => venues.reduce((sum, venue) => sum + venue.seatsTotal, 0), []);
+
+  if (tab === "admin") {
+    return <AdminPage onClose={() => navigate("mappa")} />;
+  }
+
+  const clock = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
+
+  return (
+    <div className="app" data-snap={snap} data-tab={tab} data-map={mapState}>
+      {!detailVenue && tab !== "info" ? (
+        <h1 className="sr-only">Ferrara Study Map — sale studio e biblioteche di Ferrara</h1>
+      ) : null}
+      <div className="map-pane">
+        <MapCanvas
+          key={mapKey}
+          venues={venues}
+          statuses={statusKinds}
+          pois={pois}
+          selectedId={selectedId}
+          userPosition={user}
+          locating={locating}
+          onSelect={onSelectFromMap}
+          onLocate={requestLocate}
+          onState={(state) => setMapState(state)}
+          onThreeDChange={(enabled) => {
+            // Attivando il 3D in verticale, se il foglio e a meta si riduce a peek:
+            // la mappa inclinata resta cosi visibile e protagonista.
+            if (!enabled) return;
+            const side = window.matchMedia("(min-width: 760px), (orientation: landscape) and (max-height: 620px)").matches;
+            if (!side && snap === "half") setSnap("peek");
+            showToast("Vista 3D attiva: ruota con due dita o Maiusc + trascina");
+          }}
+        />
+        {mapState === "loading" ? (
+          <div className="map-status" role="status">
+            <span>Caricamento della mappa…</span>
+            <span className="map-status-credit">
+              <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> ·{" "}
+              <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> ·{" "}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+                OSM<span className="sr-only"> — OpenStreetMap contributors</span>
+              </a>
+            </span>
+          </div>
+        ) : null}
+        {mapState === "error" ? (
+          <div className="map-status" role="alert">
+            <span>Mappa non disponibile: controlla la connessione.</span>
+            <span className="map-status-credit">
+              Dati:{" "}
+              <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> ·{" "}
+              <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a> ·{" "}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+            </span>
+            <button
+              className="map-status-retry"
+              type="button"
+              onClick={() => {
+                setMapState("loading");
+                setMapKey((value) => value + 1);
+              }}
+            >
+              Riprova
+            </button>
+          </div>
+        ) : null}
+        {selectedPoi && tab === "mappa" ? <PoiDetail poi={selectedPoi} onClose={() => setSelectedPoi(null)} /> : null}
+        {toast ? (
+          <div className="toast" role="status" key={toast.id}>
+            {toast.text}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="panel">
+        {tab === "info" ? (
+          <InfoPage />
+        ) : (
+          <>
+            <AppBar filters={filters} onChange={setFilters} resultCount={filtered.length} />
+            <BottomSheet
+              snap={snap}
+              onSnap={setSnap}
+              title={tab === "aperto" ? "Aperto adesso" : "Dove studiare"}
+              subtitle={
+                tab === "aperto"
+                  ? (openNow.length === 1 ? "1 sede aperta" : openNow.length + " sedi aperte") + " · " + clock
+                  : (filtered.length === 1 ? "1 luogo" : filtered.length + " luoghi") + " · " + formatInteger(totalSeats) + " posti"
+              }
+            >
+              {tab === "aperto" ? (
+                <>
+                  <VenueList
+                    items={openNow}
+                    onOpen={openVenue}
+                    emptyTitle="Nessuna sede aperta adesso"
+                    emptyText="Gli orari pubblicati non prevedono aperture in questo momento. Controlla la scheda di ogni sede o riprova più tardi."
+                  />
+                  {closedNow.length > 0 ? (
+                    <>
+                      <h3 className="section-title" style={{ marginTop: 16 }}>Chiuse o da verificare</h3>
+                      <VenueList
+                        items={closedNow}
+                        onOpen={openVenue}
+                        emptyTitle=""
+                        emptyText=""
+                      />
+                    </>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <VenueList
+                    items={filtered}
+                    onOpen={openVenue}
+                    emptyTitle="Nessun risultato"
+                    emptyText="Prova a cambiare i filtri o a cercare per indirizzo."
+                  />
+                </>
+              )}
+            </BottomSheet>
+          </>
+        )}
+
+        <nav className="tabbar" aria-label="Sezioni principali">
+          <button className="tab" type="button" aria-current={tab === "mappa" ? "page" : undefined} onClick={() => navigate("mappa")}>
+            <MapIcon size={22} />
+            Mappa
+          </button>
+          <button className="tab" type="button" aria-current={tab === "aperto" ? "page" : undefined} onClick={() => navigate("aperto")}>
+            <ClockIcon size={22} />
+            Aperto
+          </button>
+          <button className="tab" type="button" aria-current={tab === "info" ? "page" : undefined} onClick={() => navigate("info")}>
+            <InfoIcon size={22} />
+            Info
+          </button>
+        </nav>
+      </div>
+
+      {detailVenue ? (
+        <VenueDetail
+          venue={detailVenue}
+          now={now}
+          onClose={closeDetail}
+          onToast={showToast}
+        />
+      ) : null}
+
+      {askLocation ? (
+        <div className="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+          <div className="consent-card">
+            <div className="row" style={{ gap: 10 }}>
+              <span className="icon-btn" aria-hidden="true"><LocateIcon size={20} /></span>
+              <div>
+                <h2 id="consent-title" style={{ fontSize: "1rem" }}>Usare la tua posizione?</h2>
+                <p className="small muted">Serve solo a ordinare le sedi per distanza e a mostrare il punto blu sulla mappa.</p>
+              </div>
+            </div>
+            <p className="tiny muted" style={{ marginTop: 10 }}>
+              La posizione non viene inviata ai nostri server né salvata: resta nel dispositivo e decade chiudendo la pagina.
+            </p>
+            <div className="actions">
+              <button className="btn btn-primary" type="button" onClick={locate}>Consenti</button>
+              <button className="btn" type="button" onClick={() => setAskLocation(false)}>Non ora</button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <span className="sr-only" aria-live="polite">
+        {openNow.length} sedi aperte su {filtered.length}
+      </span>
+    </div>
+  );
+}

@@ -1,0 +1,367 @@
+# Architettura
+
+Questo documento descrive come è costruita **Ferrara Study Map**, quali scelte tecniche sono già realizzate e quali sono previste. È una fotografia del repository al **15 dicembre 2026**: dove una parte non esiste ancora, il testo lo dice esplicitamente.
+
+## Principi guida
+
+1. **Statico prima di tutto.** Il dataset delle sedi è un file JSON versionato: mappa e orari funzionano senza backend e senza chiamate al sito dell'università.
+2. **Nessuna chiave API.** Mappa vettoriale con MapLibre e stile pubblico OpenFreeMap; nessun token da proteggere o da rinnovare.
+3. **Nessun dato inventato.** Se una fonte non documenta un campo, l'interfaccia scrive «Non indicato». Il motore orari non deduce aperture non pubblicate.
+4. **Due sezioni principali.** MAPPA e OPEN; la scheda sede, la pagina informativa e il pannello di moderazione sono viste secondarie raggiungibili da link diretti.
+5. **Costo ricorrente zero** entro i piani gratuiti documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md).
+
+## Vista d'insieme
+
+~~~text
+┌──────────────────────────────────────────────────────────────────┐
+│                        BROWSER / PWA                             │
+│                                                                  │
+│  index.html ──► main.tsx ──► App ──► router / componenti         │
+│                                             │                    │
+│              ┌──────────────────────────────┼───────────────┐    │
+│              ▼                              ▼               ▼    │
+│        router (hash)                 dataset statico    api client│
+│        #/  #/aperto                  venues.json         (fetch)  │
+│        #/sede/:id  #/info  #/admin        │                    │  │
+│              │                            ▼                    │  │
+│              │                     hours.ts (stato)            │  │
+│              ▼                            │                    │  │
+│     AppBar / VenueList / MapCanvas / VenueDetail …             │  │
+│                                           │                    │  │
+│                                  MapLibre GL + OpenFreeMap      │  │
+└───────────────────────────────────────────┼────────────────────┘  │
+                                            │ /api (stesso origine) │
+                                            ▼                       │
+                              ┌───────────────────────────┐          │
+                              │  Node 22 + node:sqlite    │          │
+                              │  valutazioni, segnalazioni│          │
+                              │  moderazione e asset      │          │
+                              └───────────────────────────┘          │
+~~~
+
+### Cosa esiste oggi
+
+| Parte | File | Stato |
+| --- | --- | --- |
+| Tipi del dominio | src/types.ts | Completo |
+| Dataset | data/venues.json, src/data/dataset.ts | Completo |
+| Motore orari | src/lib/hours.ts, src/lib/time.ts | Completo, coperto da test |
+| Routing | src/lib/router.ts | Completo |
+| Mappa | src/components/MapCanvas.tsx, src/lib/mapStyle.ts | Completo il livello cartografico |
+| Schede e moduli | src/components/*, src/pages/InfoPage.tsx, src/pages/AdminPage.tsx | Completi |
+| Shell applicativa | src/main.tsx, src/App.tsx | Completa: montaggio verificato con `npm run dev` e con la build di produzione |
+| Client API | src/lib/api.ts | Completo lato client |
+| Backend | server/index.ts, server/db.ts | Implementato per lo sviluppo locale (Node 22, `node:sqlite`); non collaudato sotto carico |
+| PWA | vite.config.ts | Configurata e generata dalla build (`dist/sw.js`, manifest e precache) |
+
+## Frontend
+
+### Avvio e composizione
+
+index.html dichiara lang="it", viewport con viewport-fit=cover, manifest PWA, immagine Open Graph e un fallback noscript che rimanda alla pagina ufficiale delle sale studio. Il modulo /src/main.tsx monta React su #root e registra il service worker (`registerSW` con `immediate: true`); se manca #root lancia un errore esplicito invece di fallire in silenzio.
+
+Lo stato applicativo è minimale e vive in un unico componente radice:
+
+~~~text
+App
+├── route            (mappa | aperto | info | sede | admin)
+├── now              (aggiornato ogni 30 s; gli stati si ricalcolano da soli)
+├── filters          (testo, categorie, solo aperti)
+├── snap             (altezza del bottom sheet dell'elenco)
+├── selectedPoi      (punto di interesse scelto sulla mappa)
+├── user             (LatLng, solo dopo consenso esplicito)
+├── locating         (richiesta di posizione in corso)
+├── askLocation      (dialogo di consenso, solo la prima volta)
+├── toast            (messaggio breve con auto-dismiss a 2,8 s)
+├── mapState         (loading | ready | error, con avviso «Riprova»)
+└── mapKey           (rimonta la mappa quando si preme «Riprova»)
+~~~
+
+Non esiste uno store globale: i componenti ricevono props e callbacks, mentre MapCanvas conserva in useRef i riferimenti a onSelect/onState per non ricreare la mappa a ogni render. Questa scelta evita dipendenze e mantiene il bundle piccolo.
+
+### Routing
+
+Il routing è **hash-based**, così il deploy statico non richiede rewrite complessi e ogni scheda ha un URL condivisibile.
+
+| Hash | Vista | Sezione principale |
+| --- | --- | --- |
+| #/ | Mappa con elenco e filtri | MAPPA |
+| #/aperto | Sedi aperte adesso secondo l'orario pubblicato | OPEN |
+| #/sede/:id | Scheda della sede (dialogo a tutto schermo) | — |
+| #/info | Informazioni, fonti, licenze, privacy | — |
+| #/admin | Moderazione delle segnalazioni | — |
+
+parseHash normalizza #/, rimuove la barra finale e ricade su mappa per qualunque percorso sconosciuto; subscribe notifica i cambi di hashchange. `navigate()` scrive la forma canonica con barra (`#/mappa`, `#/aperto`, `#/info`, `#/sede/<id>`, `#/admin`), mentre `parseHash` accetta anche la forma senza barra (`#mappa`). La barra di navigazione evidenzia la sezione corrente con aria-current="page".
+
+### Componenti
+
+| Componente | Responsabilità |
+| --- | --- |
+| AppBar | Marchio, ricerca testuale, filtri per categoria e «solo aperti», conteggio risultati; misura la propria altezza con ResizeObserver e la pubblica come `--header-h` |
+| VenueList | Elenco compatto delle sedi, con stato e posti |
+| MapCanvas | Mappa MapLibre, marker, etichette, punti di interesse, posizione utente, controlli |
+| BottomSheet | Pannello trascinabile a tre posizioni (peek / metà / pieno) che ospita elenco e scheda; pubblica `--sheet-h` con useLayoutEffect |
+| VenueCard | Riga dell'elenco: nome, categoria, stato, posti, distanza |
+| VenueDetail | Scheda completa con controllo segmentato Informazioni / Valutazione, orari, servizi, contatti, fonti; lightbox modale con focus trap e ripristino del focus |
+| PoiDetail | Scheda sintetica dei punti di interesse |
+| RatingPanel | Voto 0–10, media, numero di voti, modifica del proprio voto |
+| ReportForm | Segnalazione di un'informazione errata, con contatto facoltativo |
+| StatusPill | Etichetta di stato, con variante compatta per elenchi e mappa |
+| icons | Icone SVG inline e marchio `BrandMark` (libro-segnaposto), nessuna libreria o font di icone |
+
+### Mappa
+
+MapCanvas crea una sola istanza MapLibre (center 44.8375 / 11.6225, zoom 14.1, intervallo 11–19) e la riusa per tutta la vita dell'app finché non si preme «Riprova» dopo un errore. Lo stile è il file locale `/map-style.json` (54 layer, palette calda desaturata, POI filtrati; 61 layer nell istanza con i 7 aggiunti a runtime: cfr. `research/map/MAP_STYLE_NOTES.md`); le tessere vettoriali e i glifi arrivano da OpenFreeMap. Rotazione e pitch da gesto sono disattivati in pianta e vengono abilitati solo dalla vista 3D; l'animazione di dissolvenza è ridotta (120 ms) e rispetta prefers-reduced-motion.
+
+All'evento load vengono aggiunte tre sorgenti GeoJSON:
+
+| Sorgente | Contenuto | Uso |
+| --- | --- | --- |
+| venues | 18 sedi con id, name, shortName, category, status, seats | Marker e etichette |
+| pois | 4 punti di interesse con id, name, subtype | Riferimenti urbani |
+| user | Posizione dell'utente, vuota finché non viene richiesta | Punto con alone |
+
+Gli stili sono espressi in MapLibre expression language: colore del marker in base a status, raggio maggiore per l'elemento selezionato tramite feature-state, alone semitrasparente, bordo bianco per il contrasto sul fondo. Le etichette delle sedi compaiono da zoom 13,7 (con collision detection: a zoom 14,1 se ne leggono 11 su 15 visibili sul desktop), quelle dei POI da 12,8. La selezione aggiorna feature-state senza ricostruire la mappa.
+
+Colori di stato, definiti in src/lib/mapStyle.ts:
+
+| Stato | Colore (allineato ai token CSS) |
+| --- | --- |
+| Aperto | #17603f |
+| Chiude a breve | #7a5200 |
+| Chiuso | #675e56 |
+| Orario non indicato / da verificare | #47546a |
+
+Controlli: attribuzione compatta (basso a sinistra in overlay, basso a destra nel layout a colonna) con attribuzione personalizzata OpenFreeMap · OpenMapTiles · OpenStreetMap; zoom nativo MapLibre 44×44 in alto a destra; pulsanti applicativi «La mia posizione», «Vista 3D» e «Inquadra tutte le sedi» in alto a sinistra in overlay (in colonna in basso a sinistra nella mappa). Il pulsante 3D si abilita se lo stile espone `building-3d` e inclina la camera a pitch 57°, bearing −21° con estrusione degli edifici (`src/lib/map3d.ts`); un secondo tocco riporta in pianta. La posizione è gestita dall'app (il componente riceve userPosition e locating): nessuna richiesta di geolocalizzazione parte senza un gesto esplicito dell'utente. L'istanza MapLibre è esposta come `window.__fsmMap` e il pitch come `#map[data-pitch]` solo per le verifiche automatiche.
+
+La mappa ha role="application" e un'aria-label: le informazioni essenziali non vivono solo nella mappa, ma anche nell'elenco e nella scheda, così chi usa screen reader o tastiera non dipende dal canvas.
+
+### Modello dati frontend
+
+~~~text
+Venue
+├── id, name, shortName, category, address, geo {lat, lng, precision, source}
+├── seatsTotal, rooms[] {name, seats, floor, ac}
+├── services {wifi, accessible, access, power, ac}   // yes | no | partial | unknown
+├── hours {validity, publishedValidity, weekly, periods[], closures[],
+│          specialOpenings[], holidayPolicy, sourceLabel, sourceUrl, verifiedAt}
+├── contacts {(telefono, email) solo se pubblicati}
+├── sources[] {label, url, accessed}
+└── photo {src, width, height, author, license, licenseUrl, sourceUrl, title, caption, credit, changes}
+
+Poi {id, name, subtype, address, geo, note, photo}
+
+Dataset {meta, venues[], pois[]}
+~~~
+
+Regola: **non si fondono sedi che condividono l'indirizzo**. Via Voltapaletto 11 ospita due schede distinte (biblioteca e dipartimento), così come Via Machiavelli 30 e Via Saragat 1: sono luoghi diversi con orari e posti diversi. La sovrapposizione viene gestita graficamente, non unendo i record.
+
+## Logica degli orari
+
+Il calcolo è puro e deterministico: stesse date e stesso dataset producono sempre lo stesso risultato. Tutti i riferimenti di orario usano Europe/Rome, anche quando il dispositivo è in un altro fuso.
+
+### Precedenza nella risoluzione del giorno
+
+~~~text
+per una data D e una sede V:
+  1. apertura straordinaria che include D   → usa le sue fasce      (fonte: special)
+  2. chiusura che include D                 → nessuna fascia         (fonte: closure)
+  3. periodo speciale che include D         → usa il suo orario      (fonte: period)
+  4. orario settimanale del giorno          → usa le sue fasce       (fonte: weekly)
+  5. D è festivo e holidayPolicy = unknown  → «orario non indicato»  (fonte: holiday)
+~~~
+
+Dettagli che contano:
+
+- **Le eccezioni documentate valgono anche fuori dalla validità settimanale.** Una chiusura o un'apertura straordinaria pubblicata è valida di per sé, altrimenti l'app nasconderebbe proprio l'informazione più recente.
+- **Più fasce nello stesso giorno** sono ammesse (pausa pranzo, rientri serali).
+- **Fasce che attraversano la mezzanotte** (fine <= inizio, per esempio 08:00–01:00) vengono normalizzate aggiungendo 1440 minuti alla fine.
+- **Festività italiane**: dieci festività fisse più Pasquetta, calcolate da italianHolidays. La politica della sede è unknown o closed; con unknown il giorno festivo non viene inventato e lo stato diventa «Orario non indicato».
+- **expired** scatta solo quando la data corrente supera validity.to e non esiste un'eccezione documentata per oggi: in quel caso gli orari pubblicati non coprono più la data.
+
+### Stati prodotti
+
+getStatus restituisce un oggetto Status con kind, label, detail, closesAt, opensAt, note, source e ranges.
+
+| kind | Etichetta estesa | Etichetta compatta | Quando |
+| --- | --- | --- | --- |
+| open | Aperto | Aperto | Adesso è dentro una fascia |
+| closing-soon | Chiude a breve | Chiude presto | Mancano ≤ 30 minuti alla fine della fascia |
+| closed | Chiuso | Chiuso | Fuori orario o giorno di chiusura |
+| unknown | Orario non indicato | Da verificare | Nessuna informazione per oggi |
+| expired | Orari da verificare | Orario scaduto | Validità terminata |
+
+Per una sede chiusa il dettaglio indica la prossima apertura entro 21 giorni («Apre oggi alle 14:00», «Apre domani alle 09:00», «Apre il 07/01 alle 09:00»); oltre l'orizzonte compare «Nessuna apertura nei prossimi 21 giorni». Se la sede ha chiuso nel corso della giornata, il dettaglio riporta l'ultima chiusura («Ha chiuso alle 13:30»).
+
+**Due casi non hanno uno stato dedicato.** Non esiste «apertura imminente»: la prossima apertura è descritta nel dettaglio di `closed` («Apre alle 14:00»). Una chiusura straordinaria non è uno stato autonomo: il giorno risulta `closed` e la nota della chiusura resta visibile nella scheda. Entrambi sono limiti noti dell'interfaccia attuale, non errori del calcolo.
+
+### Aggiornamento dello stato
+
+Lo stato non viene ricalcolato a ogni render: `App` tiene un solo timer che aggiorna `now` ogni 30 secondi, e i componenti derivano lo stato dalle props; la mappa ridisegna marker ed etichette quando `now` cambia. Non c'è un listener su `visibilitychange` né un ricaricamento del dataset a runtime: chi lascia l'app aperta a lungo vede comunque aggiornarsi lo stato entro mezzo minuto. Il fuso è sempre quello di Roma, quindi il risultato non dipende dall'ora del dispositivo.
+
+### Test
+
+tests/unit/hours.test.ts usa node:test e carica il dataset reale. Copre: fuso orario e ora legale, festività italiane, chiusura imminente, precedenza tra chiusure e aperture straordinarie, periodi estivi, stato scaduto, stato non indicato, raggruppamento settimanale e panoramica della settimana. Esecuzione: npm run test:unit (15 test, tutti verdi al 15/12/2026). Il comando node --test diretto non funziona perché gli import interni non hanno estensione; lo script usa tsx.
+
+I test end-to-end stanno in tests/e2e/app.spec.ts e sono governati da playwright.config.ts. Il file di configurazione definisce tre profili: **mobile** (emulazione iPhone SE su Chromium), **desktop** (1440×900) e **api** (destinato ai test delle API). I profili mobile e desktop escludono i file `api.spec.ts`, che al 15 dicembre 2026 non esistono ancora: la suite esegue quindi 5 scenari per profilo, 10 esecuzioni in tutto, e le API non hanno copertura end-to-end.
+
+Playwright avvia il backend da solo tramite `webServer` (`npx tsx server/index.ts` su 127.0.0.1:8791, con `DATA_DIR=.tmp/e2e-data` e un token amministrativo di test), attende `/api/health` e serve la build di produzione: per questo `pretest:e2e` esegue `npm run build` prima dei test. Comando: `npm run test:e2e`, dopo `npx playwright install chromium`.
+
+## PWA
+
+La PWA è configurata in vite.config.ts con vite-plugin-pwa e Workbox.
+
+| Impostazione | Valore |
+| --- | --- |
+| registerType | autoUpdate |
+| start_url | /?fonte=pwa |
+| display / orientation | standalone / any (il layout si adatta a verticale e orizzontale) |
+| Colori | sfondo #f8f4ed, tema #9a3b26 |
+| Icone | 192, 512, maskable 512 (marchio libro-segnaposto, `docs/BRAND.md`) |
+| Scorciatoie | /#/aperto, /#/info |
+| Precaching | **/*.{js,mjs,css,html,svg,png,webmanifest,woff2,json}, esclusi photos/**, icons/icon-*.png e og-image.png |
+| Fallback di navigazione | /index.html |
+| Esclusi dal service worker | percorsi /api/ |
+
+Cache runtime:
+
+| Nome | Strategia | Voci | Durata |
+| --- | --- | --- | --- |
+| fsm-photos | CacheFirst | 40 | 30 giorni |
+| fsm-map-style | StaleWhileRevalidate su `/map-style.json` (di norma già in precache) | — | — |
+| fsm-map-tiles | CacheFirst su `tiles.openfreemap.org` (tessere e glifi) | 400 | 14 giorni |
+
+Conseguenze pratiche:
+
+- L'app si apre offline con la shell, il dataset, i font (Inter/Instrument Serif) e lo stile mappa già in cache; le foto vengono salvate solo quando vengono viste.
+- Le tessere della mappa sono messe in cache **su richiesta**, non precaricate in blocco: non esiste una mappa offline completa e sarebbe scorretto prometterla. Lo stile è locale e quindi resta disponibile offline; senza tessere la mappa mostra l'avviso con «Riprova», mentre elenco e schede restano utilizzabili.
+- Le risposte /api/ non vengono mai servite dalla cache: valutazioni e segnalazioni richiedono rete.
+- In sviluppo il service worker è disattivato (devOptions.enabled: false), così non maschera modifiche.
+
+## Backend
+
+Il backend locale è un singolo processo Node 22 con `node:sqlite`, senza ORM e senza servizi esterni obbligatori. Vive in `server/`: `index.ts` gestisce HTTP, validazione, limiti di frequenza e file statici; `db.ts` crea lo schema, calcola gli hash e incapsula le query. **Non è necessario per consultare la mappa**: senza backend l'app resta in sola lettura e le funzioni che chiamano `/api` mostrano un errore comprensibile. Avvio: `npm run serve` (o `npm run dev:api` in watch mode), porta `PORT` con default 8787, database in `DATA_DIR`.
+
+| Metodo e percorso | Corpo / header | Risposta |
+| --- | --- | --- |
+| GET /api/health | — | {ok, time} |
+| GET /api/ratings/:venueId | header x-device-id | venueId, average, count, mine, updatedAt |
+| POST /api/ratings | {venueId, score} + x-device-id | stesso riepilogo aggiornato |
+| POST /api/reports | {venueId?, message, contact?} | {ok, message} |
+| POST /api/admin/session | Authorization: Bearer token | {ok} + cookie HttpOnly fsm_admin |
+| GET /api/admin/reports | Bearer | {items: ReportItem[]} |
+| POST /api/admin/reports/:id | Bearer + {status} | {ok} |
+
+Regole di implementazione:
+
+- Il voto è compreso tra 0 e 10 e viene **arrotondato a passi di 0,5** sia dal controllo a schermo sia dal server (`Math.round(score * 2) / 2`). La media è calcolata in SQL con `AVG` e restituita arrotondata a un decimale insieme a `count`, così i due valori non possono divergere.
+- Il client conserva in localStorage (`fsm.device.v1`) un UUID casuale e lo invia come `x-device-id` (8–100 caratteri, solo `[A-Za-z0-9._:-]`). Il server non salva l'UUID in chiaro: ne conserva SHA-256 con un sale casuale creato al primo avvio (`impostazioni`), con chiave primaria `(venue_id, device_hash)`. È una difesa **best effort**: senza account non è possibile garantire «un voto per persona».
+- Limiti: 40 valutazioni l'ora per dispositivo, 6 segnalazioni l'ora per hash IP, 10 tentativi di accesso admin ogni 15 minuti; corpo massimo 8 KiB; messaggio di segnalazione 10–1200 caratteri; contatto facoltativo fino a 200 caratteri. Errori generici, senza dettagli interni; `Cache-Control: no-store` sulle risposte API.
+- Il server serve anche `dist/` (`STATIC_DIR`): un solo processo basta per provare l'app completa, con fallback su `index.html` per le rotte hash e blocco dei percorsi che escono dalla cartella.
+- La moderazione usa `ADMIN_TOKEN` da variabile d'ambiente, confrontato con `timingSafeEqual`; se è assente o più corto di 16 caratteri l'accesso risponde 503. Ogni accesso e ogni cambio di stato finiscono in `registro_admin`.
+- Le segnalazioni sono moderate e **non modificano i dati ufficiali**: solo una persona, dopo aver verificato la fonte, aggiorna il dataset.
+- Se previsto il deploy Cloudflare, la stessa logica gira su Workers con D1; node:sqlite resta per lo sviluppo locale. Lo schema è in [DATABASE.md](DATABASE.md).
+
+Formato degli errori: { "error": "messaggio in italiano" } con status HTTP coerente; il client traduce timeout e rete assente in messaggi comprensibili («Il servizio non ha risposto in tempo», «Connessione non disponibile»).
+
+## Sicurezza e privacy
+
+| Rischio | Contromisura |
+| --- | --- |
+| Voti duplicati | UUID casuale del dispositivo, hash con sale sul server, unicità per sede, limiti di frequenza |
+| Automazione e spam | Limiti di frequenza per dispositivo e per hash IP, corpo massimo 8 KiB, moderazione manuale. Turnstile è **previsto** sul deploy Cloudflare, non ancora implementato: non è corretto dire che sia attivo |
+| Accesso alla moderazione | Token ad alta entropia in variabile d'ambiente, confronto a tempo costante, nessuna UI pubblica collegata |
+| Dati personali | Nessun account, nessuna email obbligatoria; l'IP è conservato solo come hash SHA-256 con sale, nella segnalazione, per limitare gli abusi; il contatto resta facoltativo e cancellabile |
+| Geolocalizzazione | Solo dopo un gesto esplicito; la posizione resta nel browser e non viene inviata al server |
+| Dipendenze | Nessun analytics, nessun font remoto, nessuna CDN di terze parti oltre a OpenFreeMap per le tessere |
+
+Il testo completo delle informative è nella pagina #/info. L'unico cookie introdotto dal codice è `fsm_admin`, tecnico, `HttpOnly` e `SameSite=Strict`, presente solo dopo l'accesso alla moderazione e valido un'ora.
+
+## Accessibilità
+
+- **Contrasto**: token aggiornati il 18/12/2026 e verificati sul DOM reale: inchiostro #201b17 su carta #f8f4ed (15,57:1), inchiostro tenue #4c443d (8,70:1), grigio caldo #756a60 (4,80:1 su carta, 5,19:1 su superficie), terracotta #9a3b26 (6,33:1 su carta); pillole e testi secondari tutti ≥ 4,5:1. Dettaglio in `docs/QA.md` §5.
+- **Focus**: :focus-visible con contorno terracotta di 2,5 px e offset 2 px su tutti gli elementi raggiungibili con Tab; anello dedicato su ricerca, attribuzione MapLibre (pulsante «i»), controlli mappa e lightbox (contorno bianco su fondo scuro).
+- **Bersagli**: `.tab`, `.chip`, `.icon-btn`, `.sheet-grip`, zoom MapLibre (44×44), attribuzione compatta (44×44), clear della ricerca (44×44) e pulsante 3D (64×44) tutti ≥ 44×44 px, verificati su 16 viewport.
+- **Etichette**: ogni controllo ha aria-label in italiano; i filtri usano aria-pressed; la navigazione usa aria-current; le schede usano role="dialog" con aria-modal e titolo collegato; la vista mappa espone un h1 solo per screen reader; il controllo Informazioni/Valutazione è una tablist con due tab e pannelli role="tabpanel"; il lightbox è un dialogo modale con focus trap e ripristino del focus.
+- **Stato non solo colore**: ogni stato ha un'etichetta testuale; il colore è un rinforzo.
+- **Movimento**: animazioni ridotte o assenti con prefers-reduced-motion: reduce.
+- **Lingua**: lang="it" e testi interamente in italiano; orari nel formato 24 ore.
+- **Safe area**: variabili --safe-t / --safe-b per notch e barra gesti, viewport con viewport-fit=cover.
+
+## Prestazioni
+
+Scelte presenti: font auto-ospitati (Inter + Instrument Serif, ~90 kB totali, preload dei due file principali, nessun CDN), icone SVG inline, dataset locale caricato una volta, mappa inizializzata una sola volta (rimontata solo su «Riprova»), marker come layer vettoriali (non DOM), stile cartografico locale precacheato, foto WebP in due misure (640 e 1200 px) con src/thumb, service worker che evita di riscaricare shell, font, stile e tessere viste.
+
+Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
+
+| Voce | Valore |
+| --- | --- |
+| Moduli trasformati | 45 |
+| JavaScript | chunk principale `.js` da 1.422.279 byte (395.440 byte gzip) |
+| Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
+| CSS | 103.586 byte (17.280 byte gzip), MapLibre compreso |
+| Font locali | 3 file woff2, ~91 kB (subset latino) |
+| Stile mappa | `map-style.json` 58,9 kB |
+| Precache del service worker | 19 voci, 2.170 KiB (2,12 MB) |
+| Avviso di build | chunk oltre 500 kB, non bloccante |
+
+I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
+
+Il peso è quasi tutto MapLibre: è il primo intervento da valutare (code-splitting o import differito non sono stati introdotti per non rimandare la mappa). Non sono stati misurati tempi di rendering, punteggi Lighthouse né consumo su rete mobile: **nessun numero di questo tipo è stato inventato**.
+
+## Design system, restyling e mappa 3D (18 dicembre 2026)
+
+Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/styles.css` (780 righe, da 427) e aggiornato i componenti visivi. Riferimenti: `docs/BRAND.md` (marchio, palette, tipografia), `research/map/MAP_STYLE_NOTES.md` (cartografia e 3D), `research/notes/MAP_UX_RESEARCH.md` (ricerca e decisioni), `docs/QA.md` (misure).
+
+### Token e tipografia
+
+- Colori: `--brick #9a3b26`, `--brick-dark #7a2c1b`, `--brick-soft #f7ebe4`, `--ink #201b17`, `--ink-soft #4c443d`, `--muted #756a60`, `--line #e9e0d5`, `--paper #f8f4ed`, `--surface #fffdfa`, `--surface-2 #f3ede4`; stati `--open #17603f` su `--open-bg #e6f1e9`, `--soon #7a5200` su `--soon-bg #fbf0d8`, `--closed #675e56` su `--closed-bg #efe9e1`, `--unknown #47546a` su `--unknown-bg #edf0f5`.
+- Forme: raggi 8/12/16/22/28; ombre `--shadow-1/2/sheet`; vetro `--glass` con `backdrop-filter` e `-webkit-backdrop-filter`; fallback per `prefers-reduced-transparency`, `prefers-contrast: more`, `prefers-reduced-motion`.
+- Tipografia: `--font-sans` = Inter (variabile, 48 kB), `--font-display` = Instrument Serif (21 kB + 21 kB corsivo); display serif per marchio, titoli dei luoghi, titoli del foglio e numero della valutazione; Inter per il resto. La radice cresce a 16,5/17,5/18,5 px su schermi ≥ 1600/2000/2400 px.
+- Tutti i font sono in `public/fonts/` (SIL OFL) con preload in `index.html`; nessuna richiesta a CDN.
+
+### Layout adattivo
+
+Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
+
+- **overlay** (default sotto 760 px in verticale): mappa a tutto schermo; `.appbar` in alto; `.sheet` sopra `.tabbar`; `.map-controls` in alto a sinistra; zoom MapLibre in alto a destra; attribuzione in basso a sinistra; `.map-status` in basso al centro, sopra il foglio.
+- **colonna** (`@media (min-width: 760px), (orientation: landscape) and (max-height: 620px)`): griglia `clamp(320px, 37vw, 420px) minmax(0,1fr)` (in orizzontale compatto `clamp(270px, 42vw, 360px)`); `.panel` a sinistra con `.appbar`, `.sheet` statico e `.tabbar` in fondo; mappa a destra con controlli in colonna in basso a sinistra, zoom in alto a destra, attribuzione in basso a destra, avviso in alto al centro. Le stesse regole valgono per tablet, desktop e telefoni in orizzontale. In orizzontale compatto la riga del marchio e l intestazione del foglio sono nascoste: la lista parte subito e mostra una scheda intera.
+- Variabili runtime: `--header-h` (misurata da `AppBar` con `ResizeObserver`) e `--sheet-h` (impostata da `BottomSheet` con `useLayoutEffect` su elemento e `:root`). Da esse derivano `--map-top`, la posizione di controlli/zoom/attribuzione/avviso e l altezza del foglio a metà e a schermo intero: il foglio a metà garantisce sempre almeno 122 px di striscia sotto l intestazione, quindi i controlli non vengono mai coperti.
+- Altezze del foglio: `peek = clamp(196px, 38vh, 232px)`, `half = min(52vh, 100% − nav − safe − header − 122px)`, `full = 100% − nav − safe − header`. Snap iniziale: in overlay sempre `peek` (la mappa resta protagonista: 320 px visibili a 390×844); in colonna il foglio è statico. Il trascinamento (mouse o dito) sceglie lo snap più vicino in base alle altezze reali; il click che segue un trascinamento è soppresso; in colonna maniglia e chip «Espandi/Riduci» sono nascosti.
+- Nessuna funzione viene nascosta sugli schermi piccoli. L unica eccezione è il foglio a schermo intero (`data-snap="full"`), che copre la mappa e nasconde i controlli della mappa. In stato `data-map="error"` i controlli e lo zoom inutili sono nascosti e l avviso con «Riprova» occupa la fascia sotto l intestazione.
+- Nella scheda: hero 16:9 (full-bleed su telefono; max 860 px centrato su desktop, con alone sfumato per i pulsanti); corpo max 860 px; riga del giorno evidenziata; controllo segmentato in alto; lightbox a tutto schermo.
+
+### Mappa, stile e 3D
+
+- `public/map-style.json`: 54 layer derivati dalla base `liberty` con palette e gerarchia riscritte (dettagli in `research/map/MAP_STYLE_NOTES.md`), servito da `/map-style.json` e precacheato; 7 layer applicativi aggiunti a runtime.
+- `src/lib/mapStyle.ts`: URL, attribuzione, `STATUS_COLORS`, `POI_COLOR`, `LABEL_INK`/`LABEL_HALO`, `APPLE_SKY`.
+- `src/lib/map3d.ts`: `BUILDING_LAYER_ID = "building-3d"`, `THREE_D_PITCH = 57`, `THREE_D_BEARING = -21`, `setThreeD`, `applySceneTuning`, luce e cielo.
+- Layer applicativi aggiunti a runtime: `venues-halo`, `venues-points`, `venues-labels` (da zoom 13,7, collision detection, `symbol-sort-key` per posti), `pois-points`, `pois-labels` (da 12,8), `user-ring`, `user-dot`.
+- `window.__fsmMap` e `#map[data-pitch]` sono esposti per le verifiche; nessun dato utente.
+
+### Componenti aggiornati
+
+- `AppBar`: marchio 34 px, wordmark serif, sottotitolo con conteggio, ricerca, chip; `ResizeObserver` per `--header-h`.
+- `BottomSheet`: tre snap con altezze fluide, chip Espandi/Riduci con `aria-expanded`/`aria-controls`, maniglia 44 px, `useLayoutEffect`.
+- `VenueCard`: foto 64 px o segnaposto con icona libro, pillola di stato, fatti. `PoiDetail`: scheda con classi CSS proprie (`.poi-card`).
+- `VenueDetail`: pulsante «Chiudi la scheda», lightbox con focus trap e ripristino, controllo segmentato `role=tablist` con frecce, pannelli `role=tabpanel`, righe servizi e sale con classi dedicate.
+- `InfoPage`: hero con marchio 52 px, card «Mappa e vista 3D», griglia `auto-fit`, footer a badge, data dei dati da `meta.generatedAt`.
+- `AdminPage`: tabella in `.table-wrap` scorrevole, pulsanti 44 px, card di login.
+- `icons.tsx`: `BrandMark` (libro-segnaposto, varianti `tile`/`mono`, maschera per foro e costola).
+- `src/lib/router.ts`: `navigate()` canonico con `#/`.
+
+### Verifica
+
+Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (6,5 s), ritorno automatico su evento `online`, attribuzione dal TileJSON (3 link) con credito in caricamento/errore, 159 test E2E. Revisione indipendente in `MASTER_REVIEW.md`.
+
+---
+
+## Deploy previsto
+
+~~~text
+Cloudflare Pages  ──►  asset statici (dist/) + service worker
+        │
+        └──►  /api/*  ──►  Worker  ──►  D1 (valutazioni, segnalazioni, log)
+~~~
+
+Il frontend è completamente statico: qualunque hosting di file può servirlo. Variabili d'ambiente del backend locale: `PORT` (8787), `STATIC_DIR` (`dist`), `DATA_DIR` (cartella del database), `ADMIN_TOKEN` (obbligatorio per la moderazione), `API_TARGET` per il proxy di sviluppo di Vite. Il deploy Cloudflare aggiungerebbe il segreto Turnstile e il binding D1. I limiti dei piani gratuiti sono documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md) e vanno riverificati: non sono garantiti.

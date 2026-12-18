@@ -1,0 +1,41 @@
+{
+  "name": "ferrara-study-map",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Mappa interattiva delle sale studio e delle biblioteche di Ferrara, con orari ufficiali e stato aperto/chiuso in tempo reale.",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "tsx watch server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "serve": "tsx server/index.ts",
+    "icons": "node scripts/generate-icons.mjs",
+    "data:photos": "python3 scripts/build_photos.py",
+    "test:unit": "tsx --test tests/unit/hours.test.ts",
+    "test:e2e": "playwright test",
+    "pretest:e2e": "npm run build",
+    "test": "npm run test:unit && npm run test:e2e",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

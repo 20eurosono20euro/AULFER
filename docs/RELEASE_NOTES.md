@@ -1,0 +1,92 @@
+# Note di rilascio — Ferrara Study Map 1.1.0
+
+**Versione:** 1.1.0
+**Data:** 18 dicembre 2026
+**Stato:** build di produzione verde in locale; l'applicazione **non è pubblicata** su un dominio pubblico.
+
+Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D, il nuovo marchio, i font auto-ospitati e il layout adattivo a tutti i dispositivi, oltre a correzioni di dati e di accessibilità. La versione 1.0.0 (15/12/2026) aveva già dataset, motore orari, PWA, backend e suite di base: qui si riassume che cosa cambia rispetto a quella e che cosa resta valido.
+
+---
+
+## Novità della 1.1.0
+
+### Identità e design system
+
+- **Nuovo marchio originale**: libro aperto che si chiude in una punta di segnaposto, su tessera terracotta (#9a3b26 → #7a2c1b), con crema #fbf4e6; varianti su tessera e monocromatica. Presente in `AppBar`, pagina Info, favicon, icone PWA, `apple-touch-icon` e immagine Open Graph 1200×630. Dettagli in `docs/BRAND.md`.
+- **Palette rinnovata**: terracotta, carta calda (#f8f4ed), superfici (#fffdfa), inchiostro (#201b17), grigio caldo (#756a60), ottone (#8a5a1e); stati con contrasto verificato (aperto #17603f, chiude presto #7a5200, chiuso #675e56, da verificare #47546a). Tutti i testi misurati ≥ 4,80:1.
+- **Tipografia**: Inter (variabile, 100–900) per l'interfaccia e Instrument Serif (400, normale e corsivo) per marchio, titoli dei luoghi e numero della valutazione. Font auto-ospitati in `public/fonts/` (SIL OFL, nessun CDN), preload, `font-display: swap`.
+- **Design system**: `src/styles.css` riscritto (780 righe): token, raggi 8–28 px, ombre morbide, vetro con `-webkit-backdrop-filter` e fallback `prefers-reduced-transparency`, `prefers-contrast: more`, `prefers-reduced-motion`, regole di stampa, scala tipografica che cresce su schermi molto grandi (16,5/17,5/18,5 px).
+
+### Mappa in stile Apple Mappe
+
+- **Stile MapLibre dedicato** (`public/map-style.json`, 54 layer + 7 applicativi = 61 nell istanza, servito da `/map-style.json` e precacheato): terra crema, acqua azzurro polvere (#c2dbe6), parchi salvia (#dce7cf), edifici beige con bordi morbidi, strade bianche con cordolo caldo, ferrovie a tratteggio, etichette italiane con alone caldo, POI commerciali filtrati. Nessuna chiave e nessun servizio a pagamento: tessere e glifi da OpenFreeMap.
+- **Marker e etichette**: colori allineati ai token di stato; etichette delle sedi da zoom 13,7 invece di 14,9 (a zoom 14,1 se ne leggono 11 su 15 visibili sul desktop), etichette POI da 12,8.
+- **Vista 3D reale**: il pulsante a strati inclina la camera a 57° con rotazione −21°, abilita la rotazione col trascinamento e mostra gli edifici estrusi con le altezze di OpenMapTiles (`building-3d`, 275–276 edifici nel centro di Ferrara a zoom 15,2); un secondo tocco riporta in pianta e nasconde il layer. Cielo e luce dedicati; rispetto di `prefers-reduced-motion`.
+- **Errori gestiti**: se lo stile non si carica compare «Mappa non disponibile: controlla la connessione.» con pulsante «Riprova» (44 px); i controlli inutili sono nascosti; il retry ricrea la mappa. Prima restava «Caricamento…» all'infinito.
+- **Controlli**: zoom nativo 44×44 in alto a destra; controlli applicativi (posizione, 3D con etichetta «3D» visibile, inquadra) in alto a sinistra in overlay o in colonna in basso a sinistra nella mappa; attribuzione compatta 44×44, cliccabile, con focus visibile, mai sopra foglio o controlli; allineamento corretto (margini MapLibre annullati).
+
+### Layout adattivo (tutti i telefoni, tablet, desktop, monitor)
+
+- **Due modalità guidate dallo spazio disponibile**, non dal modello di telefono: *overlay* sotto 760 px in verticale; *colonna* (pannello a sinistra, mappa a destra, tab in fondo al pannello) da 760 px oppure in orizzontale con altezza ≤ 620 px. Pannello da 320 a 420 px; in orizzontale compatto 270–360 px con marchio e intestazione del foglio nascosti per lasciare spazio alla lista. In overlay il foglio parte da `peek` (mappa protagonista: 320 px visibili a 390×844) e si allarga con il chip o la maniglia.
+- **Niente più compromessi da iPhone SE**: controlli, zoom, attribuzione, ricerca e tab sono visibili e non sovrapposti su tutte le 16 viewport misurate (320×568 → 2560×1440, portrait e landscape). Le funzioni non vengono nascoste sugli schermi bassi; l'unica eccezione è il foglio a schermo intero, che copre la mappa.
+- **Intestazione misurata** con `ResizeObserver` (`--header-h`) e foglio con `useLayoutEffect` (`--sheet-h`): posizioni calcolate sull'altezza reale, non su valori fissi. Il foglio a metà garantisce sempre ≥ 122 px di mappa sotto l'intestazione.
+- **Foglio a tre snap** con altezze fluide: `peek` clamp 190–210 px, `half` min(52vh, spazio disponibile − 122 px), `full` tutto lo spazio tra intestazione e tabbar (la ricerca resta raggiungibile). Snap iniziale `peek` sotto 720 px di altezza, `half` altrimenti. Trascinamento con scelta dello snap più vicino.
+- **Orizzontale**: a 568×320 l'intestazione si compatta (sottotitolo nascosto, ricerca 44 px, chip 44 px) e il pannello mostra circa una scheda con elenco scorrevole; a 844×390 due schede.
+- **Tabella di verifica**: 16 viewport × 2 (overflow, sovrapposizioni, tap target, geometria) in `tests/e2e/responsive.spec.ts`; misure in `docs/QA.md` §4.
+
+### Componenti e accessibilità
+
+- **Scheda sede**: pulsante «Chiudi la scheda» distinto da «Torna alla mappa»; controllo segmentato Informazioni / Valutazione in alto (`role=tablist`, due `role=tab`, pannelli `role=tabpanel`, frecce ←/→, Home/End; 390×844: y 415); hero 16:9 (desktop 860×484 centrato: stato, azioni e tab entro la piega); orari con riga «oggi» evidenziata; servizi e sale con righe dedicate; lightbox con **focus trap** e ripristino del focus su `.hero-zoom`; Escape chiude prima il lightbox e poi la scheda.
+- **Vista mappa**: `h1` solo per screen reader; controlli con nomi accessibili; chip `aria-pressed`; tab `aria-current`; mappa `role=application` con etichetta.
+- **Focus visibile** su tutti gli elementi raggiungibili con Tab, compreso il pulsante «i» dell'attribuzione MapLibre e i pulsanti del lightbox (contorno bianco su fondo scuro).
+- **Tap target**: `.tab`, `.chip`, `.icon-btn`, `.sheet-grip` ≥ 44×44 px su tutte le viewport; ricerca 44–46 px con font 16 px (niente zoom automatico iOS); zoom MapLibre, attribuzione e clear della ricerca 44×44 (nessuna eccezione).
+- **Rotella ridotta**: animazioni e transizioni disattivate con `prefers-reduced-motion` (transizioni a 0 s, non 0,01 ms: lo stato cambia nello stesso frame).
+- **Pagina Info**: card «Mappa e vista 3D», data dei dati da `meta.generatedAt` (15/12/2026), fonti e footer a badge.
+- **Admin**: tabella in contenitore scorrevole, pulsanti 44 px, card di login; **corretto il bug che rendeva impossibile l'accesso dalla UI** (`POST` invece di `GET` su `/api/admin/session`).
+- **Router**: hash canonico con barra (`#/mappa`, `#/sede/<id>`), compatibile con i link esistenti.
+
+### Dati e fonti
+
+- **URL ufficiale aggiornato**: la vecchia pagina `…/CMSPageWidget/SALE-STUDIO?locale=it` non risponde più; sostituita con `https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio` in `meta.primarySources` e in tutti i 41 riferimenti del dataset.
+- **Chiusure natalizie 2026/27 aggiunte** per Dipartimento di Giurisprudenza (25–27/12/2026, 1–3/1/2027, 6/1/2027) e Complesso di S. Maria della Consolazione (25–27/12/2026, 1/1/2027, 6/1/2027), come pubblicate dalla pagina delle sale studio; le aperture straordinarie (24, 28–30, 31/12, 4–5/1) restano prioritarie.
+- **`data/sources.json`**: nota dell'avviso 1116 corretta (gli orari sono nel testo HTML, non solo in locandina) e date di consultazione aggiornate al 15/12/2026; `meta.generatedAt` e `meta.version` allineati (15/12/2026, 1.1.0).
+- **InfoPage**: la data «consultate il» usa `meta.generatedAt`, non più un valore fisso.
+- Le chiusure/aperture del periodo sono documentate in `docs/DATA_SOURCES.md` e `research/notes/CHRISTMAS_2026.md`.
+
+### Test e documentazione
+
+- **Suite E2E**: da 5 a 7 file e da 10 a **159 test** (159/159 passed): `app`, `detail`, `a11y`, `pwa`, `responsive` (16 viewport, foglio, drag, orizzontale, resize, errore tessere, tessere lente, ritorno su evento online, 3D reale su desktop e telefono), `api` (validazione, limiti, moderazione, worker/CSP), `admin` (login e moderazione dalla UI).
+- **Nuovi documenti**: `docs/QA.md`, `docs/BRAND.md`, `research/map/MAP_STYLE_NOTES.md`, `research/notes/MAP_UX_RESEARCH.md`, `MASTER_REVIEW.md` (revisione indipendente), `FERRARA_STUDY_MAP_CHECKLIST.md` aggiornata; aggiornati `README.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`, `docs/DATA_SOURCES.md`, `docs/EXTERNAL_SERVICES.md`.
+- **Difetti corretti durante il QA e le revisioni MASTER**: accesso admin (POST), errore tessere con avviso e Riprova, titoli delle card che invadevano la pillola, chip «Aperto ora» fuori schermo, drag del foglio, «Espandi» no-op in colonna, tab in alto, tap target 44 (zoom/attribuzione/clear/3D), etichette mappa ≥ 4,5:1, numeri di contrasto, test admin idempotente, 3D su telefono (foglio a peek + toast), ritorno al tab Aperto, grammatica e «posti posti», cielo morto, micro-testi ≥ 11,2 px, raggi, hero 16:9; dopo la re-revisione: hero desktop 860×484, foglio di default a peek (320 px di mappa a 390), watchdog tessere alla creazione + ritorno automatico su evento online, attribuzione dal solo TileJSON (niente doppioni, credito in caricamento/errore), toast sopra il foglio, brand-sub «1 luogo», pannello max 420, thumb 62. Elenco completo con gravità in `docs/QA.md` §3.
+
+---
+
+## Che cosa resta dalla 1.0.0 (invariato)
+
+- 18 sedi, 1.635 postazioni, 4 punti di interesse; orari settimanali, periodi, chiusure, aperture straordinarie; stato calcolato in `Europe/Rome` con precedenza aperture straordinarie → chiusure → validità → periodi → orario settimanale; festività italiane 2026; stati Aperto / Chiude a breve / Chiuso / Orario non indicato / Orari da verificare.
+- Scheda con fonti e data di consultazione, «Non indicato» al posto di stime, foto Wikimedia Commons con crediti e licenze, valutazione 0–10 con passo 0,5 (media a un decimale; arrotondamento a mezzo punto lato server; un voto per dispositivo via hash), modulo di segnalazione con moderazione (`pending` / `accepted` / `rejected`), backend Node 22 + `node:sqlite` con limiti di frequenza e token admin, PWA con service worker e funzionamento offline della shell.
+- Nessun account, nessun cookie di profilazione, nessun analytics, nessun font o script da CDN di terze parti; geolocalizzazione solo su consenso e mai inviata al server.
+- Licenza MIT del codice; licenze OFL dei font; ODbL/attribuzione per i dati cartografici; foto con licenze libere documentate.
+
+## Limiti noti e cose non verificate
+
+- **Nessun test su dispositivo fisico** (iPhone/Android/tablet) né su Safari/WebKit, Firefox o GPU reali: verifiche solo su Chromium headless con emulazione viewport; la vista 3D non è stata misurata per prestazioni e consumi.
+- **Nessuna verifica visiva umana sistematica**: le scelte estetiche si basano su riferimenti di mercato, palette, computed style, contrasto calcolato e misure; gli screenshot sono in `.artifacts/restyle/` e `.artifacts/master-restyle/` per un controllo umano.
+- **OpenFreeMap** non offre SLA: può cambiare o interrompersi; la mappa mostra l'errore con «Riprova». Le tessere non sono scaricabili offline in blocco (scelta dichiarata).
+- **Tema scuro** non disponibile (interfaccia solo chiara; il marchio funziona su entrambi i fondi).
+- **Licenze di terze parti**: `LICENSE` del progetto e testi OFL presenti; le notice delle librerie JavaScript (MapLibre BSD-3-Clause, React/Vite/Workbox MIT) non sono ancora incluse nel bundle né in una pagina «Licenze»: da chiudere prima della pubblicazione (`docs/EXTERNAL_SERVICES.md` §8.4).
+- **Rating dietro il tab «Valutazione»**: la discoverability è migliorabile con un riepilogo nella scheda; non introdotto per non aggiungere chiamate API e rischi di regressione.
+- **Segnalazioni**: l'informativa dichiara 180 giorni di conservazione, ma il backend locale non ha ancora una cancellazione automatica (`docs/DEVELOPMENT_LOG.md`, lacune).
+- **Deploy**: non eseguito. Procedura, cancelli e limiti dei piani gratuiti in `docs/PUBLICATION.md`; serve l'accesso del committente a GitHub/Cloudflare. Il backend locale (`node:sqlite`/`node:fs`) non è portabile così com'è su Cloudflare Pages: va portato su Workers + D1 prima di pubblicare.
+- **Dati**: permangono i limiti dichiarati in `docs/DATA_SOURCES.md` (accesso alle sale e prese elettriche non documentati, festivi non univoci, alcune coordinate geocodificate, civici divergenti).
+
+## File principali toccati (rispetto alla 1.0.0)
+
+- Nuovi: `public/map-style.json`, `public/fonts/*`, `public/og-image.png`, `scripts/generate-icons.mjs`, `src/lib/map3d.ts`, `src/lib/mapStyle.ts` (riscritto), `docs/BRAND.md`, `docs/QA.md`, `research/map/MAP_STYLE_NOTES.md`, `research/notes/MAP_UX_RESEARCH.md`, `research/design/COMPARISON.md`, `research/design/PATTERNS.md`, `tests/e2e/{detail,a11y,pwa,responsive,api,admin}.spec.ts`, `MASTER_REVIEW.md`, `FERRARA_STUDY_MAP_CHECKLIST.md`.
+- Riscritti: `src/styles.css`, `src/components/{AppBar,BottomSheet,MapCanvas,VenueCard,VenueDetail,PoiDetail}.tsx`, `src/components/icons.tsx` (BrandMark), `src/pages/InfoPage.tsx`, `src/lib/mapStyle.ts`.
+- Aggiornati: `src/App.tsx`, `src/lib/router.ts`, `src/lib/api.ts`, `src/pages/AdminPage.tsx`, `index.html`, `vite.config.ts`, `package.json` (1.1.0), `data/venues.json` (1.1.0), `data/sources.json`, `README.md`, `docs/{ARCHITECTURE,DATA_SOURCES,DEVELOPMENT_LOG,EXTERNAL_SERVICES,RELEASE_NOTES}.md`.
+- Rimossi: `scripts/generate_icons.py` (sostituito da `scripts/generate-icons.mjs`), `public/fonts/InterVariable*.woff2` (non usati).
+
+## Verifica
+
+Build verde (`tsc --noEmit` 0 errori, `vite build`), 15/15 test unitari, suite E2E completa (esito in `docs/QA.md` §9), 16 viewport senza overflow/sovrapposizioni, contrasto minimo 4,80:1, 3D verificata (pitch 57° → 0°, 275–276 edifici), errore mappa con retry, admin con login e moderazione. Revisione indipendente e punteggio in `MASTER_REVIEW.md`; pubblicazione **non eseguita** in attesa dei cancelli di `docs/PUBLICATION.md`.

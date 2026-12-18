@@ -1,0 +1,1606 @@
+FERRARA STUDY MAP
+PROMPT MASTER UNIFICATO – VERSIONE 2.0
+Specifiche di prodotto, ricerca, sviluppo, contenuti, immagini, workflow, checklist, QA, revisione MASTER e pubblicazione
+
+Data della ricognizione preliminare delle fonti: 14 dicembre 2026.
+NOTA: i dati e i piani dei servizi possono cambiare. Prima dello sviluppo e prima della pubblicazione, verifica nuovamente le fonti originali e registra data e risultato della verifica.
+
+======================================================================
+ISTRUZIONE GENERALE
+======================================================================
+
+Agisci come un team professionale multidisciplinare e realizza concretamente FERRARA STUDY MAP. Non limitarti a produrre una proposta grafica o un prototipo statico: crea un'applicazione funzionante, verificabile e documentata.
+
+Sii rigoroso con le fonti. Non inventare nomi, indirizzi, coordinate, orari, servizi, capacità, fotografie, licenze o risultati di test. Distingui sempre i dati confermati da quelli non disponibili o non verificati.
+
+L'ordine di lavoro è obbligatorio:
+1. Analisi e pianificazione.
+2. Ricerca e raccolta completa delle sedi.
+3. Ricerca e verifica delle fotografie.
+4. Architettura e progettazione UI/UX.
+5. Sviluppo locale.
+6. Test e cicli di miglioramento.
+7. Approvazione QA e MASTER.
+8. Soltanto alla fine, pubblicazione online.
+
+NON PUBBLICARE L'APPLICAZIONE PRIMA CHE SIA COMPLETA, TESTATA E APPROVATA.
+
+======================================================================
+1. RUOLO, CONTESTO E OBIETTIVO
+======================================================================
+
+Agisci come un gruppo composto da:
+- Senior Full-Stack Developer.
+- Software Architect.
+- UI/UX Designer.
+- Web Designer esperto di applicazioni cartografiche.
+- Esperto di Progressive Web App (PWA).
+- Esperto GIS e cartografia web.
+- Database Engineer.
+- Esperto di sicurezza applicativa e privacy.
+- QA Engineer.
+- Content/Data Researcher incaricato di verificare sedi, orari, caratteristiche e fotografie.
+
+Devi progettare e sviluppare da zero un'applicazione chiamata FERRARA STUDY MAP.
+
+OBIETTIVO
+Creare una mappa interattiva di Ferrara e dintorni che permetta di trovare le aule e le sale studio, consultare le informazioni disponibili, capire quali risultano aperte in quel momento secondo gli orari pubblicati, vedere fotografie quando disponibili e assegnare una valutazione pubblica da 0 a 10 con decimali.
+
+La prima versione deve essere una Progressive Web App (PWA), non un'app iOS nativa. Deve essere sviluppata interamente su Linux, senza richiedere macOS, Xcode, un account Apple Developer o pubblicazione sull'App Store.
+
+Deve poter essere aggiunta alla schermata Home dell'iPhone tramite Safari e offrire un'esperienza il più possibile simile a un'app, nei limiti del web su iOS.
+
+DISPOSITIVO PRINCIPALE
+iPhone SE 2020 (iPhone SE di seconda generazione, display da 4,7 pollici).
+Prevedere compatibilità con iOS 18 e iOS 26, verificando le API effettivamente supportate. Il modello iPhone SE di seconda generazione è incluso nell'elenco Apple dei dispositivi compatibili con iOS 26, ma funzioni e prestazioni possono variare per modello e versione del sistema operativo.
+
+ALTRI DISPOSITIVI
+L'app deve essere utilizzabile anche da Android e da computer desktop, con layout responsive.
+
+LINGUA
+Interfaccia interamente in italiano. Gli orari devono essere mostrati in formato italiano, usando il fuso orario Europe/Rome. I decimali del rating devono essere visualizzati con la virgola nell'interfaccia italiana, pur mantenendo un formato numerico sicuro nel database.
+
+VINCOLO ECONOMICO
+Obiettivo: 0 euro di costi ricorrenti e nessun abbonamento obbligatorio, utilizzando piani gratuiti verificati. Non affermare che i servizi saranno gratuiti per sempre o che non esistano limiti. Verifica quote, condizioni, inattività, sospensioni, limiti di traffico e possibili addebiti prima di scegliere un servizio e nuovamente prima della pubblicazione.
+
+======================================================================
+2. ORGANIZZAZIONE DEL LAVORO E WORKFLOW
+======================================================================
+
+Prima di programmare, studia i requisiti, le fonti e le tecnologie. Apri e usa il maggior numero possibile di workflow, agenti specializzati o processi di lavoro paralleli, compatibilmente con le funzionalità realmente disponibili nell'ambiente di sviluppo.
+
+Non dichiarare di aver creato agenti, workflow o processi paralleli se l'ambiente non lo consente. Se dispone di subagenti, assegnali ad attività indipendenti e fai coordinare i risultati da un agente principale. Se non dispone di subagenti, simula workflow separati e documentati in sequenza.
+
+WORKFLOW 1 – RICERCA E DATI
+- Analizzare la pagina ufficiale MyBiblioUnife.
+- Individuare tutte le sedi in ciascuna categoria.
+- Seguire i collegamenti alle schede di dettaglio.
+- Recuperare indirizzi, orari, capienze e caratteristiche.
+- Cercare ulteriori sale studio citate in pagine ufficiali UNIFE.
+- Verificare le informazioni con fonti aggiornate.
+- Rilevare incongruenze e registrarle.
+- Cercare fotografie esatte delle sedi.
+- Registrare fonti, date e licenze.
+
+WORKFLOW 2 – CARTOGRAFIA E GIS
+- Valutare MapLibre GL JS e alternative.
+- Distinguere il motore cartografico dal provider di mappe.
+- Verificare fonti di tile, stili, dati vettoriali e licenze.
+- Verificare disponibilità di edifici 3D e dati di elevazione.
+- Definire coordinate, precisione e gestione dei punti coincidenti.
+- Ottimizzare per iPhone SE 2020.
+
+WORKFLOW 3 – UI/UX E DESIGN SYSTEM
+- Definire struttura, navigazione e gerarchia visiva.
+- Prendere Apple Mappe come riferimento di pulizia, leggibilità e qualità, senza copiare marchi, loghi o asset proprietari.
+- Progettare MAPPA, OPEN, schede di dettaglio, filtri, rating e stati vuoti/errore.
+- Progettare per schermi da 4,7 pollici e uso con una mano.
+- Definire colori, icone, tipografia, spaziature, componenti e stati.
+
+WORKFLOW 4 – FRONTEND
+- Implementare la PWA.
+- Implementare mappa, marker, cluster, filtri e schede.
+- Implementare le due sezioni principali.
+- Integrare fotografie e crediti.
+- Implementare accessibilità e responsive design.
+
+WORKFLOW 5 – BACKEND, DATABASE E RATING
+- Progettare schema e relazioni.
+- Implementare archiviazione sedi, orari, eccezioni, immagini e valutazioni.
+- Configurare API e permessi.
+- Implementare verifiche server-side e protezioni antiabuso.
+- Progettare un sistema di aggiornamento dei dati amministrativo e protetto.
+
+WORKFLOW 6 – PWA E COMPATIBILITÀ MOBILE
+- Manifest, Service Worker e icone.
+- Installazione su iOS e Android.
+- Cache dell'app shell e dei dati essenziali.
+- Verifica delle limitazioni offline.
+- Test Safari e viewport dell'iPhone SE.
+- Fallback quando funzioni browser non sono supportate.
+
+WORKFLOW 7 – QA E SICUREZZA
+- Test funzionali, visuali, responsive, prestazionali e di sicurezza.
+- Test del calcolo orari.
+- Test della mappa e delle coordinate.
+- Test del database e delle valutazioni.
+- Test offline e ripristino connessione.
+- Verifica privacy, licenze e accessibilità.
+
+COORDINAMENTO DEI WORKFLOW
+- Assegna a ogni workflow uno scopo, input, output e criteri di completamento.
+- Evita conflitti tra agenti che modificano gli stessi file.
+- Non consentire a un workflow di considerare completato un compito senza prove.
+- Confronta i risultati e risolvi le contraddizioni.
+- Mantieni un registro delle decisioni.
+- Produci prima del codice un piano tecnico con architettura, stack, cartelle, dipendenze, attività e ordine di esecuzione.
+
+======================================================================
+3. AMBITO DELLE SEDI: INCLUDERE TUTTE LE CATEGORIE
+======================================================================
+
+La richiesta comprende le sale studio all'interno delle biblioteche, quelle nei Dipartimenti e Poli e quelle in sedi esterne all'Università. È obbligatorio includere tutte e tre le categorie presenti nella pagina MyBiblioUnife e comunicarne chiaramente la tipologia nell'app.
+
+FONTE PRIMARIA:
+https://biblioteche.unife.it/SebinaOpac/article/sale-studio?locale=eng
+
+Link inizialmente fornito dall'utente:
+https://biblioteche.unife.it/SebinaOpac/article/study-rooms/sale-studio?locale=eng
+
+La pagina indicizzata e consultata nella ricognizione preliminare mostra le categorie:
+A. In the library.
+B. In departments and hub.
+C. External to the University.
+
+La pagina consultata riportava come ultimo aggiornamento 01/07/2026. Il contenuto può cambiare: ricontrollalo online all'inizio del lavoro e prima della pubblicazione.
+
+INVENTARIO INIZIALE DA RICONCILIARE CON LA PAGINA LIVE
+L'elenco seguente è una traccia di partenza rilevata dalla pagina MyBiblioUnife; non è un sostituto della verifica aggiornata. Non rimuovere una sede solo perché ha un indirizzo uguale a un'altra: potrebbero essere servizi o sale differenti nello stesso edificio.
+
+A. IN BIBLIOTECA – 7 VOCI NELLA RICOGNIZIONE
+1. Architecture – Via Quartieri, 8.
+2. Chemistry and Biology S.M. delle Grazie – Piazzetta Giuseppe Sgarbi, 2.
+3. Economics – Via Voltapaletto, 11.
+4. Law – Corso Ercole I d'Este, 37.
+5. Literature and Philosophy Collections – Via Savonarola, 27.
+6. Mathematics – Via Machiavelli, 30.
+7. Science and Technology – Via Saragat, 1.
+
+B. DIPARTIMENTI E POLI – 9 VOCI NELLA RICOGNIZIONE
+1. Architecture – Via Ghiara, 36.
+2. Economics and Management – Via Voltapaletto, 11.
+3. Law – Corso Ercole I d'Este, 44.
+4. Mathematics and Information Technology – Via Machiavelli, 30.
+5. Humanities – Via delle Scienze, 41b.
+6. Chemistry and Biomedical Hub – Via Borsari, 46.
+7. Adelardi Hub – Via degli Adelardi, 33.
+8. Cona Educational Hub – Via Aldo Moro, 22.
+9. Science and Technology Hub – Via Saragat, 1.
+
+C. SEDI ESTERNE ALL'UNIVERSITÀ – 2 VOCI NELLA RICOGNIZIONE
+1. Santa Maria della Consolazione's Complex – Via Mortara, 94.
+2. Darsena City – Via Darsena, 73.
+
+Il conteggio iniziale è quindi 7 + 9 + 2 = 18 voci nella pagina consultata. Il numero effettivo va ricontrollato nella versione corrente della pagina. Se sono state aggiunte, rimosse, rinominate o spostate sedi, l'inventario finale deve rispecchiare la fonte aggiornata e documentare le differenze.
+
+CLASSIFICAZIONE VISIBILE NELL'APP
+Ogni sede deve mostrare chiaramente una categoria:
+- Biblioteca UNIFE.
+- Dipartimento/Polo UNIFE.
+- Sede esterna collegata all'elenco UNIFE.
+- Altra biblioteca o spazio studio cittadino, se aggiunto dalla ricerca supplementare.
+
+Non presentare una sede esterna come se fosse una struttura interna all'Università. Indicare quando la sede è esterna e quale fonte ne conferma la disponibilità come spazio studio.
+
+RICERCA SUPPLEMENTARE
+Dopo aver acquisito l'intero elenco MyBiblioUnife, cerca altre sale studio esplicitamente dichiarate da fonti ufficiali UNIFE ma non presenti nella pagina centrale. Cerca anche biblioteche civiche o altri spazi pubblici di Ferrara che dichiarino esplicitamente di offrire posti per lo studio.
+
+Includi una sede supplementare solo se:
+- È chiaramente un luogo in cui è possibile studiare.
+- L'indirizzo e la posizione sono identificabili.
+- Gli orari e le condizioni di accesso sono sufficientemente verificabili, oppure l'app la marca chiaramente come non verificata.
+- La fonte è registrata.
+- La categoria è distinta dalla lista MyBiblioUnife.
+
+Non includere semplici aule didattiche, laboratori, sale riunioni o spazi verdi come aule studio senza una fonte che ne confermi l'uso per lo studio autonomo. Le aree esterne informali possono essere mostrate in una categoria separata di punti di interesse, non confuse con le sale studio.
+
+SEGNALAZIONE DELLA COPERTURA
+Nella schermata Informazioni/Fonti spiega che il nucleo principale deriva dall'elenco MyBiblioUnife e specifica quali categorie sono state incluse. Se sono stati aggiunti luoghi esterni o civici, distinguerli. Mostra il numero di sedi verificate e il numero di sedi con informazioni ancora incomplete.
+
+======================================================================
+4. GERARCHIA DELLE FONTI E VERIFICA DELLE INFORMAZIONI
+======================================================================
+
+Fonti primarie e pagine da consultare:
+- MyBiblioUnife – Study Rooms:
+  https://biblioteche.unife.it/SebinaOpac/article/sale-studio?locale=eng
+- Università di Ferrara – comunicazione del 27/10/2026 sugli orari prolungati:
+  https://www.unife.it/it/notizie/2026/vita-universitaria/sale-studio-orari-prolungati
+- Sedi e strutture del Corso di Matematica, con ulteriori sale studio indicate:
+  https://corsi.unife.it/it/matematica/studiare/sedi
+- Pagina MyBiblioUnife di dettaglio della Biblioteca Chimico-Biologica S.M. delle Grazie:
+  https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20CHIMICO-BIOLOGICA%20S.M.%20DELLE%20GRAZIE/UFECB
+
+La ricognizione preliminare ha individuato una notizia UNIFE del 27/10/2026 che comunica estensioni entrate in vigore dal 01/10/2026, con validità sperimentale fino al 01/10/2027:
+- Biblioteca Chimico-biologica S.M. delle Grazie, Piazzetta G. Sgarbi 2: apertura anche il sabato dalle 9:00 alle 19:00.
+- Sala studio al piano terra del Polo Didattico degli Adelardi: dal lunedì al venerdì fino alle 22:00.
+La stessa notizia richiama anche:
+- Sale studio della Biblioteca Chimico-biologica S.M. delle Grazie, dal lunedì al venerdì 9:00–22:00.
+- Sala studio Acquario di Palazzo Giordani, Via Ercole I d'Este 44, dal lunedì al venerdì 8:30–22:00.
+- Sale studio di Santa Maria della Consolazione, Via Mortara 94, dal lunedì al venerdì 9:00–22:00 e sabato/domenica 9:00–19:00.
+
+Queste informazioni sono un importante punto di partenza, ma devono essere ricontrollate prima del rilascio.
+
+ATTENZIONE AGLI ORARI CONFLITTUALI
+La pagina MyBiblioUnife riassuntiva e le schede di dettaglio possono non essere state aggiornate nello stesso momento delle notizie successive. Per esempio, la scheda della Biblioteca Chimico-Biologica consultata in precedenza presentava orari con sabato e domenica chiusi, mentre una notizia UNIFE più recente comunica l'apertura del sabato dal 1° ottobre 2026 al 1° ottobre 2027. Non copiare meccanicamente il dato più vecchio.
+
+Per ogni sede:
+1. Consultare la tabella generale.
+2. Aprire la scheda specifica della biblioteca o struttura.
+3. Cercare notizie ufficiali più recenti.
+4. Verificare l'intervallo di validità degli orari.
+5. Distinguere le sale di lettura dagli orari del prestito, della reception o degli uffici.
+6. Se due fonti ufficiali si contraddicono, non scegliere arbitrariamente: registrare il conflitto, spiegare quale dato sembra più recente/specifico e impostare lo stato come “Da verificare” se non si riesce a risolverlo.
+7. Non applicare un'estensione oraria a tutte le sale di un edificio se la notizia si riferisce a una sola sala o piano.
+
+ESEMPIO DI AMBIGUITÀ DA RISOLVERE
+La pagina del Corso di Matematica cita una sala “Acquario” in Via Machiavelli 30 e altre sale, tra cui “Matematici” e B4/C4 a Palazzo Manfredini, Via Muratori 9. La notizia UNIFE del 27/10/2026 cita invece “Acquario di Palazzo Giordani” in Via Ercole I d'Este 44. Non assumere che queste denominazioni siano la stessa sede: verificare edificio, indirizzo, denominazione e orari e creare record distinti quando sono spazi differenti.
+
+GERARCHIA DI VALUTAZIONE
+- Prima scelta: pagina ufficiale specifica della struttura con validità temporale chiara.
+- Seconda scelta: avviso ufficiale successivo che riguarda esattamente quella sala.
+- Terza scelta: pagina ufficiale del dipartimento/biblioteca.
+- Quarta scelta: comunicazione ufficiale o contatto della struttura.
+- Fonti secondarie affidabili soltanto come integrazione, mai per sovrascrivere senza motivo una fonte ufficiale aggiornata.
+
+Per ogni campo registra:
+- Valore.
+- Fonte URL.
+- Nome della fonte.
+- Data di pubblicazione o aggiornamento, se disponibile.
+- Data in cui l'agente ha verificato il dato.
+- Data di inizio e fine validità, se applicabili.
+- Livello di affidabilità.
+- Eventuale conflitto o nota.
+
+Non effettuare scraping aggressivo. Rispettare robots.txt, condizioni d'uso e limiti dei siti. Se non esiste un'API autorizzata, usare consultazione manuale o metodo consentito; non aggirare protezioni.
+
+======================================================================
+5. MODELLO DATI DELLE SEDI E DELLE SALE
+======================================================================
+
+Non trattare sempre una sede come un'unica stanza. Una biblioteca o un edificio può contenere più sale, su piani diversi, con capacità e orari differenti.
+
+Usa una struttura gerarchica:
+- Venue/Edificio: struttura fisica e indirizzo.
+- Study space/Sala: singolo spazio o gruppo di spazi omogenei.
+- Schedule: calendario associato alla sala specifica.
+- Feature: caratteristiche.
+- Photo: una o più immagini con crediti/licenza.
+- Source: fonti che supportano i campi.
+- Rating: media e numero voti.
+
+CAMPI CONSIGLIATI PER OGNI VENUE
+- ID stabile.
+- Nome ufficiale.
+- Nome breve visualizzato.
+- Categoria.
+- Ente di appartenenza o collegamento.
+- Indirizzo completo.
+- CAP e Comune.
+- Coordinate latitudine/longitudine.
+- Precisione della posizione (indirizzo, edificio, punto approssimato).
+- URL ufficiale.
+- Telefono/email pubblici, se utili e presenti in fonte.
+- Condizioni di accesso.
+- Ultima verifica.
+- Stato di pubblicazione.
+
+CAMPI PER OGNI SALA O SPAZIO
+- Nome della sala o denominazione riportata dalla fonte.
+- Edificio e piano.
+- Numero di sale, se specificato.
+- Capienza/posti, soltanto se la fonte chiarisce l'unità.
+- Aria condizionata: Sì / No / Non indicato / Da verificare.
+- Wi-Fi: Sì / No / Non indicato / Da verificare.
+- Prese elettriche: Sì / No / Non indicato / Da verificare.
+- Accessibilità per persone con mobilità ridotta: Sì / No / Parziale / Non indicato / Da verificare.
+- Silenzio o studio di gruppo: solo se documentato.
+- Prenotazione richiesta: Sì / No / Non indicato.
+- Accesso libero, accesso per studenti UNIFE, accesso con tessera o altre restrizioni.
+- Note, regole e servizi.
+- Fonti per ogni informazione.
+
+Non convertire “non menzionato” in “No”. Per caratteristiche non documentate usare “Non indicato”.
+
+CAPACITÀ
+Non interpretare automaticamente numeri in tabelle ambigue come numero di sedie. Conservare il dato originale e la sua descrizione. Mostrare “posti” solo se la fonte lo conferma; altrimenti usare “capienza indicata dalla fonte” o non mostrarlo.
+
+INDIRIZZI UGUALI E PUNTI COINCIDENTI
+Alcune voci della tabella centrale hanno lo stesso indirizzo, per esempio Via Voltapaletto 11, Via Machiavelli 30 o Via Saragat 1, ma possono corrispondere a biblioteca e dipartimento/polo distinti.
+- Conservare record distinti.
+- Verificare se si tratta dello stesso edificio e/o di ingressi diversi.
+- Non creare marker sovrapposti senza soluzione.
+- Raggruppare graficamente le voci allo stesso edificio in un marker con elenco interno, oppure usare cluster e sub-schede.
+- Mostrare chiaramente il tipo di struttura e la sala effettiva.
+- Non fondere orari o caratteristiche di servizi diversi.
+
+======================================================================
+6. FOTOGRAFIE DELLE AULE STUDIO – RICERCA PRIORITARIA
+======================================================================
+
+Voglio che l'app includa fotografie reali delle sale studio quando è possibile reperirle legalmente e con una corrispondenza certa alla sede.
+
+Dedica un'attività di ricerca immagini a OGNI biblioteca, dipartimento/polo e sede esterna.
+
+ORDINE DI PREFERENZA
+1. Foto ufficiale pubblicata dall'Università o dalla struttura, con licenza/permesso di riuso esplicito.
+2. Foto su Wikimedia Commons con licenza libera compatibile, verificata sulla pagina del singolo file.
+3. Foto con altra licenza aperta o autorizzazione esplicita.
+4. Link alla pagina ufficiale della struttura se l'immagine non può essere riutilizzata.
+5. Placeholder grafico coerente, se non esiste una foto riutilizzabile.
+
+Non copiare immagini da Google Immagini, social network, siti di terzi o risultati di ricerca senza verificare i diritti. La presenza di una foto online non significa che sia libera da copyright.
+
+NON associare una foto generica a una sede specifica come se fosse una foto reale di quella sala.
+Distingui chiaramente:
+- Interno reale della sala.
+- Esterno dell'edificio.
+- Foto rappresentativa/illustrativa non specifica.
+- Nessuna foto disponibile.
+
+Se la foto è di un edificio e non dell'interno della sala, etichettarla come foto dell'edificio.
+
+LEAD FOTOGRAFICI GIÀ INDIVIDUATI DA VERIFICARE E POTENZIALMENTE UTILIZZABILI
+Questi sono punti di partenza, non un elenco completo. Prima di inserirli, ricontrolla la pagina del file, la corrispondenza con la struttura attuale e la licenza.
+
+1. Biblioteca Chimico-Biologica S.M. delle Grazie:
+https://commons.wikimedia.org/wiki/File:Sala_lettura_Biblioteca_chimico-biologica_dell%27Universit%C3%A0_degli_Studi_di_Ferrara.jpg
+La scheda Commons identifica la foto come sala lettura della Biblioteca Chimico-Biologica dell'Università di Ferrara, autore/ente indicato: Sistema Bibliotecario dell'Università di Ferrara; licenza indicata: CC BY-SA 4.0. La foto è datata 2017. Usarla come foto storica se ancora corrisponde alla sala, non come prova dell'allestimento attuale.
+
+2. Biblioteca di Architettura:
+https://commons.wikimedia.org/wiki/File:Biblioteca_di_Architettura_dell%27universit%C3%A0_di_Ferrara.jpg
+La scheda Commons la descrive come interno della Biblioteca di Architettura dell'Università di Ferrara a Palazzo Tassoni Estense, foto dell'Ufficio servizi e-learning e multimediali UNIFE del 2019; licenza indicata: CC BY-SA 4.0. Verificare il collegamento con la sede oggi denominata “Architecture” in Via Quartieri 8.
+
+3. Biblioteca di Lettere e Filosofia:
+https://commons.wikimedia.org/wiki/File:Sala_opere_generali_Biblioteca_di_Lettere_e_filosofia_-_Unife.jpg
+La scheda Commons la descrive come sala opere generali della Biblioteca di Lettere e Filosofia dell'Università di Ferrara, Palazzo Tassoni Mirogli, foto di Cristina Baldi, 2019; licenza indicata: CC BY-SA 4.0. Verificare la corrispondenza con la sede attuale “Literature and Philosophy Collections” in Via Savonarola 27.
+
+4. Altre immagini possono essere individuate nella categoria:
+https://commons.wikimedia.org/wiki/Category:Libraries_in_Ferrara
+Verificare il soggetto e la licenza di ciascuna immagine prima dell'uso. Non tutte le fotografie della categoria corrispondono alle sedi presenti nella lista MyBiblioUnife.
+
+GESTIONE DELLE LICENZE
+Per ogni fotografia usata, salva:
+- File e percorso locale.
+- Nome del soggetto fotografato.
+- Tipo foto (interno/esterno/illustrativa).
+- Autore/ente.
+- Titolo.
+- Data dello scatto, se nota.
+- URL della pagina sorgente.
+- Licenza esatta.
+- URL della licenza.
+- Testo di attribuzione richiesto.
+- Eventuali modifiche (ritaglio, ridimensionamento, compressione).
+- Data di verifica dei diritti.
+- Sede a cui è associata e motivazione della corrispondenza.
+
+Per CC BY-SA 4.0 attribuire autore, titolo o descrizione, link alla fonte e alla licenza, indicare eventuali modifiche e rispettare la clausola ShareAlike dove applicabile. Non presumere che tutte le immagini di Commons abbiano la stessa licenza: verificare una per una.
+
+OTTIMIZZAZIONE IMMAGINI
+- Preferire WebP o AVIF se compatibili e mantenere una copia di attribuzione/originale secondo necessità.
+- Creare miniature adeguate alla UI.
+- Usare lazy loading.
+- Non scaricare immagini da 10–20 MB direttamente in schermate mobile.
+- Limitare peso e dimensioni mantenendo qualità accettabile.
+- Non caricare una foto se non è stata verificata la sua licenza.
+- Non usare fotografie con persone identificabili in primo piano quando non necessario.
+- Prevedere testo alternativo significativo.
+
+VISUALIZZAZIONE
+- Foto in scheda della sede e, se utile, miniatura nelle card OPEN.
+- Tocco sulla foto per ingrandimento, se compatibile con l'interfaccia.
+- Crediti accessibili nella scheda o in una sezione “Fonti e crediti”.
+- Se manca una foto, non lasciare uno spazio vuoto: usare un placeholder neutro e indicare “Foto non disponibile”.
+
+======================================================================
+7. CARTOGRAFIA, PUNTI DI INTERESSE E 3D
+======================================================================
+
+Usa MapLibre GL JS come possibile motore cartografico, dopo averne verificato la compatibilità e la versione stabile. Ricorda che MapLibre è un motore di rendering: non fornisce automaticamente un provider di tile, uno stile completo, i dati degli edifici o il 3D.
+
+MAPPA DELLA CITTÀ
+La mappa deve essere realistica, pulita e dettagliata, con una qualità visiva ispirata all'usabilità di Apple Mappe:
+- Strade e percorsi.
+- Nomi delle vie.
+- Edifici, se disponibili nei dati cartografici.
+- Parchi e aree verdi.
+- Piazze.
+- Punti di interesse.
+- Aule studio.
+- Zoom, pan, orientamento e localizzazione.
+
+PUNTI DI INTERESSE MINIMI
+- Duomo di Ferrara.
+- Castello Estense.
+- Stazione ferroviaria di Ferrara.
+- Lidl di Via Oroboni.
+- Tutte le sedi e sale studio incluse nel dataset.
+
+Verificare posizione e coordinate di ogni POI tramite fonti geografiche affidabili. Non indovinare coordinate.
+
+PROVIDER E LICENZE
+OpenStreetMap è un insieme di dati aperti, ma i server pubblici standard delle tile non sono un servizio illimitato gratuito per qualsiasi applicazione.
+La Tile Usage Policy di OpenStreetMap:
+https://operations.osmfoundation.org/policies/tiles/
+
+La policy richiede attribuzione visibile, rispetto della cache e vieta il download massivo/prefetch e il download offline delle tile standard. Non implementare una funzione “scarica tutta Ferrara offline” usando tile.openstreetmap.org.
+
+Prima della produzione:
+- Scegli un provider di tile/style con piano gratuito adatto a un sito pubblico.
+- Verifica licenza, attribuzione, limiti mensili/giornalieri, API key, registrazione, carta di credito, regole di cache e politica offline.
+- Verifica se il provider permette l'uso pubblico e l'eventuale uso commerciale futuro.
+- Non usare URL demo di MapLibre in produzione.
+- Non assumere che “dati OSM gratuiti” significhi “tile server gratuito senza limiti”.
+- Prevedere la possibilità di cambiare provider senza riscrivere l'app.
+- Mostrare sempre le attribuzioni cartografiche richieste, non nasconderle sotto la UI.
+- Conservare le note sulle licenze e sulle fonti.
+
+3D
+La modalità 3D è desiderata, ma subordinata a qualità e prestazioni.
+- Abilitare edifici estrusi soltanto quando il provider fornisce dati geometrici e attributi di altezza affidabili.
+- Per terreno 3D servono dati DEM/terrain separati e relativo provider.
+- Non promettere modelli 3D dettagliati di ogni edificio se i dati non esistono.
+- Prevedere modalità 2D come predefinita o fallback.
+- Rendere attivabile/disattivabile il 3D.
+- Testare su iPhone SE 2020; se causa rallentamenti, disattivarlo automaticamente o ridurne il dettaglio.
+
+MARKER E PUNTI COINCIDENTI
+- Marker facilmente riconoscibili e non eccessivamente grandi.
+- Stato accompagnato da icona/testo oltre al colore.
+- Cluster a zoom ridotto.
+- Sedi vicine o nello stesso edificio raggruppate.
+- Tocco sul marker apre il pannello informativo corretto.
+- Evitare marker sovrapposti non selezionabili.
+
+CONTROLLI
+- Pulsante “La mia posizione” con consenso.
+- Zoom + e -.
+- Ricerca per nome/indirizzo.
+- Filtri per tipo di sede e stato.
+- Pulsante per tornare alla vista generale.
+- Possibilità di aprire indicazioni stradali tramite un link esterno compatibile.
+
+======================================================================
+8. SEZIONE MAPPA E SCHEDE INFORMATIVE
+======================================================================
+
+La prima sezione dell'app si chiama MAPPA ed è la schermata principale.
+
+La mappa deve occupare la maggior parte dello schermo. La scheda di una sede si apre dal basso (Bottom Sheet), senza coprire inutilmente tutto il contesto cartografico.
+
+CONTENUTO DELLA SCHEDA
+- Nome della sede.
+- Categoria (biblioteca, dipartimento/polo, sede esterna, altro spazio cittadino).
+- Indirizzo completo.
+- Foto reale, se disponibile e autorizzata.
+- Indicazione se la foto è interna, esterna o illustrativa.
+- Orari della sala studio, non quelli del prestito se diversi.
+- Stato calcolato.
+- Data/ora dell'ultima verifica degli orari.
+- Numero di sale e piani, se disponibili.
+- Capienza, solo quando documentata.
+- Aria condizionata.
+- Wi-Fi.
+- Prese elettriche.
+- Accessibilità.
+- Condizioni di accesso e necessità di tessera/prenotazione.
+- Telefono, email e sito ufficiale, se pubblici.
+- Note importanti.
+- Valutazione media e numero di voti.
+- Pulsante per indicazioni stradali.
+- Collegamento alla fonte ufficiale.
+
+Le caratteristiche non documentate devono comparire come “Non indicato” o non essere mostrate, non come “No”.
+
+======================================================================
+9. SEZIONE OPEN
+======================================================================
+
+La seconda sezione si chiama OPEN.
+
+Scopo: aiutare l'utente a trovare le sedi che risultano aperte nel momento esatto della consultazione, in base agli orari pubblicati e alle eccezioni conosciute.
+
+Per ogni sede mostra:
+- Nome.
+- Categoria.
+- Indirizzo.
+- Orario di apertura e chiusura del giorno.
+- Stato.
+- Ora di chiusura prevista.
+- Distanza dall'utente, soltanto con consenso alla geolocalizzazione.
+- Rating e numero di voti.
+- Miniatura fotografica, se disponibile e autorizzata.
+
+STATI
+- APERTA – secondo un orario pubblicato, aggiornato e valido.
+- CHIUSA – secondo l'orario pubblicato e valido.
+- APERTURA IMMINENTE – apertura programmata entro una soglia configurabile.
+- NON VERIFICATA – orario incompleto, conflittuale o non aggiornato.
+- CHIUSURA STRAORDINARIA – solo quando supportata da comunicazione attendibile.
+
+Non usare “aperta in tempo reale” se non esiste una fonte che confermi in tempo reale l'effettiva accessibilità fisica. La dicitura consigliata è “Aperta secondo orario pubblicato”.
+
+CALCOLO
+- Fuso orario Europe/Rome.
+- Giorno della settimana.
+- Orario locale attuale.
+- Fasce multiple nella stessa giornata.
+- Orari che attraversano la mezzanotte, se presenti.
+- Festività e chiusure straordinarie.
+- Intervalli di validità delle comunicazioni.
+- Date di inizio/fine validità.
+- Aggiornamento automatico al cambio dell'ora.
+- Aggiornamento quando l'app torna in primo piano.
+- Aggiornamento dopo una sincronizzazione dei dati.
+
+Se un orario non è noto o è in conflitto, non dedurre l'apertura. Escludere la sede dal gruppo delle “aperture verificate” o mostrarla in un gruppo separato “Da verificare”.
+
+FILTRI E ORDINAMENTO
+- Tutte le categorie.
+- Solo biblioteche.
+- Solo Dipartimenti e Poli.
+- Sedi esterne.
+- Altre sedi cittadine.
+- Aperte ora.
+- In apertura.
+- Chiudono prima.
+- Distanza, se geolocalizzazione concessa.
+- Rating.
+La schermata deve rimanere semplice; non mostrare troppi filtri contemporaneamente.
+
+======================================================================
+10. SISTEMA DI VALUTAZIONE PUBBLICO
+======================================================================
+
+Ogni utente deve poter assegnare una valutazione da 0 a 10, decimali inclusi. Supportare valori con una o due cifre decimali (ad esempio 7,8 oppure 8,25), se la UI permette un inserimento semplice.
+
+Requisiti:
+- Valore minimo 0.
+- Valore massimo 10.
+- Validazione client-side e server-side.
+- Media calcolata in modo coerente.
+- Numero totale di voti.
+- Visualizzazione della media con virgola decimale.
+- Aggiornamento dopo l'invio.
+- Valutazioni condivise pubblicamente.
+- Gestione errori e conferma dell'invio.
+- Possibilità di modificare il proprio voto dallo stesso dispositivo/sessione, se si sceglie questa regola.
+
+TRASPARENZA SULL'IDENTITÀ
+Senza registrazione o identificazione affidabile non è possibile garantire tecnicamente “un solo voto per persona”. Non dichiarare una protezione assoluta se si usa soltanto un identificatore nel browser.
+Implementare una protezione proporzionata:
+- Token/sessione anonima.
+- Limiti di frequenza lato server.
+- Cloudflare Turnstile o alternativa gratuita verificata.
+- Validazione server-side.
+- Prevenzione invii automatici e duplicati.
+- Log minimizzati per la sicurezza.
+- Possibilità di segnalare valutazioni sospette.
+- Moderazione quando necessaria.
+
+Se si ritiene necessario un voto univoco per persona, spiegare che sarebbe richiesta una forma di autenticazione; non introdurre registrazione obbligatoria senza approvazione. Preferire per la prima versione un sistema semplice e anonimo, con protezione antiabuso dichiarata come best-effort.
+
+Non rendere obbligatorio un commento testuale. Se in futuro si aggiungono recensioni scritte, serviranno moderazione, segnalazioni e regole sui contenuti.
+
+======================================================================
+11. AGGIORNAMENTO DATI E PANNELLO AMMINISTRATIVO
+======================================================================
+
+Gli orari e le caratteristiche delle sedi possono cambiare. Non devono essere confusi con dati statici dimenticati dopo il rilascio.
+
+Prevedere:
+- Un modo documentato per aggiornare sedi, orari, eccezioni, foto e fonti.
+- Un pannello amministrativo protetto, se realizzabile in modo sicuro e gratuito.
+- Nessun accesso amministrativo pubblico.
+- Credenziali e segreti esclusivamente lato server.
+- Ruoli e autorizzazioni minime.
+- Registro delle modifiche con data, autore/admin e valori modificati.
+- Validazione prima della pubblicazione.
+
+Se un pannello amministrativo rende il progetto eccessivamente complesso, implementare almeno un flusso sicuro e documentato tramite dati strutturati nel repository e nuova distribuzione. Non lasciare che utenti pubblici possano modificare direttamente gli orari ufficiali.
+
+Prevedere inoltre un pulsante pubblico “Segnala un'informazione errata” che invii una segnalazione in una coda di revisione. Le segnalazioni non devono modificare automaticamente i dati ufficiali senza verifica.
+
+======================================================================
+12. UI/UX E DESIGN
+======================================================================
+
+Il design deve essere:
+- Minimalista.
+- Moderno.
+- Elegante.
+- Pulito.
+- Intuitivo.
+- Coerente con un'applicazione mobile di alta qualità.
+
+Apple Mappe è il riferimento per pulizia, gerarchia visiva e fruibilità; non copiare loghi, icone proprietarie, map styles proprietari o schermate identiche.
+
+NAVIGAZIONE
+La Bottom Navigation Bar deve essere sempre visibile e avere soltanto le due sezioni principali:
+- MAPPA.
+- OPEN.
+
+Le schede dettagli, il rating, le fonti, le foto e i filtri sono contenuti interni alle due sezioni, non nuove tab principali.
+
+COMPONENTI
+- Mappa full-screen.
+- Barra ricerca compatta.
+- Filtri essenziali.
+- Marker.
+- Cluster.
+- Bottom Sheet.
+- Cards per OPEN.
+- Rating da 0 a 10.
+- Foto/galeria, quando disponibili.
+- Stati di caricamento.
+- Stato offline.
+- Stato errore.
+- Stato senza risultati.
+- Informazioni e crediti.
+
+OTTIMIZZAZIONE IPHONE SE 2020
+- Rispetto delle aree sicure e safe-area-inset.
+- Nessuna sovrapposizione con status bar o home indicator.
+- Testi leggibili.
+- Elementi touch adeguati.
+- Uso con una sola mano.
+- Schede scorrevoli quando necessario.
+- Nessun pulsante essenziale tagliato.
+- Evitare layout desktop ridotto semplicemente in larghezza.
+- Testare orientamento portrait e, se supportato, landscape.
+
+ACCESSIBILITÀ
+- Contrasto sufficiente.
+- Etichette accessibili.
+- Non usare solo colori per distinguere lo stato.
+- Supportare dimensioni del testo e zoom.
+- Focus visibile e navigazione tastiera sul desktop.
+- Testare con VoiceOver dove possibile.
+
+ANIMAZIONI
+Usare animazioni brevi e discrete. Non sacrificare la reattività o il consumo energetico.
+
+======================================================================
+13. TECNOLOGIE E ARCHITETTURA
+======================================================================
+
+Sviluppo su Linux.
+
+Possibile stack:
+FRONTEND
+- HTML5.
+- CSS3.
+- TypeScript.
+- React, se offre vantaggi reali.
+- Vite o sistema equivalente per build.
+
+MAPPA
+- MapLibre GL JS, se confermato come scelta adatta.
+- Provider di tile/vector tile/style scelto dopo verifica dei piani gratuiti.
+- Dati OpenStreetMap e altre fonti aperte, rispettando licenze e attribuzione.
+
+BACKEND/DATABASE
+Confrontare prima:
+A. Cloudflare Pages + Pages Functions/Workers + D1.
+B. Supabase Free.
+C. Altra soluzione gratuita affidabile.
+
+Per una piccola app pubblica, valutare seriamente Cloudflare Pages + D1 + Workers/Pages Functions + Turnstile:
+- Static hosting per frontend.
+- API per rating/segnalazioni/gestione dati.
+- Database relazionale D1.
+- Protezione anti-bot Turnstile.
+Questa è una possibile architettura, non una scelta da assumere senza verifica.
+
+Punto da controllare: le richieste a Pages Functions rientrano nei limiti Workers; le richieste ad asset statici possono essere gratuite e illimitate se instradate correttamente come static asset e se la configurazione delle routes evita di invocare la Function inutilmente. Verificare la documentazione corrente.
+
+SUPABASE
+Supabase Free è un'alternativa, ma la documentazione consultata indica che i progetti Free con attività insufficiente possono essere messi in pausa dopo circa una settimana di inattività. Se viene scelto, documentare questo rischio e la procedura di riattivazione; non promettere disponibilità ininterrotta.
+
+VERSIONAMENTO
+- Git.
+- GitHub.
+- Commit chiari.
+- README.
+- Versione e changelog.
+- Backup/esportazione dei dati.
+
+NON INSERIRE SEGRETI NEL FRONTEND. Usare variabili d'ambiente e segreti lato server.
+
+======================================================================
+14. PIANI GRATUITI E LIMITI DA VERIFICARE
+======================================================================
+
+Le quote sotto sono state rilevate nella documentazione online al 14/12/2026 e devono essere ricontrollate prima di creare account o pubblicare.
+
+CLOUDFLARE PAGES
+- Il piano Free documenta fino a 500 build al mese.
+- Fino a 20.000 file per sito.
+- Limite di 25 MiB per singolo asset statico.
+- Le richieste a Pages Functions sono conteggiate secondo i limiti Workers.
+- Le richieste ad asset statici possono essere gratuite e illimitate, ma verificare routing e configurazione del progetto.
+
+CLOUDFLARE WORKERS / PAGES FUNCTIONS
+La documentazione consultata indica per Workers Free:
+- 100.000 richieste al giorno.
+- 10 ms CPU per invocazione.
+Verificare che il backend non superi i limiti di CPU, richieste e subrequests.
+
+CLOUDFLARE D1
+La documentazione consultata indica:
+- 5 milioni di righe lette al giorno.
+- 100.000 righe scritte al giorno.
+- 5 GB di storage totale sul piano Free.
+Verificare la quota e come vengono contate transazioni, query e scritture.
+
+CLOUDFLARE TURNSTILE
+La documentazione consultata indica un piano Free con challenge illimitate e limite di 20 widget per account. Verificare prima della configurazione. Il token va verificato lato server; non basta mostrare il widget nel frontend.
+
+SUPABASE FREE
+La documentazione consultata indica che un progetto Free con attività insufficiente può essere messo in pausa. Non scegliere questa opzione senza accettare e documentare il rischio.
+
+MAP PROVIDER
+Il servizio mappe può essere il vero costo nascosto. Verificare:
+- Map loads, tile requests, sessioni o traffico mensile.
+- Attribuzione obbligatoria.
+- API key e limiti.
+- Possibilità di uso pubblico.
+- Offline/prefetch permission.
+- Restrizioni sull'uso commerciale.
+- Requisiti di pagamento o carta.
+Non basarsi sui server standard delle tile OSM per download offline o prefetch.
+
+FOTOGRAFIE
+Preferire un numero limitato di foto compresse, distribuite come asset statici quando la licenza consente il riuso. Non introdurre servizi immagini premium.
+
+REGOLA COSTI
+- Non sottoscrivere piani a pagamento.
+- Non attivare prove che si trasformano automaticamente in abbonamenti.
+- Non aggiungere una carta di pagamento se non necessaria.
+- Non abilitare billing a consumo senza aver informato l'utente.
+- Non acquistare un dominio.
+- Non usare un provider mappe con costi automatici non controllabili.
+- Se un servizio richiede pagamento o carta, fermati e proponi un'alternativa prima di procedere.
+- Configura alert e quote dove disponibili; chiarisci che un alert non impedisce necessariamente ogni addebito.
+- Il costo obiettivo è 0 euro, ma non garantire zero costi per sempre o traffico illimitato.
+
+======================================================================
+15. PWA E FUNZIONAMENTO SU IPHONE
+======================================================================
+
+La PWA deve includere:
+- manifest.webmanifest.
+- name e short_name.
+- start_url e scope corretti.
+- display: standalone.
+- theme_color e background_color.
+- icone adeguate, incluse icone per iOS.
+- apple-touch-icon.
+- Service Worker.
+- Cache dell'app shell.
+- Strategia di cache dati aggiornata.
+- Pagina/stato offline.
+- Gestione versioni e aggiornamenti.
+
+INSTALLAZIONE
+Fornire alla fine una guida per l'utente:
+1. Aprire il sito in Safari su iPhone.
+2. Toccare Condividi.
+3. Selezionare “Aggiungi alla schermata Home”.
+4. Se disponibile, attivare “Apri come app web”.
+5. Toccare Aggiungi.
+
+Verificare le istruzioni nella versione corrente di iOS.
+
+NOTIFICHE
+Web Push su app web aggiunte alla Home è supportato da iOS/iPadOS 16.4 e versioni successive, ma richiede implementazione server e consenso esplicito dell'utente. Non è indispensabile alla prima versione: aggiungerlo solo se utile e se rimane gratuito. Non chiedere permessi al primo avvio senza contesto e consenso.
+
+LIMITI OFFLINE
+- Cache dell'interfaccia e dei dati essenziali già consultati.
+- Mostrare data/ora dell'ultimo aggiornamento locale.
+- Non promettere disponibilità offline continua: il browser può gestire lo spazio e la cache secondo le proprie regole.
+- Non scaricare preventivamente tile dai server OSM standard.
+- Se si vogliono mappe offline, utilizzare soltanto un provider che lo consenta esplicitamente o una soluzione propria legalmente e tecnicamente sostenibile.
+- Se non è possibile offrire mappe offline, mantenere offline la lista delle sedi e i relativi dati memorizzati, segnalando che la cartografia richiede connessione.
+
+Non basare funzioni fondamentali su API non supportate da Safari iOS. Testare i fallback.
+
+======================================================================
+16. PRIVACY, GDPR E CONTENUTI PUBBLICI
+======================================================================
+
+L'app sarà accessibile a utenti in Italia/Unione Europea: progettare in modo rispettoso della normativa privacy applicabile.
+
+- Chiedere il consenso prima di ottenere la posizione.
+- Non usare la posizione se l'utente non la concede.
+- Non memorizzare la posizione precisa se non è indispensabile.
+- Non raccogliere dati personali non necessari.
+- Evitare analytics e cookie non essenziali nella prima versione.
+- Se vengono aggiunti strumenti di analisi o cookie, verificare gli obblighi di consenso e informativa.
+- Preparare una Privacy Notice chiara.
+- Spiegare cosa viene memorizzato per rating e segnalazioni.
+- Definire tempi di conservazione dei log tecnici.
+- Non esporre email, IP o identificatori di utenti nei dati pubblici.
+- Fornire crediti e informazioni sulle licenze.
+- Prevedere un contatto per correzioni o rimozioni di contenuti.
+- Non pubblicare foto di persone identificabili senza necessità e base giuridica appropriata.
+
+======================================================================
+17. FILE DI PROGETTO E DOCUMENTAZIONE OBBLIGATORIA
+======================================================================
+
+Prima di iniziare lo sviluppo, crea nella cartella principale:
+
+FERRARA_STUDY_MAP_PROMPT.txt
+
+Salva al suo interno l'intero prompt di progetto, comprese tutte le istruzioni e le modifiche concordate. Questo file deve rimanere il riferimento principale.
+
+Crea la cartella documentation/ con:
+- PROJECT_OVERVIEW.md
+- TECHNICAL_ARCHITECTURE.md
+- DESIGN_SYSTEM.md
+- DATABASE_STRUCTURE.md
+- DATA_SOURCES.md
+- DATA_CONFLICTS.md
+- IMAGE_CREDITS_AND_LICENSES.md
+- PRIVACY_AND_SECURITY.md
+- TESTING_REPORT.md
+- DEVELOPMENT_LOG.md
+- DEPLOYMENT_GUIDE.md
+- MASTER_REVIEW.md
+
+Aggiorna i documenti ogni volta che vengono apportate modifiche sostanziali.
+
+Crea anche:
+- README.md
+- CHANGELOG.md
+- .env.example senza segreti
+- eventuale schema SQL/migrazioni database
+- dataset JSON/CSV delle sedi e degli orari, se appropriato
+- file delle attribuzioni fotografiche
+- test automatici e manuali.
+
+======================================================================
+18. CHECKLIST DETTAGLIATA OBBLIGATORIA
+======================================================================
+
+Crea il file:
+
+FERRARA_STUDY_MAP_CHECKLIST.md
+
+La checklist deve essere molto dettagliata, suddivisa in sezioni e singole attività verificabili. Deve descrivere cosa fare e, per le attività complesse, come raggiungere il risultato.
+
+Convenzioni:
+[ ] Da fare
+[x] Completato e verificato
+[!] Problema individuato
+[?] Da verificare
+[-] Non applicabile
+
+CHECKLIST MINIMA:
+
+A. ANALISI E WORKFLOW
+[ ] Leggere l'intero prompt.
+[ ] Ricavare i requisiti funzionali.
+[ ] Ricavare i requisiti non funzionali.
+[ ] Aprire i workflow realmente disponibili.
+[ ] Assegnare obiettivi e output ai workflow.
+[ ] Identificare attività parallele.
+[ ] Evitare conflitti di modifica dei file.
+[ ] Definire architettura e tecnologie.
+[ ] Verificare licenze e costi dei servizi.
+[ ] Definire struttura delle cartelle.
+[ ] Definire milestone e criteri di accettazione.
+
+B. RICERCA DELLE SEDI
+[ ] Consultare la pagina MyBiblioUnife in italiano.
+[ ] Consultare la pagina MyBiblioUnife in inglese.
+[ ] Registrare la data di aggiornamento della pagina.
+[ ] Elencare tutte le voci “In the library”.
+[ ] Elencare tutte le voci “In departments and hub”.
+[ ] Elencare tutte le voci “External to the University”.
+[ ] Contare le voci per categoria.
+[ ] Seguire il link di ogni biblioteca.
+[ ] Verificare orari delle sale, non solo del prestito.
+[ ] Seguire link delle sedi dipartimentali.
+[ ] Cercare notizie ufficiali più recenti.
+[ ] Cercare orari sperimentali e relativa scadenza.
+[ ] Cercare chiusure straordinarie e festività.
+[ ] Cercare ulteriori sale studio ufficiali UNIFE.
+[ ] Verificare biblioteche/spazi studio civici supplementari.
+[ ] Separare fonti UNIFE e fonti esterne.
+[ ] Verificare condizioni di accesso.
+[ ] Verificare eventuale prenotazione/tessera.
+[ ] Identificare tutte le incongruenze.
+[ ] Creare registro delle fonti e conflitti.
+[ ] Non inventare i dati mancanti.
+
+C. NORMALIZZAZIONE DATI
+[ ] Creare ID stabili per tutte le sedi.
+[ ] Separare edificio e sala.
+[ ] Registrare categoria.
+[ ] Registrare indirizzo.
+[ ] Registrare latitudine e longitudine.
+[ ] Registrare precisione coordinate.
+[ ] Registrare piani e numero sale.
+[ ] Registrare capienza solo se confermata.
+[ ] Registrare climatizzazione con stato tri-valore.
+[ ] Registrare Wi-Fi con stato tri-valore.
+[ ] Registrare prese con stato tri-valore.
+[ ] Registrare accessibilità.
+[ ] Registrare accesso/limitazioni.
+[ ] Registrare fonte di ogni campo.
+[ ] Registrare ultima verifica.
+[ ] Registrare intervallo di validità.
+[ ] Verificare duplicati.
+[ ] Gestire indirizzi e marker coincidenti.
+[ ] Confrontare dataset e pagina ufficiale.
+[ ] Verificare completezza finale.
+
+D. RICERCA FOTO E LICENZE
+[ ] Cercare una foto per ogni sede.
+[ ] Dare priorità a foto degli interni.
+[ ] In alternativa cercare foto esterne.
+[ ] Verificare che la foto rappresenti la sede corretta.
+[ ] Verificare data della foto.
+[ ] Verificare autore.
+[ ] Verificare licenza esatta.
+[ ] Verificare condizioni di attribuzione.
+[ ] Registrare URL originale e URL licenza.
+[ ] Indicare eventuali modifiche.
+[ ] Non usare immagini senza diritti verificati.
+[ ] Non usare immagini generiche come foto della sede.
+[ ] Preparare placeholder per sedi senza foto.
+[ ] Ottimizzare immagini per mobile.
+[ ] Creare testo alternativo.
+[ ] Creare registro IMAGE_CREDITS_AND_LICENSES.md.
+[ ] Verificare crediti visibili nell'app.
+
+E. CARTOGRAFIA
+[ ] Scegliere motore di mappa.
+[ ] Scegliere provider di tile/vector tile.
+[ ] Verificare quote e licenza provider.
+[ ] Evitare URL demo in produzione.
+[ ] Configurare attribuzione cartografica.
+[ ] Implementare mappa Ferrara.
+[ ] Verificare strade e toponomastica.
+[ ] Verificare POI.
+[ ] Inserire Duomo.
+[ ] Inserire Castello Estense.
+[ ] Inserire stazione.
+[ ] Inserire Lidl Via Oroboni.
+[ ] Inserire tutte le sedi studio.
+[ ] Verificare coordinate manualmente/cross-source.
+[ ] Implementare marker.
+[ ] Implementare cluster.
+[ ] Gestire sedi con indirizzo uguale.
+[ ] Implementare selezione marker.
+[ ] Implementare geolocalizzazione con consenso.
+[ ] Implementare zoom e pan.
+[ ] Implementare ricerca.
+[ ] Implementare filtri.
+[ ] Verificare funzionamento Safari.
+[ ] Valutare edifici 3D.
+[ ] Verificare disponibilità dati altezza.
+[ ] Verificare dati terrain/DEM.
+[ ] Testare 3D su iPhone SE.
+[ ] Implementare fallback 2D.
+
+F. MAPPA E DETTAGLI
+[ ] Schermata MAPPA.
+[ ] Barra di ricerca.
+[ ] Filtri categorie.
+[ ] Bottom Sheet.
+[ ] Foto nella scheda.
+[ ] Nome e categoria.
+[ ] Indirizzo.
+[ ] Orari e stato.
+[ ] Capacità documentata.
+[ ] Aria condizionata.
+[ ] Wi-Fi.
+[ ] Prese elettriche.
+[ ] Accessibilità.
+[ ] Condizioni di accesso.
+[ ] Contatti.
+[ ] Fonte ufficiale.
+[ ] Ultima verifica.
+[ ] Pulsante indicazioni stradali.
+[ ] Rating e conteggio voti.
+
+G. OPEN
+[ ] Schermata OPEN.
+[ ] Calcolo giorno e ora locale.
+[ ] Gestione Europe/Rome.
+[ ] Gestione fasce multiple.
+[ ] Gestione orari validi nel tempo.
+[ ] Gestione festività.
+[ ] Gestione chiusure eccezionali.
+[ ] Gestione orari sperimentali.
+[ ] Gestione apertura imminente.
+[ ] Gestione stato non verificato.
+[ ] Distinguere orario pubblicato da live.
+[ ] Visualizzare ora di chiusura.
+[ ] Ordinare per orario di chiusura.
+[ ] Ordinare per distanza, se autorizzata.
+[ ] Filtri categoria.
+[ ] Aggiornamento al ritorno in foreground.
+[ ] Test cambio giorno.
+[ ] Test mezzanotte.
+[ ] Test ora legale/solare.
+
+H. RATING
+[ ] Interfaccia inserimento voto.
+[ ] Valori da 0 a 10.
+[ ] Supporto decimali.
+[ ] Validazione frontend.
+[ ] Validazione backend.
+[ ] Calcolo media.
+[ ] Conteggio voti.
+[ ] Aggiornamento dopo voto.
+[ ] Sessione anonima o strategia scelta.
+[ ] Protezione invii ripetuti.
+[ ] Rate limiting.
+[ ] Turnstile o protezione equivalente.
+[ ] Verifica server-side del token.
+[ ] Gestione voti sospetti.
+[ ] Segnalazione abuso.
+[ ] Non promettere un voto per persona senza autenticazione.
+[ ] Test concorrenza e valori limite.
+[ ] Test sicurezza API.
+
+I. BACKEND E DATABASE
+[ ] Confrontare Cloudflare D1 e Supabase.
+[ ] Scegliere database.
+[ ] Definire schema.
+[ ] Definire relazioni.
+[ ] Definire indici.
+[ ] Definire migrazioni.
+[ ] Creare tabelle sedi.
+[ ] Creare tabelle sale.
+[ ] Creare tabelle orari.
+[ ] Creare tabelle eccezioni.
+[ ] Creare tabelle fonti.
+[ ] Creare tabelle foto/crediti.
+[ ] Creare tabelle rating.
+[ ] Creare tabelle segnalazioni.
+[ ] Configurare policy.
+[ ] Proteggere segreti.
+[ ] Testare query.
+[ ] Testare errori e indisponibilità.
+[ ] Documentare backup ed esportazione.
+
+J. PANNELLO AMMINISTRATIVO E SEGNALAZIONI
+[ ] Decidere se realizzare pannello admin.
+[ ] Proteggere autenticazione admin.
+[ ] Proteggere segreti lato server.
+[ ] Implementare modifica orari.
+[ ] Implementare chiusure straordinarie.
+[ ] Implementare aggiornamento caratteristiche.
+[ ] Implementare aggiornamento foto e crediti.
+[ ] Registrare audit log.
+[ ] Implementare segnalazione pubblica.
+[ ] Impedire modifica automatica da utenti.
+[ ] Testare autorizzazioni.
+
+K. PWA E MOBILE
+[ ] Creare manifest.
+[ ] Creare icone.
+[ ] Configurare apple-touch-icon.
+[ ] Configurare display standalone.
+[ ] Creare Service Worker.
+[ ] Cache app shell.
+[ ] Cache dati consultati.
+[ ] Mostrare ultimo aggiornamento.
+[ ] Gestire offline.
+[ ] Non fare prefetch vietato delle tile OSM.
+[ ] Verificare installazione su Safari.
+[ ] Verificare installazione su Android.
+[ ] Verificare safe areas.
+[ ] Test viewport 4,7 pollici.
+[ ] Test tastiera virtuale.
+[ ] Test scroll e bottom sheet.
+[ ] Test orientamento portrait.
+[ ] Verificare fallback API non supportate.
+[ ] Test iOS 18.
+[ ] Test iOS 26.
+
+L. DESIGN E ACCESSIBILITÀ
+[ ] Design system.
+[ ] Palette colori.
+[ ] Tipografia.
+[ ] Icone.
+[ ] Spaziature.
+[ ] Gerarchia visiva.
+[ ] Bottom Navigation.
+[ ] Marker.
+[ ] Card OPEN.
+[ ] Bottom Sheet.
+[ ] Stati di caricamento.
+[ ] Stati vuoti.
+[ ] Errori.
+[ ] Contrasto.
+[ ] Etichette accessibili.
+[ ] Test con una mano.
+[ ] Test su iPhone SE.
+[ ] Nessuna sovrapposizione.
+[ ] Nessun testo tagliato.
+[ ] Coerenza tra sezioni.
+
+M. PRIVACY E SICUREZZA
+[ ] Consenso geolocalizzazione.
+[ ] Minimizzazione dati.
+[ ] Privacy notice.
+[ ] Gestione cookie/analytics.
+[ ] Protezione API.
+[ ] Validazione input.
+[ ] Rate limiting.
+[ ] Policy database.
+[ ] Non esporre identificativi privati.
+[ ] Retention log.
+[ ] Protezione pannello admin.
+[ ] Verifica accessibilità e licenze.
+
+N. PERFORMANCE E TEST
+[ ] Test caricamento.
+[ ] Test memoria.
+[ ] Test map rendering.
+[ ] Test su rete lenta.
+[ ] Test cache.
+[ ] Test immagini.
+[ ] Test 2D.
+[ ] Test 3D.
+[ ] Test geolocalizzazione.
+[ ] Test marker e cluster.
+[ ] Test dati incompleti.
+[ ] Test schedule e eccezioni.
+[ ] Test rating.
+[ ] Test offline.
+[ ] Test ripristino connessione.
+[ ] Test errori backend.
+[ ] Test Safari.
+[ ] Test Android.
+[ ] Test desktop.
+[ ] Test accessibilità.
+[ ] Test sicurezza.
+[ ] Risoluzione bug critici.
+[ ] Generazione report QA.
+
+O. MASTER REVIEW
+[ ] Valutazione dopo modifiche UI sostanziali.
+[ ] Screenshot delle viste principali.
+[ ] Valutazione design.
+[ ] Valutazione UX.
+[ ] Valutazione responsive.
+[ ] Valutazione leggibilità.
+[ ] Valutazione accessibilità.
+[ ] Voto da 1 a 10.
+[ ] Lista issue.
+[ ] Correzioni.
+[ ] Nuova valutazione se voto < 9.
+[ ] Approvazione finale >= 9/10.
+[ ] Storico aggiornato.
+
+P. DOCUMENTAZIONE E PUBBLICAZIONE
+[ ] Salvare prompt TXT completo.
+[ ] README.
+[ ] Documentazione architettura.
+[ ] Schema database.
+[ ] Dataset e fonti.
+[ ] Crediti immagini.
+[ ] Checklist aggiornata.
+[ ] Registro sviluppo.
+[ ] Registro MASTER.
+[ ] Build di produzione.
+[ ] Verifica costi.
+[ ] GitHub.
+[ ] Hosting.
+[ ] Database online.
+[ ] Configurazione segreti.
+[ ] Pubblicazione dopo approvazione.
+[ ] Verifica link pubblico.
+[ ] Test online.
+[ ] Guida installazione iPhone.
+[ ] Guida installazione Android.
+[ ] Verifica piani gratuiti e quote.
+
+AGGIORNAMENTO DELLA CHECKLIST
+Ogni volta che si completa una modifica sostanziale, aggiornare la checklist e il registro sviluppo.
+Per modifica sostanziale si intende: nuova funzionalità, modifica importante della UI, variazione architetturale, modifica database, modifica cartografia, modifica rating, modifica orari, variazione PWA, bug importante o aggiornamento significativo dei contenuti.
+Non spuntare una voce perché il codice è stato scritto. Spuntarla soltanto dopo test e verifica. Se una modifica successiva invalida un test precedente, riaprire la voce e ripetere il test.
+
+======================================================================
+19. AGENTE FITTIZIO MASTER WEB DESIGNER
+======================================================================
+
+Crea un processo di revisione affidato a un agente fittizio chiamato:
+
+FERRARA STUDY MAP – MASTER WEB DESIGNER
+
+Il MASTER si comporta come un Web Designer e UI/UX Designer senior, molto esigente, coerente e critico.
+
+IDENTITÀ E COERENZA
+- Se l'ambiente supporta agenti persistenti, usa sempre lo stesso agente.
+- Mantieni lo stesso modello, se la piattaforma lo consente.
+- Se non è possibile mantenere un agente persistente, applica sempre le stesse istruzioni e la stessa rubrica, conservando lo storico.
+- Non dichiarare che si tratta dello stesso modello se non puoi garantirlo.
+- Il MASTER deve vedere l'applicazione effettiva in esecuzione, oppure screenshot aggiornati di tutte le schermate rilevanti. Non valutare soltanto il codice o descrizioni testuali.
+
+MOMENTI DI REVISIONE
+- Dopo ogni modifica grafica sostanziale.
+- Dopo importanti modifiche all'interazione.
+- Prima della release locale definitiva.
+- Prima della pubblicazione online.
+
+CRITERI DI VALUTAZIONE
+1. Qualità estetica e coerenza visiva.
+2. Gerarchia delle informazioni.
+3. Leggibilità su 4,7 pollici.
+4. Distribuzione, allineamenti e spaziature.
+5. Facilità di navigazione e uso con una mano.
+6. Qualità di MAPPA e OPEN.
+7. Marker, Bottom Sheet e schede.
+8. Gestione delle foto e dei crediti.
+9. Accessibilità e contrasto.
+10. Responsive design e assenza di bug visivi.
+
+PESO CONSIGLIATO
+- Design e coerenza: 20%.
+- Leggibilità e gerarchia: 20%.
+- Usabilità e navigazione: 20%.
+- Ottimizzazione mobile: 15%.
+- Accessibilità: 10%.
+- Mappa e componenti interattivi: 10%.
+- Cura dei dettagli: 5%.
+
+SISTEMA DI VOTO
+Il MASTER deve assegnare un punteggio da 1 a 10 e motivarlo con:
+- Punti di forza.
+- Problemi individuati.
+- Difetti grafici.
+- Problemi UX.
+- Bug osservati.
+- Modifiche necessarie.
+- Priorità.
+- Evidenza/screenshot a supporto, se possibile.
+
+Scala:
+1–3: insufficiente.
+4–5: scarso.
+6–7: discreto ma con problemi rilevanti.
+8: buono, ma non approvato.
+9: eccellente.
+10: eccezionale.
+
+SOGLIA OBBLIGATORIA
+Il punteggio minimo per approvare la UI è 9/10.
+Se il voto è inferiore a 9:
+1. Non approvare la UI.
+2. Analizzare tutte le criticità.
+3. Modificare layout, componenti o interazioni.
+4. Correggere i bug visivi e i problemi UX.
+5. Eseguire di nuovo i test.
+6. Richiedere una nuova valutazione al MASTER.
+7. Ripetere il ciclo finché il voto raggiunge almeno 9/10.
+
+Non alterare artificialmente il punteggio o i criteri per raggiungere 9. Se una criticità non è risolvibile per un limite tecnico, documentarla chiaramente. Non creare cicli di modifica puramente cosmetici che peggiorano l'usabilità solo per ottenere un voto più alto.
+
+Il MASTER valuta design e UX. Il QA deve comunque verificare tecnicamente tutte le funzioni. Il voto 9/10 non sostituisce i test reali.
+
+REGISTRO
+Crea MASTER_REVIEW.md e registra:
+- Data e versione.
+- Modifiche esaminate.
+- Dispositivo/viewport/screenshot usati.
+- Punteggio.
+- Punti forti.
+- Criticità.
+- Correzioni.
+- Esito.
+Conserva tutte le revisioni precedenti.
+
+======================================================================
+20. CICLO DI MIGLIORAMENTO CONTINUO
+======================================================================
+
+Per ogni funzionalità:
+1. Implementare.
+2. Eseguire test pertinenti.
+3. Verificare su viewport mobile.
+4. Aggiornare checklist.
+5. Aggiornare documentazione.
+6. Se modifica UI/UX sostanziale, sottoporre al MASTER.
+7. Se voto < 9, correggere e ripetere.
+8. Registrare esito.
+9. Procedere al lavoro successivo.
+
+Eseguire anche revisioni trasversali periodiche: le funzionalità devono funzionare insieme, non soltanto isolate.
+
+======================================================================
+21. TEST PLAN OBBLIGATORIO
+======================================================================
+
+TEST FUNZIONALI
+- Tutte le sedi presenti.
+- Tutte le schede apribili.
+- Marker corretti.
+- Filtri funzionanti.
+- Ricerca funzionante.
+- Navigazione MAPPA/OPEN.
+- Rating da 0 a 10.
+- Gestione decimali.
+- Aggiornamento della media.
+- Gestione segnalazioni.
+- Orari e festività.
+- Link alle fonti.
+- Link indicazioni stradali.
+
+TEST ORARI
+- Giorno feriale.
+- Sabato.
+- Domenica.
+- Festivo.
+- Chiusura straordinaria.
+- Cambio data.
+- Fasce orarie multiple.
+- Orario non verificato.
+- Data fuori intervallo validità.
+- Estensione oraria temporanea scaduta.
+- Cambio ora legale/solare.
+- Differenza fra orario prestito e orario sala.
+
+TEST CARTOGRAFICI
+- Coordinate di ogni sede.
+- Sedi a stesso indirizzo.
+- Marker vicini.
+- Cluster.
+- Apertura scheda corretta.
+- Posizione utente negata/autorizzata.
+- Provider mappe non raggiungibile.
+- Attribuzione sempre visibile.
+
+TEST FOTO
+- Foto corretta per sede.
+- Foto interna/esterna indicata correttamente.
+- Caricamento lazy.
+- Fallback se URL non disponibile.
+- Crediti.
+- Licenza.
+- Alt text.
+- Dimensioni e peso mobile.
+
+TEST PWA
+- Installazione da Safari.
+- Avvio standalone.
+- Icona.
+- Orientamento.
+- Aggiornamento versione.
+- Offline app shell.
+- Dati memorizzati.
+- Mancanza rete.
+- Ripristino rete.
+- Cache non aggiornata.
+- Nessuna funzione essenziale dipendente da API non supportate.
+
+TEST DISPOSITIVI
+- iPhone SE 2020 in iOS 18, se disponibile per test.
+- iPhone SE 2020 in iOS 26, se disponibile per test.
+- Android moderno.
+- Desktop Linux con browser moderno.
+Se non è possibile testare su dispositivo fisico, dichiarare esattamente cosa è stato testato (simulatore, browser responsive, device reale). Non fingere un test fisico.
+
+TEST DI SICUREZZA
+- Tentativi di voto ripetuto.
+- Input non valido.
+- Token Turnstile falso/scaduto.
+- Richieste senza autorizzazione.
+- Esposizione chiavi.
+- Accesso admin non autorizzato.
+- Segnalazioni spam.
+- XSS e input malevoli nei campi pubblici.
+- Protezione dei dati personali.
+
+======================================================================
+22. PUBBLICAZIONE ONLINE GRATUITA – SOLO DOPO COMPLETAMENTO
+======================================================================
+
+NON iniziare la pubblicazione finché:
+- Le funzionalità essenziali non sono implementate.
+- Le sedi e gli orari non sono stati verificati.
+- Le fotografie non hanno licenza controllata.
+- I test non sono stati eseguiti.
+- I bug bloccanti non sono stati risolti.
+- La checklist non è aggiornata.
+- La UI non ha ottenuto almeno 9/10 dal MASTER.
+- Il QA non ha approvato la release.
+
+OBIETTIVO
+Rendere l'app accessibile gratuitamente a chiunque tramite un link.
+
+POSSIBILE STACK GRATUITO
+- Cloudflare Pages per asset statici.
+- Cloudflare Workers/Pages Functions per API.
+- Cloudflare D1 per database.
+- Cloudflare Turnstile per mitigazione anti-bot.
+- GitHub per repository.
+- Provider cartografico gratuito verificato.
+Non forzare questa scelta se i termini o le quote sono cambiati: confrontare le alternative.
+
+DOMINIO
+Non acquistare un dominio personalizzato. Usare il sottodominio gratuito del servizio, per esempio un indirizzo del tipo:
+https://nome-progetto.pages.dev
+
+PROCEDURA
+1. Creare gli account gratuiti necessari.
+2. Creare repository GitHub.
+3. Caricare il codice.
+4. Collegare repository e Cloudflare Pages.
+5. Configurare build.
+6. Configurare D1 o database scelto.
+7. Creare e configurare le API.
+8. Configurare chiavi pubbliche e segreti lato server.
+9. Configurare Turnstile se usato.
+10. Configurare il provider cartografico.
+11. Pubblicare solo dopo il completamento locale.
+12. Testare ogni funzione sulla versione pubblica.
+13. Verificare limiti, quote e assenza di piani a pagamento.
+14. Scrivere la guida per mantenimento e aggiornamenti.
+
+Non presumere che le quote gratuite siano illimitate. Monitorare:
+- Richieste API.
+- Righe lette/scritte.
+- Storage.
+- Build.
+- Map loads/tiles.
+- Traffico e bandwidth.
+- Eventuali pause automatiche.
+- Limiti anti-bot.
+Spiegare cosa succede quando una quota viene raggiunta.
+
+Non abilitare servizi a pagamento o billing a consumo senza informare l'utente e ottenere autorizzazione.
+
+======================================================================
+23. DOCUMENTI FINALI E STRUTTURA CARTELLE
+======================================================================
+
+Struttura indicativa:
+
+FERRARA_STUDY_MAP/
+  FERRARA_STUDY_MAP_PROMPT.txt
+  FERRARA_STUDY_MAP_CHECKLIST.md
+  MASTER_REVIEW.md
+  README.md
+  CHANGELOG.md
+  .env.example
+  documentation/
+    PROJECT_OVERVIEW.md
+    TECHNICAL_ARCHITECTURE.md
+    DESIGN_SYSTEM.md
+    DATABASE_STRUCTURE.md
+    DATA_SOURCES.md
+    DATA_CONFLICTS.md
+    IMAGE_CREDITS_AND_LICENSES.md
+    PRIVACY_AND_SECURITY.md
+    TESTING_REPORT.md
+    DEVELOPMENT_LOG.md
+    DEPLOYMENT_GUIDE.md
+    MASTER_REVIEW.md
+  src/
+  public/
+  data/
+  database/
+  tests/
+
+Adattare la struttura alle tecnologie effettivamente scelte.
+
+CONSEGNA
+- Codice sorgente completo.
+- Prompt completo TXT.
+- Checklist dettagliata e aggiornata.
+- Storico MASTER.
+- Documentazione tecnica.
+- Registro fonti.
+- Registro conflitti orari.
+- Registro foto/licenze.
+- Test report.
+- Istruzioni per Linux.
+- Guida di installazione PWA.
+- Guida pubblicazione online.
+- Link pubblico dopo il rilascio.
+- Indicazione precisa di tutto ciò che non è stato possibile verificare.
+
+======================================================================
+24. CRITERI DI ACCETTAZIONE FINALE
+======================================================================
+
+Il progetto può essere considerato completato soltanto quando:
+
+DATI
+- Tutte le voci della pagina MyBiblioUnife aggiornata sono incluse.
+- Le tre categorie sono distinte e comunicate.
+- Le sedi supplementari, se presenti, sono etichettate separatamente.
+- Gli indirizzi e le coordinate sono verificati.
+- Gli orari hanno fonte e data di validità.
+- I conflitti non risolti sono visibili come non verificati.
+- Le caratteristiche non documentate non sono inventate.
+
+FOTO
+- È stata svolta la ricerca per ogni sede.
+- Ogni foto usata ha corrispondenza e licenza verificate.
+- I crediti sono presenti.
+- Le sedi senza foto hanno placeholder, non immagini ingannevoli.
+
+FUNZIONALITÀ
+- MAPPA e OPEN funzionano.
+- Le schede mostrano dati corretti.
+- Il calcolo OPEN è corretto rispetto agli orari pubblicati.
+- Il rating funziona e aggiorna media/conteggio.
+- Le protezioni antiabuso sono attive e documentate.
+- La geolocalizzazione è facoltativa.
+- Errori e stati offline sono gestiti.
+
+QUALITÀ
+- L'interfaccia è adatta a iPhone SE 2020.
+- La UI ottiene almeno 9/10 dal MASTER.
+- QA completa i test critici.
+- Nessun bug bloccante rimane aperto.
+- La documentazione e checklist sono aggiornate.
+
+PUBBLICAZIONE
+- La pubblicazione avviene solo dopo approvazione locale.
+- Il sito è raggiungibile pubblicamente.
+- Le API e il database sono protetti.
+- I piani gratuiti sono stati ricontrollati.
+- Non sono stati attivati abbonamenti o addebiti senza consenso.
+
+======================================================================
+25. PRIORITÀ ASSOLUTE
+======================================================================
+
+In caso di conflitto, rispettare questo ordine:
+1. Completezza di tutte le sedi e categorie.
+2. Correttezza e trasparenza degli orari.
+3. Precisione della mappa e delle coordinate.
+4. Accuratezza delle informazioni e delle fonti.
+5. Funzionamento e sicurezza del rating pubblico.
+6. Fotografie autentiche e riutilizzabili legalmente.
+7. Qualità grafica e UX.
+8. Prestazioni su iPhone SE 2020.
+9. Compatibilità iOS/Safari e Android.
+10. Funzionalità offline realistiche.
+11. Costi di gestione previsti pari a 0 euro entro quote e condizioni dei piani gratuiti.
+
+======================================================================
+26. ISTRUZIONE FINALE
+======================================================================
+
+Non fermarti alla progettazione, a un mockup o a una pagina dimostrativa.
+
+Realizza concretamente FERRARA STUDY MAP utilizzando gli strumenti e i workflow realmente disponibili. Lavora con metodo, documenta le decisioni, verifica ogni informazione e testa il software.
+
+Apri i workflow disponibili per ottenere una ricerca e una realizzazione più approfondite. Usa sempre lo stesso agente/modello MASTER quando l'ambiente lo consente, ma non dichiarare capacità che non possiedi.
+
+Crea e mantieni aggiornati:
+- FERRARA_STUDY_MAP_PROMPT.txt.
+- FERRARA_STUDY_MAP_CHECKLIST.md.
+- MASTER_REVIEW.md.
+- Tutta la documentazione tecnica e dei contenuti.
+
+Dopo ogni modifica sostanziale aggiorna la checklist. Dopo ogni modifica significativa alla UI, sottoponi il risultato al MASTER. Se il voto è inferiore a 9/10, migliora e ripeti la valutazione. QA deve verificare separatamente il funzionamento reale.
+
+Non pubblicare finché tutte le fasi di completamento, test e revisione non sono state superate.
+
+Se qualcosa non è tecnicamente possibile, non nasconderlo: spiega il limite e proponi l'alternativa più affidabile e gratuita.
+
+IL RISULTATO FINALE DEVE ESSERE UNA WEB APP PUBBLICA, COMPLETA, FUNZIONANTE, GRAFICAMENTE CURATA, CON TUTTE LE CATEGORIE DI SALE STUDIO RICHIESTE, FOTO QUANDO LEGALMENTE DISPONIBILI, INSTALLABILE COME PWA E CON COSTI PREVISTI PARI A 0 EURO ENTRO I LIMITI DEI PIANI GRATUITI.

@@ -1,0 +1,2844 @@
+{
+  "meta": {
+    "name": "Ferrara Study Map",
+    "version": "1.1.0",
+    "generatedAt": "2026-12-15",
+    "timezone": "Europe/Rome",
+    "city": "Ferrara",
+    "validity": {
+      "from": "2026-01-01",
+      "to": "2026-12-31"
+    },
+    "venueCount": 18,
+    "seatCount": 1635,
+    "primarySources": [
+      {
+        "label": "Unife — Le sale studio di Unife (pagina ufficiale, aggiornata al 15/12/2026)",
+        "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      {
+        "label": "MyBiblioUnife — schede delle biblioteche",
+        "url": "https://biblioteche.unife.it/"
+      },
+      {
+        "label": "MyBiblioUnife — Aperture straordinarie festività natalizie",
+        "url": "https://biblioteche.unife.it/SebinaOpac/news/aperture-straordinarie-festivita-natalizie/1116?locale=it"
+      }
+    ],
+    "disclaimer": "Orari, capienze e servizi sono trascritti dalle fonti ufficiali indicate. I dati non documentati sono mostrati come «non indicato» e non vengono stimati.",
+    "photoCount": 13
+  },
+  "venues": [
+    {
+      "id": "biblioteca-architettura",
+      "name": "Biblioteca di Architettura",
+      "shortName": "Architettura",
+      "category": "biblioteca",
+      "operator": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "address": {
+        "street": "Via Quartieri, 8",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via Quartieri, 8 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8283179,
+        "lng": 11.6223367,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio 1",
+          "seats": 40,
+          "floor": "Primo piano",
+          "ac": true
+        },
+        {
+          "name": "Sala studio 2",
+          "seats": 8,
+          "floor": "Primo piano",
+          "ac": true
+        },
+        {
+          "name": "Sala studio 3",
+          "seats": 20,
+          "floor": "Primo piano",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 68,
+      "ac": "yes",
+      "acNote": "Climatizzazione in tutte le sale studio",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria",
+      "accessible": "yes",
+      "accessibleNote": "Accesso disabili totale",
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "01/01/2026 - 31/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [
+          {
+            "label": "Orario ridotto estivo",
+            "from": "2026-07-29",
+            "to": "2026-07-31",
+            "weekly": {
+              "mon": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "tue": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "wed": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "thu": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "fri": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "sat": {
+                "closed": true
+              },
+              "sun": {
+                "closed": true
+              }
+            }
+          },
+          {
+            "label": "Orario ridotto estivo",
+            "from": "2026-08-17",
+            "to": "2026-08-28",
+            "weekly": {
+              "mon": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "tue": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "wed": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "thu": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "fri": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "sat": {
+                "closed": true
+              },
+              "sun": {
+                "closed": true
+              }
+            }
+          }
+        ],
+        "closures": [
+          {
+            "label": "Chiusura natalizia",
+            "from": "2026-12-24",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Orario di apertura — MyBiblioUnife",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20ARCHITETTURA/UFEAC",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": "0532 293617 - 293628",
+        "email": "biblioteca.architettura@unife.it",
+        "website": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20ARCHITETTURA/UFEAC"
+      },
+      "photo": {
+        "src": "/photos/biblioteca-architettura-1200.webp",
+        "thumb": "/photos/biblioteca-architettura-640.webp",
+        "width": 1600,
+        "height": 900,
+        "author": "Sistema Bibliotecario dell'Università di Ferrara",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biblioteca_di_Architettura_dell'università_di_Ferrara.jpg",
+        "title": "File:Biblioteca di Architettura dell'università di Ferrara.jpg",
+        "caption": "Interno di Palazzo Tassoni Estense, sede della Biblioteca di Architettura (ingresso da via Quartieri 8).",
+        "credit": "Sistema Bibliotecario dell'Università di Ferrara — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "Capienza delle sale: la pagina italiana indica 40 + 8 + 20 posti; la versione inglese riportava 40 + 8 + 40. Si adotta la versione italiana, più recente e coerente con il totale pubblicato.",
+        "L'orario pubblicato non distingue i giorni festivi infrasettimanali: in quei giorni lo stato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "MyBiblioUnife — scheda biblioteca",
+          "url": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20ARCHITETTURA/UFEAC",
+          "accessed": "2026-12-14"
+        },
+        {
+          "label": "Unife — Le sale studio",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "biblioteca-chimico-biologica",
+      "name": "Biblioteca Chimico-Biologica S. Maria delle Grazie",
+      "shortName": "Chimico-Biologica",
+      "category": "biblioteca",
+      "operator": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "address": {
+        "street": "Piazzetta Giuseppe Sgarbi, 2",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Piazzetta Giuseppe Sgarbi, 2 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8374468,
+        "lng": 11.6314165,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio multimediale",
+          "seats": 68,
+          "floor": "Piano terra",
+          "ac": false
+        },
+        {
+          "name": "Sala studio",
+          "seats": 32,
+          "floor": "Piano terra",
+          "ac": true
+        },
+        {
+          "name": "Sala studio",
+          "seats": 17,
+          "floor": "Primo piano",
+          "ac": false
+        },
+        {
+          "name": "Sala studio",
+          "seats": 20,
+          "floor": "Secondo piano",
+          "ac": false
+        }
+      ],
+      "seatsTotal": 137,
+      "ac": "partial",
+      "acNote": "Climatizzazione presente solo nella sala da 32 posti (piano terra); le altre sale non sono climatizzate",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria",
+      "accessible": "yes",
+      "accessibleNote": "Accesso disabili totale",
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-23"
+        },
+        "publishedValidity": "01/01/2026 - 23/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "sat": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [
+          {
+            "label": "Festività natalizie",
+            "from": "2026-12-24",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [
+          {
+            "label": "Apertura straordinaria delle sale studio",
+            "dates": [
+              "2026-12-24",
+              "2026-12-31",
+              "2027-01-05"
+            ],
+            "ranges": [
+              [
+                "09:00",
+                "14:00"
+              ]
+            ]
+          },
+          {
+            "label": "Apertura straordinaria delle sale studio",
+            "dates": [
+              "2026-12-28",
+              "2026-12-29",
+              "2026-12-30",
+              "2027-01-04"
+            ],
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          }
+        ],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Orario accesso alle Sale di lettura interne — MyBiblioUnife",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20CHIMICO-BIOLOGICA%20S.M.%20DELLE%20GRAZIE/UFECB",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": "0532 455301",
+        "email": "biblioteca.chimicobiologica@unife.it",
+        "website": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20CHIMICO-BIOLOGICA%20S.M.%20DELLE%20GRAZIE/UFECB"
+      },
+      "photo": {
+        "src": "/photos/biblioteca-chimico-biologica-1200.webp",
+        "thumb": "/photos/biblioteca-chimico-biologica-640.webp",
+        "width": 1600,
+        "height": 900,
+        "author": "Cristina Baldi - Sistema Bibliotecario dell'Università di Ferrara",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiesa_di_S_Maria_delle_Grazie_(1501).jpg",
+        "title": "File:Chiesa di S Maria delle Grazie (1501).jpg",
+        "caption": "L'ex chiesa di Santa Maria delle Grazie, sede della Biblioteca Chimico-Biologica in piazzetta Sgarbi 2.",
+        "credit": "Cristina Baldi - Sistema Bibliotecario dell'Università di Ferrara — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "Durante le festività natalizie le sale studio restano aperte con orari straordinari; la biblioteca riapre il 7 gennaio 2027 con l'orario consueto.",
+        "L'orario pubblicato non distingue i giorni festivi infrasettimanali: in quei giorni lo stato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "MyBiblioUnife — scheda biblioteca",
+          "url": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20CHIMICO-BIOLOGICA%20S.M.%20DELLE%20GRAZIE/UFECB",
+          "accessed": "2026-12-14"
+        },
+        {
+          "label": "Unife — Le sale studio",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "biblioteca-economia",
+      "name": "Biblioteca di Economia",
+      "shortName": "Economia",
+      "category": "biblioteca",
+      "operator": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "address": {
+        "street": "Via Voltapaletto, 11",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via Voltapaletto, 11 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8356262,
+        "lng": 11.6224743,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 42,
+          "floor": "Primo piano",
+          "ac": false
+        },
+        {
+          "name": "Sala studio",
+          "seats": 40,
+          "floor": "Secondo piano",
+          "ac": false
+        },
+        {
+          "name": "Sala studio ballatoio",
+          "seats": 16,
+          "floor": "Ballatoio (piano secondo)",
+          "ac": true
+        },
+        {
+          "name": "Sala studio",
+          "seats": 36,
+          "floor": "Piano ammezzato",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 134,
+      "ac": "partial",
+      "acNote": "Climatizzazione presente nel ballatoio (16 posti) e nella sala dell'ammezzato (36 posti); le sale del primo e secondo piano non sono climatizzate",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria",
+      "accessible": "partial",
+      "accessibleNote": "Accesso parziale: il ballatoio del piano secondo non è accessibile. Postazioni con ausili informatici per ipovedenti.",
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-07",
+          "to": "2026-12-23"
+        },
+        "publishedValidity": "07/01/2026 - 23/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [
+          {
+            "label": "Festività natalizie",
+            "from": "2026-12-24",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Orario accesso alle sale studio interne — MyBiblioUnife",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20ECONOMIA/UFEEC",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": "0532 455014",
+        "email": "biblioteca.economia@unife.it",
+        "website": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20ECONOMIA/UFEEC"
+      },
+      "photo": {
+        "src": "/photos/biblioteca-economia-1200.webp",
+        "thumb": "/photos/biblioteca-economia-640.webp",
+        "width": 1600,
+        "height": 900,
+        "author": "Sistema Bibliotecario dell'Università di Ferrara",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facciata,_Palazzo_Bevilacqua_Costabili.jpg",
+        "title": "File:Facciata, Palazzo Bevilacqua Costabili.jpg",
+        "caption": "Palazzo Bevilacqua Costabili in via Voltapaletto 11, sede della Biblioteca di Economia e Management.",
+        "credit": "Sistema Bibliotecario dell'Università di Ferrara — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "L'orario pubblicato non distingue i giorni festivi infrasettimanali: in quei giorni lo stato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "MyBiblioUnife — scheda biblioteca",
+          "url": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20ECONOMIA/UFEEC",
+          "accessed": "2026-12-14"
+        },
+        {
+          "label": "Unife — Le sale studio",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "biblioteca-giurisprudenza",
+      "name": "Biblioteca di Giurisprudenza",
+      "shortName": "Giurisprudenza",
+      "category": "biblioteca",
+      "operator": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "address": {
+        "street": "Corso Ercole I d'Este, 37",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Corso Ercole I d'Este, 37 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8448027,
+        "lng": 11.6223946,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio 1",
+          "seats": 20,
+          "floor": "Primo piano",
+          "ac": false
+        },
+        {
+          "name": "Sala studio 2",
+          "seats": 24,
+          "floor": "Primo piano",
+          "ac": false
+        },
+        {
+          "name": "Sala studio 3",
+          "seats": 20,
+          "floor": "Primo piano",
+          "ac": false
+        },
+        {
+          "name": "Sala studio per gruppi",
+          "seats": 25,
+          "floor": "Secondo piano",
+          "ac": false
+        }
+      ],
+      "seatsTotal": 89,
+      "ac": "no",
+      "acNote": "Sale studio non climatizzate",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria",
+      "accessible": "yes",
+      "accessibleNote": "Accesso disabili totale",
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-23"
+        },
+        "publishedValidity": "01/01/2026 - 23/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [
+          {
+            "label": "Festività natalizie",
+            "from": "2026-12-24",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Orario accesso alle sale studio interne — MyBiblioUnife",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20GIURISPRUDENZA/UFESG",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": "0532 455621",
+        "email": "biblioteca.giurisprudenza@unife.it",
+        "website": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20GIURISPRUDENZA/UFESG"
+      },
+      "photo": {
+        "src": "/photos/biblioteca-giurisprudenza-1200.webp",
+        "thumb": "/photos/biblioteca-giurisprudenza-640.webp",
+        "width": 1600,
+        "height": 945,
+        "author": "Sistema Bibliotecario dell'Università di Ferrara",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palazzo_Trotti-Mosti_(1493)_-_Ferrara.jpg",
+        "title": "File:Palazzo Trotti-Mosti (1493) - Ferrara.jpg",
+        "caption": "Palazzo Trotti-Mosti in corso Ercole I d'Este, sede della Biblioteca di Giurisprudenza.",
+        "credit": "Sistema Bibliotecario dell'Università di Ferrara — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "L'orario pubblicato non distingue i giorni festivi infrasettimanali: in quei giorni lo stato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "MyBiblioUnife — scheda biblioteca",
+          "url": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20GIURISPRUDENZA/UFESG",
+          "accessed": "2026-12-14"
+        },
+        {
+          "label": "Unife — Le sale studio",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "biblioteca-lettere",
+      "name": "Biblioteca di Lettere e Filosofia",
+      "shortName": "Lettere e Filosofia",
+      "category": "biblioteca",
+      "operator": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "address": {
+        "street": "Via Giovanni Savonarola, 27",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via Giovanni Savonarola, 27 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8325989,
+        "lng": 11.6276149,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio 1",
+          "seats": 6,
+          "floor": "Piano terra",
+          "ac": false
+        },
+        {
+          "name": "Sala studio 2",
+          "seats": 15,
+          "floor": "Piano terra",
+          "ac": false
+        }
+      ],
+      "seatsTotal": 21,
+      "ac": "no",
+      "acNote": "Sale studio non climatizzate",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria",
+      "accessible": "yes",
+      "accessibleNote": "Accesso disabili totale",
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-08-31",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "31/08/2026 - 31/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "13:30"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "13:30"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "13:30"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [
+          {
+            "label": "Festività natalizie",
+            "from": "2026-12-24",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Orario di apertura — MyBiblioUnife",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20LETTERE%20E%20FILOSOFIA/UFELF",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": "0532 293417 - 293123",
+        "email": "biblioteca.letterefilosofia@unife.it",
+        "website": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20LETTERE%20E%20FILOSOFIA/UFELF"
+      },
+      "photo": {
+        "src": "/photos/biblioteca-lettere-1200.webp",
+        "thumb": "/photos/biblioteca-lettere-640.webp",
+        "width": 1600,
+        "height": 1067,
+        "author": "Lungoleno",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_Palazzo_Tassoni_Mirogli.jpg",
+        "title": "File:01 Palazzo Tassoni Mirogli.jpg",
+        "caption": "Palazzo Tassoni Mirogli in via Savonarola 27, sede della Biblioteca di Lettere e Filosofia.",
+        "credit": "Lungoleno — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "L'orario pubblicato sul portale copre il periodo 31/08/2026 - 31/12/2026; per i periodi precedenti non è disponibile un orario ufficiale.",
+        "L'orario pubblicato non distingue i giorni festivi infrasettimanali: in quei giorni lo stato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "MyBiblioUnife — scheda biblioteca",
+          "url": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20LETTERE%20E%20FILOSOFIA/UFELF",
+          "accessed": "2026-12-14"
+        },
+        {
+          "label": "Unife — Le sale studio",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "biblioteca-matematica",
+      "name": "Biblioteca di Matematica e Informatica",
+      "shortName": "Matematica e Informatica",
+      "category": "biblioteca",
+      "operator": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "address": {
+        "street": "Via Niccolò Machiavelli, 30 — piano ammezzato",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via Niccolò Machiavelli, 30 (piano ammezzato) — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8386137,
+        "lng": 11.6298936,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio e autoprestito",
+          "seats": 24,
+          "floor": "Primo piano",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 24,
+      "ac": "yes",
+      "acNote": "Climatizzazione presente",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria",
+      "accessible": "partial",
+      "accessibleNote": "Accesso parziale (la pagina ufficiale non specifica quali spazi non siano accessibili)",
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "01/01/2026 - 31/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "18:30"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "18:30"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "18:30"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "18:30"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "18:30"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [
+          {
+            "label": "Festività natalizie",
+            "from": "2026-12-24",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Orario sala studio e autoprestito — MyBiblioUnife",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20MATEMATICA%20E%20INFORMATICA/UFEMA",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": "0532 974007",
+        "email": "bibliotecamatematica@unife.it",
+        "website": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20MATEMATICA%20E%20INFORMATICA/UFEMA"
+      },
+      "photo": null,
+      "notes": [
+        "Lo stato «Aperto» si basa sull'orario della sala studio e autoprestito, non su quello del servizio di reference (che il venerdì è chiuso).",
+        "L'orario pubblicato non distingue i giorni festivi infrasettimanali: in quei giorni lo stato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "MyBiblioUnife — scheda biblioteca",
+          "url": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20DI%20MATEMATICA%20E%20INFORMATICA/UFEMA",
+          "accessed": "2026-12-14"
+        },
+        {
+          "label": "Unife — Le sale studio",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "biblioteca-scientifico-tecnologica",
+      "name": "Biblioteca Scientifico-Tecnologica",
+      "shortName": "Scientifico-Tecnologica",
+      "category": "biblioteca",
+      "operator": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "address": {
+        "street": "Via Giuseppe Saragat, 1",
+        "cap": "44122",
+        "city": "Ferrara",
+        "full": "Via Giuseppe Saragat, 1 — 44122 Ferrara"
+      },
+      "geo": {
+        "lat": 44.83275,
+        "lng": 11.597264,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 16,
+          "floor": "Piano terra",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 16,
+      "ac": "yes",
+      "acNote": "Climatizzazione presente",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria",
+      "accessible": "yes",
+      "accessibleNote": "Accesso disabili totale",
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-07",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "07/01/2026 - 31/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "13:30"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "13:30"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "13:30"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [
+          {
+            "label": "Orario ridotto estivo",
+            "from": "2026-07-20",
+            "to": "2026-07-31",
+            "weekly": {
+              "mon": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "tue": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "wed": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "thu": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "fri": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "sat": {
+                "closed": true
+              },
+              "sun": {
+                "closed": true
+              }
+            }
+          },
+          {
+            "label": "Orario ridotto estivo",
+            "from": "2026-08-17",
+            "to": "2026-08-31",
+            "weekly": {
+              "mon": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "tue": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "wed": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "thu": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "fri": {
+                "ranges": [
+                  [
+                    "09:00",
+                    "13:30"
+                  ]
+                ]
+              },
+              "sat": {
+                "closed": true
+              },
+              "sun": {
+                "closed": true
+              }
+            }
+          }
+        ],
+        "closures": [
+          {
+            "label": "Chiusura natalizia",
+            "from": "2026-12-24",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Orario di apertura — MyBiblioUnife",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20SCIENTIFICO-TECNOLOGICA/UFEST",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": "0532 974897",
+        "email": "biblioteca.scientificotecnologica@unife.it",
+        "website": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20SCIENTIFICO-TECNOLOGICA/UFEST"
+      },
+      "photo": null,
+      "notes": [
+        "Coordinate ufficiali del portale (44.83275, 11.597264): differiscono di circa 200 m da quelle di alcuni servizi di mappe commerciali, che posizionano la sede più a nord.",
+        "L'orario pubblicato non distingue i giorni festivi infrasettimanali: in quei giorni lo stato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "MyBiblioUnife — scheda biblioteca",
+          "url": "https://biblioteche.unife.it/SebinaOpac/library/BIBLIOTECA%20SCIENTIFICO-TECNOLOGICA/UFEST",
+          "accessed": "2026-12-14"
+        },
+        {
+          "label": "Unife — Le sale studio",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "dipartimento-architettura",
+      "name": "Dipartimento di Architettura",
+      "shortName": "Dipartimento Architettura",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via della Ghiara, 36",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via della Ghiara, 36 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.829432,
+        "lng": 11.621783,
+        "precision": "civico",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 23,
+          "floor": "Piano terra",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 23,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": {
+        "src": "/photos/dipartimento-architettura-1200.webp",
+        "thumb": "/photos/dipartimento-architettura-640.webp",
+        "width": 1600,
+        "height": 900,
+        "author": "Sistema Bibliotecario dell'Università di Ferrara",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palazzo_Tassoni_Estense_(1482)_-_Ferrara.jpg",
+        "title": "File:Palazzo Tassoni Estense (1482) - Ferrara.jpg",
+        "caption": "Palazzo Tassoni Estense in via della Ghiara 36, sede del Dipartimento di Architettura.",
+        "credit": "Sistema Bibliotecario dell'Università di Ferrara — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "La tabella ufficiale non indica un periodo di validità: l'orario è quello pubblicato al 14/12/2026."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "dipartimento-economia",
+      "name": "Dipartimento di Economia e Management",
+      "shortName": "Dipartimento Economia",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via Voltapaletto, 11",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via Voltapaletto, 11 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8356262,
+        "lng": 11.6224743,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 56,
+          "floor": "Primo piano",
+          "ac": true
+        },
+        {
+          "name": "Sala studio",
+          "seats": 48,
+          "floor": "Terzo piano",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 104,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:00",
+                "18:30"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:00",
+                "18:30"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:00",
+                "18:30"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:00",
+                "18:30"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:00",
+                "18:30"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": {
+        "src": "/photos/dipartimento-economia-1200.webp",
+        "thumb": "/photos/dipartimento-economia-640.webp",
+        "width": 1600,
+        "height": 1200,
+        "author": "Threecharlie",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palazzo_Bevilacqua_Costabili_(Ferrara).JPG",
+        "title": "File:Palazzo Bevilacqua Costabili (Ferrara).JPG",
+        "caption": "Palazzo Bevilacqua Costabili in via Voltapaletto 11, sede del Dipartimento di Economia e Management.",
+        "credit": "Threecharlie — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "Stessa sede della Biblioteca di Economia: sulla mappa è mostrato un solo indicatore raggruppato."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "dipartimento-giurisprudenza",
+      "name": "Dipartimento di Giurisprudenza",
+      "shortName": "Dipartimento Giurisprudenza",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Corso Ercole I d'Este, 44",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Corso Ercole I d'Este, 44 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8446599,
+        "lng": 11.6226357,
+        "precision": "civico",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 56,
+          "floor": "Piano terra",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 56,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [
+          {
+            "label": "Chiusura natalizia (dipartimento)",
+            "from": "2026-12-25",
+            "to": "2026-12-27"
+          },
+          {
+            "label": "Chiusura capodanno (dipartimento)",
+            "from": "2027-01-01",
+            "to": "2027-01-03"
+          },
+          {
+            "label": "Epifania (dipartimento)",
+            "from": "2027-01-06",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [
+          {
+            "label": "Aperture straordinarie natalizie",
+            "dates": [
+              "2026-12-24",
+              "2026-12-31",
+              "2027-01-05"
+            ],
+            "ranges": [
+              [
+                "08:30",
+                "14:00"
+              ]
+            ]
+          },
+          {
+            "label": "Aperture straordinarie natalizie",
+            "dates": [
+              "2026-12-28",
+              "2026-12-29",
+              "2026-12-30",
+              "2027-01-04"
+            ],
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          }
+        ],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": {
+        "src": "/photos/dipartimento-giurisprudenza-1200.webp",
+        "thumb": "/photos/dipartimento-giurisprudenza-640.webp",
+        "width": 1600,
+        "height": 1200,
+        "author": "Lungoleno",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_Palazzo_Trotti_Mosti.jpg",
+        "title": "File:01 Palazzo Trotti Mosti.jpg",
+        "caption": "Prospetto di Palazzo Trotti Mosti su corso Ercole I d'Este, sede del Dipartimento di Giurisprudenza.",
+        "credit": "Lungoleno — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "Nelle date non coperte da aperture straordinarie o chiusure documentate, i giorni festivi sono mostrati come «orario non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "dipartimento-matematica",
+      "name": "Dipartimento di Matematica e Informatica",
+      "shortName": "Dipartimento Matematica",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via Niccolò Machiavelli, 30",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via Niccolò Machiavelli, 30 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8386137,
+        "lng": 11.6298936,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 66,
+          "floor": "Piano terra",
+          "ac": true
+        },
+        {
+          "name": "Sala studio",
+          "seats": 66,
+          "floor": "Piano rialzato",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 132,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:30",
+                "18:30"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:30",
+                "18:30"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:30",
+                "18:30"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:30",
+                "18:30"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:30",
+                "18:30"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": null,
+      "notes": [
+        "Stessa sede della Biblioteca di Matematica e Informatica: sulla mappa è mostrato un solo indicatore raggruppato."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "dipartimento-studi-umanistici",
+      "name": "Dipartimento di Studi Umanistici",
+      "shortName": "Dipartimento Studi Umanistici",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via delle Scienze, 41b",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via delle Scienze, 41b — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8322855,
+        "lng": 11.6201619,
+        "precision": "civico",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 44,
+          "floor": "Piano terra",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 44,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "polo-chimico-biomedico",
+      "name": "Polo Chimico Biomedico",
+      "shortName": "Polo Chimico Biomedico",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via Luigi Borsari, 46",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via Luigi Borsari, 46 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8386517,
+        "lng": 11.6336293,
+        "precision": "civico",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 56,
+          "floor": "Piano terra, zona atrio",
+          "ac": false
+        }
+      ],
+      "seatsTotal": 56,
+      "ac": "no",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "no",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:00",
+                "19:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:00",
+                "19:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:00",
+                "19:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:00",
+                "19:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:00",
+                "19:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "polo-adelardi",
+      "name": "Polo degli Adelardi",
+      "shortName": "Polo degli Adelardi",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via degli Adelardi, 33",
+        "cap": "44121",
+        "city": "Ferrara",
+        "full": "Via degli Adelardi, 33 — 44121 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8357011,
+        "lng": 11.6209243,
+        "precision": "civico",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 70,
+          "floor": "Piano terra",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 70,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "no",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:30",
+                "22:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "polo-didattico-cona",
+      "name": "Polo Didattico di Cona",
+      "shortName": "Polo Didattico di Cona",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via Aldo Moro, 22 — Cona",
+        "cap": "44124",
+        "city": "Ferrara",
+        "full": "Via Aldo Moro, 22, Cona — 44124 Ferrara"
+      },
+      "geo": {
+        "lat": 44.7986708,
+        "lng": 11.6941399,
+        "precision": "edificio",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 78,
+          "floor": "Piano terra",
+          "ac": true
+        },
+        {
+          "name": "Sala studio",
+          "seats": 102,
+          "floor": "Piano terra",
+          "ac": true
+        },
+        {
+          "name": "Sala studio",
+          "seats": 128,
+          "floor": "Primo piano",
+          "ac": true
+        },
+        {
+          "name": "Sala studio soppalcata",
+          "seats": 62,
+          "floor": "Primo piano soppalco",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 370,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:00",
+                "19:30"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:00",
+                "19:30"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:00",
+                "19:30"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:00",
+                "19:30"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:00",
+                "19:30"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": null,
+      "notes": [
+        "Il polo si trova nella frazione di Cona, a circa 10 km dal centro di Ferrara: non è una sede del centro storico."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "polo-scientifico-tecnologico",
+      "name": "Polo Scientifico-Tecnologico",
+      "shortName": "Polo Scientifico-Tecnologico",
+      "category": "dipartimento",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via Giuseppe Saragat, 1",
+        "cap": "44122",
+        "city": "Ferrara",
+        "full": "Via Giuseppe Saragat, 1 — 44122 Ferrara"
+      },
+      "geo": {
+        "lat": 44.83275,
+        "lng": 11.597264,
+        "precision": "edificio",
+        "source": "MyBiblioUnife (JSON-LD)"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 112,
+          "floor": "Piano terra",
+          "ac": true
+        }
+      ],
+      "seatsTotal": 112,
+      "ac": "yes",
+      "acNote": null,
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sedi Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "08:00",
+                "18:45"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "08:00",
+                "18:45"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "08:00",
+                "18:45"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "08:00",
+                "18:45"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "08:00",
+                "18:45"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": null,
+      "notes": [
+        "Stessa sede della Biblioteca Scientifico-Tecnologica: sulla mappa è mostrato un solo indicatore raggruppato."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Dipartimenti e Poli)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "complessi-santa-maria",
+      "name": "Complesso Santa Maria della Consolazione",
+      "shortName": "Santa Maria della Consolazione",
+      "category": "sede-esterna",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via Mortara, 94",
+        "cap": "44123",
+        "city": "Ferrara",
+        "full": "Via Mortara, 94 — 44123 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8402958,
+        "lng": 11.6335072,
+        "precision": "complesso",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 99,
+          "floor": "Piano terra, primo e secondo",
+          "ac": false
+        }
+      ],
+      "seatsTotal": 99,
+      "ac": "no",
+      "acNote": "Sale studio non climatizzate",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sede Unife)",
+      "accessible": "yes",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          },
+          "sat": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "sun": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          }
+        },
+        "periods": [],
+        "closures": [
+          {
+            "label": "Chiusura natalizia",
+            "from": "2026-12-25",
+            "to": "2026-12-27"
+          },
+          {
+            "label": "Capodanno",
+            "from": "2027-01-01",
+            "to": "2027-01-01"
+          },
+          {
+            "label": "Epifania",
+            "from": "2027-01-06",
+            "to": "2027-01-06"
+          }
+        ],
+        "specialOpenings": [
+          {
+            "label": "Aperture straordinarie natalizie",
+            "dates": [
+              "2026-12-24",
+              "2026-12-31",
+              "2027-01-05"
+            ],
+            "ranges": [
+              [
+                "09:00",
+                "14:00"
+              ]
+            ]
+          },
+          {
+            "label": "Aperture straordinarie natalizie",
+            "dates": [
+              "2026-12-28",
+              "2026-12-29",
+              "2026-12-30",
+              "2027-01-02",
+              "2027-01-03",
+              "2027-01-04"
+            ],
+            "ranges": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ]
+          }
+        ],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Sedi esterne)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": {
+        "src": "/photos/complessi-santa-maria-1200.webp",
+        "thumb": "/photos/complessi-santa-maria-640.webp",
+        "width": 1600,
+        "height": 1268,
+        "author": "Nicola Quirico",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facciata,_Chiesa_Santa_Maria_della_Consolazione,_Ferrara.jpg",
+        "title": "File:Facciata, Chiesa Santa Maria della Consolazione, Ferrara.jpg",
+        "caption": "Facciata della chiesa di Santa Maria della Consolazione, in via Mortara 94.",
+        "credit": "Nicola Quirico — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "Le tre sale (piano terra, primo e secondo) hanno una capienza complessiva di 99 posti.",
+        "Il complesso si trova a nord-est del centro storico; le coordinate sono quelle della chiesa omonima, a pochi metri dall'ingresso del complesso."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Sedi esterne)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "darsena-city",
+      "name": "Darsena City",
+      "shortName": "Darsena City",
+      "category": "sede-esterna",
+      "operator": "Università degli Studi di Ferrara",
+      "address": {
+        "street": "Via Darsena, 73",
+        "cap": "44122",
+        "city": "Ferrara",
+        "full": "Via Darsena, 73 — 44122 Ferrara"
+      },
+      "geo": {
+        "lat": 44.8364374,
+        "lng": 11.6027098,
+        "precision": "civico",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "rooms": [
+        {
+          "name": "Sala studio",
+          "seats": 80,
+          "floor": "Primo piano",
+          "ac": false
+        }
+      ],
+      "seatsTotal": 80,
+      "ac": "no",
+      "acNote": "Sala studio non climatizzata",
+      "wifi": true,
+      "wifiNote": "Rete Wi-Fi universitaria (sede Unife)",
+      "accessible": "unknown",
+      "accessibleNote": null,
+      "power": "unknown",
+      "access": "unknown",
+      "hours": {
+        "validity": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "publishedValidity": "Orario corrente pubblicato al 14/12/2026",
+        "weekly": {
+          "mon": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "tue": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "wed": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "thu": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "fri": {
+            "ranges": [
+              [
+                "09:00",
+                "19:00"
+              ]
+            ]
+          },
+          "sat": {
+            "closed": true
+          },
+          "sun": {
+            "closed": true
+          }
+        },
+        "periods": [],
+        "closures": [],
+        "specialOpenings": [],
+        "holidayPolicy": "unknown",
+        "sourceLabel": "Unife — Le sale studio (tabella Sedi esterne)",
+        "sourceUrl": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+        "verifiedAt": "2026-12-14"
+      },
+      "contacts": {
+        "phone": null,
+        "email": null,
+        "website": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio"
+      },
+      "photo": {
+        "src": "/photos/darsena-city-1200.webp",
+        "thumb": "/photos/darsena-city-640.webp",
+        "width": 1600,
+        "height": 1200,
+        "author": "Nick Chase",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Darsena_City.JPG",
+        "title": "File:Darsena City.JPG",
+        "caption": "La residenza universitaria Darsena City, in via Darsena 73.",
+        "credit": "Nick Chase — Public domain",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      },
+      "notes": [
+        "Nessuna informazione pubblicata sull'accessibilità della sala: il dato è mostrato come «non indicato»."
+      ],
+      "sources": [
+        {
+          "label": "Unife — Le sale studio (tabella Sedi esterne)",
+          "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+          "accessed": "2026-12-14"
+        }
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "duomo",
+      "name": "Duomo di Ferrara",
+      "subtype": "monumento",
+      "address": "Piazza della Cattedrale — 44121 Ferrara",
+      "geo": {
+        "lat": 44.8357984,
+        "lng": 11.6194942,
+        "precision": "piazza",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "note": "Cattedrale di San Giorgio, punto di riferimento del centro storico.",
+      "photo": {
+        "src": "/photos/duomo-1200.webp",
+        "thumb": "/photos/duomo-640.webp",
+        "width": 1600,
+        "height": 1186,
+        "author": "3impact",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giorgio_a_Ferrara.jpg",
+        "title": "File:Cattedrale di San Giorgio a Ferrara.jpg",
+        "caption": "La facciata del Duomo di Ferrara, cattedrale di San Giorgio.",
+        "credit": "3impact — CC0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      }
+    },
+    {
+      "id": "castello-estense",
+      "name": "Castello Estense",
+      "subtype": "monumento",
+      "address": "Largo Castello — 44121 Ferrara",
+      "geo": {
+        "lat": 44.8376453,
+        "lng": 11.6194837,
+        "precision": "piazza",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "note": "Punto di riferimento centrale, a pochi minuti dalle sale studio di Via degli Adelardi.",
+      "photo": {
+        "src": "/photos/castello-estense-1200.webp",
+        "thumb": "/photos/castello-estense-640.webp",
+        "width": 1600,
+        "height": 1299,
+        "author": "Vanni Lazzari",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Ferrara_il_Castello_Estense.jpg",
+        "title": "File:A Ferrara il Castello Estense.jpg",
+        "caption": "Il Castello Estense, nel centro storico di Ferrara.",
+        "credit": "Vanni Lazzari — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      }
+    },
+    {
+      "id": "stazione",
+      "name": "Stazione ferroviaria di Ferrara",
+      "subtype": "trasporti",
+      "address": "Piazzale della Stazione — 44122 Ferrara",
+      "geo": {
+        "lat": 44.8429991,
+        "lng": 11.6051192,
+        "precision": "edificio",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "note": "Stazione FS di Ferrara, collegamenti regionali e nazionali.",
+      "photo": {
+        "src": "/photos/stazione-1200.webp",
+        "thumb": "/photos/stazione-640.webp",
+        "width": 1600,
+        "height": 1200,
+        "author": "Palickap",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferrara,_stazione.jpg",
+        "title": "File:Ferrara, stazione.jpg",
+        "caption": "L'edificio della stazione ferroviaria di Ferrara.",
+        "credit": "Palickap — CC BY-SA 4.0",
+        "changes": "Ridimensionata e convertita in WebP per il web."
+      }
+    },
+    {
+      "id": "lidl-oroboni",
+      "name": "Lidl — Via Oroboni",
+      "subtype": "servizi",
+      "address": "Via Antonio Fortunato Oroboni, 3 — 44122 Ferrara",
+      "geo": {
+        "lat": 44.8458288,
+        "lng": 11.6069178,
+        "precision": "edificio",
+        "source": "OpenStreetMap / Nominatim"
+      },
+      "note": "Supermercato indicato nel prompt come punto di riferimento nella zona della stazione.",
+      "photo": null
+    }
+  ]
+}

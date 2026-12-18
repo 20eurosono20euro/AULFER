@@ -1,0 +1,4162 @@
+{
+  "generatedAt": "2026-12-15T18:23:46.844Z",
+  "method": {
+    "states": "default = snap 'half'; full = tap su 'Espandi'; detail = tap sulla prima card",
+    "hitTest": "document.elementFromPoint al centro del grip e della testa del foglio: se l'elemento non appartiene a .sheet, il foglio è coperto (anche se l'appbar è un gradiente semitrasparente, intercetta i click).",
+    "textZoom": "Zoom solo-testo 200% emulato con font-size radice 32px (le dimensioni dei componenti sono in rem/em). Diverso dallo zoom di pagina completo (già coperto dal proxy 187x333)."
+  },
+  "report": [
+    {
+      "w": 320,
+      "h": 568,
+      "state": "default",
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 175
+        },
+        "sheet": {
+          "top": 249,
+          "bottom": 510,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 261
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 510,
+          "bottom": 568,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 306,
+          "w": 292,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 320,
+        "h": 568
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "state": "full",
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 510,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 466
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 510,
+          "bottom": 568,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 306,
+          "w": 292,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 41920,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 320,
+        "h": 568
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "state": "detail",
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 175
+        },
+        "sheet": {
+          "top": 249,
+          "bottom": 510,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 261
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 510,
+          "bottom": 568,
+          "left": 0,
+          "right": 320,
+          "w": 320,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 306,
+          "w": 292,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "p",
+        "cls": "detail-sub",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "span",
+        "cls": "small",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 320,
+        "h": 568
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "default",
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 175
+        },
+        "sheet": {
+          "top": 302,
+          "bottom": 609,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 307
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 609,
+          "bottom": 667,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 361,
+          "w": 347,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 375,
+        "h": 667
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "full",
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 609,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 565
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 609,
+          "bottom": 667,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 361,
+          "w": 347,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 49125,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 375,
+        "h": 667
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "detail",
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 175
+        },
+        "sheet": {
+          "top": 302,
+          "bottom": 609,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 307
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 609,
+          "bottom": 667,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 361,
+          "w": 347,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "div",
+        "cls": "detail-body",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "a",
+        "cls": "btn",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 375,
+        "h": 667
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "default",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 175
+        },
+        "sheet": {
+          "top": 398,
+          "bottom": 786,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 388
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 786,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 376,
+          "w": 362,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 390,
+        "h": 844
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "full",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 786,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 742
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 786,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 376,
+          "w": 362,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 51090,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 390,
+        "h": 844
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "detail",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 175
+        },
+        "sheet": {
+          "top": 398,
+          "bottom": 786,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 388
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 786,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 376,
+          "w": 362,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "a",
+        "cls": "btn",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "section",
+        "cls": "section",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 390,
+        "h": 844
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "state": "default",
+      "viewport": {
+        "w": 414,
+        "h": 896
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 175
+        },
+        "sheet": {
+          "top": 426,
+          "bottom": 838,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 412
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 838,
+          "bottom": 896,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 400,
+          "w": 386,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 414,
+        "h": 896
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "state": "full",
+      "viewport": {
+        "w": 414,
+        "h": 896
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 838,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 794
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 838,
+          "bottom": 896,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 400,
+          "w": 386,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 54234,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 414,
+        "h": 896
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "state": "detail",
+      "viewport": {
+        "w": 414,
+        "h": 896
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 175
+        },
+        "sheet": {
+          "top": 426,
+          "bottom": 838,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 412
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 838,
+          "bottom": 896,
+          "left": 0,
+          "right": 414,
+          "w": 414,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 400,
+          "w": 386,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "div",
+        "cls": "detail-body",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "td",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 414,
+        "h": 896
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "state": "default",
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 175
+        },
+        "sheet": {
+          "top": 495,
+          "bottom": 966,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 471
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 966,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 754,
+          "w": 740,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "state": "full",
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 966,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 922
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 966,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 754,
+          "w": 740,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 100608,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "state": "detail",
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 175
+        },
+        "sheet": {
+          "top": 495,
+          "bottom": 966,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 471
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 966,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 754,
+          "w": 740,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "h1",
+        "cls": "detail-title",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "detail-status",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 834,
+      "h": 1112,
+      "state": "default",
+      "viewport": {
+        "w": 834,
+        "h": 1112
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 175
+        },
+        "sheet": {
+          "top": 542,
+          "bottom": 1054,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 512
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 1054,
+          "bottom": 1112,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 820,
+          "w": 806,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 834,
+        "h": 1112
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 834,
+      "h": 1112,
+      "state": "full",
+      "viewport": {
+        "w": 834,
+        "h": 1112
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 1054,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 1010
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 1054,
+          "bottom": 1112,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 820,
+          "w": 806,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 109254,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 834,
+        "h": 1112
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 834,
+      "h": 1112,
+      "state": "detail",
+      "viewport": {
+        "w": 834,
+        "h": 1112
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 175
+        },
+        "sheet": {
+          "top": 542,
+          "bottom": 1054,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 512
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 1054,
+          "bottom": 1112,
+          "left": 0,
+          "right": 834,
+          "w": 834,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 820,
+          "w": 806,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "p",
+        "cls": "detail-sub",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "detail-status",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 834,
+        "h": 1112
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "state": "default",
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 768,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 529
+        },
+        "controls": {
+          "top": 564,
+          "bottom": 712,
+          "left": 432,
+          "right": 476,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 389,
+          "w": 371,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 616,
+        "h": 768
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "state": "full",
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 768,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 529
+        },
+        "controls": {
+          "top": 564,
+          "bottom": 712,
+          "left": 432,
+          "right": 476,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 389,
+          "w": 371,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 616,
+        "h": 768
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "state": "detail",
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 768,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 529
+        },
+        "controls": {
+          "top": 564,
+          "bottom": 712,
+          "left": 432,
+          "right": 476,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 407,
+          "w": 407,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 389,
+          "w": 371,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": null,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 616,
+        "h": 768
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "default",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 800,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 561
+        },
+        "controls": {
+          "top": 596,
+          "bottom": 744,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 840,
+        "h": 800
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "full",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 800,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 561
+        },
+        "controls": {
+          "top": 596,
+          "bottom": 744,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 840,
+        "h": 800
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "detail",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 800,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 561
+        },
+        "controls": {
+          "top": 596,
+          "bottom": 744,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "detail",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": null,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 840,
+        "h": 800
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "state": "default",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 900,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 661
+        },
+        "controls": {
+          "top": 696,
+          "bottom": 844,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 1000,
+        "h": 900
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "state": "full",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 900,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 661
+        },
+        "controls": {
+          "top": 696,
+          "bottom": 844,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 1000,
+        "h": 900
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "state": "detail",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 900,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 661
+        },
+        "controls": {
+          "top": 696,
+          "bottom": 844,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "detail",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": null,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 1000,
+        "h": 900
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "state": "default",
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 1080,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 841
+        },
+        "controls": {
+          "top": 876,
+          "bottom": 1024,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 1480,
+        "h": 1080
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "state": "full",
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 1080,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 841
+        },
+        "controls": {
+          "top": 876,
+          "bottom": 1024,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 1480,
+        "h": 1080
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "state": "detail",
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 1080,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 841
+        },
+        "controls": {
+          "top": 876,
+          "bottom": 1024,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "detail",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": null,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 1480,
+        "h": 1080
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "state": "default",
+      "viewport": {
+        "w": 2560,
+        "h": 1440
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 1440,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 1201
+        },
+        "controls": {
+          "top": 1236,
+          "bottom": 1384,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 2120,
+        "h": 1440
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "state": "full",
+      "viewport": {
+        "w": 2560,
+        "h": 1440
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 1440,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 1201
+        },
+        "controls": {
+          "top": 1236,
+          "bottom": 1384,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 2120,
+        "h": 1440
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "state": "detail",
+      "viewport": {
+        "w": 2560,
+        "h": 1440
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 239,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 183
+        },
+        "sheet": {
+          "top": 239,
+          "bottom": 1440,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 1201
+        },
+        "controls": {
+          "top": 1236,
+          "bottom": 1384,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 123,
+          "bottom": 169,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "div",
+        "cls": "detail",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": null,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 2120,
+        "h": 1440
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "state": "default",
+      "viewport": {
+        "w": 568,
+        "h": 320
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 175
+        },
+        "sheet": {
+          "top": 115,
+          "bottom": 262,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 147
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 262,
+          "bottom": 320,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 554,
+          "w": 540,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 34080,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 568,
+        "h": 320
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "state": "full",
+      "viewport": {
+        "w": 568,
+        "h": 320
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 262,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 218
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 262,
+          "bottom": 320,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 554,
+          "w": 540,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 74408,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 568,
+        "h": 320
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "state": "detail",
+      "viewport": {
+        "w": 568,
+        "h": 320
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 175
+        },
+        "sheet": {
+          "top": 115,
+          "bottom": 262,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 147
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 262,
+          "bottom": 320,
+          "left": 0,
+          "right": 568,
+          "w": 568,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 554,
+          "w": 540,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 34080,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 568,
+        "h": 320
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "state": "default",
+      "viewport": {
+        "w": 667,
+        "h": 375
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 175
+        },
+        "sheet": {
+          "top": 145,
+          "bottom": 317,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 173
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 317,
+          "bottom": 375,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 653,
+          "w": 639,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 20010,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 667,
+        "h": 375
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "state": "full",
+      "viewport": {
+        "w": 667,
+        "h": 375
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 317,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 273
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 317,
+          "bottom": 375,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 653,
+          "w": 639,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 87377,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 667,
+        "h": 375
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "state": "detail",
+      "viewport": {
+        "w": 667,
+        "h": 375
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 175
+        },
+        "sheet": {
+          "top": 145,
+          "bottom": 317,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 173
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 317,
+          "bottom": 375,
+          "left": 0,
+          "right": 667,
+          "w": 667,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 653,
+          "w": 639,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 20010,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 667,
+        "h": 375
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "state": "default",
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 175
+        },
+        "sheet": {
+          "top": 153,
+          "bottom": 332,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 179
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 332,
+          "bottom": 390,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 830,
+          "w": 816,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 18568,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 844,
+        "h": 390
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "state": "full",
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 332,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 288
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 332,
+          "bottom": 390,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 830,
+          "w": 816,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 110564,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 844,
+        "h": 390
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "state": "detail",
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 175
+        },
+        "sheet": {
+          "top": 153,
+          "bottom": 332,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 179
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 332,
+          "bottom": 390,
+          "left": 0,
+          "right": 844,
+          "w": 844,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 830,
+          "w": 816,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 18568,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 844,
+        "h": 390
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 896,
+      "h": 414,
+      "state": "default",
+      "viewport": {
+        "w": 896,
+        "h": 414
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 175
+        },
+        "sheet": {
+          "top": 166,
+          "bottom": 356,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 190
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 356,
+          "bottom": 414,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 882,
+          "w": 868,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 8064,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 896,
+        "h": 414
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 896,
+      "h": 414,
+      "state": "full",
+      "viewport": {
+        "w": 896,
+        "h": 414
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 175
+        },
+        "sheet": {
+          "top": 44,
+          "bottom": 356,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 312
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 356,
+          "bottom": 414,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 882,
+          "w": 868,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 117376,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 896,
+        "h": 414
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 896,
+      "h": 414,
+      "state": "detail",
+      "viewport": {
+        "w": 896,
+        "h": 414
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 8,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 175,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 175
+        },
+        "sheet": {
+          "top": 166,
+          "bottom": 356,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 190
+        },
+        "controls": null,
+        "tabbar": {
+          "top": 356,
+          "bottom": 414,
+          "left": 0,
+          "right": 896,
+          "w": 896,
+          "h": 58
+        },
+        "search": {
+          "top": 59,
+          "bottom": 105,
+          "left": 14,
+          "right": 882,
+          "w": 868,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 8064,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "headHit": {
+        "tag": "img",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": false
+      },
+      "gripCovered": true,
+      "headCovered": true,
+      "mapCanvas": {
+        "w": 896,
+        "h": 414
+      },
+      "controlsDisplay": "none",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 176
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "textzoom200",
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 246,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 246
+        },
+        "sheet": {
+          "top": 302,
+          "bottom": 609,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 307
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 609,
+          "bottom": 667,
+          "left": 0,
+          "right": 375,
+          "w": 375,
+          "h": 58
+        },
+        "search": {
+          "top": 130,
+          "bottom": 176,
+          "left": 14,
+          "right": 361,
+          "w": 347,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 6512,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "h2",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 375,
+        "h": 667
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "textzoom200",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 246,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 246
+        },
+        "sheet": {
+          "top": 398,
+          "bottom": 786,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 388
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 786,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "h": 58
+        },
+        "search": {
+          "top": 130,
+          "bottom": 176,
+          "left": 14,
+          "right": 376,
+          "w": 362,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 6512,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "span",
+        "cls": "sheet-count",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 390,
+        "h": 844
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "state": "textzoom200",
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 0,
+          "bottom": 214,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 214
+        },
+        "sheet": {
+          "top": 495,
+          "bottom": 966,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 471
+        },
+        "controls": {
+          "top": 178,
+          "bottom": 222,
+          "left": 12,
+          "right": 160,
+          "w": 148,
+          "h": 44
+        },
+        "tabbar": {
+          "top": 966,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768,
+          "w": 768,
+          "h": 58
+        },
+        "search": {
+          "top": 98,
+          "bottom": 144,
+          "left": 14,
+          "right": 754,
+          "w": 740,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 5328,
+      "gripHit": {
+        "tag": "span",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "headHit": {
+        "tag": "div",
+        "cls": "sheet-head",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": false,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "textzoom200",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "outCount": 0,
+      "outWorst": [],
+      "cardCount": 18,
+      "chipCount": 6,
+      "rects": {
+        "appbar": {
+          "top": 56,
+          "bottom": 278,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 222
+        },
+        "sheet": {
+          "top": 278,
+          "bottom": 800,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 522
+        },
+        "controls": {
+          "top": 596,
+          "bottom": 744,
+          "left": 464,
+          "right": 508,
+          "w": 44,
+          "h": 148
+        },
+        "tabbar": {
+          "top": 0,
+          "bottom": 56,
+          "left": 0,
+          "right": 439,
+          "w": 439,
+          "h": 56
+        },
+        "search": {
+          "top": 162,
+          "bottom": 208,
+          "left": 18,
+          "right": 421,
+          "w": 403,
+          "h": 46
+        }
+      },
+      "overlapAppbarSheet": 0,
+      "overlapControlsSheet": 0,
+      "overlapControlsAppbar": 0,
+      "gripHit": null,
+      "headHit": {
+        "tag": "h2",
+        "cls": "",
+        "inAppbar": false,
+        "inSheet": true
+      },
+      "gripCovered": null,
+      "headCovered": false,
+      "mapCanvas": {
+        "w": 840,
+        "h": 800
+      },
+      "controlsDisplay": "flex",
+      "truncated": [
+        {
+          "cls": "sr-only",
+          "over": 360
+        },
+        {
+          "cls": "sr-only",
+          "over": 135
+        }
+      ]
+    }
+  ]
+}

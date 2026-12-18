@@ -1,0 +1,41 @@
+# Dipendenze
+node_modules/
+
+# Build e cache
+dist/
+.vite/
+*.tsbuildinfo
+
+# Test e artefatti locali
+test-results/
+playwright-report/
+.tmp/
+.artifacts/
+
+# Database locale (mai versionare dati utente)
+*.db
+*.db-wal
+*.db-shm
+
+# Segreti e configurazione locale
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Materiale di ricerca pesante (screenshot, dump, originali): resta in locale
+research/a11y/screenshots/
+research/a11y/audit/
+research/a11y/measurements/
+research/map/baseline/
+research/map/lab/
+research/map/verify/
+research/map/*.png
+research/perf/
+research/photos/raw/
+research/photos/_work/
+research/responsive/shots/
+research/design/shots/

@@ -1,0 +1,8072 @@
+{
+  "generatedAt": "2026-12-15T18:37:40.731Z",
+  "method": {
+    "chips": "Un chip è occluso se, dopo il ritaglio dello scroll container (.chips, overflow-x:auto), il suo centro colpisce qualcosa che non appartiene a .appbar/.sheet oppure appartiene al foglio.",
+    "states": "default (snap half), full (tap su Espandi), peek (due tap sul grip)",
+    "textzoom": "font-size radice 32px = 200% (zoom solo testo, WCAG 1.4.4)"
+  },
+  "results": [
+    {
+      "w": 320,
+      "h": 568,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 175
+      },
+      "sheet": {
+        "t": 249,
+        "b": 510,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 261
+      },
+      "tabbar": {
+        "t": 510,
+        "b": 568,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 157,
+        "scrollH": 2713,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 510,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 466
+      },
+      "tabbar": {
+        "t": 510,
+        "b": 568,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 3,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 362,
+        "scrollH": 2713,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 175
+      },
+      "sheet": {
+        "t": 249,
+        "b": 510,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 261
+      },
+      "tabbar": {
+        "t": 510,
+        "b": 568,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 107,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 157,
+        "scrollH": 2713,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 360,
+        "h": 640
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 175
+      },
+      "sheet": {
+        "t": 288,
+        "b": 582,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 294
+      },
+      "tabbar": {
+        "t": 582,
+        "b": 640,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 346,
+        "w": 332,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 346,
+        "w": 332,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 190,
+        "scrollH": 2301,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 360,
+        "h": 640
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 582,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 538
+      },
+      "tabbar": {
+        "t": 582,
+        "b": 640,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 346,
+        "w": 332,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 346,
+        "w": 332,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 3,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 434,
+        "scrollH": 2301,
+        "scrollable": true
+      },
+      "cardsVisible": 2,
+      "cardCount": 18
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 360,
+        "h": 640
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 175
+      },
+      "sheet": {
+        "t": 288,
+        "b": 582,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 294
+      },
+      "tabbar": {
+        "t": 582,
+        "b": 640,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 346,
+        "w": 332,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 346,
+        "w": 332,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 120,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 190,
+        "scrollH": 2301,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 175
+      },
+      "sheet": {
+        "t": 302,
+        "b": 609,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 307
+      },
+      "tabbar": {
+        "t": 609,
+        "b": 667,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 203,
+        "scrollH": 2278,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 609,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 565
+      },
+      "tabbar": {
+        "t": 609,
+        "b": 667,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 3,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 461,
+        "scrollH": 2278,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 175
+      },
+      "sheet": {
+        "t": 302,
+        "b": 609,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 307
+      },
+      "tabbar": {
+        "t": 609,
+        "b": 667,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 125,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 203,
+        "scrollH": 2278,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 175
+      },
+      "sheet": {
+        "t": 398,
+        "b": 786,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 388
+      },
+      "tabbar": {
+        "t": 786,
+        "b": 844,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 284,
+        "scrollH": 2213,
+        "scrollable": true
+      },
+      "cardsVisible": 2,
+      "cardCount": 18
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 786,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 742
+      },
+      "tabbar": {
+        "t": 786,
+        "b": 844,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 3,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 638,
+        "scrollH": 2213,
+        "scrollable": true
+      },
+      "cardsVisible": 4,
+      "cardCount": 18
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 175
+      },
+      "sheet": {
+        "t": 398,
+        "b": 786,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 388
+      },
+      "tabbar": {
+        "t": 786,
+        "b": 844,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 130,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 284,
+        "scrollH": 2213,
+        "scrollable": true
+      },
+      "cardsVisible": 2,
+      "cardCount": 18
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 414,
+        "h": 896
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 175
+      },
+      "sheet": {
+        "t": 426,
+        "b": 838,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 412
+      },
+      "tabbar": {
+        "t": 838,
+        "b": 896,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 400,
+        "w": 386,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 400,
+        "w": 386,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 308,
+        "scrollH": 2041,
+        "scrollable": true
+      },
+      "cardsVisible": 2,
+      "cardCount": 18
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 414,
+        "h": 896
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 838,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 794
+      },
+      "tabbar": {
+        "t": 838,
+        "b": 896,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 400,
+        "w": 386,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 400,
+        "w": 386,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 3,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 690,
+        "scrollH": 2041,
+        "scrollable": true
+      },
+      "cardsVisible": 5,
+      "cardCount": 18
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 414,
+        "h": 896
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 175
+      },
+      "sheet": {
+        "t": 426,
+        "b": 838,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 412
+      },
+      "tabbar": {
+        "t": 838,
+        "b": 896,
+        "l": 0,
+        "r": 414,
+        "w": 414,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 400,
+        "w": 386,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 400,
+        "w": 386,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 138,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 308,
+        "scrollH": 2041,
+        "scrollable": true
+      },
+      "cardsVisible": 2,
+      "cardCount": 18
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 175
+      },
+      "sheet": {
+        "t": 445,
+        "b": 874,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 429
+      },
+      "tabbar": {
+        "t": 874,
+        "b": 932,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 416,
+        "w": 402,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 416,
+        "w": 402,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 325,
+        "scrollH": 1998,
+        "scrollable": true
+      },
+      "cardsVisible": 2,
+      "cardCount": 18
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 874,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 830
+      },
+      "tabbar": {
+        "t": 874,
+        "b": 932,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 416,
+        "w": 402,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 416,
+        "w": 402,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 3,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 726,
+        "scrollH": 1998,
+        "scrollable": true
+      },
+      "cardsVisible": 6,
+      "cardCount": 18
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 175
+      },
+      "sheet": {
+        "t": 445,
+        "b": 874,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 429
+      },
+      "tabbar": {
+        "t": 874,
+        "b": 932,
+        "l": 0,
+        "r": 430,
+        "w": 430,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 416,
+        "w": 402,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 416,
+        "w": 402,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 143,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 325,
+        "scrollH": 1976,
+        "scrollable": true
+      },
+      "cardsVisible": 2,
+      "cardCount": 18
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 175
+      },
+      "sheet": {
+        "t": 495,
+        "b": 966,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 471
+      },
+      "tabbar": {
+        "t": 966,
+        "b": 1024,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 367,
+        "scrollH": 1784,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 966,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 922
+      },
+      "tabbar": {
+        "t": 966,
+        "b": 1024,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 818,
+        "scrollH": 1784,
+        "scrollable": true
+      },
+      "cardsVisible": 7,
+      "cardCount": 18
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 175
+      },
+      "sheet": {
+        "t": 495,
+        "b": 966,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 471
+      },
+      "tabbar": {
+        "t": 966,
+        "b": 1024,
+        "l": 0,
+        "r": 768,
+        "w": 768,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 754,
+        "w": 740,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 256,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 367,
+        "scrollH": 1784,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 834,
+      "h": 1112,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 834,
+        "h": 1112
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 175
+      },
+      "sheet": {
+        "t": 542,
+        "b": 1054,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 512
+      },
+      "tabbar": {
+        "t": 1054,
+        "b": 1112,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 820,
+        "w": 806,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 820,
+        "w": 806,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 408,
+        "scrollH": 1764,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 834,
+      "h": 1112,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 834,
+        "h": 1112
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 1054,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 1010
+      },
+      "tabbar": {
+        "t": 1054,
+        "b": 1112,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 820,
+        "w": 806,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 820,
+        "w": 806,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 906,
+        "scrollH": 1764,
+        "scrollable": true
+      },
+      "cardsVisible": 8,
+      "cardCount": 18
+    },
+    {
+      "w": 834,
+      "h": 1112,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 834,
+        "h": 1112
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 175
+      },
+      "sheet": {
+        "t": 542,
+        "b": 1054,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 512
+      },
+      "tabbar": {
+        "t": 1054,
+        "b": 1112,
+        "l": 0,
+        "r": 834,
+        "w": 834,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 820,
+        "w": 806,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 820,
+        "w": 806,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 278,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 408,
+        "scrollH": 1764,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 768,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 529
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 564,
+        "b": 712,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 463,
+        "scrollH": 2155,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 768,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 529
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 564,
+        "b": 712,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 463,
+        "scrollH": 2155,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 768,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 529
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 564,
+        "b": 712,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 463,
+        "scrollH": 2155,
+        "scrollable": true
+      },
+      "cardsVisible": 3,
+      "cardCount": 18
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 800,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 561
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 596,
+        "b": 744,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 495,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 4,
+      "cardCount": 18
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 800,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 561
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 596,
+        "b": 744,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 495,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 4,
+      "cardCount": 18
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 800,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 561
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 596,
+        "b": 744,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 495,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 4,
+      "cardCount": 18
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 900,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 661
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 696,
+        "b": 844,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 595,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 5,
+      "cardCount": 18
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 900,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 661
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 696,
+        "b": 844,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 595,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 5,
+      "cardCount": 18
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 900,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 661
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 696,
+        "b": 844,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 595,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 5,
+      "cardCount": 18
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1080,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 841
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 876,
+        "b": 1024,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 775,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 6,
+      "cardCount": 18
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1080,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 841
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 876,
+        "b": 1024,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 775,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 6,
+      "cardCount": 18
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1080,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 841
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 876,
+        "b": 1024,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 775,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 6,
+      "cardCount": 18
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 2560,
+        "h": 1440
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1440,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 1201
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 1236,
+        "b": 1384,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 1135,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 10,
+      "cardCount": 18
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 2560,
+        "h": 1440
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1440,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 1201
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 1236,
+        "b": 1384,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 1135,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 10,
+      "cardCount": 18
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 2560,
+        "h": 1440
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 1440,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 1201
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 1236,
+        "b": 1384,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 1135,
+        "scrollH": 1980,
+        "scrollable": true
+      },
+      "cardsVisible": 10,
+      "cardCount": 18
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 568,
+        "h": 320
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 175
+      },
+      "sheet": {
+        "t": 115,
+        "b": 262,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 147
+      },
+      "tabbar": {
+        "t": 262,
+        "b": 320,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 554,
+        "w": 540,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 554,
+        "w": 540,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 60,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "button",
+              "cls": "sheet-grip",
+              "chain": [
+                "sheet-grip",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "button",
+              "cls": "sheet-grip",
+              "chain": [
+                "sheet-grip",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "button",
+              "cls": "sheet-grip",
+              "chain": [
+                "sheet-grip",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "button",
+              "cls": "sheet-grip",
+              "chain": [
+                "sheet-grip",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "button",
+              "cls": "sheet-grip",
+              "chain": [
+                "sheet-grip",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 43,
+        "scrollH": 1930,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 568,
+        "h": 320
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 262,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 218
+      },
+      "tabbar": {
+        "t": 262,
+        "b": 320,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 554,
+        "w": 540,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 554,
+        "w": 540,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 114,
+        "scrollH": 1930,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 568,
+        "h": 320
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 262,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 218
+      },
+      "tabbar": {
+        "t": 262,
+        "b": 320,
+        "l": 0,
+        "r": 568,
+        "w": 568,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 554,
+        "w": 540,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 554,
+        "w": 540,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 189,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 114,
+        "scrollH": 1930,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 667,
+        "h": 375
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 175
+      },
+      "sheet": {
+        "t": 145,
+        "b": 317,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 173
+      },
+      "tabbar": {
+        "t": 317,
+        "b": 375,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 653,
+        "w": 639,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 653,
+        "w": 639,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 30,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 69,
+        "scrollH": 1850,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 667,
+        "h": 375
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 317,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 273
+      },
+      "tabbar": {
+        "t": 317,
+        "b": 375,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 653,
+        "w": 639,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 653,
+        "w": 639,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 169,
+        "scrollH": 1850,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 667,
+        "h": 375
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 175
+      },
+      "sheet": {
+        "t": 145,
+        "b": 317,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 173
+      },
+      "tabbar": {
+        "t": 317,
+        "b": 375,
+        "l": 0,
+        "r": 667,
+        "w": 667,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 653,
+        "w": 639,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 653,
+        "w": 639,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 30,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 222,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 69,
+        "scrollH": 1850,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 175
+      },
+      "sheet": {
+        "t": 153,
+        "b": 332,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 179
+      },
+      "tabbar": {
+        "t": 332,
+        "b": 390,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 830,
+        "w": 816,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 830,
+        "w": 816,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 22,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 75,
+        "scrollH": 1754,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 332,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 288
+      },
+      "tabbar": {
+        "t": 332,
+        "b": 390,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 830,
+        "w": 816,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 830,
+        "w": 816,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 184,
+        "scrollH": 1754,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 175
+      },
+      "sheet": {
+        "t": 153,
+        "b": 332,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 179
+      },
+      "tabbar": {
+        "t": 332,
+        "b": 390,
+        "l": 0,
+        "r": 844,
+        "w": 844,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 830,
+        "w": 816,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 830,
+        "w": 816,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 22,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 281,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 75,
+        "scrollH": 1754,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 896,
+      "h": 414,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 896,
+        "h": 414
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 175
+      },
+      "sheet": {
+        "t": 166,
+        "b": 356,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 190
+      },
+      "tabbar": {
+        "t": 356,
+        "b": 414,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 882,
+        "w": 868,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 882,
+        "w": 868,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 9,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 86,
+        "scrollH": 1721,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 896,
+      "h": 414,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 896,
+        "h": 414
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 175
+      },
+      "sheet": {
+        "t": 44,
+        "b": 356,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 312
+      },
+      "tabbar": {
+        "t": 356,
+        "b": 414,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 882,
+        "w": 868,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 882,
+        "w": 868,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 131,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "button",
+        "cls": "sheet-grip",
+        "chain": [
+          "sheet-grip",
+          "sheet",
+          "panel",
+          "app"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 5,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Dipartimento",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Sede esterna",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Aperto ora",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "div",
+              "cls": "sheet-head",
+              "chain": [
+                "sheet-head",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 208,
+        "scrollH": 1721,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 896,
+      "h": 414,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 896,
+        "h": 414
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 175,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 175
+      },
+      "sheet": {
+        "t": 166,
+        "b": 356,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 190
+      },
+      "tabbar": {
+        "t": 356,
+        "b": 414,
+        "l": 0,
+        "r": 896,
+        "w": 896,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 115,
+        "b": 163,
+        "l": 14,
+        "r": 882,
+        "w": 868,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 59,
+        "b": 105,
+        "l": 14,
+        "r": 882,
+        "w": 868,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 9,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 5,
+        "scrollClipped": 0,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 299,
+          "h": 57,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 86,
+        "scrollH": 1721,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 932,
+      "h": 430,
+      "state": "default",
+      "textzoom": false,
+      "viewport": {
+        "w": 932,
+        "h": 430
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 430,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 191
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 226,
+        "b": 374,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 125,
+        "scrollH": 2155,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 932,
+      "h": 430,
+      "state": "full",
+      "textzoom": false,
+      "viewport": {
+        "w": 932,
+        "h": 430
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 430,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 191
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 226,
+        "b": 374,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 125,
+        "scrollH": 2155,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 932,
+      "h": 430,
+      "state": "peek",
+      "textzoom": false,
+      "viewport": {
+        "w": 932,
+        "h": 430
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 239,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 183
+      },
+      "sheet": {
+        "t": 239,
+        "b": 430,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 191
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 407,
+        "w": 407,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 226,
+        "b": 374,
+        "l": 432,
+        "r": 476,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 179,
+        "b": 227,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 123,
+        "b": 169,
+        "l": 18,
+        "r": 389,
+        "w": 371,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 3,
+        "scrollClipped": 2,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 90,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 91,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 72,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 125,
+        "scrollH": 2155,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "default",
+      "textzoom": true,
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 246,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 246
+      },
+      "sheet": {
+        "t": 302,
+        "b": 609,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 307
+      },
+      "tabbar": {
+        "t": 609,
+        "b": 667,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 186,
+        "b": 234,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 130,
+        "b": 176,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 1,
+        "details": [
+          {
+            "text": "Tutti",
+            "hit": {
+              "tag": "div",
+              "cls": "map-controls",
+              "chain": [
+                "map-controls",
+                "map-pane",
+                "app",
+                "DIV"
+              ],
+              "inSheet": false,
+              "inAppbar": false,
+              "inMapCtrl": true,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 125,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 125,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 125,
+          "h": 68,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 88,
+        "scrollH": 5700,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "state": "full",
+      "textzoom": true,
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 246,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 246
+      },
+      "sheet": {
+        "t": 44,
+        "b": 609,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 565
+      },
+      "tabbar": {
+        "t": 609,
+        "b": 667,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 186,
+        "b": 234,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 130,
+        "b": 176,
+        "l": 14,
+        "r": 361,
+        "w": 347,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 202,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "span",
+        "cls": "sheet-count",
+        "chain": [
+          "sheet-count",
+          "brand-text",
+          "sheet-head",
+          "sheet"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 2,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 125,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 125,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 125,
+          "h": 68,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 392,
+        "scrollH": 5700,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "default",
+      "textzoom": true,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 246,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 246
+      },
+      "sheet": {
+        "t": 398,
+        "b": 786,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 388
+      },
+      "tabbar": {
+        "t": 786,
+        "b": 844,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 178,
+        "b": 222,
+        "l": 12,
+        "r": 160,
+        "w": 148,
+        "h": 44
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 186,
+        "b": 234,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 130,
+        "b": 176,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 1,
+        "details": [
+          {
+            "text": "Tutti",
+            "hit": {
+              "tag": "div",
+              "cls": "map-controls",
+              "chain": [
+                "map-controls",
+                "map-pane",
+                "app",
+                "DIV"
+              ],
+              "inSheet": false,
+              "inAppbar": false,
+              "inMapCtrl": true,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 130,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 130,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 130,
+          "h": 68,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 216,
+        "scrollH": 5207,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "full",
+      "textzoom": true,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 246,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 246
+      },
+      "sheet": {
+        "t": 44,
+        "b": 786,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 742
+      },
+      "tabbar": {
+        "t": 786,
+        "b": 844,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 186,
+        "b": 234,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 130,
+        "b": 176,
+        "l": 14,
+        "r": 376,
+        "w": 362,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 202,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "span",
+        "cls": "sheet-count",
+        "chain": [
+          "sheet-count",
+          "brand-text",
+          "sheet-head",
+          "sheet"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 2,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "pill",
+              "chain": [
+                "pill",
+                "row",
+                "sheet-body",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "pill",
+              "chain": [
+                "pill",
+                "row",
+                "sheet-body",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 130,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 130,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 130,
+          "h": 68,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 605,
+        "scrollH": 5207,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "default",
+      "textzoom": true,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 278,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 222
+      },
+      "sheet": {
+        "t": 278,
+        "b": 800,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 522
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 596,
+        "b": 744,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 218,
+        "b": 266,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 162,
+        "b": 208,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 133,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 135,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 97,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 423,
+        "scrollH": 4373,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "state": "full",
+      "textzoom": true,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 56,
+        "b": 278,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 222
+      },
+      "sheet": {
+        "t": 278,
+        "b": 800,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 522
+      },
+      "tabbar": {
+        "t": 0,
+        "b": 56,
+        "l": 0,
+        "r": 439,
+        "w": 439,
+        "h": 56
+      },
+      "controlsRect": {
+        "t": 596,
+        "b": 744,
+        "l": 464,
+        "r": 508,
+        "w": 44,
+        "h": 148
+      },
+      "controlsShown": true,
+      "chipsBox": {
+        "t": 218,
+        "b": 266,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 162,
+        "b": 208,
+        "l": 18,
+        "r": 421,
+        "w": 403,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 0,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 0,
+        "details": []
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 133,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 135,
+          "h": 44,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 97,
+          "h": 44,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 423,
+        "scrollH": 4373,
+        "scrollable": true
+      },
+      "cardsVisible": 1,
+      "cardCount": 18
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "state": "default",
+      "textzoom": true,
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 292,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 292
+      },
+      "sheet": {
+        "t": 249,
+        "b": 510,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 261
+      },
+      "tabbar": {
+        "t": 510,
+        "b": 568,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 232,
+        "b": 280,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 176,
+        "b": 222,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 43,
+      "searchClickable": true,
+      "searchHit": {
+        "tag": "input",
+        "cls": "",
+        "chain": [
+          "INPUT",
+          "search",
+          "appbar",
+          "panel"
+        ],
+        "inSheet": false,
+        "inAppbar": true,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 2,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "button",
+              "cls": "sheet-grip",
+              "chain": [
+                "sheet-grip",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "button",
+              "cls": "sheet-grip",
+              "chain": [
+                "sheet-grip",
+                "sheet",
+                "panel",
+                "app"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 107,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 107,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 107,
+          "h": 68,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 42,
+        "scrollH": 6861,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "state": "full",
+      "textzoom": true,
+      "viewport": {
+        "w": 320,
+        "h": 568
+      },
+      "overflowX": 0,
+      "appbar": {
+        "t": 0,
+        "b": 292,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 292
+      },
+      "sheet": {
+        "t": 44,
+        "b": 510,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 466
+      },
+      "tabbar": {
+        "t": 510,
+        "b": 568,
+        "l": 0,
+        "r": 320,
+        "w": 320,
+        "h": 58
+      },
+      "controlsRect": {
+        "t": 0,
+        "b": 0,
+        "l": 0,
+        "r": 0,
+        "w": 0,
+        "h": 0
+      },
+      "controlsShown": false,
+      "chipsBox": {
+        "t": 232,
+        "b": 280,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 48
+      },
+      "searchBox": {
+        "t": 176,
+        "b": 222,
+        "l": 14,
+        "r": 306,
+        "w": 292,
+        "h": 46
+      },
+      "sheetOverAppbarPx": 248,
+      "searchClickable": false,
+      "searchHit": {
+        "tag": "span",
+        "cls": "sheet-count",
+        "chain": [
+          "sheet-count",
+          "brand-text",
+          "sheet-head",
+          "sheet"
+        ],
+        "inSheet": true,
+        "inAppbar": false,
+        "inMapCtrl": false,
+        "inTabbar": false
+      },
+      "chips": {
+        "total": 5,
+        "fullyVisible": 2,
+        "scrollClipped": 3,
+        "occluded": 2,
+        "details": [
+          {
+            "text": "Tutti",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          },
+          {
+            "text": "Biblioteca",
+            "why": "coperto dal foglio",
+            "hit": {
+              "tag": "span",
+              "cls": "sheet-count",
+              "chain": [
+                "sheet-count",
+                "brand-text",
+                "sheet-head",
+                "sheet"
+              ],
+              "inSheet": true,
+              "inAppbar": false,
+              "inMapCtrl": false,
+              "inTabbar": false
+            }
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "label": "Mappa",
+          "w": 107,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Aperto",
+          "w": 107,
+          "h": 68,
+          "hit": "tabbar"
+        },
+        {
+          "label": "Info",
+          "w": 107,
+          "h": 68,
+          "hit": "tabbar"
+        }
+      ],
+      "sheetScrollable": {
+        "clientH": 247,
+        "scrollH": 6861,
+        "scrollable": true
+      },
+      "cardsVisible": 0,
+      "cardCount": 18
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+# QA e verifiche — restyling 18 dicembre 2026 (revisione 3, approvata 9,1/10 dal MASTER)
+
+Registro delle verifiche sulla build di produzione dopo il restyling completo e dopo le correzioni chieste dalla revisione MASTER indipendente (`MASTER_REVIEW.md`). Ogni numero è misurato; ciò che non è stato verificato è dichiarato come limite.
+
+## 1. Ambiente e limiti dichiarati
+
+- Linux (Fedora), Node 22.23.2, npm 10.9.8, Chromium headless 1259 (Playwright 1.66.0).
+- **Nessun dispositivo fisico** (telefono, tablet, Safari iOS, Firefox, GPU reali) è stato provato: solo Chromium headless con emulazione viewport e, per i profili `mobile` E2E, emulazione `iPhone SE` di Playwright.
+- **Nessun input immagini**: il modello che valuta non «vede» gli screenshot. Le valutazioni estetiche si basano su computed style, palette, contrasto calcolato, geometria misurata e artefatti PNG salvati in `.artifacts/restyle/` e `.artifacts/master-restyle/` (ispezionabili da un umano).
+- Le misure di layout sono prese con le richieste a `openfreemap.org` annullate (per non dipendere dalla rete): da ciò deriva l unico errore console `Failed to load resource: net::ERR_FAILED` registrato in quella sonda. Con rete attiva gli errori console sono **0** e non ci sono risposte HTTP ≥ 400 (`.artifacts/restyle/map-probe.json`).
+
+## 2. Build e pacchetto
+
+`npm run build` → `tsc --noEmit` (0 errori) + `vite build` (18/12/2026):
+
+| Artefatto | Peso | gzip |
+| --- | --- | --- |
+| `dist/index.html` | 2,8 kB | 1,1 kB |
+| `dist/assets/index-*.js` (React + MapLibre) | 1.423 kB | 395 kB |
+| `dist/assets/index-*.css` (design system + MapLibre) | 105 kB | 17 kB |
+| `dist/assets/maplibre-gl-worker-*.mjs` | 525 kB | — |
+| Precache service worker | 19 voci, 2.173 KiB | — |
+
+- Il precache include JS, CSS, HTML, SVG, PNG, font woff2 (3 file, ~91 kB), `map-style.json` (~59 kB) e il worker MapLibre; esclude foto (`/photos/`), icone (`/icons/icon-*.png`) e `og-image.png`, che restano a runtime.
+- Avviso Vite «chunk > 500 kB» noto e accettato: MapLibre è indispensabile alla prima schermata e viene caricato insieme all app; non è stato introdotto un chunk separato per non rimandare la mappa.
+
+## 3. Test automatici
+
+### Unitari (motore orari)
+
+`npm run test:unit` → **15/15 passed** (nessuna modifica al motore degli orari nel restyling).
+
+### End-to-end (Playwright)
+
+Progetti: `mobile` (iPhone SE, 375×667), `desktop` (1440×900), `api` (solo `api.spec.ts`). File: `app`, `detail`, `a11y`, `pwa`, `responsive`, `api`, `admin`.
+
+**Esito della suite completa finale: vedi §9.**
+
+Storia delle esecuzioni (per trasparenza):
+
+| # | Ambito | Esito | Note |
+| --- | --- | --- | --- |
+| 1 | Tutta la suite (147) | 112 passed, 17 failed | prima esecuzione della suite nuova: difetti reali e test fragili individuati e corretti |
+| 2 | 6 file (137) | 131 passed, 6 failed | rimanevano 2 problemi reali (transizione `reduced-motion`, layout orizzontale) e 4 test fragili |
+| 3 | `admin` + `responsive` (74) | 72 passed, 2 failed | `responsive` verde; `admin` falliva per righe duplicate nel DB persistente (messaggio fisso) |
+| 4 | `admin` (2) | 2 passed | messaggio univoco per esecuzione |
+| 5 | Tutta la suite (147) | 145 passed, 2 failed | `admin` ancora 429 per IP fisso 203.0.113.77 saturo (6 segnalazioni/ora, DB persistente): corretto con IP casuale per run |
+| 6 | `responsive`+`detail`+`a11y`+`app`+`admin` (130) | 106 passed, 24 failed | dopo le correzioni della revisione: 16 test di layout fallivano per aspettative del test sbagliate (pannello 270 px in orizzontale; chip che a capo) e 3 test nuovi da tarare; nessun difetto dell app |
+| 7 | Tutta la suite (155) | **155 passed, 0 failed** | dopo le correzioni della prima revisione: 8 nuovi test (errore tessere, 3D su telefono, drag del foglio, filtri a 320 px) e aspettative aggiornate; 2,1 minuti |
+| 8 | Tutta la suite (159) | **159 passed, 0 failed** | dopo le correzioni R1–R7 della re-revisione: +4 test (tessere lente 4,5 s, ritorno automatico su evento online) e aspettative aggiornate; 2,4 minuti |
+
+### Difetti trovati e corretti durante il QA e la revisione MASTER
+
+| # | Difetto | Gravità | Correzione |
+| --- | --- | --- | --- |
+| 1 | **Accesso amministratore impossibile dall interfaccia**: `adminSession()` chiamava `GET /api/admin/session` invece di `POST` → 405 «Metodo non consentito» | alto | `POST` in `src/lib/api.ts`; nuovo `tests/e2e/admin.spec.ts` (login errato/valido, elenco, accetta/scarta) |
+| 2 | **Errore tessere non gestito** (D1 della revisione): con `tiles.openfreemap.org` bloccato la mappa restava vuota senza avviso, `data-map="ready"` | alto | `MapCanvas` sorveglia `sourcedata` di `openmaptiles`: se dopo il `load` non arriva nessuna tessera entro 3 s → `data-map="error"`, avviso `role=alert` + «Riprova»; ritorno a ready se le tessere arrivano dopo; «Riprova» rimonta la mappa. Test E2E dedicato. `InfoPage`, `MAP_STYLE_NOTES`, `QA` allineati |
+| 3 | **Titolo della scheda che invadeva la pillola di stato** in orizzontale (fino a 44 px a 568×320) | alto | `.card-foot` con pill + fatti sotto il titolo; `overflow-wrap:anywhere`; card compatte in orizzontale (foto 52, padding 9). Misura: 0 sovrapposizioni su tutte le 18 card a 320/375/568×320/667×375/768/1440 |
+| 4 | **«Aperto ora» sempre fuori schermo** (chip in riga scorrevole con scrollbar nascosta, rotella inefficace) | medio | chip vanno a capo (tutte visibili da 360 px in su e in colonna); a ≤359 px e in orizzontale riga singola con sfumatura, rotella (`onWheel` → `scrollLeft`) e focus da tastiera; ordine: Tutti, Aperto ora, Biblioteca, Dipartimento, Sede esterna |
+| 5 | **Trascinamento del foglio con mouse finiva sempre sullo snap di partenza** (offset in closure stantia) e il click dopo il drag cambiava di nuovo snap | medio | `offsetRef`/`movedRef`; `suppressClickRef`; verifica: peek→(su 40)→half→(su 80)→full→(giù 80)→half→(giù 50)→peek |
+| 6 | **«Espandi/Riduci» no-op nel layout a colonna** | medio | `.sheet-toggle` nascosto in colonna (il foglio è già tutto visibile); in orizzontale `.sheet-head` nascosto e lista subito utilizzabile (prima scheda intera 119/119 a 568×320) |
+| 7 | **Tab Informazioni/Valutazione a ~2080 px** dal titolo | medio | controllo segmentato spostato in alto, subito dopo stato e avvisi (390×844: y 415); le sezioni sono nel pannello Informazioni, la valutazione nel pannello Valutazione |
+| 8 | **Tap target sotto 44 px**: zoom 40×40, attribuzione 24×24, clear ricerca 36×36 | medio | zoom 44×44, attribuzione compatta 44×44 (espandibile), clear 44×44, pulsante 3D 64×44 con etichetta «3D» visibile. Nessuna eccezione: tutti i controlli ≥44 |
+| 9 | **Etichette mappa sotto 4,5:1**: strade 3,98/3,72, quartieri 4,25, acqua 3,31 | medio | colori più scuri: principali `#665a4d` (6,58), secondarie `#6b5f52` (6,10), quartieri `#6a5d50` (6,26), acqua `#4a6673` (5,56), parchi `#566b4e` (5,24) |
+| 10 | **Numeri di contrasto errati in QA/BRAND** e conteggi imprecisi («61 layer», «24 classi») | medio | ricalcolati (terracotta 6,33/6,83; bianco su terracotta 6,94; minimo gradiente 6,00; brick-dark 9,53; aperto 6,52); «61 layer» = 54 JSON + 7 runtime; 25 classi POI |
+| 11 | **`admin.spec.ts` non idempotente** (IP fisso + DB persistente → 429 dopo 3 run) | medio | IP finto casuale `198.51.100.x` e device univoco per run |
+| 12 | **3D poco visibile su telefono** (a metà foglio la striscia mappa era 164 px) | basso | il 3D resta visibile in overlay: con il default `peek` la mappa a 390×844 mostra 320 px (prima 122 con il foglio a metà); toast informativo; test E2E a 390×844 |
+| 13 | **Scheda aperta da «Aperto» chiudeva su `#/mappa`** | basso | `returnTab`: chiudendo si torna al tab di provenienza (`#/aperto`), verificato |
+| 14 | **Copy**: «1 luoghi», «137 posti posti», migliaia senza separatore in questo ambiente | basso | «1 luogo»/«N luoghi», «1 sede aperta»/«N sedi aperte», `formatInteger` con punto («1.635»), rimosso il doppio «posti» in scheda e card |
+| 15 | **Cielo blu morto** in `map3d.ts` e doppio `hide` del layer 3D | basso | `SKY_SPEC` desaturato; `applySceneTuning` non forza più la visibilità; solo `MapCanvas` nasconde il layer in 2D |
+| 16 | **Micro-testi < 11 px, raggi e scala tipografica non chiusi, hero 16:10/3,48:1, pannello 430 px** | basso | testo minimo 11,2 px; raggi 10/12/16/22/28/999; hero 16:9 (390×844: 390×219; 1440: 860×484); pannello 320–420 px (≥1800: 440) |
+| 17 | **Accessibilità**: h1 mappa assente, focus trap lightbox assente, attribuzione senza focus visibile, doppio nome «Torna alla mappa» | medio (a11y) | `h1.sr-only`; focus trap + ripristino + `autoFocus`; outline dedicati (attribuzione terracotta, lightbox bianco); pulsante in alto «Chiudi la scheda» |
+| 18 | **Attribuzione MapLibre espansa** su contenitori stretti/in errore | medio | `collapseAttribution` anche su `resize`/`error` e dopo 400 ms; attribuzione compatta 44×44 |
+| 19 | **`reduced-motion` con transizioni a 0,01 ms** lasciava il foglio al frame precedente; `--sheet-h` aggiornato dopo il paint | medio/basso | `transition-duration: 0s` in reduced-motion; `useLayoutEffect` in `BottomSheet` e `AppBar` |
+| 20 | **URL `#mappa` vs `#/mappa`** | basso | `navigate()` canonico con `#/`; `parseHash` accetta entrambe le forme |
+| 21 | **Dati**: chiusure natalizie mancanti (Giurisprudenza, S. Maria), URL SALE-STUDIO non più valido in 41 punti, nota avviso 1116 errata | alto (dati) | `data/venues.json` 1.1.0 (chiusure, URL, `generatedAt` 15/12/2026); `data/sources.json` aggiornato; `DATA_SOURCES`, README, InfoPage allineati |
+| 22 | **Test fragili** (non prodotto): `postReport` senza `x-device-id` → 400; service worker in `activating`; worker tra backtick nel bundle; `.sheet-grip` nascosto contato come `icon-btn`; assert su chip a capo; `pwa.spec.ts` con porta 8791 hardcoded | — | test corretti; `pwa.spec.ts` ora usa `response.url()` e `page.url()` (indipendente dalla porta, gira anche su 8792) |
+| 23 | **Hero desktop 1440×810** (full-bleed 16:9): stato, azioni e tab sotto la piega (y 910/947/1015 a 1440×900) | medio | `.hero` desktop con `max-width: 860px; margin: 0 auto` → **860×484**; titolo y 508, stato 584, azioni 621, segmentato 689: tutto entro la piega; a 390×844 hero 390×219 |
+| 24 | **Numeri QA/CHECKLIST non allineati** alle misure (390 3D, peek 320, prima scheda, hero, contrasto, «Aperto ora», breakdown §9, orario build) | medio | rimisurato tutto sulla build 14:56 e riscritti §4–§9; vedi anche la tabella «Numeri verificati» qui sotto |
+| 25 | **Mappa poco protagonista** al primo caricamento (390×844: striscia 122 px con foglio a metà) | medio | in overlay il foglio parte sempre da `peek`: a 390×844 la mappa visibile è **320 px** (header 230, foglio 550–782); 414×896: 372 px; 430×932: 408 px; 375×667: 143 px; 320×568: 137 px. Il foglio si allarga con il chip o la maniglia |
+| 26 | **Watchdog tessere solo dopo `load`**: tessere lente → «Caricamento…» a 10 s; ritorno automatico non riprodotto | basso/medio | watchdog armato **alla creazione** (6,5 s) oltre che dopo il load (3 s); lo stato `ready` si raggiunge solo con almeno una tessera di base; con tessere ritardate 4,5 s la mappa arriva a ready; se la connessione torna (evento `online`) la mappa si ricrea da sola; «Riprova» resta. Test E2E: «tessere lente (4,5 s)» e «se la connessione torna» |
+| 27 | **R5–R8**: brand-sub «1 luoghi»; attribuzione duplicata (6 link); toast 3D sopra le schede; pannello 440 a ≥1800; thumb 64 vs 62 | basso | brand-sub «1 luogo»/«N luoghi»; attribuzione dal solo TileJSON (3 link: OpenFreeMap, © OpenMapTiles, OpenStreetMap), controllo MapLibre nascosto in caricamento/errore dove il credito è nell avviso (nessun doppione); toast dentro `.map-pane` sopra il foglio (390: y 468–542, foglio 550; su 3D a 390 la mappa visibile è 320 px); pannello max 420; thumb 62 (56 a ≤359, 52 in orizzontale). Scala tipografica e raggi: parzialmente chiusi (11,2–12,8 px di base; 10/12/16/22/28/999), dichiarato in `CHECKLIST` |
+
+Tra i difetti corretti, il n. 1 (accesso admin) e il n. 2 (errore tessere) non erano coperti dai test esistenti: sono stati scoperti con sonde browser reali e ora hanno test dedicati.
+
+## 4. Layout adattivo — 16 viewport
+
+Misura con `.tmp/measure_restyle.mjs` (richieste OpenFreeMap annullate), viewport da 320×568 a 2560×1440, portrait e landscape. Dati completi in `.artifacts/restyle/layout.json`; screenshot `WxH-mappa.png` nella stessa cartella.
+
+| Viewport | Modalità | `snap` | Header | Sheet top | Controlli (x,y; w) | Zoom (x,y) | Overflow | Tap min | Sovrapposizioni |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 320×568 | overlay | peek | 153 | 290 | 12,163; 168 | 264,163 | 0 | 44 | nessuna |
+| 360×640 | overlay | peek | 214 | 346 | 12,224; 168 | 304,224 | 0 | 44 | nessuna |
+| 375×667 | overlay | peek | 230 | 373 | 12,240; 168 | 319,240 | 0 | 44 | nessuna |
+| 390×844 | overlay | peek | 230 | 550 | 12,240; 168 | 334,240 | 0 | 44 | nessuna |
+| 414×896 | overlay | peek | 230 | 602 | 12,240; 168 | 358,240 | 0 | 44 | nessuna |
+| 430×932 | overlay | peek | 230 | 638 | 12,240; 168 | 374,240 | 0 | 44 | nessuna |
+| 568×320 | colonna | — | 109 | 109 | 284,156; 64 | 512,12 | 0 | 44 | nessuna |
+| 667×375 | colonna | — | 109 | 109 | 294,211; 64 | 611,12 | 0 | 44 | nessuna |
+| 844×390 | colonna | — | 109 | 109 | 368,226; 64 | 788,12 | 0 | 44 | nessuna |
+| 768×1024 | colonna | — | 235 | 235 | 340,854; 64 | 704,20 | 0 | 44 | nessuna |
+| 834×1194 | colonna | — | 235 | 235 | 340,1024; 64 | 770,20 | 0 | 44 | nessuna |
+| 1024×768 | colonna | — | 235 | 235 | 399,598; 64 | 960,20 | 0 | 44 | nessuna |
+| 1280×800 | colonna | — | 235 | 235 | 440,630; 64 | 1216,20 | 0 | 44 | nessuna |
+| 1440×900 | colonna | — | 235 | 235 | 440,730; 64 | 1376,20 | 0 | 44 | nessuna |
+| 1920×1080 | colonna | — | 237 | 237 | 440,910; 64 | 1856,20 | 0 | 44 | nessuna |
+| 2560×1440 | colonna | — | 242 | 242 | 440,1270; 64 | 2496,20 | 0 | 44 | nessuna |
+
+Note:
+
+- **Snap iniziale**: in overlay il foglio parte sempre da `peek` (mappa protagonista); in colonna il foglio è statico. `half` e `full` si raggiungono con la maniglia o il chip. `data-snap` in overlay: 320–430 → `peek`; in colonna resta `half` come valore inerte.
+- **Nessuna funzione nascosta**: controlli, zoom, attribuzione, ricerca, filtri, tab e schede sono visibili in tutti i 16 viewport. Uniche eccezioni: il foglio a schermo intero in overlay (`data-snap="full"`, che copre la mappa per scelta) e lo stato di errore della mappa (`data-map="error"`), che nasconde controlli e zoom inutili e mostra «Riprova»; durante il caricamento il controllo di attribuzione MapLibre è sostituito dal credito nell avviso.
+- **Nessuna sovrapposizione** tra intestazione, foglio, controlli, zoom, attribuzione, avviso e tabbar (controllo automatico su coppie di rettangoli, tolleranza 0,5 px), verificata anche per lo stato di caricamento/errore.
+- **Nessun overflow orizzontale** e nessun testo troncato fra `brand-title`, `brand-sub`, `tab`, titolo del foglio.
+- **Tap target**: `.tab`, `.chip`, `.icon-btn`, `.sheet-grip` ≥ 44×44; zoom 44×44 (entrambi), attribuzione 44×44, pulsante 3D 64×44, clear ricerca 44×44; ricerca alta 44–46 px con font 16 px. Minimo misurato 44×44.
+- **Prima scheda interamente visibile** nel foglio a ogni viewport: 320×568 110/110 px; 360×640 114/114; 375×667 114/114; 390×844 114/114; 414×896 114/114; 430×932 114/114; 568×320 119/119; 667×375 119/119; 844×390 101/101; 768×1024 132/132; 1440×900 114/114. Il riepilogo ridondante è stato tolto dal foglio: i conteggi stanno nel sottotitolo («18 luoghi · 1.635 posti»).
+- **Filtri**: da 360 px in su e in colonna vanno a capo (tutte e 5 le chip visibili per intero, 2 righe); a ≤359 px e in orizzontale restano in una riga con scorrimento, sfumatura a destra, rotella (verificato: `scrollLeft` 0→80/160/200), focus da tastiera e swipe. A 320 px sono visibili 3 chip su 5 (Tutti, Aperto ora, Biblioteca); in orizzontale 568×320 2 su 5 (Tutti, Aperto ora); «Aperto ora» è sempre visibile all inizio.
+- **Orizzontale**: header 109 px (marchio nascosto, ricerca 44, chip 44 con scorrimento); `.sheet-head` nascosto; prima scheda intera (119/119 a 568×320 e 667×375).
+- **Colonna**: pannello 320 px (768×1024), 379 px (1024×768), 420 px (1280, 1440, 1920, 2560); in orizzontale compatto 270–360 px. Tab in fondo al pannello; «Espandi/Riduci» e maniglia nascosti (non sarebbero utili); in orizzontale compatto sono nascosti anche riga del marchio e intestazione del foglio.
+- Le misure delle altezze di intestazione (153/214/230/109/235) sono il risultato di `ResizeObserver` sul contenuto reale; `--map-top` e le altezze del foglio derivano da esse.
+
+**Numeri verificati sulla build 14:56** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
+
+| Voce | Valore misurato |
+| --- | --- |
+| Build | `dist/` 18/12 **14:56**, `index-D0bV-bKI.js`, `index-*.css`; suite 159 test |
+| 3D telefono 390×844 | `peek` 232 px → sheetTop **550**, mappa visibile **320 px**; pitch 57°, bearing −21°, **184 edifici**; toast y 468–542 |
+| 3D desktop 1440×900 | pitch 57°, bearing −21°, **276 edifici**; attribuzione 44×44, 3 link |
+| Peek a 320×568 | foglio **216 px** (striscia mappa 137 px); prima scheda 110/110 |
+| Prima scheda intera | 320: 110/110 · 360/375/390/414/430: 114/114 · 568×320 e 667×375: 119/119 · 844×390: 101/101 · 768×1024: 132/132 · 1440: 114/114 |
+| Hero | 390×844: 390×219 (1,78); 1440×900: **860×484** (1,78); titolo y 508, stato 584, azioni 621, segmentato 689 |
+| Segmentato | 390×844: y **415**; 1440×900: y **689** |
+| Contrasto (scansione `.tmp/contrast_audit.mjs`) | mappa **103**, dettaglio info **185**, dettaglio rating **120**, info **52**, admin **5** elementi; 0 fail; minimo 4,80. Scansione indipendente del revisore: 103/186/120/52/5–46, 0 fail, minimo 4,53 (admin autenticato) |
+| Chip visibili | 320×568: 3/5 (Tutti, Aperto ora, Biblioteca); 568×320: 2/5 (Tutti, Aperto ora); da 360 px: 5/5 su 2 righe |
+| Pannello | 320 px (768) · 379 px (1024) · 420 px (1280–2560) · 270–360 px in orizzontale |
+
+## 5. Contrasto del testo (WCAG 2.2 AA)
+
+Misura sul DOM reale (`.tmp/contrast_audit.mjs`), con fusione dei fondi semitrasparenti e gestione dei gradienti; soglia 4,5:1 per testo normale, 3:1 per testo grande. Scansione di tutti gli elementi con testo diretto visibile:
+
+| Vista | Elementi con testo | Sotto soglia | Minimo misurato |
+| --- | --- | --- | --- |
+| Mappa (390×844) | 103 | **0** | 4,80 (`brand-sub` su carta) |
+| Dettaglio — Informazioni | 185 | **0** | 4,80 (testi `muted` su carta) |
+| Dettaglio — Valutazione | 120 | **0** | 4,80 |
+| Info | 52 | **0** | 4,80 |
+| Admin (login) | 5 | **0** | 5,19 |
+
+Coppie chiave ricalcolate (18/12/2026): inchiostro `#201b17` su carta `#f8f4ed` **15,57**; inchiostro tenue `#4c443d` **8,70**; grigio caldo `#756a60` **4,80** su carta / **5,19** su superficie; terracotta `#9a3b26` **6,33** su carta / **6,83** su superficie; bianco su terracotta **6,94**; gradiente del pulsante primario: minimo **6,00** su `#a8432b` (massimo 9,53 su `#7a2c1b`); pillole: aperto **6,52**, chiude presto **6,12**, chiuso **5,26**, da verificare **6,70**; crema del logo `#fbf4e6` su terracotta **6,34**, su `#b54c31` **4,75**.
+
+**Etichette della mappa** (colore su alone, calcolate): strade principali `#665a4d`/`#fffdf6` **6,58**; secondarie `#6b5f52` **6,10**; quartieri `#6a5d50` **6,26**; acqua `#4a6673` su `#f0f5f7` **5,56**; parchi `#566b4e` su `#eff5e9` **5,24**; POI `#6d6155` **5,91**; aerodromo/villaggi `#6b6055` **6,02**; città `#4a4138` **9,80**. Tutte ≥ 4,5:1. La scansione indipendente del revisore conferma 0 fail sulla UI (minimo 4,53 su intestazione di tabella dell admin autenticato; 4,80 su carta).
+
+## 6. Mappa: rendering, 3D, errori
+
+Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
+
+- Stile `/map-style.json`: **54 layer nello stile** + 7 layer applicativi aggiunti a runtime (venues-halo, venues-points, venues-labels, pois-points, pois-labels, user-ring, user-dot) = **61 layer** nell istanza; sorgente `openmaptiles`; 0 errori console, 0 risposte ≥ 400, 0 richieste fallite.
+- A zoom 14,1 (1440×900, mappa 1010×900): 15 sedi visibili su 18, 272 edifici, 22 poligoni d acqua, 3 parchi, 171 strade secondarie, 610 minori, 214 di servizio, 172 sentieri, 9 tratte ferroviarie, 251 puntini POI (25 classi, ranghi 1–6), 4 POI dell app con etichetta, 11 etichette di sede su 15 visibili (le altre nascoste per collisione, raggiungibili da marker/elenco).
+- **3D desktop** (1440×900): stato iniziale pitch 0, bearing 0, `building-3d` = `none`; dopo un tocco **pitch 57, bearing −21**, layer `visible`, **276 edifici** estrusi, `#map[data-pitch]="57"`; dopo il secondo tocco pitch 0, bearing 0, layer `none`, `data-pitch="0"`. Opacità 0,94. Toast «Vista 3D attiva: ruota con due dita o Maiusc + trascina», etichetta «3D» visibile sul pulsante (64×44).
+- **3D telefono** (390×844): il foglio parte da `peek` (232 px); attivando il 3D resta `peek` con sheetTop **550** e **320 px** di mappa visibile sotto l intestazione; pitch 57°, bearing −21°, layer `visible`, **184 edifici**; `aria-pressed="true"`; toast a y 468–542, sopra il foglio (550) e non sopra le schede.
+- **Errore tessere** (bloccando `tiles.openfreemap.org`): `data-map="error"` entro ~3,2 s, avviso `role="alert"` «Mappa non disponibile: controlla la connessione.» + credito dati + «Riprova» 75×44, controlli, zoom e attribuzione MapLibre nascosti; sbloccando e premendo «Riprova» → `data-map="ready"`, `tilesLoaded=true`, edifici/acqua/strade renderizzati (>10 feature di base), stile «Ferrara Study Map - Apple-inspired»; nessun avviso residuo.
+- **Tessere lente** (ritardo 4,5 s su tutte le richieste): il watchdog da creazione (6,5 s) non scatta; appena arrivano le tessere lo stato passa a `ready`; verificato con test E2E dedicato entro 20 s, nessun «Caricamento…» persistente.
+- **Ritorno della connessione**: se la mappa è in errore e arriva l evento `online`, la mappa viene ricreata da sola e torna `ready` (test E2E); in alternativa «Riprova». Se le tessere arrivano dopo l errore senza nuovo tentativo, lo stato torna `ready` appena `sourcedata` riceve una tessera di base dopo il load.
+- **Errore stile** (bloccando `/map-style.json`): avviso `role="alert"` + «Riprova»; retry a stile ancora bloccato resta in errore; sblocco → ready. Verificato a 390×844, 320×568 e 1440×900.
+- **Attribuzione**: arriva dal solo TileJSON di OpenFreeMap (3 link: OpenFreeMap, © OpenMapTiles, OpenStreetMap) — nessun `customAttribution`, quindi nessun doppione (prima 6 link). Compatta 44×44 (cerchio in vetro), cliccabile al centro (hit test), espandibile; si ricompatta a `load`, `idle`, `error`, `resize` e dopo 400 ms; mai sopra foglio, controlli o zoom. Durante il caricamento e in errore il controllo MapLibre è nascosto e il credito dati è nell avviso (3 link compatti in caricamento, 3 link estesi con «Dati:» in errore): l attribuzione è sempre presente, una sola volta.
+- 404: nessuno. Worker MapLibre servito con `text/javascript` (`dist/assets/maplibre-gl-worker-*.mjs`, verificato da `api.spec.ts`).
+
+## 7. Interazioni verificate
+
+- **Foglio**: peek → full con il chip; full → peek; ascensore a tre snap con la maniglia (mouse): peek→(su 40 px)→half→(su 80)→full→(giù 80)→half→(giù 50)→peek; il click che segue un trascinamento è soppresso. `useLayoutEffect` aggiorna `--sheet-h` nello stesso frame; 375×667: peek top 373, half top 352, full top 230 = fondo intestazione. In colonna maniglia e chip «Espandi/Riduci» sono nascosti.
+- **Lightbox**: apertura → focus sul pulsante di chiusura; 6 Tab restano dentro; Escape chiude solo il lightbox e riporta il focus su `.hero-zoom`; secondo Escape chiude la scheda e torna a `#/mappa`; con il click su × il dettaglio resta aperto.
+- **Tab scheda**: 1 tablist, 2 tab, 1 selezionata; il controllo è in alto (390×844: y **415**; 1440×900: y **689**, dopo titolo 508, stato 584 e azioni 621); `#rating-title` visibile solo col tab Valutazione; frecce ←/→, Home/End; pannelli `role="tabpanel"`.
+- **Ricerca e filtri**: 18 → 7 (Biblioteca) → 18; «zzzz» mostra lo stato vuoto; 5 chip con `aria-pressed` (1 premuto); chip «Aperto ora» funzionante; a 320 px e in orizzontale la riga scorre con rotella, tastiera e swipe.
+- **Admin**: token errato → «Codice di accesso non valido.»; token corretto → elenco con «In attesa (N)»/«Tutte (N)»; «Accetta» porta la riga ad «Accettata» e disabilita il pulsante; tornando a «In attesa» la riga non c è più; «Scarta» disponibile; tabella in `.table-wrap` scorrevole senza allargare la pagina.
+- **Resize a runtime**: 375×667 → 1024×768 → 320×568: overlay → colonna → overlay, senza ricaricare e senza sovrapposizioni; titoli delle card integri; prima scheda intera a 320.
+- **Mappa**: marker cliccabili (area 9 px), selezione, zoom 44×44, controlli posizione/3D/inquadra; geolocalizzazione solo su consenso (non testata con GPS reale).
+- **Ritorno dal dettaglio**: scheda aperta da «Aperto» → chiusura → `#/aperto`; da mappa o deep link → `#/mappa`.
+- **Testi e grammatica**: «1 luogo»/«N luoghi» sia nel sottotitolo del foglio sia in `brand-sub`; «1 sede aperta»/«N sedi aperte»; «1.635 posti» con punto; nessun «posti posti» (card: «137 posti», scheda: «137 posti»).
+- **Toast**: compare sopra il foglio, dentro l area mappa (390×844, 3D: y 468–542; foglio a 550), non copre le schede; con foglio a schermo intero torna sopra la barra di navigazione; in colonna è centrato nella mappa.
+
+## 8. Accessibilità
+
+- `lang="it"`, un solo `h1` per rotta (mappa: `sr-only`; scheda; info; admin).
+- Ruoli: mappa `role="application"` con `aria-label`; scheda `role="dialog" aria-modal="true" aria-labelledby`; lightbox dialogo modale con focus trap; tablist/tab/tabpanel; chip `aria-pressed`; tab `aria-current="page"`; ricerca etichettata.
+- Focus visibile su tutti gli elementi raggiungibili con Tab (verificato con 14 Tab: outline terracotta 2,5 px; eccezioni documentate: canvas MapLibre e input di ricerca con anello sul contenitore; attribuzione con outline dedicato; lightbox con outline bianco).
+- **Tap target ≥ 44×44 senza eccezioni**: tab, chip, icon-btn, maniglia, zoom (44), attribuzione (44), clear ricerca (44), 3D (64×44); Ricerca 44–46 px con font 16 px.
+- `prefers-reduced-motion` (transizioni 0 s, animazioni 0,01 ms), `prefers-reduced-transparency` (senza blur), `prefers-contrast: more`; `-webkit-backdrop-filter` accanto a `backdrop-filter`; nessun testo obbligatorio in maiuscolo.
+- Non verificati: screen reader reali (NVDA/VoiceOver), test con utenti, Lighthouse.
+
+## 9. Esito della suite completa finale
+
+| Comando | Esito |
+| --- | --- |
+| `npm run test:unit` | 15/15 passed |
+| `npx playwright test` (suite completa, 7 file, 159 test) | **159/159 passed** (2,5 min); il revisore indipendente ha rieseguito la suite sulla build 14:30 ottenendo 159/159 (2,7 min) |
+
+Dettaglio della run 8 (`npx playwright test`, 18/12/2026, build `dist/` del 14:56; eseguita anche sulla build precedente 14:30 con lo stesso esito 159/159; il revisore indipendente ha rieseguito 159/159 sulla build 14:56 con configurazione isolata (porta 8792) e dato **APPROVATO 9,1/10**, `MASTER_REVIEW.md` §8–§9):
+
+> Nota di trasparenza: una run intermedia lanciata in parallelo a quella del revisore (stesso `test-results/`) è fallita in chiusura del browser (`ENOENT` su un file di trace, non nell app); la run pulita successiva su 8791 (2,3 min) e quella isolata del revisore su 8792 (1,9 min) danno entrambe 159/159. `pwa.spec.ts` è stato reso indipendente dalla porta.
+
+```text
+Running 159 tests using 1 worker
+159 passed (2.3m)
+EXIT=0
+```
+
+Ripartizione: `responsive.spec.ts` **42 test × 2 profili = 84** (16 viewport × 2 + filtri a 320 + foglio/chip + drag + orizzontale + resize + 3 test tessere [errore, lente, online] + 2 test 3D); `app.spec.ts` 5 × 2 = 10; `detail.spec.ts` 6 × 2 = 12; `a11y.spec.ts` 13 × 2 = 26; `pwa.spec.ts` 6 × 2 = 12; `admin.spec.ts` 1 × 2 = 2; `api.spec.ts` 13 sul progetto `api`. Totale 84+10+12+26+12+2+13 = **159**. I test 3D e tessere richiedono rete verso `tiles.openfreemap.org` e si saltano con motivazione esplicita se il fornitore non è raggiungibile; in questa esecuzione sono stati eseguiti (non saltati).
+
+## 10. Limiti residui
+
+- Nessun test su dispositivo fisico, Safari/iOS reale, Firefox, Android reale; nessuna misura di FPS/batteria/memoria, in particolare per la vista 3D.
+- OpenFreeMap non offre SLA: se cambia o si interrompe, la mappa mostra l errore con «Riprova»; le tessere non sono scaricabili offline in blocco (scelta dichiarata). Se i soli glifi non fossero raggiungibili, la mappa resterebbe leggibile ma senza etichette: non è stato aggiunto un avviso specifico per i glifi.
+- Tema scuro assente (interfaccia solo chiara).
+- Scala tipografica e raggi: il minimo è 11,2 px e i raggi sono 10/12/16/22/28/999, ma restano ~14 dimensioni di testo e alcuni valori puntuali: 22 px dell attribuzione espansa (`--radius-lg`) e **13 px** sul primo pulsante dello zoom (angolo superiore destro, `12px 13px 0 0`): chiusura completa dichiarata come parziale nella checklist `PATTERNS` §5.
+- Rilievi minori della terza revisione indipendente (tutti bassi, non bloccanti): **L1** 0,7 px di sovrapposizione tra banner di errore e foglio a 320×568 → corretto dopo la misura con padding 6 px (banner 163–287, foglio 290); **L2** raggio 13 px sul primo pulsante dello zoom (documentato qui sopra); **L4** in orizzontale l input di ricerca è alto 42 px dentro un area di tocco di 44 px (area effettiva 44); **L5** con tessere artificialmente ritardate 4,5 s il caricamento dura ~16 s senza errore (credito nell avviso, nessun blocco): accettato, non viene mostrato un avviso «rete lenta».
+- A 320×568 e in orizzontale la riga dei filtri mostra 2–3 chip su 5 (sempre «Tutti» e «Aperto ora»); le altre si raggiungono con scorrimento, sfumatura, rotella, tastiera e swipe (scelta per non sacrificare la striscia di mappa). Da 360 px in su tutte e 5 sono visibili su due righe.
+- Il foglio a metà a 375×667 (253 px) è solo 21 px più alto del peek (232 px): i due snap sono quasi equivalenti su schermi bassi; il pieno resta distinto. Il default è `peek` su tutti gli overlay.
+- Il rating della community è dietro il tab «Valutazione», ora in alto: resta un tab, non un riepilogo nella scheda.
+- `window.__fsmMap` e `#map[data-pitch]` sono esposti per QA: nessun dato personale, ma vanno ricordati come superficie di debug.
+- Amministrazione: la tabella ha `min-width: 760px` e scorre orizzontalmente nel contenitore; su schermi molto stretti è utilizzabile ma non è un layout mobile nativo (rotta riservata).
+- Il DB E2E persistente (`.tmp/e2e-data`) contiene segnalazioni e voti di test: non fanno parte del deliverable.

@@ -1,0 +1,41 @@
+import type { Venue } from "../types";
+import type { Status } from "../lib/hours";
+import { formatDistance, formatSeats } from "../lib/format";
+import { StatusPill } from "./StatusPill";
+import { BookIcon } from "./icons";
+
+export function VenueCard(props: {
+  venue: Venue;
+  status: Status;
+  distance: number | null;
+  onOpen: (id: string) => void;
+}) {
+  const { venue, status, distance, onOpen } = props;
+  const photo = venue.photo;
+  const meta = [venue.operator, venue.address.street].filter(Boolean).join(" · ");
+  return (
+    <button className="card" type="button" onClick={() => onOpen(venue.id)} aria-label={"Apri la scheda di " + venue.name}>
+      <span className="card-top">
+        {photo ? (
+          <img className="card-photo" src={photo.thumb} alt="" width={62} height={62} loading="lazy" decoding="async" />
+        ) : (
+          <span className="card-photo card-photo-empty" aria-hidden="true">
+            <BookIcon size={24} />
+          </span>
+        )}
+        <span className="card-body">
+          <span className="card-title">{venue.name}</span>
+          <span className="card-meta">{meta}</span>
+        </span>
+      </span>
+      <span className="card-foot">
+        <StatusPill status={status} short />
+        <span className="card-facts">
+          <span>{formatSeats(venue.seatsTotal)}</span>
+          <span>{status.detail}</span>
+          {distance !== null ? <span>{formatDistance(distance)}</span> : null}
+        </span>
+      </span>
+    </button>
+  );
+}

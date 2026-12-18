@@ -1,0 +1,220 @@
+# Ferrara Study Map
+
+**Ferrara Study Map** è una web app progressiva (PWA) per trovare dove studiare a Ferrara: mostra su una mappa le sale studio, le biblioteche, i dipartimenti e i poli didattici dell'Università degli Studi di Ferrara, con gli orari pubblicati dagli enti e lo stato di apertura calcolato sul fuso orario `Europe/Rome`.
+
+Il progetto è indipendente, non ha pubblicità, non richiede account e non usa servizi di tracciamento. Non è un servizio ufficiale dell'Università: in caso di difformità valgono sempre le comunicazioni ufficiali degli enti.
+
+## A chi serve
+
+- **Studenti e studentesse** che cercano un posto libero tra una lezione e l'altra, o che devono capire se una sala è ancora aperta prima di attraversare la città.
+- **Chi studia a Ferrara fuori sede**, che ha bisogno di un riferimento unico per biblioteche, dipartimenti e sedi esterne (compreso il polo di Cona).
+- **Chi gestisce o aggiorna le informazioni**: la documentazione in `docs/` descrive dati, fonti, schema e regole di calcolo, così che il dataset possa essere corretto senza ambiguità.
+
+## Cosa si può fare
+
+- **Mappa interattiva in stile Apple Mappe** con tutte le sedi censite, i punti di interesse utili (Duomo, Castello Estense, stazione, supermercato) e la propria posizione, su richiesta. La cartografia è uno stile MapLibre dedicato (`public/map-style.json`): terra calda, acqua azzurro polvere, parchi salvia, edifici con bordi morbidi, strade avorio con cordolo caldo, etichette in italiano.
+- **Vista 3D degli edifici**: il pulsante con l'icona a strati inclina la camera (57°) e mostra gli edifici estrusi con le altezze dei dati cartografici; un secondo tocco riporta in pianta.
+- **Marchio originale**: libro aperto che si chiude in una punta di segnaposto, su tessera terracotta; presente in interfaccia, favicon, icone PWA e immagine di anteprima social.
+- **Sezione OPEN**: le sedi aperte adesso secondo l'orario pubblicato, con evidenza di quelle che chiudono entro 30 minuti.
+- **Scheda di ogni sede**: indirizzo, orari della settimana, sale e postazioni, servizi dichiarati, fonti con data di consultazione, foto con attribuzione, valutazione della comunità e modulo di segnalazione.
+- **Stato di apertura trasparente**: ogni stato dichiara la fonte e il dettaglio (per esempio «Chiude alle 19:00» oppure «Apre domani alle 09:00»). Quando la fonte ufficiale non documenta un giorno, la scheda scrive «Orario non indicato».
+
+> **Avvertenza sul linguaggio.** L'app non conosce in tempo reale l'affollamento né le chiusure straordinarie non annunciate: lo stato è sempre **«aperta secondo l'orario pubblicato»**, mai «aperta in tempo reale». Gli orari possono cambiare senza preavviso; prima di un viaggio importante conviene verificare sulla fonte ufficiale.
+
+## Stato del progetto
+
+Questo repository è in sviluppo attivo. La tabella riassume che cosa è già presente e verificato al **18 dicembre 2026** (dopo il restyling completo dell'interfaccia); le voci non ancora complete sono dichiarate come tali, senza abbellimenti.
+
+| Area | Stato | Note |
+| --- | --- | --- |
+| Dataset `data/venues.json` | Completo | 18 sedi, 1.635 postazioni, 4 punti di interesse; orari, sale, servizi, fonti, foto e geometrie. |
+| Motore orari (`src/lib/hours.ts`) | Completo e testato | 15 test unitari superati (fuso orario, ora legale, festività, chiusure, periodi estivi, stati). |
+| Interfaccia React | Completa e verificata | Shell (`src/main.tsx`/`src/App.tsx`), mappa 2D/3D, elenco, schede sede, valutazioni, segnalazioni e pannello di moderazione; build di produzione verde. Restyling del 18/12/2026: design system in `src/styles.css`, font locali Inter + Instrument Serif, logo originale (`docs/BRAND.md`), layout adattivo (overlay / colonna) verificato su 16 viewport da 320×568 a 2560×1440. |
+| Backend (`server/`) | Funzionante in locale | `server/index.ts` e `server/db.ts` implementano valutazioni, segnalazioni, moderazione protetta da token e servizio degli asset, con Node 22 e `node:sqlite`. Collaudo sotto carico non eseguito. |
+| PWA | Configurata e verificata in Chromium | Manifest, service worker e cache definite in `vite.config.ts`; precache di 19 voci (app shell, font, stile mappa, worker), funzionamento offline della shell verificato con Playwright. L'installabilità su dispositivo fisico non è stata provata. |
+| Icone PWA e logo | Presenti | `public/icons/` contiene `icon-192.png`, `icon-512.png` e `icon-maskable-512.png`; ci sono anche `public/apple-touch-icon.png`, `public/favicon.svg`, `public/favicon-32.png` e `public/og-image.png`, generati da `public/favicon.svg` con `npm run icons` (Playwright/Chromium). |
+| Test end-to-end | Configurati ed eseguiti | `playwright.config.ts` con profili `mobile` (iPhone SE), `desktop` (1440×900) e `api`: 7 file di test (`app`, `detail`, `a11y`, `pwa`, `responsive`, `api`, `admin`), 159 test; esito finale 159/159. Esiti e storia delle esecuzioni in `docs/QA.md`. |
+| Licenza | MIT | File `LICENSE` presente (testo MIT, 2026); foto e cartografia hanno licenze proprie, documentate in `docs/IMAGE_CREDITS.md`. |
+| Deploy | Non eseguito | È previsto su Cloudflare Pages/Workers/D1, ma nessun ambiente pubblico è stato pubblicato (procedura e cancelli in `docs/PUBLICATION.md`). |
+| Approvazione MASTER | **Approvato** | Revisione indipendente in `MASTER_REVIEW.md`: **9,1/10** (> 9) alla terza revisione del 18/12/2026, con R1–R7 risolti, R8 (scala tipografica/raggi) dichiarato parziale e note minori non bloccanti; restano aperti i cancelli di pubblicazione |
+
+## Requisiti
+
+- **Node.js 22 o superiore** (`engines.node: ">=22"` in `package.json`): il backend locale usa il modulo integrato `node:sqlite`.
+- **npm** con lockfile (`package-lock.json`).
+- **Python 3 con Pillow** solo per rigenerare le foto (`npm run data:photos`); non serve per avviare l'app.
+- **Chromium di Playwright** (`npx playwright install chromium`) per i test end-to-end e per `npm run icons` (generazione delle icone PNG dal marchio SVG).
+
+## Avvio locale
+
+```bash
+npm install
+npm run dev          # interfaccia Vite su http://localhost:5173
+npm run dev:api      # backend Node con watch su http://127.0.0.1:8787, in un secondo terminale
+npm run serve        # backend Node su http://127.0.0.1:8787, senza watch
+npm run test:unit    # 15 test unitari del motore orari
+```
+
+L'interfaccia funziona anche senza backend: legge il dataset statico e mostra mappa e schede. Senza backend restano inattivi solo valutazioni, segnalazioni e moderazione, e le relative chiamate a `/api` mostrano un messaggio di errore leggibile. In sviluppo Vite inoltra `/api` a `http://127.0.0.1:8787`, indirizzo configurabile con la variabile `API_TARGET`.
+
+### Test end-to-end (Playwright)
+
+I test sono configurati in `playwright.config.ts` e vivono in `tests/e2e/`. Servono i browser Playwright e una build di produzione, perché il server di test serve `dist/`:
+
+```bash
+npx playwright install chromium   # una volta sola: scarica il browser
+npm run test:e2e                  # esegue prima la build (pre-hook) e poi i test
+```
+
+Playwright avvia da solo il backend di test su `http://127.0.0.1:8791` con `DATA_DIR=.tmp/e2e-data` e un `ADMIN_TOKEN` di test, quindi non serve tenere acceso `npm run dev:api`. La suite contiene 7 file: `app.spec.ts` (mappa, ricerca e filtri, scheda, tab, hash sconosciuto), `detail.spec.ts` (lightbox, tab, slider del voto, segnalazione, deep link), `a11y.spec.ts` (h1, nomi accessibili, contrasto calcolato, focus visibile, tablist, focus trap), `pwa.spec.ts` (manifest, service worker, offline, font locali), `responsive.spec.ts` (16 viewport da 320×568 a 2560×1440, foglio, orizzontale, resize, mappa 3D reale), `api.spec.ts` (validazione, limiti, moderazione, worker e CSP) e `admin.spec.ts` (login e moderazione dall'interfaccia). Gli esiti sono registrati in `docs/QA.md`. I test che dipendono dalla rete (mappa 3D, tessere) si saltano con motivazione esplicita se `tiles.openfreemap.org` non è raggiungibile.
+
+Comandi disponibili:
+
+| Comando | Cosa fa | Stato verificato il 18/12/2026 |
+| --- | --- | --- |
+| `npm install` | Installa le dipendenze | Eseguito |
+| `npm run dev` | Avvia Vite (porta 5173) con proxy `/api` verso `http://127.0.0.1:8787` | Avviato: Vite serve l'app; le funzioni che chiamano `/api` richiedono il backend acceso |
+| `npm run dev:api` | Avvia il backend in watch mode con `tsx` | Eseguibile; la moderazione richiede `ADMIN_TOKEN`, altrimenti `/api/admin/*` risponde 503 |
+| `npm run serve` | Avvia il backend Node | Eseguibile con le stesse condizioni di `dev:api` |
+| `npm run build` | Typecheck e build di produzione | Verde: bundle JS 1.422 kB (395 kB gzip), CSS 104 kB (17 kB gzip), worker MapLibre 525 kB, manifest, service worker (precache 19 voci, 2.170 KiB), font, icone e `og-image.png` |
+| `npm run typecheck` | Solo `tsc --noEmit` | Verde il 18/12/2026 |
+| `npm run test:unit` | Test del motore orari con `tsx --test` | **15 test su 15 superati** |
+| `npm run test:e2e` | Build (pre-hook `pretest:e2e`) e test Playwright | Eseguito: 159 test sui profili `mobile`, `desktop` e `api`, 159/159 passed; dettaglio in `docs/QA.md` §9 |
+| `npm test` | `test:unit` seguito da `test:e2e` | Esegue 15 test unitari e poi la suite end-to-end; richiede i browser Playwright installati |
+| `npm run icons` | Genera icone PWA, `apple-touch-icon`, `favicon-32` da `public/favicon.svg` (Playwright/Chromium) | Eseguito: PNG 192, 512, maskable-512, 180 e 32 px presenti; `og-image.png` generata a parte con `.tmp/og.mjs` |
+| `npm run data:photos` | Converte le foto originali in WebP e aggiorna il dataset | Richiede `research/photos/raw/` e Pillow |
+
+Nota tecnica: `node --test tests/unit/hours.test.ts` **non** funziona, perché il test importa `src/lib/time` senza estensione e Node non risolve il percorso da solo. Il comando corretto è `npm run test:unit` (che usa `tsx`). Anche i test end-to-end hanno un prerequisito poco ovvio: senza `npx playwright install chromium` falliscono subito con l'errore di browser mancante, e senza una build valida il server di test non trova `dist/`.
+
+## Struttura del progetto
+
+```text
+.
+├── data/
+│   └── venues.json        # dataset statico: sedi, orari, sale, servizi, fonti, foto, POI
+├── docs/                  # architettura, schema dati, fonti, foto, servizi esterni, registro, note di rilascio
+├── public/
+│   ├── icons/             # icone PWA: 192, 512 e maskable-512 px
+│   └── photos/            # 26 file WebP: 13 immagini in due misure (640 e 1200 px)
+│   ├── fonts/             # Inter e Instrument Serif (woff2, subset latino) + licenze OFL
+│   ├── favicon.svg        # marchio originale (sorgente delle icone)
+│   ├── map-style.json     # stile cartografico MapLibre in stile Apple Mappe
+│   └── og-image.png       # anteprima social 1200×630
+├── research/              # materiale di ricognizione: foto originali, note, esiti del geocoding
+├── scripts/               # icone, derivati delle foto, misure di layout, smoke test, screenshot
+├── src/
+│   ├── components/        # mappa, barra superiore, schede, pannelli, moduli
+│   ├── data/dataset.ts    # caricamento tipizzato di venues.json
+│   ├── lib/               # orari, tempo, routing, API, geometria, formattazione, stile mappa
+│   ├── pages/             # InfoPage e AdminPage
+│   ├── styles.css         # design system e stili
+│   ├── lib/map3d.ts       # vista 3D: cielo, luce, estrusione edifici
+│   └── types.ts           # tipi condivisi del dataset
+├── server/                # backend locale: HTTP e schema SQLite
+├── tests/
+│   ├── unit/              # test del motore orari (tsx + node:test)
+│   └── e2e/               # 7 spec Playwright: app, detail, a11y, pwa, responsive, api, admin
+├── index.html             # documento HTML, manifest, meta e fallback noscript
+├── playwright.config.ts   # profili mobile/desktop/api, server di test su porta 8791
+├── vite.config.ts         # Vite, React, PWA/Workbox, proxy API
+├── LICENSE                # testo della licenza MIT
+├── docs/BRAND.md          # marchio, palette, tipografia, file generati
+├── docs/QA.md             # verifiche, misure, difetti corretti, limiti
+├── MASTER_REVIEW.md       # revisione indipendente e punteggio di approvazione
+└── package.json
+```
+
+Il dataset è **statico e versionato**: l'app non interroga il sito dell'università a runtime. Gli orari, le sale e i servizi sono trascritti dalle fonti ufficiali e congelati in `venues.json`; solo valutazioni e segnalazioni passano dalle API dinamiche.
+
+## Stack
+
+| Livello | Tecnologia | Perché |
+| --- | --- | --- |
+| Interfaccia | React 19 + TypeScript | Componenti tipizzati, nessun framework CSS |
+| Build | Vite 8 | Avvio rapido, build ES2022, proxy `/api` in sviluppo |
+| Mappa | MapLibre GL JS 6 | Mappa vettoriale senza chiavi API |
+| Stile mappa | `public/map-style.json` (54 layer + 7 applicativi, ispirato ad Apple Mappe) su tessere OpenFreeMap | Gratuito e senza token; palette e gerarchia personalizzate; dati © OpenStreetMap contributors |
+| Marchio e tipografia | SVG originale + Inter e Instrument Serif auto-ospitati (SIL OFL) | Identità riconoscibile, resa uguale su ogni sistema, nessun CDN di font |
+| PWA | `vite-plugin-pwa` + Workbox | Cache dell'app, fallback offline e aggiornamento automatico |
+| Backend locale | Node 22 + `node:sqlite` | Un solo processo, database locale, nessuna dipendenza esterna; in produzione è previsto Workers + D1 |
+| Deploy previsto | Cloudflare Pages + Workers + D1 | Costo ricorrente zero entro i limiti gratuiti |
+
+La mappa non richiede chiavi: lo stile è un file locale (`/map-style.json`) che usa le tessere vettoriali di OpenFreeMap (`https://tiles.openfreemap.org/planet`) e i glifi (`Noto Sans`) dai server di OpenFreeMap. L'attribuzione (OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors) è sempre presente: compatta a icona «i» sugli schermi piccoli, espandibile al tocco. La vista 3D usa il layer `building-3d` con le altezze dei dati cartografici: dettagli in [`research/map/MAP_STYLE_NOTES.md`](research/map/MAP_STYLE_NOTES.md).
+
+## Dati, orari e affidabilità
+
+Le informazioni sono trascritte da tre fonti primarie. Il dataset è stato compilato il **10 dicembre 2026** e verificato il **15 dicembre 2026** (la pagina delle sale studio dichiarava «ultimo aggiornamento: 15/12/2026»); `meta.generatedAt` è allineato al 15/12/2026.
+
+1. **Unife — Le sale studio di Unife** (pagina ufficiale, aggiornata al 15/12/2026 alla data della verifica): <https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio>
+2. **MyBiblioUnife — schede delle biblioteche**: <https://biblioteche.unife.it/>
+3. **MyBiblioUnife — aperture straordinarie delle festività natalizie**: <https://biblioteche.unife.it/SebinaOpac/news/aperture-straordinarie-festivita-natalizie/1116?locale=it>
+
+Regole di calcolo, precedenze e casi limite sono descritti in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); l'elenco puntuale delle fonti per sede è in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+
+**Che cosa significa lo stato:**
+
+| Stato mostrato | Significato |
+| --- | --- |
+| Aperto | Aperta adesso secondo l'orario pubblicato |
+| Chiude a breve | Mancano 30 minuti o meno alla chiusura |
+| Chiuso | Fuori orario, chiusa oggi oppure chiusura documentata; se nota è indicata la prossima apertura |
+| Orario non indicato | La fonte non documenta l'orario per oggi (tipicamente un giorno festivo) |
+| Orari da verificare | Il periodo di validità degli orari pubblicati è terminato |
+
+**Gli orari possono cambiare** per festività, sessioni d'esame, lavori o decisioni dell'ente. L'app riporta solo ciò che è stato pubblicato e non corregge né interpreta le comunicazioni ufficiali. Prima di spostarti, controlla la pagina ufficiale: <https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio>. Le chiusure e le aperture straordinarie natalizie 2026/27 di Dipartimento di Giurisprudenza e Complesso di S. Maria della Consolazione sono state allineate all'avviso 1116 (25–27/12, 1–3/1, 6/1 per Giurisprudenza; 25–27/12, 1/1 e 6/1 per S. Maria).
+
+### Come segnalare un orario errato
+
+Ogni scheda prevede il modulo **«Segnala un'informazione errata»**: la segnalazione arriva alla moderazione e **non modifica da sola i dati ufficiali**, che vengono corretti solo dopo la verifica della fonte. Se il modulo non è raggiungibile (backend non avviato o rete assente), l'unico riferimento autorevole resta la pagina MyBiblioUnife indicata sopra.
+
+Non è stato inventato alcun canale di contatto: il progetto non pubblica un indirizzo email finché non esisterà un recapito verificato e presidiato.
+
+## Licenze
+
+- **Codice**: licenza **MIT**, con testo completo in [`LICENSE`](LICENSE) e campo `license` di `package.json`. Copyright 2026 dei contributori di Ferrara Study Map.
+- **Font**: Inter e Instrument Serif, SIL Open Font License 1.1; testi delle licenze in `public/fonts/OFL-Inter.txt` e `public/fonts/OFL-InstrumentSerif.txt`.
+- **Foto**: immagini da Wikimedia Commons con licenze CC BY-SA 4.0, CC0 o pubblico dominio. Autore, licenza, collegamento alla pagina Commons e modifiche applicate sono elencati in [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md) e nella scheda di ogni luogo. Le foto mostrano l'edificio che ospita la sede, non necessariamente la sala studio.
+- **Dati cartografici**: © OpenStreetMap contributors (ODbL), tessere e stile © OpenFreeMap e © OpenMapTiles; attribuzione visibile nella mappa.
+- **Dati su orari e sale**: trascritti dalle pagine pubbliche dell'Università; restano di titolarità degli enti che li pubblicano.
+
+## Privacy in breve
+
+Nessun account, nessun cookie di profilazione e nessun tracciamento. Il server calcola un **hash con sale** dell'indirizzo IP del richiedente e lo conserva solo nella segnalazione, per limitare abusi: l'indirizzo in chiaro non viene salvato né registrato nei log dell'applicazione. L'unico cookie è quello tecnico di sessione della moderazione (`fsm_admin`), mai impostato per i visitatori. La geolocalizzazione viene richiesta solo quando si preme il pulsante «La mia posizione» e resta nel browser. Per valutazioni e segnalazioni viene conservato un identificativo casuale del dispositivo, non riconducibile alla persona, con l'unico scopo di impedire voti duplicati e consentire la modifica del proprio voto.
+
+## Cosa non è stato verificato
+
+Questa è la parte più importante da leggere con attenzione:
+
+- **Regole di accesso alle sale**: iscrizione, badge, prenotazione o limiti di ingresso non sono pubblicati per tutte le sedi. Dove la fonte non lo dice, la scheda riporta «Non indicato»; non è stato dedotto nulla.
+- **Prese elettriche**: la disponibilità di prese non è documentata per nessuna delle 18 sedi.
+- **Politica nei giorni festivi**: le fonti non dichiarano in modo univoco se una sede chiuda o apra con orario ridotto nei festivi; il motore tratta questi giorni come «orario non indicato».
+- **Affollamento e posti liberi**: non esistono dati pubblici in tempo reale; l'app non li stima.
+- **Foto**: per 8 sedi non è stata trovata un'immagine con licenza libera e verificabile; le foto disponibili ritraggono gli edifici, non gli interni delle sale.
+- **Test su dispositivo fisico**: non è stata eseguita una prova su iPhone o Android reali; layout, safe area e installazione PWA sono verificati solo a livello di codice, di build e con misure DOM in Chromium headless, non con un'installazione vera. Anche la vista 3D non è stata provata su GPU o telefoni reali: prestazioni e consumi non sono misurati.
+- **Verifica visiva umana**: le schermate sono state valutate con misure (geometria, contrasto calcolato, computed style) e artefatti PNG, non con un giudizio visivo umano sistematico; cfr. `docs/QA.md` §1 e `MASTER_REVIEW.md`.
+- **Copertura dei test end-to-end**: 7 file, 159 test su Chromium headless (profili `mobile`, `desktop`, `api`); nessuna esecuzione su WebKit o Firefox, nessun test con screen reader o axe, nessuna prova su hardware fisico. La matrice responsive copre 16 viewport da 320×568 a 2560×1440.
+- **Backend e moderazione**: il server esiste e risponde in locale, ma non è stato provato sotto carico né su Cloudflare; i limiti di frequenza e l'anti-voto-duplicato sono implementati, non verificati in condizioni reali. Il voto viene arrotondato a mezzo punto (0,5): le medie mostrate hanno un decimale, non due.
+- **Qualità dei dati**: alcune coordinate sono state geocodificate automaticamente e possono cadere sul civico o sul complesso invece che sull'ingresso esatto; i dettagli sono in `docs/DATA_SOURCES.md`.
+
+## Documentazione
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architettura frontend, modello dati, logica degli orari, PWA, backend, accessibilità e prestazioni.
+- [`docs/DATABASE.md`](docs/DATABASE.md) — schema logico, tipi, vincoli, indici, migrazioni e differenze tra dataset statico e database dinamico.
+- [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) — cronologia tecnica del lavoro, correzioni applicate e verifiche eseguite.
+- [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) — contenuto della versione 1.1.0 (restyling, mappa 3D, logo, font, layout adattivo), dati inclusi e limiti noti.
+- [`docs/BRAND.md`](docs/BRAND.md) — marchio, costruzione, palette, varianti, tipografia e file generati.
+- [`docs/QA.md`](docs/QA.md) — verifiche eseguite, matrice 16 viewport, contrasto misurato, difetti trovati e corretti, limiti residui.
+- [`research/map/MAP_STYLE_NOTES.md`](research/map/MAP_STYLE_NOTES.md) — stile cartografico, palette, layer, vista 3D e come si modifica.
+- [`research/notes/MAP_UX_RESEARCH.md`](research/notes/MAP_UX_RESEARCH.md) — ricerca su servizi comparabili, gap analysis e decisioni di design.
+- [`MASTER_REVIEW.md`](MASTER_REVIEW.md) — revisione indipendente, punteggi e verdetto di approvazione.
+- [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) — fonte ufficiale per ogni sede, campi documentati e non, geocoding, verifiche mancanti.
+- [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md) — crediti fotografici, licenze, file sorgente e istruzioni per sostituire un'immagine.
+- [`docs/EXTERNAL_SERVICES.md`](docs/EXTERNAL_SERVICES.md) — servizi esterni e limiti dei piani gratuiti.
+- [`FERRARA_STUDY_MAP_CHECKLIST.md`](FERRARA_STUDY_MAP_CHECKLIST.md) — checklist di verifica requisito per requisito, con stato reale e prove.
+- [`LICENSE`](LICENSE) — testo della licenza MIT.
+
+## Contribuire
+
+Prima di modificare orari, indirizzi o servizi: aprire la fonte ufficiale, annotare URL e data di consultazione, aggiornare `data/venues.json` e aggiungere la fonte in `docs/DATA_SOURCES.md`. Non inserire stime: se un dato non è pubblicato, il valore corretto è «Non indicato».
+
+Le modifiche al motore orari devono mantenere verdi i test (`npm run test:unit`) e rispettare la precedenza descritta in `docs/ARCHITECTURE.md`.

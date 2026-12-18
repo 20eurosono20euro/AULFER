@@ -1,0 +1,86 @@
+# Ferrara Study Map — identità visiva e marchio
+
+Documento di riferimento per il marchio e il sistema visivo introdotti nel restyling del 18 dicembre 2026.
+
+## 1. Concept
+
+Il marchio unisce i due elementi che definiscono il prodotto: **il libro** (sale studio, biblioteche, ateneo) e **il segnaposto** (mappa, orientamento).
+
+Un libro aperto visto di fronte: le due pagine si alzano verso la costola centrale, poi si chiudono in basso in una punta — la punta di un segnaposto. La costola scende fino alla punta e un piccolo foro circolare, in alto, richiama il foro di un pin cartografico. Il risultato è un glifo unico, simmetrico, leggibile a 16 px, che non usa il classico pin generico né lo scudo universitario.
+
+La tessera è un quadrato arrotondato in gradiente terracotta, richiamo ai mattoni e ai tetti di Ferrara; il glifo è color crema, lo stesso tono della carta dell interfaccia.
+
+## 2. Costruzione geometrica (viewBox 64 × 64)
+
+| Elemento | Geometria |
+| --- | --- |
+| Tessera | `rect 0 0 64 64`, `rx=15`; gradiente lineare da `#b54c31` (alto sinistra) a `#9a3b26` (55%) a `#7a2c1b` (basso destra); bordo interno a 1,1 px bianco al 16% |
+| Pagine | `M32 21.6 C28 18 21.2 15.8 15.8 16.4 L21.6 33.4 L32 50.6 L42.4 33.4 L48.2 16.4 C42.8 15.8 36 18 32 21.6 Z` |
+| Foro del segnaposto | cerchio `cx=32 cy=28.4 r=2.7`, ricavato con maschera |
+| Costola | tratto verticale `M32 33.4 V46.8`, larghezza 2,6, estremità arrotondate, ricavato con maschera |
+| Righe di testo | due tratti simmetrici a 1,4 px, terracotta `#8a3420` al 50%, sopra le pagine |
+
+Il foro e la costola sono **ritagli in maschera** (`mask`), non forme sovrapposte: il glifo funziona quindi sia sulla tessera (i ritagli mostrano il gradiente) sia in monocromia (`variant="mono"`, colore `currentColor`, ritagli trasparenti).
+
+## 3. Palette
+
+| Ruolo | Colore | Uso |
+| --- | --- | --- |
+| Terracotta (primario) | `#9a3b26` | Marchio, azioni primarie, accenti, focus (6,33:1 su carta, 6,83:1 su superficie) |
+| Terracotta scuro | `#7a2c1b` | Gradienti, hover, testi su fondo chiaro |
+| Terracotta profondo | `#5e2014` | Pressione dei pulsanti primari |
+| Terracotta tenue | `#f7ebe4` | Sfondi di stato attivo, tab selezionata, righe del giorno |
+| Carta | `#f8f4ed` | Fondo dell app |
+| Superficie | `#fffdfa` | Schede, pannelli, campi |
+| Inchiostro | `#201b17` | Testo principale (15,57:1 su carta) |
+| Inchiostro tenue | `#4c443d` | Testo secondario (8,70:1 su carta) |
+| Grigio caldo | `#756a60` | Testo terziario e etichette (4,80:1 su carta) |
+| Linea | `#e9e0d5` | Bordi, separatori |
+| Verde aperto | `#17603f` su `#e6f1e9` | Stato «Aperto» (6,52:1) |
+| Ambra | `#7a5200` su `#fbf0d8` | «Chiude presto» (6,12:1) |
+| Grigio chiuso | `#675e56` su `#efe9e1` | «Chiuso» (5,26:1) |
+| Blu ardesia | `#47546a` su `#edf0f5` | «Da verificare» / «Orario scaduto» (6,70:1) |
+
+Valori ricalcolati con la formula WCAG il 18/12/2026 (inchiostro 15,57:1 su carta; inchiostro tenue 8,70:1; grigio caldo 4,80:1 su carta e 5,19:1 su superficie; bianco su terracotta 6,94:1; gradiente dei pulsanti primari: minimo 6,00:1 su `#a8432b`; crema del logo `#fbf4e6` su terracotta 6,34:1 e su `#b54c31` 4,75:1). La palette cartografica (terra, acqua, parchi, edifici, strade) è documentata in [`research/map/MAP_STYLE_NOTES.md`](../research/map/MAP_STYLE_NOTES.md) ed è coordinata a questi stessi toni.
+
+## 4. Varianti e file
+
+| File | Contenuto | Note |
+| --- | --- | --- |
+| `src/components/icons.tsx` → `BrandMark` | Componente React con `size` (default 32) e `variant` (`"tile"` \| `"mono"`) | Usato in `AppBar` (34 px) e `InfoPage` (52 px) |
+| `public/favicon.svg` | Marchio su tessera, 64 × 64, SVG ottimizzato | Favicon e sorgente per la generazione delle PNG |
+| `public/favicon-32.png` | 32 × 32 | Fallback favicon |
+| `public/icons/icon-192.png` | 192 × 192, angoli trasparenti | Manifest PWA (`purpose: any`) |
+| `public/icons/icon-512.png` | 512 × 512, angoli trasparenti | Manifest PWA (`purpose: any`) |
+| `public/icons/icon-maskable-512.png` | 512 × 512, fondo pieno, glifo al 76% | Manifest PWA (`purpose: maskable`); glifo entro l 80% centrale |
+| `public/apple-touch-icon.png` | 180 × 180, fondo pieno | iOS aggiunge il proprio arrotondamento |
+| `public/og-image.png` | 1200 × 630 | Anteprima social: marchio + wordmark + payoff |
+
+Generazione: `npm run icons` (richiede Chromium Playwright). Lo script `scripts/generate-icons.mjs` renderizza il marchio a partire da `public/favicon.svg`.
+
+### Variante chiara e variante scura
+
+L interfaccia è **solo chiara** (`color-scheme: light`): non esiste un tema scuro completo. Il marchio è progettato per funzionare su entrambi i fondi: la tessera terracotta con glifo crema ha contrasto pieno su carta chiara e su fondo scuro; la variante `mono` (`currentColor`) serve per usi monocromatici su fondi chiari o scuri scegliendo il colore del testo. Il lightbox usa il marchio solo indirettamente (nessun logo su fondo nero).
+
+## 5. Regole d uso
+
+- Dimensione minima del marchio su tessera: **16 px** (favicon); nell interfaccia non scende sotto 26 px.
+- Spazio di rispetto: almeno 1/4 del lato della tessera su tutti i lati.
+- Non ruotare, non deformare, non cambiare i colori del glifo o del gradiente, non aggiungere ombre interne.
+- Il wordmark «Ferrara Study Map» è composto in **Instrument Serif** (400) con il sottotitolo in **Inter** maiuscolo spaziato; non è un tracciato separato, così resta selezionabile e traducibile.
+- Sul fondo carta il marchio può avere una lieve ombra (`drop-shadow` 2 px) per staccare dalla mappa; non usare ombre portate pesanti.
+
+## 6. Tipografia
+
+| Font | Licenza | File | Uso |
+| --- | --- | --- | --- |
+| **Inter** (variabile, 100–900) | SIL Open Font License 1.1 — `public/fonts/OFL-Inter.txt` | `public/fonts/inter-latin-var.woff2` (48 KB, subset latino) | Testo dell interfaccia, etichette, pulsanti, dati |
+| **Instrument Serif** (400, normale e corsivo) | SIL Open Font License 1.1 — `public/fonts/OFL-InstrumentSerif.txt` | `public/fonts/instrument-serif-latin.woff2` (21 KB), `instrument-serif-latin-italic.woff2` (22 KB) | Wordmark, titoli delle schede e dei luoghi, numeri grandi (valutazione) |
+
+I font sono **auto-ospitati** (nessun CDN, nessuna richiesta a terze parti), con `font-display: swap` e preload dei due file principali in `index.html`. La licenza OFL consente l uso e la ridistribuzione; i file di licenza sono serviti in `public/fonts/`.
+
+La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter per tutto il resto; il corsivo serif non è usato nell interfaccia corrente (file pronto per usi editoriali futuri). Il corpo del testo più piccolo dell interfaccia è 11,2 px (sottotitolo del marchio, etichette dei tab, pillole, crediti, intestazioni di tabella); i testi di contenuto partono da 11,8 px (`tiny`).
+
+## 7. Proprietà
+
+Il marchio è un lavoro originale realizzato per questo progetto (geometria e gradienti definiti in questo repository); non deriva da loghi di terzi né da marchi dell Università degli Studi di Ferrara. Il progetto non è un servizio ufficiale dell ateneo.

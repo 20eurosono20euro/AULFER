@@ -1,0 +1,1626 @@
+{
+  "counts": {
+    "venues": {
+      "actual": 18,
+      "expected": 18,
+      "delta": 0
+    },
+    "rooms": {
+      "actual": 35,
+      "expected": 35,
+      "delta": 0
+    },
+    "seats": {
+      "actual": 1635,
+      "expected": 1635,
+      "delta": 0
+    },
+    "metaDeclared": {
+      "venueCount": 18,
+      "seatCount": 1635
+    },
+    "roomsSeatsSum": 1635,
+    "seatsTotalVsRoomsDelta": 0,
+    "perVenueRooms": [
+      {
+        "id": "biblioteca-architettura",
+        "rooms": 3,
+        "seats": 68
+      },
+      {
+        "id": "biblioteca-chimico-biologica",
+        "rooms": 4,
+        "seats": 137
+      },
+      {
+        "id": "biblioteca-economia",
+        "rooms": 4,
+        "seats": 134
+      },
+      {
+        "id": "biblioteca-giurisprudenza",
+        "rooms": 4,
+        "seats": 89
+      },
+      {
+        "id": "biblioteca-lettere",
+        "rooms": 2,
+        "seats": 21
+      },
+      {
+        "id": "biblioteca-matematica",
+        "rooms": 1,
+        "seats": 24
+      },
+      {
+        "id": "biblioteca-scientifico-tecnologica",
+        "rooms": 1,
+        "seats": 16
+      },
+      {
+        "id": "dipartimento-architettura",
+        "rooms": 1,
+        "seats": 23
+      },
+      {
+        "id": "dipartimento-economia",
+        "rooms": 2,
+        "seats": 104
+      },
+      {
+        "id": "dipartimento-giurisprudenza",
+        "rooms": 1,
+        "seats": 56
+      },
+      {
+        "id": "dipartimento-matematica",
+        "rooms": 2,
+        "seats": 132
+      },
+      {
+        "id": "dipartimento-studi-umanistici",
+        "rooms": 1,
+        "seats": 44
+      },
+      {
+        "id": "polo-chimico-biomedico",
+        "rooms": 1,
+        "seats": 56
+      },
+      {
+        "id": "polo-adelardi",
+        "rooms": 1,
+        "seats": 70
+      },
+      {
+        "id": "polo-didattico-cona",
+        "rooms": 4,
+        "seats": 370
+      },
+      {
+        "id": "polo-scientifico-tecnologico",
+        "rooms": 1,
+        "seats": 112
+      },
+      {
+        "id": "complessi-santa-maria",
+        "rooms": 1,
+        "seats": 99
+      },
+      {
+        "id": "darsena-city",
+        "rooms": 1,
+        "seats": 80
+      }
+    ],
+    "venuesWithZeroRooms": []
+  },
+  "duplicates": {
+    "dupIds": [],
+    "dupNames": [],
+    "dupShortNames": [],
+    "dupCoords": [
+      [
+        "44.8356262,11.6224743",
+        [
+          "biblioteca-economia",
+          "dipartimento-economia"
+        ]
+      ],
+      [
+        "44.8386137,11.6298936",
+        [
+          "biblioteca-matematica",
+          "dipartimento-matematica"
+        ]
+      ],
+      [
+        "44.83275,11.597264",
+        [
+          "biblioteca-scientifico-tecnologica",
+          "polo-scientifico-tecnologico"
+        ]
+      ]
+    ],
+    "nearPairsUnder1m": [
+      {
+        "a": "biblioteca-economia",
+        "b": "dipartimento-economia",
+        "meters": 0
+      },
+      {
+        "a": "biblioteca-matematica",
+        "b": "dipartimento-matematica",
+        "meters": 0
+      },
+      {
+        "a": "biblioteca-scientifico-tecnologica",
+        "b": "polo-scientifico-tecnologico",
+        "meters": 0
+      }
+    ]
+  },
+  "bbox": {
+    "bbox": {
+      "latMin": 44.78,
+      "latMax": 44.9,
+      "lngMin": 11.55,
+      "lngMax": 11.7
+    },
+    "outside": [],
+    "farFromCenter": [
+      {
+        "id": "polo-didattico-cona",
+        "meters": 7302
+      },
+      {
+        "id": "biblioteca-scientifico-tecnologica",
+        "meters": 1864
+      },
+      {
+        "id": "polo-scientifico-tecnologico",
+        "meters": 1864
+      },
+      {
+        "id": "darsena-city",
+        "meters": 1356
+      },
+      {
+        "id": "complessi-santa-maria",
+        "meters": 1116
+      }
+    ]
+  },
+  "fields": {
+    "missingByVenue": [
+      {
+        "id": "biblioteca-architettura",
+        "missing": []
+      },
+      {
+        "id": "biblioteca-chimico-biologica",
+        "missing": []
+      },
+      {
+        "id": "biblioteca-economia",
+        "missing": []
+      },
+      {
+        "id": "biblioteca-giurisprudenza",
+        "missing": []
+      },
+      {
+        "id": "biblioteca-lettere",
+        "missing": []
+      },
+      {
+        "id": "biblioteca-matematica",
+        "missing": [
+          "photo"
+        ]
+      },
+      {
+        "id": "biblioteca-scientifico-tecnologica",
+        "missing": [
+          "photo"
+        ]
+      },
+      {
+        "id": "dipartimento-architettura",
+        "missing": [
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "dipartimento-economia",
+        "missing": [
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "dipartimento-giurisprudenza",
+        "missing": [
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "dipartimento-matematica",
+        "missing": [
+          "photo",
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "dipartimento-studi-umanistici",
+        "missing": [
+          "photo",
+          "notes (array vuoto)",
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "polo-chimico-biomedico",
+        "missing": [
+          "photo",
+          "notes (array vuoto)",
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "polo-adelardi",
+        "missing": [
+          "photo",
+          "notes (array vuoto)",
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "polo-didattico-cona",
+        "missing": [
+          "photo",
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "polo-scientifico-tecnologico",
+        "missing": [
+          "photo",
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "complessi-santa-maria",
+        "missing": [
+          "contacts.phone",
+          "contacts.email"
+        ]
+      },
+      {
+        "id": "darsena-city",
+        "missing": [
+          "contacts.phone",
+          "contacts.email"
+        ]
+      }
+    ],
+    "accessUnknown": [
+      "biblioteca-architettura",
+      "biblioteca-chimico-biologica",
+      "biblioteca-economia",
+      "biblioteca-giurisprudenza",
+      "biblioteca-lettere",
+      "biblioteca-matematica",
+      "biblioteca-scientifico-tecnologica",
+      "dipartimento-architettura",
+      "dipartimento-economia",
+      "dipartimento-giurisprudenza",
+      "dipartimento-matematica",
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi",
+      "polo-didattico-cona",
+      "polo-scientifico-tecnologico",
+      "complessi-santa-maria",
+      "darsena-city"
+    ],
+    "powerUnknown": [
+      "biblioteca-architettura",
+      "biblioteca-chimico-biologica",
+      "biblioteca-economia",
+      "biblioteca-giurisprudenza",
+      "biblioteca-lettere",
+      "biblioteca-matematica",
+      "biblioteca-scientifico-tecnologica",
+      "dipartimento-architettura",
+      "dipartimento-economia",
+      "dipartimento-giurisprudenza",
+      "dipartimento-matematica",
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi",
+      "polo-didattico-cona",
+      "polo-scientifico-tecnologico",
+      "complessi-santa-maria",
+      "darsena-city"
+    ],
+    "bothUnknown": [
+      "biblioteca-architettura",
+      "biblioteca-chimico-biologica",
+      "biblioteca-economia",
+      "biblioteca-giurisprudenza",
+      "biblioteca-lettere",
+      "biblioteca-matematica",
+      "biblioteca-scientifico-tecnologica",
+      "dipartimento-architettura",
+      "dipartimento-economia",
+      "dipartimento-giurisprudenza",
+      "dipartimento-matematica",
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi",
+      "polo-didattico-cona",
+      "polo-scientifico-tecnologico",
+      "complessi-santa-maria",
+      "darsena-city"
+    ],
+    "acUnknown": [],
+    "accessibleUnknown": [
+      "darsena-city"
+    ],
+    "triStats": {
+      "ac": {
+        "yes": 11,
+        "partial": 2,
+        "no": 5
+      },
+      "accessible": {
+        "yes": 13,
+        "partial": 2,
+        "no": 2,
+        "unknown": 1
+      },
+      "power": {
+        "unknown": 18
+      },
+      "access": {
+        "unknown": 18
+      }
+    },
+    "wifiFalse": [],
+    "photoNull": [
+      "biblioteca-matematica",
+      "biblioteca-scientifico-tecnologica",
+      "dipartimento-matematica",
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi",
+      "polo-didattico-cona",
+      "polo-scientifico-tecnologico"
+    ],
+    "notesEmpty": [
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi"
+    ],
+    "sourcesEmpty": [],
+    "missingEmail": [
+      "dipartimento-architettura",
+      "dipartimento-economia",
+      "dipartimento-giurisprudenza",
+      "dipartimento-matematica",
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi",
+      "polo-didattico-cona",
+      "polo-scientifico-tecnologico",
+      "complessi-santa-maria",
+      "darsena-city"
+    ],
+    "missingPhone": [
+      "dipartimento-architettura",
+      "dipartimento-economia",
+      "dipartimento-giurisprudenza",
+      "dipartimento-matematica",
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi",
+      "polo-didattico-cona",
+      "polo-scientifico-tecnologico",
+      "complessi-santa-maria",
+      "darsena-city"
+    ]
+  },
+  "photos": {
+    "venuesWithPhoto": 10,
+    "venuesWithoutPhoto": 8,
+    "withPhoto": [
+      "biblioteca-architettura",
+      "biblioteca-chimico-biologica",
+      "biblioteca-economia",
+      "biblioteca-giurisprudenza",
+      "biblioteca-lettere",
+      "dipartimento-architettura",
+      "dipartimento-economia",
+      "dipartimento-giurisprudenza",
+      "complessi-santa-maria",
+      "darsena-city"
+    ],
+    "withoutPhoto": [
+      "biblioteca-matematica",
+      "biblioteca-scientifico-tecnologica",
+      "dipartimento-matematica",
+      "dipartimento-studi-umanistici",
+      "polo-chimico-biomedico",
+      "polo-adelardi",
+      "polo-didattico-cona",
+      "polo-scientifico-tecnologico"
+    ],
+    "metaPhotoCount": 13,
+    "poiWithPhoto": [
+      "duomo",
+      "castello-estense",
+      "stazione"
+    ],
+    "poiWithoutPhoto": [
+      "lidl-oroboni"
+    ],
+    "imageFilesInPublic": 26,
+    "imageFilesInSrcAssets": 0,
+    "unreferenced": [],
+    "brokenRefs": [],
+    "ariosteaRawExists": true,
+    "ariosteaInPublic": false,
+    "ariosteaInPhotosJson": true,
+    "ariosteaReferencedInDataset": false
+  },
+  "hours": {
+    "issues": [],
+    "summary": [
+      {
+        "id": "biblioteca-architettura",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-19:00 | tue:09:00-19:00 | wed:09:00-19:00 | thu:09:00-19:00 | fri:09:00-19:00 | sat:chiuso | sun:chiuso",
+        "periods": 2,
+        "closures": 1,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "biblioteca-chimico-biologica",
+        "validity": "2026-01-01 → 2026-12-23",
+        "daysOpen": 6,
+        "daysClosed": 1,
+        "ranges": "mon:09:00-22:00 | tue:09:00-22:00 | wed:09:00-22:00 | thu:09:00-22:00 | fri:09:00-22:00 | sat:09:00-19:00 | sun:chiuso",
+        "periods": 0,
+        "closures": 1,
+        "specialOpenings": 2,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "biblioteca-economia",
+        "validity": "2026-01-07 → 2026-12-23",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-18:00 | tue:09:00-17:00 | wed:09:00-18:00 | thu:09:00-17:00 | fri:09:00-18:00 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 1,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "biblioteca-giurisprudenza",
+        "validity": "2026-01-01 → 2026-12-23",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-18:00 | tue:09:00-17:00 | wed:09:00-18:00 | thu:09:00-17:00 | fri:09:00-18:00 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 1,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "biblioteca-lettere",
+        "validity": "2026-08-31 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-13:30 | tue:09:00-17:00 | wed:09:00-13:30 | thu:09:00-17:00 | fri:09:00-13:30 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 1,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "biblioteca-matematica",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-18:30 | tue:09:00-18:30 | wed:09:00-18:30 | thu:09:00-18:30 | fri:09:00-18:30 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 1,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "biblioteca-scientifico-tecnologica",
+        "validity": "2026-01-07 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-13:30 | tue:09:00-17:00 | wed:09:00-13:30 | thu:09:00-17:00 | fri:09:00-13:30 | sat:chiuso | sun:chiuso",
+        "periods": 2,
+        "closures": 1,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "dipartimento-architettura",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:30-19:30 | tue:08:30-19:30 | wed:08:30-19:30 | thu:08:30-19:30 | fri:08:30-19:30 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "dipartimento-economia",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:00-18:30 | tue:08:00-18:30 | wed:08:00-18:30 | thu:08:00-18:30 | fri:08:00-18:30 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "dipartimento-giurisprudenza",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:30-22:00 | tue:08:30-22:00 | wed:08:30-22:00 | thu:08:30-22:00 | fri:08:30-22:00 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 2,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "dipartimento-matematica",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:30-18:30 | tue:08:30-18:30 | wed:08:30-18:30 | thu:08:30-18:30 | fri:08:30-18:30 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "dipartimento-studi-umanistici",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-18:00 | tue:09:00-18:00 | wed:09:00-18:00 | thu:09:00-18:00 | fri:09:00-18:00 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "polo-chimico-biomedico",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:00-19:00 | tue:08:00-19:00 | wed:08:00-19:00 | thu:08:00-19:00 | fri:08:00-19:00 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "polo-adelardi",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:30-22:00 | tue:08:30-22:00 | wed:08:30-22:00 | thu:08:30-22:00 | fri:08:30-22:00 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "polo-didattico-cona",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:00-19:30 | tue:08:00-19:30 | wed:08:00-19:30 | thu:08:00-19:30 | fri:08:00-19:30 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "polo-scientifico-tecnologico",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:08:00-18:45 | tue:08:00-18:45 | wed:08:00-18:45 | thu:08:00-18:45 | fri:08:00-18:45 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "complessi-santa-maria",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 7,
+        "daysClosed": 0,
+        "ranges": "mon:09:00-22:00 | tue:09:00-22:00 | wed:09:00-22:00 | thu:09:00-22:00 | fri:09:00-22:00 | sat:09:00-19:00 | sun:09:00-19:00",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 2,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      },
+      {
+        "id": "darsena-city",
+        "validity": "2026-01-01 → 2026-12-31",
+        "daysOpen": 5,
+        "daysClosed": 2,
+        "ranges": "mon:09:00-19:00 | tue:09:00-19:00 | wed:09:00-19:00 | thu:09:00-19:00 | fri:09:00-19:00 | sat:chiuso | sun:chiuso",
+        "periods": 0,
+        "closures": 0,
+        "specialOpenings": 0,
+        "holidayPolicy": "unknown",
+        "missingKeys": [],
+        "overnight": []
+      }
+    ],
+    "neverOpen": []
+  },
+  "status": {
+    "date": "2026-12-15",
+    "weekdayIndex": 1,
+    "weekdayKey": "tue",
+    "isHoliday": false,
+    "times": [
+      "10:00",
+      "15:00",
+      "20:00"
+    ],
+    "table": [
+      {
+        "id": "biblioteca-architettura",
+        "shortName": "Architettura",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "biblioteca-chimico-biologica",
+        "shortName": "Chimico-Biologica",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "22:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "22:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "22:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "biblioteca-economia",
+        "shortName": "Economia",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "biblioteca-giurisprudenza",
+        "shortName": "Giurisprudenza",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "biblioteca-lettere",
+        "shortName": "Lettere e Filosofia",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "biblioteca-matematica",
+        "shortName": "Matematica e Informatica",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "18:30"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "18:30"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "18:30"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "biblioteca-scientifico-tecnologica",
+        "shortName": "Scientifico-Tecnologica",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 17:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dipartimento-architettura",
+        "shortName": "Dipartimento Architettura",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "19:30"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "19:30"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 08:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "19:30"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dipartimento-economia",
+        "shortName": "Dipartimento Economia",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "18:30"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "18:30"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 08:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "18:30"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dipartimento-giurisprudenza",
+        "shortName": "Dipartimento Giurisprudenza",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dipartimento-matematica",
+        "shortName": "Dipartimento Matematica",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "18:30"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "18:30"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 08:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "18:30"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dipartimento-studi-umanistici",
+        "shortName": "Dipartimento Studi Umanistici",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "18:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "polo-chimico-biomedico",
+        "shortName": "Polo Chimico Biomedico",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "19:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "19:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 08:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "19:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "polo-adelardi",
+        "shortName": "Polo degli Adelardi",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "polo-didattico-cona",
+        "shortName": "Polo Didattico di Cona",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "19:30"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:30",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "19:30"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 08:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "19:30"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "polo-scientifico-tecnologico",
+        "shortName": "Polo Scientifico-Tecnologico",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:45",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "18:45"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 18:45",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "18:45"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 08:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "08:00",
+              "18:45"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "complessi-santa-maria",
+        "shortName": "Santa Maria della Consolazione",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "22:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "22:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 22:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "22:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "darsena-city",
+        "shortName": "Darsena City",
+        "10:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ]
+        },
+        "15:00": {
+          "kind": "open",
+          "label": "Aperto",
+          "detail": "Chiude alle 19:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ]
+        },
+        "20:00": {
+          "kind": "closed",
+          "label": "Chiuso",
+          "detail": "Apre domani alle 09:00",
+          "note": null,
+          "source": "weekly",
+          "ranges": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "counts": {
+      "10:00": {
+        "open": 18
+      },
+      "15:00": {
+        "open": 18
+      },
+      "20:00": {
+        "closed": 14,
+        "open": 4
+      }
+    },
+    "suspiciousUnknown": [],
+    "sanityNextDay": "2026-12-16"
+  },
+  "pois": {
+    "datasetCount": 4,
+    "datasetIds": [
+      "duomo",
+      "castello-estense",
+      "stazione",
+      "lidl-oroboni"
+    ],
+    "subtypes": {
+      "monumento": 2,
+      "trasporti": 1,
+      "servizi": 1
+    },
+    "sourcesMdDeclared": 5,
+    "sourcesMdMentions": {
+      "ariostea": true,
+      "duomo": true,
+      "castello": true,
+      "stazione": true,
+      "lidl": true
+    },
+    "geoJsonTotal": 23,
+    "geoJsonPoiEntries": [
+      "duomo-ferrara",
+      "castello-estense",
+      "stazione-ferrara",
+      "lidl-oroboni",
+      "biblioteca-ariostea"
+    ],
+    "ariosteaPresentInDataset": false,
+    "fieldCoverage": [
+      {
+        "id": "duomo",
+        "fields": [
+          "id",
+          "name",
+          "subtype",
+          "address",
+          "geo",
+          "note",
+          "photo"
+        ],
+        "missing": []
+      },
+      {
+        "id": "castello-estense",
+        "fields": [
+          "id",
+          "name",
+          "subtype",
+          "address",
+          "geo",
+          "note",
+          "photo"
+        ],
+        "missing": []
+      },
+      {
+        "id": "stazione",
+        "fields": [
+          "id",
+          "name",
+          "subtype",
+          "address",
+          "geo",
+          "note",
+          "photo"
+        ],
+        "missing": []
+      },
+      {
+        "id": "lidl-oroboni",
+        "fields": [
+          "id",
+          "name",
+          "subtype",
+          "address",
+          "geo",
+          "note",
+          "photo"
+        ],
+        "missing": [
+          "photo"
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "generatedAt": "2026-12-14",
+    "validity": {
+      "from": "2026-01-01",
+      "to": "2026-12-31"
+    },
+    "venueCount": 18,
+    "seatCount": 1635,
+    "photoCount": 13,
+    "timezone": "Europe/Rome",
+    "city": "Ferrara",
+    "generatedAtInValidity": true
+  }
+}

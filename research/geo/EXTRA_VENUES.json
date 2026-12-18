@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-12-14",
+  "autore": "source-verifier (subagent di lead) - FERRARA STUDY MAP",
+  "scope": "Altri spazi cittadini oltre alle 18 sedi Unife: biblioteche comunali del Servizio Biblioteche e Archivi di Ferrara. Nessun dato inventato: dove la fonte non dichiara qualcosa, il campo è null e la nota lo spiega.",
+  "criterio": "Una sede entra in questo file solo se ha una pagina ufficiale del Comune di Ferrara con indirizzo e orari. Le altre sedi del servizio (Archivio Storico Comunale, Centro Studi Bassaniani) NON sono spazi di studio e non hanno orari pubblicati: restano fuori.",
+  "avvertenza_sala_studio": "Nessuna biblioteca comunale è denominata o dichiarata «sala studio»: sono biblioteche di pubblica lettura con sale di lettura/consultazione. Presentarle come «altri spazi cittadini», non come sale studio equivalenti a quelle Unife.",
+  "fonte_istituzionale": "https://archibiblio.comune.ferrara.it (Sito del Servizio Biblioteche e Archivi del Comune di Ferrara; il vecchio dominio archibiblio.comune.fe.it non risponde piu)",
+  "avviso_orari_natalizi": "https://www.comune.ferrara.it/b/76192/servizio-biblioteche-e-archivi-variazioni-di-orario-per-le-festivit-na",
+  "venue_count": 6,
+  "venues": [
+    {
+      "slug": "biblioteca-ariostea",
+      "nome": "Biblioteca Comunale Ariostea",
+      "tipo": "altro_spazio_cittadino",
+      "categoria": "biblioteca comunale storica",
+      "gestore": "Comune di Ferrara - Servizio Biblioteche e Archivi",
+      "address": "Via delle Scienze, 17 - 44121 Ferrara",
+      "coordinates": {
+        "lat": 44.8326967,
+        "lng": 11.621702
+      },
+      "coord_source": "OpenStreetMap/Nominatim (nodo amenity=library «Biblioteca Comunale Ariostea», wikidata Q1117857)",
+      "coord_confidence": "alta",
+      "hours_source": "sito ufficiale, pagina informazioni e orari (aggiornata il 12-06-2024)",
+      "hours": {
+        "lunedi": [
+          "09:00-19:00"
+        ],
+        "martedi": [
+          "09:00-19:00"
+        ],
+        "mercoledi": [
+          "09:00-19:00"
+        ],
+        "giovedi": [
+          "09:00-19:00"
+        ],
+        "venerdi": [
+          "09:00-19:00"
+        ],
+        "sabato": [
+          "09:00-13:00"
+        ],
+        "domenica": []
+      },
+      "hours_quote": "Orario di apertura della Biblioteca: dal lunedì al venerdì 9.00 - 19.00 / sabato 9.00 - 13.00",
+      "servizi": {
+        "sale": [
+          "Sala Catalogo",
+          "Sala di consultazione rari e manoscritti",
+          "Sala Multimediale (ex Sala Distribuzione)"
+        ],
+        "sala_studio_dedicata": false,
+        "postazioni_internet": 8,
+        "postazioni_wifi": 10,
+        "wifi": "Emilia Romagna Wi-Fi, senza autenticazione",
+        "prestito": true,
+        "note_servizi": "Accesso alle postazioni Internet riservato agli iscritti del Polo bibliotecario ferrarese; uso libero e gratuito per ricerca bibliografica; limite di 1 ora prorogabile se le postazioni sono libere. Sala Multimediale: lun-ven 9.00-18.45, sab 9.00-13.00."
+      },
+      "phone": [
+        "0532 418200"
+      ],
+      "fax": "0532 204296",
+      "email": "info.ariostea@comune.fe.it",
+      "email_alt": "caretti.ariostea@comune.fe.it (rari e manoscritti)",
+      "phone_alt": "0532 418216 (Sala Multimediale); 0532 418222 (rari e manoscritti)",
+      "accessibile_disabili": null,
+      "url": "https://archibiblio.comune.ferrara.it/271/biblioteca-comunale-ariostea",
+      "url_orari": "https://archibiblio.comune.ferrara.it/368/informazioni-e-orari",
+      "url_wifi": "https://archibiblio.comune.ferrara.it/681/internet-e-wifi",
+      "consultato": "2026-12-14",
+      "verificato": "confermato",
+      "note": "Non è una sala studio: è una biblioteca con sale di lettura e una sala multimediale. La dicitura «sala studio» non compare nelle pagine ufficiali. L'accessibilità per disabili non è dichiarata da nessuna pagina consultata (da verificare). Orari della pagina più vecchia del sito comunale (2024): possibili disallineamenti."
+    },
+    {
+      "slug": "casa-niccolini",
+      "nome": "Biblioteca Comunale Casa Niccolini",
+      "tipo": "altro_spazio_cittadino",
+      "categoria": "biblioteca comunale per ragazzi",
+      "gestore": "Comune di Ferrara - Servizio Biblioteche e Archivi",
+      "address": "Via Romiti, 13 - 44121 Ferrara",
+      "coordinates": {
+        "lat": 44.8319087,
+        "lng": 11.6213756
+      },
+      "coord_source": "OpenStreetMap/Nominatim (nodo amenity=library «Biblioteca Casa Niccolini», civico 13)",
+      "coord_confidence": "media",
+      "hours_source": "sito ufficiale, pagina informazioni e orari (aggiornata il 11-12-2026)",
+      "hours": {
+        "lunedi": [],
+        "martedi": [
+          "09:00-13:00",
+          "15:00-19:00"
+        ],
+        "mercoledi": [
+          "09:00-13:00",
+          "15:00-19:00"
+        ],
+        "giovedi": [
+          "15:00-19:00"
+        ],
+        "venerdi": [
+          "09:00-13:00"
+        ],
+        "sabato": [
+          "09:00-13:00"
+        ],
+        "domenica": []
+      },
+      "hours_quote": "Orari di apertura: martedì, mercoledì e giovedì 15.00-19.00 / martedì, mercoledì, venerdì e sabato 9.00-13.00. Scuole e gruppi organizzati saranno accolti su appuntamento.",
+      "servizi": {
+        "sala_studio_dedicata": false
+      },
+      "phone": [
+        "0532 418231",
+        "0532 418237"
+      ],
+      "email": "info.niccolini@comune.fe.it",
+      "accessibile_disabili": true,
+      "accessibile_quote": "Accessibile ai disabili",
+      "url": "https://archibiblio.comune.ferrara.it/2126/biblioteca-comunale-casa-niccolini",
+      "url_orari": "https://archibiblio.comune.ferrara.it/2128/informazioni-e-orari",
+      "consultato": "2026-12-14",
+      "verificato": "confermato",
+      "note": "Unica sede comunale che dichiara l'accessibilità per disabili. Sulla pagina orari è presente un rimando a «Variazioni di orario per le festività natalizie 2026-2027» (contenuto non riportato in chiaro). Biblioteca per ragazzi: idoneità allo studio individuale non dichiarata."
+    },
+    {
+      "slug": "giorgio-bassani",
+      "nome": "Biblioteca Comunale Giorgio Bassani",
+      "tipo": "altro_spazio_cittadino",
+      "categoria": "biblioteca comunale di quartiere",
+      "gestore": "Comune di Ferrara - Servizio Biblioteche e Archivi",
+      "address": "via Giovanni Grosoli, 42 (Barco) - 44122 Ferrara",
+      "coordinates": {
+        "lat": 44.8639657,
+        "lng": 11.6046385
+      },
+      "coord_source": "OpenStreetMap/Nominatim (nodo «Biblioteca Giorgio Bassani», civico 42, Barco/Pontelagoscuro)",
+      "coord_confidence": "media",
+      "hours_source": "sito ufficiale, pagina informazioni e orari (scheda aggiornata il 15-10-2026)",
+      "hours": {
+        "lunedi": [],
+        "martedi": [
+          "09:00-13:00",
+          "15:00-18:30"
+        ],
+        "mercoledi": [
+          "09:00-13:00",
+          "15:00-18:30"
+        ],
+        "giovedi": [
+          "09:00-13:00",
+          "15:00-18:30"
+        ],
+        "venerdi": [
+          "09:00-13:00"
+        ],
+        "sabato": [
+          "09:00-13:00"
+        ],
+        "domenica": []
+      },
+      "hours_quote": "Lunedì: chiuso / Dal martedì al sabato 9.00 - 13.00 / martedì, mercoledì e giovedì dalle 15 alle 18,30",
+      "servizi": {
+        "sala_studio_dedicata": false
+      },
+      "phone": [
+        "0532 797414"
+      ],
+      "phone_alt": "0532 418280 (indicato sulla pagina informazioni e orari)",
+      "fax": "0532 797417",
+      "email": "info.bassani@comune.fe.it",
+      "accessibile_disabili": null,
+      "url": "https://archibiblio.comune.ferrara.it/298/biblioteca-comunale-giorgio-bassani",
+      "url_orari": "https://archibiblio.comune.ferrara.it/463/informazioni-e-orari",
+      "consultato": "2026-12-14",
+      "verificato": "confermato",
+      "note": "Due recapiti telefonici diversi sulle due pagine ufficiali (scheda vs orari): riportati entrambi, non arbitrati. CAP 44122 sulla scheda, 44123 secondo OSM. Accessibilità non dichiarata. Lontana dal centro (Barco)."
+    },
+    {
+      "slug": "aldo-luppi",
+      "nome": "Biblioteca Comunale «Aldo Luppi» (Porotto)",
+      "tipo": "altro_spazio_cittadino",
+      "categoria": "biblioteca comunale di quartiere",
+      "gestore": "Comune di Ferrara - Servizio Biblioteche e Archivi",
+      "address": "via Arginone, 320 - 44124 Ferrara",
+      "coordinates": {
+        "lat": 44.8499834,
+        "lng": 11.5530271
+      },
+      "coord_source": "OpenStreetMap/Nominatim (nodo civico 320, Via Arginone, Porotto)",
+      "coord_confidence": "media",
+      "hours_source": "sito ufficiale, scheda della biblioteca (aggiornata il 16-10-2026); la pagina «informazioni e orari» dedicata (/1242) è vuota",
+      "hours": {
+        "lunedi": [],
+        "martedi": [
+          "09:00-12:30"
+        ],
+        "mercoledi": [
+          "09:00-12:30",
+          "15:00-19:00"
+        ],
+        "giovedi": [
+          "09:00-12:30",
+          "15:00-19:00"
+        ],
+        "venerdi": [
+          "15:00-19:00"
+        ],
+        "sabato": [
+          "09:00-12:30"
+        ],
+        "domenica": []
+      },
+      "hours_quote": "Lunedì chiuso / Martedì e Sabato 09:00-12:30 - Venerdì 15:00-19:00 / mercoledì e giovedì 09:00-12:30/15:00-19:00",
+      "servizi": {
+        "sala_studio_dedicata": false
+      },
+      "phone": [
+        "0532 731957"
+      ],
+      "fax": "0532 731957",
+      "email": "bibl.porotto@comune.fe.it",
+      "accessibile_disabili": null,
+      "url": "https://archibiblio.comune.ferrara.it/302/biblioteca-comunale-aldo-luppi",
+      "url_orari": "https://archibiblio.comune.ferrara.it/1242/informazioni-e-orari",
+      "consultato": "2026-12-14",
+      "verificato": "confermato",
+      "note": "La pagina «informazioni e orari» (/1242) risponde 200 ma non pubblica orari: gli orari provengono dalla scheda /302. Perimetro periferico (Porotto), utile solo se si è in zona."
+    },
+    {
+      "slug": "dino-tebaldi",
+      "nome": "Biblioteca Comunale Dino Tebaldi (San Giorgio)",
+      "tipo": "altro_spazio_cittadino",
+      "categoria": "biblioteca comunale di quartiere",
+      "gestore": "Comune di Ferrara - Servizio Biblioteche e Archivi",
+      "address": "via Ferrariola, 18 - 44124 Ferrara",
+      "coordinates": {
+        "lat": 44.8216357,
+        "lng": 11.6285328
+      },
+      "coord_source": "OpenStreetMap/Nominatim (centroide di Via Ferrariola: il civico 18 non è presente in OSM)",
+      "coord_confidence": "bassa",
+      "hours_source": "sito ufficiale, pagina informazioni e orari",
+      "hours": {
+        "lunedi": [],
+        "martedi": [
+          "15:00-18:30"
+        ],
+        "mercoledi": [
+          "09:00-13:00"
+        ],
+        "giovedi": [
+          "09:00-13:00",
+          "15:00-18:30"
+        ],
+        "venerdi": [
+          "09:00-13:00"
+        ],
+        "sabato": [
+          "09:00-13:00"
+        ],
+        "domenica": []
+      },
+      "hours_quote": "Lunedì : CHIUSO / Martedì : 15-18.30 (alla mattina solo su appuntamento per le scolaresche, 9-13) / Mercoledi : 9-13 / Giovedì : 9-13 15-18.30 / Venerdì : 9-13 / Sabato : 9-13",
+      "servizi": {
+        "sala_studio_dedicata": false
+      },
+      "phone": [
+        "0532 64215"
+      ],
+      "phone_alt": "0532 418260 (indicato sulla pagina informazioni e orari)",
+      "fax": "0532 64215",
+      "email": "bibl.sangiorgio@comune.fe.it",
+      "accessibile_disabili": null,
+      "url": "https://archibiblio.comune.ferrara.it/303/biblioteca-comunale-dino-tebaldi-san-giorgio",
+      "url_orari": "https://archibiblio.comune.ferrara.it/1232/informazioni-e-orari",
+      "consultato": "2026-12-14",
+      "verificato": "da_verificare",
+      "note": "Coordinate solo a livello di via (confidenza bassa). Il martedì mattina è riservato alle scolaresche su appuntamento: non è apertura al pubblico. Due recapiti telefonici diversi sulle due pagine ufficiali."
+    },
+    {
+      "slug": "gianni-rodari",
+      "nome": "Biblioteca Comunale Gianni Rodari (Ferrara Sud)",
+      "tipo": "altro_spazio_cittadino",
+      "categoria": "biblioteca comunale di quartiere",
+      "gestore": "Comune di Ferrara - Servizio Biblioteche e Archivi",
+      "address": "viale Krasnodar, 102 - 44124 Ferrara",
+      "coordinates": {
+        "lat": 44.8251707,
+        "lng": 11.6001871
+      },
+      "coord_source": "OpenStreetMap/Nominatim (nodo civico 102, Viale Krasnodar, Villaggio Satellite)",
+      "coord_confidence": "media",
+      "hours_source": "sito ufficiale, pagina informazioni e orari",
+      "hours": {
+        "lunedi": [],
+        "martedi": [
+          "09:00-12:30",
+          "15:00-19:00"
+        ],
+        "mercoledi": [
+          "09:00-12:30"
+        ],
+        "giovedi": [
+          "15:00-19:00"
+        ],
+        "venerdi": [
+          "09:00-12:30"
+        ],
+        "sabato": [
+          "09:00-12:30",
+          "15:00-18:00"
+        ],
+        "domenica": []
+      },
+      "hours_quote": "Lunedì CHIUSO / Martedì 9-12:30 / 15-19 / Mercoledì e Venerdì 9-12:30 / Giovedì 15-19 / Sabato 9-12:30 / 15-18",
+      "servizi": {
+        "sala_studio_dedicata": false
+      },
+      "phone": [
+        "0532 904220"
+      ],
+      "fax": "0532 91957",
+      "email": "bibl.rodari@comune.fe.it",
+      "accessibile_disabili": null,
+      "url": "https://archibiblio.comune.ferrara.it/301/biblioteca-comunale-gianni-rodari",
+      "url_orari": "https://archibiblio.comune.ferrara.it/589/informazioni-e-orari",
+      "consultato": "2026-12-14",
+      "verificato": "confermato",
+      "note": "Il civico 102 di viale Krasnodar corrisponde anche alla scuola media «Filippo De Pisis»: la biblioteca è nell'area scolastica, verificare l'ingresso. Nessuna dichiarazione di accessibilità."
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "name": "Ferrara Study Map — catalogo delle fonti",
+    "version": "1.0.0",
+    "generatedAt": "2026-12-14",
+    "timezone": "Europe/Rome",
+    "language": "it",
+    "note": "Elenco consolidato delle fonti consultate per dati, coordinate, fotografie e servizi esterni. Le fonti puntuali sono anche incorporate in data/venues.json (campo sources) e in research/photos/PHOTOS.json.",
+    "related": [
+      "research/geo/SOURCES.md",
+      "research/geo/GEO.json",
+      "research/geo/EXTRA_VENUES.json",
+      "research/photos/PHOTOS.json",
+      "docs/EXTERNAL_SERVICES.md"
+    ]
+  },
+  "institutional": [
+    {
+      "id": "unife-sale-studio",
+      "title": "Le sale studio di Unife",
+      "publisher": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "url": "https://biblioteche.unife.it/SebinaOpac/article/le-sale-studio-di-unife/sale-studio",
+      "accessed": "2026-12-15",
+      "kind": "fonte primaria",
+      "usedFor": [
+        "orari",
+        "capienze",
+        "servizi",
+        "aperture straordinarie",
+        "indirizzi"
+      ],
+      "notes": "Pagina dichiarata aggiornata al 15/12/2026 (verifica del 15/12/2026). Fonte primaria per le 18 sedi Unife: orari settimanali, sale, posti, climatizzazione, accessibilità, Wi-Fi."
+    },
+    {
+      "id": "unife-news-1116",
+      "title": "Aperture straordinarie per le festività natalizie",
+      "publisher": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "url": "https://biblioteche.unife.it/SebinaOpac/news/aperture-straordinarie-festivita-natalizie/1116",
+      "accessed": "2026-12-15",
+      "kind": "avviso",
+      "usedFor": [
+        "aperture straordinarie"
+      ],
+      "notes": "Avviso con periodo 24/12/2026–06/01/2027. Gli orari puntuali sono pubblicati nel testo della pagina (blocco div.testo.content-news-text), non solo nella locandina: 24/12, 31/12 e 5/1 09:00–14:00; 28–30/12 e 4/1 09:00–22:00; riapertura il 7/1/2027. Verificato il 15/12/2026: gli orari coincidono con quelli inseriti nel dataset per Biblioteca Chimico-Biologica, Dipartimento di Giurisprudenza e Complesso di S. Maria della Consolazione."
+    },
+    {
+      "id": "unife-news-851",
+      "title": "Nuovi orari per la biblioteca di Matematica e Informatica",
+      "publisher": "Università degli Studi di Ferrara — Sistema Bibliotecario di Ateneo",
+      "url": "https://biblioteche.unife.it/SebinaOpac/news/nuovi-orari-per-la-biblioteca-di-matematica-e-informatica/851",
+      "accessed": "2026-12-14",
+      "kind": "avviso",
+      "usedFor": [
+        "orari"
+      ],
+      "notes": "Rimanda agli orari estivi della biblioteca di Matematica, non riportati nella pagina riepilogativa."
+    },
+    {
+      "id": "comune-biblioteche-orari-natale",
+      "title": "Servizio Biblioteche e Archivi — variazioni di orario per le festività natalizie",
+      "publisher": "Comune di Ferrara",
+      "url": "https://www.comune.ferrara.it/b/76192/servizio-biblioteche-e-archivi-variazioni-di-orario-per-le-festivit-na",
+      "accessed": "2026-12-14",
+      "kind": "avviso",
+      "usedFor": [
+        "orari festivi biblioteche comunali"
+      ],
+      "notes": "Variazioni 24 e 31 dicembre 2026, chiusure 2–6 gennaio 2027 per le biblioteche comunali. Non riguarda le sedi Unife."
+    },
+    {
+      "id": "ariostea-info",
+      "title": "Biblioteca Comunale Ariostea — informazioni e orari",
+      "publisher": "Comune di Ferrara — Archivio Bibliografico",
+      "url": "https://archibiblio.comune.ferrara.it/368/informazioni-e-orari",
+      "accessed": "2026-12-14",
+      "kind": "scheda",
+      "usedFor": [
+        "orari",
+        "contatti",
+        "servizi"
+      ],
+      "notes": "Pagina aggiornata al 12/06/2024: orari lun–ven 9–19, sab 9–13; telefono, fax, e-mail. La biblioteca non è una sala studio: è elencata tra gli «altri spazi»."
+    },
+    {
+      "id": "ariostea-wifi",
+      "title": "Biblioteca Comunale Ariostea — Internet e Wi-Fi",
+      "publisher": "Comune di Ferrara — Archivio Bibliografico",
+      "url": "https://archibiblio.comune.ferrara.it/681/internet-e-wifi",
+      "accessed": "2026-12-14",
+      "kind": "scheda",
+      "usedFor": [
+        "servizi"
+      ],
+      "notes": "Wi-Fi Emilia Romagna e 8 postazioni Internet con prenotazione oraria."
+    },
+    {
+      "id": "comune-altri-spazi",
+      "title": "Biblioteche comunali di Ferrara — schede e orari",
+      "publisher": "Comune di Ferrara — Archivio Bibliografico",
+      "url": "https://archibiblio.comune.ferrara.it/",
+      "accessed": "2026-12-14",
+      "kind": "sito istituzionale",
+      "usedFor": [
+        "altri spazi",
+        "orari",
+        "accessibilità"
+      ],
+      "notes": "Perimetro ricavato da navigazione e sitemap perché la ricerca interna è fuori servizio. Schede: Casa Niccolini (/2126, /2128), Bassani (/298, /463), Luppi (/302, /1242 vuota), Tebaldi (/303, /1232), Rodari (/301, /589). Solo Casa Niccolini dichiara «Accessibile ai disabili»."
+    }
+  ],
+  "libraries": [
+    {
+      "id": "unife-UFEAC",
+      "code": "UFEAC",
+      "label": "Biblioteca di Architettura",
+      "url": "https://biblioteche.unife.it/SebinaOpac/library/UFEAC",
+      "usedFor": [
+        "coordinate",
+        "contatti",
+        "orari"
+      ]
+    },
+    {
+      "id": "unife-UFECB",
+      "code": "UFECB",
+      "label": "Biblioteca Chimico-Biologica",
+      "url": "https://biblioteche.unife.it/SebinaOpac/library/UFECB",
+      "usedFor": [
+        "coordinate",
+        "contatti",
+        "orari",
+        "chiusure"
+      ]
+    },
+    {
+      "id": "unife-UFEEC",
+      "code": "UFEEC",
+      "label": "Biblioteca di Economia",
+      "url": "https://biblioteche.unife.it/SebinaOpac/library/UFEEC",
+      "usedFor": [
+        "coordinate",
+        "contatti",
+        "orari"
+      ]
+    },
+    {
+      "id": "unife-UFESG",
+      "code": "UFESG",
+      "label": "Biblioteca di Giurisprudenza",
+      "url": "https://biblioteche.unife.it/SebinaOpac/library/UFESG",
+      "usedFor": [
+        "coordinate",
+        "contatti",
+        "orari"
+      ]
+    },
+    {
+      "id": "unife-UFELF",
+      "code": "UFELF",
+      "label": "Biblioteca di Lettere e Filosofia",
+      "url": "https://biblioteche.unife.it/SebinaOpac/library/UFELF",
+      "usedFor": [
+        "coordinate",
+        "contatti",
+        "orari"
+      ]
+    },
+    {
+      "id": "unife-UFEMA",
+      "code": "UFEMA",
+      "label": "Biblioteca di Matematica e Informatica",
+      "url": "https://biblioteche.unife.it/SebinaOpac/library/UFEMA",
+      "usedFor": [
+        "coordinate",
+        "contatti",
+        "orari"
+      ]
+    },
+    {
+      "id": "unife-UFEST",
+      "code": "UFEST",
+      "label": "Biblioteca Scientifico-Tecnologica",
+      "url": "https://biblioteche.unife.it/SebinaOpac/library/UFEST",
+      "usedFor": [
+        "coordinate",
+        "contatti",
+        "orari"
+      ]
+    }
+  ],
+  "cartography": [
+    {
+      "id": "openfreemap-style-liberty",
+      "title": "OpenFreeMap — stile Liberty",
+      "publisher": "OpenFreeMap",
+      "url": "https://tiles.openfreemap.org/styles/liberty",
+      "accessed": "2026-12-14",
+      "kind": "tile provider",
+      "usedFor": [
+        "mappa vettoriale",
+        "edifici 3D"
+      ],
+      "notes": "Istanza pubblica senza chiave API, dichiarata gratuita e senza limiti di richieste; nessun SLA e possibilità di interruzione senza preavviso. Dati OpenStreetMap."
+    },
+    {
+      "id": "osm-copyright",
+      "title": "OpenStreetMap — copyright e licenza ODbL",
+      "publisher": "OpenStreetMap Foundation",
+      "url": "https://www.openstreetmap.org/copyright",
+      "accessed": "2026-12-14",
+      "kind": "licenza",
+      "usedFor": [
+        "attribuzione cartografica"
+      ],
+      "notes": "Attribuzione «© OpenStreetMap contributors» mostrata sulla mappa e nella pagina Info."
+    },
+    {
+      "id": "nominatim",
+      "title": "Nominatim — geocodifica",
+      "publisher": "OpenStreetMap Foundation",
+      "url": "https://nominatim.openstreetmap.org/search",
+      "accessed": "2026-12-14",
+      "kind": "geocodifica",
+      "usedFor": [
+        "coordinate"
+      ],
+      "notes": "Usato solo in fase di ricerca, con una richiesta per sede e rispetto della usage policy. Le coordinate finali sono confrontate con i JSON-LD Unife."
+    },
+    {
+      "id": "commons",
+      "title": "Wikimedia Commons",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://commons.wikimedia.org/",
+      "accessed": "2026-12-14",
+      "kind": "fotografie",
+      "usedFor": [
+        "fotografie"
+      ],
+      "notes": "Unica fonte fotografica: immagini con licenza aperta verificata (CC BY-SA 4.0, CC BY-SA 3.0, CC0, pubblico dominio). Crediti completi in docs/IMAGE_CREDITS.md e research/photos/PHOTOS.json."
+    }
+  ],
+  "divergences": [
+    {
+      "id": "chimico-indirizzo",
+      "topic": "Indirizzo Biblioteca Chimico-Biologica",
+      "values": [
+        "Piazzetta Sgarbi 2 (JSON-LD Unife)",
+        "Fossato di Mortara 17/19 (Google Maps, OpenStreetMap)"
+      ],
+      "decision": "Mostrato l'indirizzo istituzionale «Piazzetta Sgarbi, 2»; le coordinate sono quelle del JSON-LD Unife.",
+      "status": "segnalato"
+    },
+    {
+      "id": "cap-borgo-punta",
+      "topic": "CAP della sede di Borgo Punta",
+      "values": [
+        "44123 (scheda Unife)",
+        "44121 (altre fonti)"
+      ],
+      "decision": "Mantenuto il CAP pubblicato dalla fonte istituzionale, con nota in sede.",
+      "status": "segnalato"
+    },
+    {
+      "id": "cap-bassani",
+      "topic": "CAP della Biblioteca Bassani",
+      "values": [
+        "44122 (sito comunale)",
+        "44123 (OpenStreetMap)"
+      ],
+      "decision": "Usato il CAP del sito comunale; la sede comunale non è tra le 18 sale studio.",
+      "status": "segnalato"
+    },
+    {
+      "id": "polo-scientifico-punto",
+      "topic": "Punto della sala studio del Polo Scientifico-Tecnologico",
+      "values": [
+        "Via Saragat 1 (JSON-LD)",
+        "tre fonti a circa 200 m"
+      ],
+      "decision": "Coordinate del civico, precisione «edificio»; non usare lo zoom edificio per indicare la sala.",
+      "status": "da verificare sul campo"
+    },
+    {
+      "id": "matematica-estate",
+      "topic": "Orari estivi Biblioteca di Matematica",
+      "values": [
+        "13/07–28/08/2026 assenti nella pagina riepilogativa",
+        "citati nella news 851"
+      ],
+      "decision": "Nessun orario estivo inventato: il periodo non documentato resta scoperto e la sede lo segnala.",
+      "status": "limite documentato"
+    },
+    {
+      "id": "natale-2026-27",
+      "topic": "Finestra delle aperture straordinarie natalizie",
+      "values": [
+        "chiusura biblioteche 24/12/2026–06/01/2027",
+        "avviso Unife con fine 05/01/2027"
+      ],
+      "decision": "Le aperture straordinarie sono mostrate come «da verificare» e le chiusure restano quelle delle schede.",
+      "status": "conflitto aperto"
+    },
+    {
+      "id": "sala-studio-nome",
+      "topic": "Denominazione degli spazi",
+      "values": [
+        "«sala studio» nelle pagine Unife",
+        "«sale di lettura» in alcune schede"
+      ],
+      "decision": "Mantenuta la denominazione della fonte per ogni sala, senza unificare d'ufficio.",
+      "status": "segnalato"
+    }
+  ],
+  "limitations": [
+    "Le fotografie non sono state ispezionate visivamente: la selezione si basa su titolo, descrizione, categorie e licenza della pagina Commons. Cinque record hanno confidenza «media».",
+    "Le modalità di accesso alle sale studio non sono pubblicate: il campo è «non indicato», mai «no».",
+    "Le prese elettriche non sono documentate: il campo è «non indicato».",
+    "Le capienze provengono da un'unica fonte (pagina riepilogativa Unife) e non sono verificate sul campo.",
+    "Le coordinate di alcuni civici (Via Machiavelli 30, Via Mortara 94, Via Aldo Moro 22) hanno confidenza media o bassa perché OpenStreetMap non contiene il civico.",
+    "Le biblioteche comunali non sono sale studio: compaiono come «altri spazi» con orari e servizi, non nel conteggio dei posti.",
+    "Nessun test su iPhone o Safari reale: le verifiche sono state eseguite in Chromium headless."
+  ]
+}

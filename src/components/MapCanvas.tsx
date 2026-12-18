@@ -1,0 +1,463 @@
+import { useEffect, useRef, useState } from "react";
+import { AttributionControl, GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } from "maplibre-gl";
+import type { MapGeoJSONFeature, MapMouseEvent } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import type { FeatureCollection, Point as GeoPointGeometry } from "geojson";
+import "maplibre-gl/dist/maplibre-gl.css";
+import type { Poi, Venue } from "../types";
+import type { StatusKind } from "../lib/hours";
+import { FERRARA_CENTER, LABEL_HALO, LABEL_INK, MAP_STYLE_URL, POI_COLOR, STATUS_COLORS } from "../lib/mapStyle";
+import { BUILDING_LAYER_ID, applySceneTuning, setThreeD as applyThreeD } from "../lib/map3d";
+import { LayersIcon, LocateIcon, MapIcon } from "./icons";
+
+export type MapState = "loading" | "ready" | "error";
+
+// MapLibre risolve il worker con un URL relativo al bundle: indicandolo esplicitamente
+// Vite lo emette come asset e il worker funziona anche nella build di produzione.
+setWorkerUrl(workerUrl);
+
+interface MarkerProps {
+  id: string;
+  name: string;
+  shortName: string;
+  category: string;
+  status: StatusKind;
+}
+
+function venuesCollection(venues: Venue[], statuses: Map<string, StatusKind>): FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: venues.map((venue) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [venue.geo.lng, venue.geo.lat] },
+      properties: {
+        id: venue.id,
+        name: venue.name,
+        shortName: venue.shortName,
+        category: venue.category,
+        status: statuses.get(venue.id) ?? "unknown",
+        seats: venue.seatsTotal,
+      },
+    })),
+  } as FeatureCollection<GeoPointGeometry, MarkerProps>;
+}
+
+function poisCollection(pois: Poi[]): FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: pois.map((poi) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [poi.geo.lng, poi.geo.lat] },
+      properties: { id: poi.id, name: poi.name, subtype: poi.subtype },
+    })),
+  } as FeatureCollection<GeoPointGeometry, { id: string; name: string; subtype: string }>;
+}
+
+const reduceMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export function MapCanvas(props: {
+  venues: Venue[];
+  statuses: Map<string, StatusKind>;
+  pois: Poi[];
+  selectedId: string | null;
+  userPosition: { lat: number; lng: number } | null;
+  locating: boolean;
+  onSelect: (id: string) => void;
+  onLocate: () => void;
+  onState: (state: MapState) => void;
+  onThreeDChange?: (enabled: boolean) => void;
+}) {
+  const { venues, statuses, pois, selectedId, userPosition, locating, onSelect, onLocate, onState, onThreeDChange } = props;
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const loadedRef = useRef(false);
+  const selectRef = useRef(onSelect);
+  const stateRef = useRef(onState);
+  const [threeD, setThreeD] = useState(false);
+  const [hasThreeD, setHasThreeD] = useState(false);
+
+  selectRef.current = onSelect;
+  stateRef.current = onState;
+
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return;
+    let map: MapLibreMap;
+    try {
+      map = new MapLibreMap({
+        container: containerRef.current,
+        style: MAP_STYLE_URL,
+        center: [FERRARA_CENTER.lng, FERRARA_CENTER.lat],
+        zoom: 14.1,
+        minZoom: 11,
+        maxZoom: 19,
+        attributionControl: false,
+        dragRotate: false,
+        pitchWithRotate: false,
+        touchPitch: false,
+        fadeDuration: 120,
+      });
+    } catch {
+      stateRef.current("error");
+      return;
+    }
+    mapRef.current = map;
+    // Hook di verifica (E2E / QA): consente di leggere pitch, zoom e layer
+    // senza modificare il comportamento dell app. Nessun dato utente.
+    (window as unknown as { __fsmMap?: MapLibreMap }).__fsmMap = map;
+    // Sorveglianza delle tessere di base: se dopo il caricamento dello stile
+    // nessuna tessera di OpenMapTiles arriva (rete assente, fornitore bloccato),
+    // la mappa non deve restare muta: si passa allo stato di errore con «Riprova».
+    let baseTiles = 0;
+    let tileWatchdog: number | null = null;
+    const armTileWatchdog = (ms: number) => {
+      if (tileWatchdog !== null) window.clearTimeout(tileWatchdog);
+      tileWatchdog = window.setTimeout(() => {
+        if (baseTiles === 0) stateRef.current("error");
+      }, ms);
+    };
+    // Il watchdog parte subito, non solo dopo il load: se la rete e cosi lenta
+    // che nemmeno il load arriva, la mappa non deve restare per sempre su
+    // "Caricamento..." (dopo 6,5 s senza tessere si mostra l avviso con Riprova).
+    armTileWatchdog(6500);
+    map.on("sourcedata", (event: { sourceId?: string; tile?: unknown; sourceDataType?: string }) => {
+      if (event.sourceId !== "openmaptiles") return;
+      if (!event.tile && event.sourceDataType !== "metadata" && event.sourceDataType !== "content") return;
+      baseTiles += 1;
+      if (tileWatchdog !== null) {
+        window.clearTimeout(tileWatchdog);
+        tileWatchdog = null;
+      }
+      // Appena arriva la prima tessera (se lo stile e gia caricato) la mappa e pronta;
+      // se prima era scattato il watchdog, questo la riporta a ready senza ricaricare.
+      if (loadedRef.current) stateRef.current("ready");
+    });
+    const syncCamera = () => {
+      if (containerRef.current) containerRef.current.dataset.pitch = String(Math.round(map.getPitch() * 10) / 10);
+    };
+    map.on("move", syncCamera);
+    map.on("pitch", syncCamera);
+    map.on("rotate", syncCamera);
+    // L attribuzione arriva dal TileJSON di OpenFreeMap (OpenFreeMap · OpenMapTiles · OSM):
+    // nessun customAttribution, cosi non viene mostrata due volte.
+    map.addControl(new AttributionControl({ compact: true }), "bottom-left");
+    map.addControl(new NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
+
+    // Su schermi stretti MapLibre espande l'attribuzione: la riduciamo
+    // all'icona "i" per non coprire i controlli della mappa.
+    const collapseAttribution = () => {
+      const element = map.getContainer().querySelector(".maplibregl-ctrl-attrib");
+      if (element instanceof HTMLElement) {
+        element.classList.remove("maplibregl-compact-show");
+        element.removeAttribute("open");
+      }
+    };
+    map.once("load", collapseAttribution);
+    map.once("idle", collapseAttribution);
+    // Anche se lo stile non si carica (errore di rete) o durante un ridimensionamento,
+    // l attribuzione resta compatta: si apre solo su richiesta dell utente.
+    map.on("resize", collapseAttribution);
+    map.on("error", collapseAttribution);
+    window.setTimeout(collapseAttribution, 400);
+
+    map.on("load", () => {
+      loadedRef.current = true;
+      map.addSource("venues", { type: "geojson", data: venuesCollection(venues, statuses), promoteId: "id" });
+      map.addSource("pois", { type: "geojson", data: poisCollection(pois), promoteId: "id" });
+      map.addSource("user", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+
+      map.addLayer({
+        id: "venues-halo",
+        type: "circle",
+        source: "venues",
+        paint: {
+          "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 15, 11],
+          "circle-color": ["match", ["get", "status"], "open", STATUS_COLORS.open, "closing-soon", STATUS_COLORS["closing-soon"], "closed", STATUS_COLORS.closed, "unknown", STATUS_COLORS.unknown, "expired", STATUS_COLORS.expired, STATUS_COLORS.closed],
+          "circle-opacity": 0.16,
+          "circle-blur": 0.4,
+        },
+      });
+      map.addLayer({
+        id: "venues-points",
+        type: "circle",
+        source: "venues",
+        paint: {
+          "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 9, 7],
+          "circle-color": ["match", ["get", "status"], "open", STATUS_COLORS.open, "closing-soon", STATUS_COLORS["closing-soon"], "closed", STATUS_COLORS.closed, "unknown", STATUS_COLORS.unknown, "expired", STATUS_COLORS.expired, STATUS_COLORS.closed],
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-opacity": 0.95,
+        },
+      });
+      map.addLayer({
+        id: "venues-labels",
+        type: "symbol",
+        source: "venues",
+        minzoom: 13.7,
+        layout: {
+          "text-field": ["get", "shortName"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 14, 10.5, 16, 12, 18, 13.5],
+          "text-offset": [0, 1.15],
+          "text-anchor": "top",
+          "text-max-width": 8,
+          "text-optional": true,
+          "text-padding": 4,
+          "text-allow-overlap": false,
+          "symbol-sort-key": ["get", "seats"],
+        },
+        paint: {
+          "text-color": LABEL_INK,
+          "text-halo-color": LABEL_HALO,
+          "text-halo-width": 1.6,
+          "text-halo-blur": 0.4,
+        },
+      });
+
+      map.addLayer({
+        id: "pois-points",
+        type: "circle",
+        source: "pois",
+        paint: {
+          "circle-radius": 4.2,
+          "circle-color": POI_COLOR,
+          "circle-stroke-width": 1.6,
+          "circle-stroke-color": "#ffffff",
+        },
+      });
+      map.addLayer({
+        id: "pois-labels",
+        type: "symbol",
+        source: "pois",
+        minzoom: 12.8,
+        layout: {
+          "text-field": ["get", "name"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": 10.5,
+          "text-offset": [0, 1.1],
+          "text-anchor": "top",
+          "text-optional": true,
+          "text-padding": 3,
+        },
+        paint: {
+          "text-color": "#3d352d",
+          "text-halo-color": "rgba(255,253,250,0.94)",
+          "text-halo-width": 1.5,
+        },
+      });
+
+      map.addLayer({
+        id: "user-ring",
+        type: "circle",
+        source: "user",
+        paint: { "circle-radius": 16, "circle-color": "#1d6fd4", "circle-opacity": 0.18 },
+      });
+      map.addLayer({
+        id: "user-dot",
+        type: "circle",
+        source: "user",
+        paint: {
+          "circle-radius": 6.5,
+          "circle-color": "#1d6fd4",
+          "circle-stroke-width": 2.5,
+          "circle-stroke-color": "#ffffff",
+        },
+      });
+
+      applySceneTuning(map);
+      // applySceneTuning() di map3d.ts mostra la layer `building-3d` al load:
+      // lo stato di default della mappa resta 2D, quindi la estrusione viene
+      // nascosta finché l'utente non attiva il pulsante 3D (che la ri-mostra).
+      map.setLayoutProperty(BUILDING_LAYER_ID, "visibility", "none");
+      setHasThreeD(Boolean(map.getLayer("building-3d")));
+      syncCamera();
+      if (baseTiles > 0) {
+        if (tileWatchdog !== null) {
+          window.clearTimeout(tileWatchdog);
+          tileWatchdog = null;
+        }
+        stateRef.current("ready");
+      } else {
+        // Stile caricato ma nessuna tessera ancora: si resta in "Caricamento"
+        // (con il credito dati nell avviso) finche non arrivano o scatta il watchdog.
+        armTileWatchdog(3000);
+      }
+    });
+
+    let failed = false;
+    map.on("error", (event: { error?: { message?: string } }) => {
+      const message = String((event && event.error && event.error.message) || "");
+      const isTile = /tile|glyph|sprite|source/i.test(message);
+      if (!loadedRef.current && !failed && !isTile) {
+        failed = true;
+        stateRef.current("error");
+      }
+    });
+
+    const clickTargets = ["venues-points", "pois-points"];
+    map.on("click", (event: MapMouseEvent) => {
+      const heard = map.queryRenderedFeatures(
+        [
+          [event.point.x - 9, event.point.y - 9],
+          [event.point.x + 9, event.point.y + 9],
+        ],
+        { layers: clickTargets },
+      );
+      const venueHits = heard.filter((feature: MapGeoJSONFeature) => feature.layer && feature.layer.id === "venues-points");
+      if (venueHits.length > 0) {
+        const ids: string[] = [];
+        for (const hit of venueHits) {
+          const id = String((hit.properties && hit.properties.id) || "");
+          if (id && !ids.includes(id)) ids.push(id);
+        }
+        if (ids.length > 0) {
+          selectRef.current(ids[0] as string);
+          return;
+        }
+      }
+      const poiHits = heard.filter((feature: MapGeoJSONFeature) => feature.layer && feature.layer.id === "pois-points");
+      const poiHit = poiHits[0];
+      if (poiHit) {
+        selectRef.current("poi:" + String(poiHit.properties && poiHit.properties.id));
+      }
+    });
+
+    map.on("mouseenter", "venues-points", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+    map.on("mouseleave", "venues-points", () => {
+      map.getCanvas().style.cursor = "";
+    });
+    map.on("mouseenter", "pois-points", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+    map.on("mouseleave", "pois-points", () => {
+      map.getCanvas().style.cursor = "";
+    });
+
+    return () => {
+      if (tileWatchdog !== null) window.clearTimeout(tileWatchdog);
+      const scope = window as unknown as { __fsmMap?: MapLibreMap };
+      if (scope.__fsmMap === map) delete scope.__fsmMap;
+      map.remove();
+      mapRef.current = null;
+      loadedRef.current = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loadedRef.current) return;
+    const source = map.getSource("venues") as GeoJSONSource | undefined;
+    if (source) source.setData(venuesCollection(venues, statuses));
+  }, [venues, statuses]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loadedRef.current) return;
+    const source = map.getSource("pois") as GeoJSONSource | undefined;
+    if (source) source.setData(poisCollection(pois));
+  }, [pois]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loadedRef.current || !selectedId || selectedId.startsWith("poi:")) return;
+    const venue = venues.find((item) => item.id === selectedId);
+    if (!venue) return;
+    map.easeTo({
+      center: [venue.geo.lng, venue.geo.lat],
+      zoom: Math.max(map.getZoom(), 16),
+      duration: reduceMotion() ? 0 : 620,
+      offset: [0, -40],
+    });
+  }, [selectedId, venues]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loadedRef.current) return;
+    const source = map.getSource("user") as GeoJSONSource | undefined;
+    if (!source) return;
+    if (!userPosition) {
+      source.setData({ type: "FeatureCollection", features: [] });
+      return;
+    }
+    source.setData({
+      type: "FeatureCollection",
+      features: [
+        { type: "Feature", geometry: { type: "Point", coordinates: [userPosition.lng, userPosition.lat] }, properties: {} },
+      ],
+    });
+    map.easeTo({ center: [userPosition.lng, userPosition.lat], zoom: Math.max(map.getZoom(), 15.4), duration: reduceMotion() ? 0 : 700 });
+  }, [userPosition]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loadedRef.current || !hasThreeD) return;
+    applyThreeD(map, threeD, reduceMotion());
+    const sync = () => {
+      if (containerRef.current) containerRef.current.dataset.pitch = String(Math.round(map.getPitch() * 10) / 10);
+    };
+    map.once("moveend", sync);
+    const timer = window.setTimeout(sync, 900);
+    return () => {
+      window.clearTimeout(timer);
+      map.off("moveend", sync);
+    };
+  }, [threeD, hasThreeD]);
+
+  const fitAll = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (venues.length === 0) return;
+    let minLng = Infinity;
+    let minLat = Infinity;
+    let maxLng = -Infinity;
+    let maxLat = -Infinity;
+    for (const venue of venues) {
+      minLng = Math.min(minLng, venue.geo.lng);
+      maxLng = Math.max(maxLng, venue.geo.lng);
+      minLat = Math.min(minLat, venue.geo.lat);
+      maxLat = Math.max(maxLat, venue.geo.lat);
+    }
+    map.fitBounds(
+      [
+        [minLng, minLat],
+        [maxLng, maxLat],
+      ],
+      { padding: { top: 120, bottom: 300, left: 40, right: 40 }, duration: reduceMotion() ? 0 : 700, maxZoom: 15.5 },
+    );
+  };
+
+  return (
+    <>
+      <div id="map" ref={containerRef} aria-label="Mappa interattiva delle sale studio di Ferrara" role="application" />
+      <div className="map-controls">
+        <button className="icon-btn" type="button" onClick={onLocate} disabled={locating} aria-label={locating ? "Ricerca della posizione in corso" : "Mostra la mia posizione"} title="La mia posizione">
+          {locating ? <MapIcon size={20} /> : <LocateIcon size={20} />}
+        </button>
+        <button
+          className="icon-btn map-3d-btn"
+          type="button"
+          onClick={() => {
+            setThreeD((value) => {
+              const next = !value;
+              onThreeDChange?.(next);
+              return next;
+            });
+          }}
+          aria-pressed={threeD}
+          aria-label="Vista 3D degli edifici"
+          title={threeD ? "Torna alla vista in pianta" : "Attiva la vista 3D degli edifici"}
+          disabled={!hasThreeD}
+        >
+          <LayersIcon size={19} />
+          <span className="map-3d-label" aria-hidden="true">3D</span>
+        </button>
+        <button className="icon-btn" type="button" onClick={fitAll} aria-label="Inquadra tutte le sedi" title="Tutte le sedi">
+          <span aria-hidden="true" style={{ fontSize: "0.72rem", fontWeight: 700 }}>FIT</span>
+        </button>
+      </div>
+    </>
+  );
+}
