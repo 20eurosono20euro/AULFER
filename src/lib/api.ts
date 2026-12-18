@@ -88,7 +88,7 @@ export function sendRating(venueId: string, score: number): Promise<RatingSummar
   return request<RatingSummary>("/api/ratings", { method: "POST", body: { venueId, score } });
 }
 
-export function sendReport(payload: { venueId?: string | null; message: string; contact?: string | null }): Promise<{ ok: boolean; message: string }> {
+export function sendReport(payload: { venueId?: string | null; message: string; contact?: string | null; turnstileToken?: string }): Promise<{ ok: boolean; message: string }> {
   return request<{ ok: boolean; message: string }>("/api/reports", { method: "POST", body: payload });
 }
 

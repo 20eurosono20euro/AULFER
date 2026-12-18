@@ -69,16 +69,26 @@ La pubblicazione non è un singolo comando: è una sequenza di cancelli. Ogni vo
 | G2 | Account Cloudflare dell'utente + accesso al dashboard | **in corso** (l'utente sta creando l'account; guida in §0.2) | account, 2FA, email verificata, Account ID, API token minimale | utente |
 | G3 | Account GitHub e repository pubblico (o privato) con i sorgenti | **in corso** (guida in §0.1) | repo, branch `main`; token fine-grained solo se il push lo fa il lead | utente |
 | G4 | File `LICENSE` nella radice (MIT) | **fatto** (15/12/2026) | testo MIT completo; font OFL in `public/fonts/` | sviluppo |
-| G5 | Notice delle licenze di terze parti (MapLibre BSD-3-Clause, React/Vite/Workbox MIT) | **mancante** | pagina “Licenze” o `THIRD_PARTY_NOTICES.txt` (§8.2 di `EXTERNAL_SERVICES.md`) | sviluppo |
-| G6 | Backend portabile su runtime serverless (niente `node:sqlite`, niente filesystem persistente) | **mancante** | Functions/Worker + D1 | sviluppo |
-| G7 | Schema D1 e migrazioni | **mancante** | migrazioni SQL derivate da `server/db.ts` | sviluppo |
-| G8 | Turnstile sui form pubblici | **mancante** (previsto, non implementato) | widget + verifica server-side | sviluppo |
-| G9 | Rate limiting affidabile su runtime distribuito | **mancante** | storage condiviso (D1/KV) o limite a monte | sviluppo |
-| G10 | Privacy e dati personali rivisti per il pubblico | **da fare** | pagina privacy, base giuridica, retention | MASTER + utente |
-| G11 | Build di produzione verde e artefatto `dist/` verificato in locale | **fatto** (build del 2026-12-18 17:13: tsc 0 errori, 15/15 unitari, **181 test E2E (181/181)**, 16 viewport, 3D e tema scuro verificati; `docs/QA.md`) | `npm run build`, `npm run preview` | sviluppo |
+| G5 | Notice delle licenze di terze parti (MapLibre BSD-3-Clause, React/Vite/Workbox MIT) | **fatto** (18/12/2026): `THIRD_PARTY_NOTICES.txt` (48 pacchetti + font + dati + foto), generato da `npm run notices`, servito a `/THIRD_PARTY_NOTICES.txt` e linkato in Info → Note legali | — | sviluppo |
+| G6 | Backend portabile su runtime serverless (niente `node:sqlite`, niente filesystem persistente) | **fatto** (18/12/2026): Pages Functions (`functions/api/[[path]].ts` + `functions/_lib/core.ts`) su D1, stesso contratto del server Node; 39/39 verifiche con `npm run test:worker` | — | sviluppo |
+| G7 | Schema D1 e migrazioni | **fatto** (18/12/2026): `migrations/0001_init.sql` + `wrangler.toml`; applicata in locale con `npm run db:migrate:local`; `db:migrate:remote` pronta per l'account | — | sviluppo |
+| G8 | Turnstile sui form pubblici | **fatto** (18/12/2026): verifica server-side (`siteverify` con `TURNSTILE_SECRET_KEY`) + widget client (`VITE_TURNSTILE_SITE_KEY`, tema auto); provato con chiavi di test Cloudflare (passa / rifiuta / mancante) e build di prova; in produzione creare il widget e impostare le chiavi | — | sviluppo |
+| G9 | Rate limiting affidabile su runtime distribuito | **fatto** (18/12/2026): tabella D1 `rate_events` con finestra scorrevole: 40/ora voti, 6/ora segnalazioni per IP, 10/15 min admin; verificati 39/39 | — | sviluppo |
+| G10 | Privacy e dati personali rivisti per il pubblico | **fatto lato tecnico** (18/12/2026): privacy in Info aggiornata (180 giorni, contatto cancellato alla chiusura); retention automatica 180 giorni su segnalazioni/log e 24 h sugli eventi; resta la revisione/conferma dell'utente prima del go-live | conferma revisione | MASTER + utente |
+| G11 | Build di produzione verde e artefatto `dist/` verificato in locale | **fatto** (build del 2026-12-18 18:01: tsc 0 errori, 15/15 unitari, **181 test E2E (181/181)**, **39/39 verifiche Worker+D1** con `npm run test:worker`, 16 viewport, 3D e tema scuro verificati; `docs/QA.md`) | `npm run build`, `npm run preview` | sviluppo |
 | G12 | Nessun segreto nel repository (`.env`, token, chiavi) | **da verificare a ogni push** | `.gitignore`, scansione | sviluppo |
 
-Se anche uno solo dei cancelli G1–G10 è aperto, **la pubblicazione non va eseguita**. È preferibile un sito non pubblicato a un sito pubblicato con licenze o dati personali non sistemati. Al 18/12/2026 G1 (approvazione MASTER, 9,3/10), G4 (`LICENSE`) e G11 (build verificata, 181/181) sono chiusi; G2 e G3 sono in corso (l'utente sta creando gli account, §0); restano aperti G5 (notice licenze), G6–G7 (Worker + D1 + migrazioni), G8 (Turnstile), G9 (rate limit distribuito) e G10 (privacy/retention per il pubblico). La pubblicazione non è eseguita: nessun deploy, nessun database, nessun token creato o committato.
+Se anche uno solo dei cancelli G1–G10 è aperto, **la pubblicazione non va eseguita**. È preferibile un sito non pubblicato a un sito pubblicato con licenze o dati personali non sistemati. Al 18/12/2026 sono **chiusi** G1 (approvazione MASTER, 9,3/10), G4 (`LICENSE`), G5 (notice), G6 (Pages Functions + D1), G7 (migrazioni), G8 (Turnstile), G9 (rate limit su D1) e G11 (build 18:01, 181/181 E2E + 39/39 Worker+D1); G10 è **fatto lato tecnico** (privacy/retention implementate e verificate) e attende la conferma dell'utente; G2 e G3 sono **in corso** (l'utente sta creando account GitHub e Cloudflare, §0); G12 va verificato a ogni push. La pubblicazione **non è eseguita**: nessun deploy, nessun database remoto, nessun token creato o committato.
+
+### 1.1 Cosa è già pronto nel repository (18/12/2026)
+
+- **Backend**: `functions/api/[[path]].ts` (catch-all `/api/*`) + `functions/_lib/core.ts`: stesso contratto del server Node, su D1; Turnstile, rate limit distribuito (`rate_events`), retention 180 giorni, contatto cancellato alla moderazione. Verifica: `npm run test:worker` → **39/39** (avvia `wrangler pages dev` con D1 locale, chiavi Turnstile di test che passano e che rifiutano).
+- **Database**: `migrations/0001_init.sql` (5 tabelle + indici) e `wrangler.toml` (binding `DB`, `pages_build_output_dir = "./dist"`); in locale `npm run db:migrate:local`.
+- **Turnstile**: verifica server-side in `core.ts`; widget in `src/components/ReportForm.tsx` + `src/lib/turnstile.ts` (compare solo se `VITE_TURNSTILE_SITE_KEY` è impostata; tema auto). Provato con site key/secret di test Cloudflare.
+- **Sicurezza e cache**: `public/_headers` (CSP con Turnstile, `X-Frame-Options`, cache asset/foto), `public/_routes.json` (solo `/api/*` alle Functions; statici illimitati), CSP allineata nel server Node.
+- **Notice**: `THIRD_PARTY_NOTICES.txt` + copia servita `public/THIRD_PARTY_NOTICES.txt` (48 pacchetti, testi letti da `node_modules`, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), link in Info → Note legali.
+- **Comandi pronti**: `npm run test:worker`, `npm run dev:worker` (porta 8793, D1 locale in `.tmp/pages-state`), `npm run db:migrate:local`, `npm run db:migrate:remote`, `npm run notices`, `npm run deploy:pages` (`npm run build` + `wrangler pages deploy`). Variabili in `.env.example`.
+- **Cosa resta per il deploy** (10–15 minuti con i tuoi account): creare repo GitHub e push; creare account/progetto Cloudflare, D1 (`wrangler d1 create ferrara-study-map` → incollare `database_id` in `wrangler.toml`), applicare `npm run db:migrate:remote`; creare il widget Turnstile (`<progetto>.pages.dev`) e impostare Site Key (build) + Secret Key (segreto); impostare `ADMIN_TOKEN` come segreto; collegare il repo a Pages (build `npm run build`, output `dist`, `NODE_VERSION=22`, `VITE_TURNSTILE_SITE_KEY`) oppure `npm run deploy:pages`; eseguire le verifiche §6.
 
 ---
 
@@ -173,7 +183,7 @@ Regole: i segreti si impostano nel dashboard (**Settings → Variables and Secre
 Il backend locale usa `node:sqlite` su `data/app/app.db` (`server/db.ts`), con tabelle `impostazioni`, `valutazioni`, `segnalazioni`, `registro_admin` e indice `idx_segnalazioni_stato`. In produzione lo stesso modello va su **D1**.
 
 1. Creare il database D1 dal dashboard (Workers & Pages → D1) o con `wrangler d1 create <nome>`.
-2. Scrivere le migrazioni SQL nella cartella `migrations/`: un file per migrazione, con numero progressivo nel nome. I comandi documentati sono `wrangler d1 migrations create`, `wrangler d1 migrations list`, `wrangler d1 migrations apply` (`cf` per i nuovi progetti). Le migrazioni **non esistono ancora** (`docs/DATABASE.md`).
+2. Le migrazioni esistono: `migrations/0001_init.sql` (tabelle `impostazioni`, `valutazioni`, `segnalazioni`, `registro_admin`, `rate_events`). In locale: `npm run db:migrate:local`; in remoto, dopo aver creato il DB e incollato il `database_id` in `wrangler.toml`: `npm run db:migrate:remote` (`wrangler d1 migrations apply ferrara-study-map --remote`).
 3. Nello schema D1 **non** usare `PRAGMA journal_mode` e `PRAGMA foreign_keys` come in locale: in D1 non si eseguono allo stesso modo (`docs/DATABASE.md`, riga 455).
 4. Applicare le migrazioni all'ambiente remoto e verificare le tabelle.
 5. Collegare il database al progetto Pages come **binding D1** (dashboard o configurazione Wrangler). La documentazione Pages conferma il supporto ai binding D1 e che Pages Functions supportano solo un sottoinsieme dei binding Workers; la sintassi esatta del file di configurazione va verificata al momento, perché non è stata reperita in forma testuale.
@@ -183,15 +193,15 @@ Limiti D1 Free (2026-12-14): 10 database, 500 MB per database, 5 GB totali, 5 mi
 
 ### Fase F — Portare l'API su Pages Functions / Worker
 
-Questa è la parte di sviluppo più delicata. Il server locale (`server/index.ts`) **non gira così com'è** su Pages: usa `node:http`, `node:fs` e `node:sqlite`.
+**Fatta (18/12/2026)**: `functions/api/[[path]].ts` + `functions/_lib/core.ts` implementano lo stesso contratto su D1, senza `node:http`, `node:fs` o `node:sqlite`. Il server locale (`server/index.ts`) resta per sviluppo e test E2E; la tabella seguente documenta la corrispondenza.
 
 | Funzione locale | Traduzione serverless | Note |
 | --- | --- | --- |
 | `node:http` server + routing | Pages Function/Worker `fetch` | riscrivere il routing, non il contratto API |
 | `node:sqlite` | binding D1 | query SQL riutilizzabili, driver diverso |
 | `node:fs` per `dist/` | asset della piattaforma | non serve leggerli dal Worker |
-| `x-forwarded-for` per l'IP | header fornito dalla piattaforma (es. `CF-Connecting-IP`) | **da verificare** e normalizzare prima di usarlo per i rate limit |
-| rate limit con `Map` in memoria | storage condiviso (D1/KV) o regola a monte | la memoria non è condivisa tra istanze |
+| `x-forwarded-for` per l'IP | `CF-Connecting-IP` in produzione; in locale (`wrangler pages dev`) si usa `x-forwarded-for` per simulare IP diversi nei test | implementato in `clientIp()` |
+| rate limit con `Map` in memoria | tabella D1 `rate_events` (finestra scorrevole) | implementato e verificato: voti 40/ora per dispositivo, segnalazioni 6/ora per IP, admin 10/15 min |
 | cookie `fsm_admin` | invariato | HttpOnly, Secure, SameSite; verificare il comportamento su HTTPS |
 | body massimo 8 KiB | invariato | rifiutare i body più grandi |
 
@@ -209,7 +219,7 @@ Contratto API da preservare (documentato in `docs/ARCHITECTURE.md`):
 
 Errori: sempre JSON `{“error”: “messaggio in italiano”}`, senza stack trace o dettagli interni. Le segnalazioni non modificano mai i dati ufficiali: restano in moderazione.
 
-Turnstile (quando implementato) va verificato **lato server** sul `POST /api/reports`: il token del widget viene inviato al Worker, che chiama l'endpoint di verifica e rifiuta i token mancanti o non validi. Non basta nascondere il form lato client.
+Turnstile è **implementato**: il widget in `ReportForm` invia `turnstileToken` nel corpo del `POST /api/reports`; il Worker chiama `siteverify` con `TURNSTILE_SECRET_KEY` e rifiuta i token mancanti (400), non validi (400) o il servizio non raggiungibile (503). Se `TURNSTILE_SECRET_KEY` non è impostata (sviluppo locale) la verifica è saltata; in produzione va impostata. Non basta nascondere il form lato client.
 
 ### Fase G — Primo deploy e verifiche
 

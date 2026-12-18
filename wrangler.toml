@@ -1,0 +1,20 @@
+# Ferrara Study Map — Cloudflare Pages + Pages Functions + D1
+# Documentazione: docs/PUBLICATION.md (§0 account, §3 procedura, §5 Worker/D1).
+#
+# Dopo aver creato il database D1 (dashboard o "npx wrangler d1 create ferrara-study-map"),
+# incolla qui il database_id reale al posto degli zeri. In locale non serve:
+# le migrazioni e wrangler pages dev usano il DB locale in .tmp/pages-state.
+name = "ferrara-study-map"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ferrara-study-map"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Segreti (NON in questo file, si impostano nel dashboard o con wrangler pages secret put):
+#   ADMIN_TOKEN            codice di accesso alla moderazione (>= 16 caratteri)
+#   TURNSTILE_SECRET_KEY   secret key di Cloudflare Turnstile (opzionale: se assente la verifica anti-spam è saltata)
+# Variabile di build (pubblica, in .env o dashboard):
+#   VITE_TURNSTILE_SITE_KEY  site key del widget (se assente il widget non compare)

@@ -459,3 +459,23 @@ Non modifica il verdetto del revisore (APPROVATO 9,3/10, §11); registra le corr
 - **Docs**: QA revisione 6 (§9 181/181, §10 limiti, §11.3 F1, §12.3/§12.4 T1), README (181 test, 9,3), CHECKLIST (9,3, F1/T1, 181), PUBLICATION (G1 9,3, G11 181), RELEASE_NOTES (181, tema scuro disponibile), DEVELOPMENT_LOG (revisione 6). Screenshot aggiornati: `dark-*`, `light-3d-*`, `final-*` in `.artifacts/restyle/`.
 
 Con F1 e T1 chiusi e i residui documentali allineati, non restano punti aperti sul prodotto; la pubblicazione resta subordinata ai cancelli G2, G3, G5–G10 (`docs/PUBLICATION.md` §0–§1).
+
+---
+
+## Addendum del lead — preparazione della pubblicazione (G5–G10), build 18:01
+
+Non modifica il verdetto del revisore (APPROVATO 9,3/10, §11). Dopo la chiusura di F1/T1 è stata preparata tutta la parte di pubblicazione che non richiede gli account dell'utente; l'interfaccia non è cambiata (solo: widget Turnstile opzionale nel modulo segnalazioni, visibile solo con `VITE_TURNSTILE_SITE_KEY`; link alle notice in Info; testo privacy aggiornato).
+
+**Build**: dist/ 18/12 **18:01** — `assets/index-Bea6CQQO.js` (1.430.273 B), `assets/index-U_YEg3oP.css` (110.020 B), precache 21 voci 2.242 KiB, `_headers`, `_routes.json`, `THIRD_PARTY_NOTICES.txt`; servita su 8787; nessuna modifica a `src/` dopo. **E2E 181/181** (4,6 min, 9 file); **Worker+D1 39/39** (`npm run test:worker`); unit 15/15.
+
+- **G5 notice**: `THIRD_PARTY_NOTICES.txt` (48 pacchetti, testi di licenza letti da node_modules; font OFL; dati OSM/OpenMapTiles/OpenFreeMap; foto Wikimedia) + copia in `public/` servita a `/THIRD_PARTY_NOTICES.txt`; link in Info → Note legali. Rigenerabile con `npm run notices`.
+- **G6 backend**: `functions/api/[[path]].ts` + `functions/_lib/core.ts` (Pages Functions + D1), stesso contratto del server Node; nessun `node:sqlite`/`node:fs`; hash con WebCrypto; `clientIp()` usa `CF-Connecting-IP` in produzione e `X-Forwarded-For` solo quando il primo è loopback (wrangler pages dev).
+- **G7 D1**: `migrations/0001_init.sql` + `wrangler.toml`; applicata in locale con `npm run db:migrate:local`; `db:migrate:remote` pronta (richiede `database_id` reale).
+- **G8 Turnstile**: verifica server-side (`siteverify`; 400 su token mancante/non valido, 503 se irraggiungibile) + widget client (tema auto, solo con site key); provato con le chiavi di test Cloudflare: chiave che passa → 200; chiave che rifiuta → 400; token mancante → 400; widget di prova: token di 21 caratteri inviato nel body, segnalazione registrata, 0 errori console; `dist/` finale senza site key.
+- **G9 rate limit**: tabella D1 `rate_events` (finestra scorrevole): voti 40/ora per dispositivo (40 ok, 41esimo 429), segnalazioni 6/ora per IP (6 ok, 7a 429), login admin 10/15 min (10 × 401, 11esimo 429); API sana dopo.
+- **G10 privacy/retention (lato tecnico)**: pulizia 180 giorni su segnalazioni e registro admin, 24 ore su `rate_events`; contatto azzerato alla moderazione; privacy in Info aggiornata; resta la conferma dell'utente sul testo/base giuridica.
+- **Sicurezza/cache**: `public/_headers` (CSP con Turnstile, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, cache asset/foto/icone, `no-cache` su HTML/SW/manifest), `public/_routes.json` (solo `/api/*` alle Functions), CSP del server Node allineata; `.gitignore` esteso (`.wrangler/`, `.dev.vars*`).
+- **Verifica**: `scripts/check-worker.mjs` avvia `wrangler pages dev` con D1 locale, applica la migrazione, esegue 39 controlli e riavvia con la chiave Turnstile che rifiuta; copre anche retention (riga 2025 rimossa) e cancellazione del contatto.
+- **Docs**: QA revisione 7 (§13; §9 181/181 + 39/39; build 18:01; §10 limiti del backend), PUBLICATION (§0 guida account, §1.1 cosa è pronto, cancelli G5–G9 chiusi, G10 tecnico, Fasi E/F aggiornate), README, CHECKLIST, RELEASE_NOTES, DATABASE (D1), EXTERNAL_SERVICES, DEVELOPMENT_LOG (revisione 7).
+
+**Pubblicazione ancora non eseguita**: servono account GitHub/Cloudflare (G2–G3), D1 remoto, widget Turnstile reale, segreti (`ADMIN_TOKEN`, `TURNSTILE_SECRET_KEY`), deploy e verifiche post-deploy (`docs/PUBLICATION.md` §6).

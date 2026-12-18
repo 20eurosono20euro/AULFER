@@ -461,3 +461,18 @@ In D1 le istruzioni PRAGMA journal_mode e PRAGMA foreign_keys non si eseguono co
 - Nessuna politica di conservazione approvata: il contatto facoltativo va cancellato dopo la moderazione e le segnalazioni chiuse non vanno tenute indefinitamente. La durata esatta è una decisione ancora aperta e non viene inventata qui.
 - Nessun test di integrità sul database: i controlli su posti dichiarati, sovrapposizioni di date e fasce duplicate sono previsti nel seed.
 - Nessuna tabella D1: il deploy Cloudflare non è stato eseguito.
+
+
+---
+
+## D1 (Cloudflare) — schema e differenze
+
+Il backend di produzione usa **Cloudflare D1** con lo stesso modello del database locale: la migrazione è in `migrations/0001_init.sql` (tabelle `impostazioni`, `valutazioni`, `segnalazioni`, `registro_admin`, `rate_events` + indice `idx_segnalazioni_stato` + indice `idx_rate_chiave`). Implementazione: `functions/_lib/core.ts`.
+
+- **Niente PRAGMA**: `journal_mode` e `foreign_keys` non servono/non si impostano su D1; le tabelle non usano chiavi esterne.
+- **Tipi e date**: stessi campi; date in ISO 8601 UTC (come in locale); `voto` reale 0–10, arrotondato a 0,5 lato server.
+- **`rate_events`** (nuova): una riga per tentativo ammesso (`chiave`, `creato_il`); il limite conta le righe nella finestra (`chiave` + `creato_il >= since`). Le righe più vecchie di 24 ore vengono rimosse dalla pulizia periodica. È il rate limit "distribuito": vale per tutte le istanze del Worker, non per una singola memoria di processo.
+- **Retention**: a ogni `POST /api/reports` e `GET /api/admin/reports` vengono rimosse le segnalazioni (e il log admin) più vecchie di **180 giorni** e gli eventi di rate limit più vecchi di 24 ore. Il contatto facoltativo viene azzerato quando la segnalazione passa ad `accepted` o `rejected` (resta solo se `pending`).
+- **Salt e hash**: `device_salt` è creato al primo uso (32 byte casuali, `crypto.getRandomValues`) e salvato in `impostazioni` con `INSERT OR IGNORE`; `device_hash` = SHA-256(`deviceId + ":" + salt`), `ip_hash` = SHA-256(`ip + ":ip:" + salt`) tramite WebCrypto (`crypto.subtle`), come in locale con `node:crypto`.
+- **Migrazioni**: `npm run db:migrate:local` (D1 locale in `.tmp/pages-state`), `npm run db:migrate:remote` (D1 remoto, dopo `wrangler d1 create` e `database_id` in `wrangler.toml`). `wrangler d1 execute ... --local --persist-to .tmp/pages-state` per ispezioni.
+- **Test**: `npm run test:worker` verifica il contratto completo su `wrangler pages dev` + D1 locale, compresi media/upsert, limiti, moderazione, cancellazione del contatto, retention (riga inserita con data 2025) e Turnstile con chiavi di test.

@@ -66,7 +66,7 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Foto tocco per ingrandimento (lightbox) | Verificato | `.hero-zoom` → `.lightbox` con focus trap; `detail.spec.ts` |
 | Tocco sul marker apre il pannello corretto | Verificato | Layer `venues-points` hit area 9 px; marker + scheda; selezione POI; `docs/QA.md` §7 |
 | Elementi touch adeguati (≥ 44 px) | Verificato | Matrice 16 viewport: minimo 44×44 su `.tab`, `.chip`, `.icon-btn`, `.sheet-grip`, zoom 44×44, attribuzione 44×44, clear ricerca 44×44, 3D 64×44; nessuna eccezione; `docs/QA.md` §4 |
-| Nessuna regressione funzionale dopo il restyling | Verificato | Suite E2E completa (**9 file, 181 test, 181/181 passed**, build 17:13) + 15/15 unitari; esito in `docs/QA.md` §9 |
+| Nessuna regressione funzionale dopo il restyling | Verificato | Suite E2E completa (**9 file, 181 test, 181/181 passed**, build 18:01) + **39/39 verifiche Worker+D1** (`npm run test:worker`) + 15/15 unitari; esito in `docs/QA.md` §9 e §13 |
 
 ## F. Fase 6 — Test e cicli di miglioramento
 
@@ -81,6 +81,9 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Test 3D dedicati | Verificato | `three-d.spec.ts` (6 test × 2 profili): camera/rampa/ritorno, rotazione mouse+tastiera, toast/sovrapposizioni a 390, round-trip con la scheda, 768×1024 e 568×320 (toast vs controlli e attribuzione), tastiera + riduci-movimento |
 | Test API (validazione, limiti, moderazione, worker/CSP) | Verificato | `api.spec.ts` |
 | Test admin UI | Verificato | `admin.spec.ts` |
+| Test backend Cloudflare (Pages Functions + D1) | Verificato | `npm run test:worker` → **39/39** su `wrangler pages dev` + D1 locale: contratto API (voti, segnalazioni, moderazione, cookie), rate limit (40/ora, 6/ora, 10/15 min), Turnstile (chiave che passa, che rifiuta, token mancante), privacy (contatto cancellato), retention 180 giorni; `scripts/check-worker.mjs` |
+| Notice di terze parti | Verificato | `THIRD_PARTY_NOTICES.txt` + copia in `public/` (48 pacchetti, testi di licenza da `node_modules`, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia); generato da `npm run notices`; link in Info → Note legali |
+| Privacy, retention, Turnstile, rate limit distribuito | Verificato (lato tecnico) | `functions/_lib/core.ts`: retention 180 giorni, contatto azzerato alla moderazione, Turnstile `siteverify`, `rate_events` su D1; privacy aggiornata in Info; resta la conferma dell'utente sul testo privacy |
 | Cicli di correzione documentati | Verificato | `docs/QA.md` §3 (22 voci tra difetti dell app, dati e test), `docs/DEVELOPMENT_LOG.md`; prima revisione MASTER 7,8/10 → correzioni D1–D16 → seconda revisione |
 | Limiti dichiarati (no dispositivi fisici, no Safari/Firefox, no screen reader, no 3D su GPU reali, no dita reali sul touch, splash/icone PWA chiari) | Fatto | `docs/QA.md` §10; `README.md` |
 
@@ -89,8 +92,13 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Requisito | Stato | Evidenza / note |
 | --- | --- | --- |
 | Report QA completo | Fatto | `docs/QA.md` |
-| Revisione MASTER indipendente su schermate e misure | Fatto | `MASTER_REVIEW.md`: prima revisione 7,8/10 NON APPROVATO (16 difetti D1–D16); re-revisione 8,8/10 (R1–R8); terza 9,1/10 (R1–R7 risolti, R8 parziale); quinta 9,2/10 (R8/L2/L5 chiusi); **sesta: APPROVATO 9,3/10** (§11, build 16:43, 18/12/2026: 3D completata, tema chiaro/scuro, 179/179 E2E del revisore); F1/T1 e residui doc chiusi nella build 17:13 (addendum in `MASTER_REVIEW.md`, 181/181) |
+| Revisione MASTER indipendente su schermate e misure | Fatto | `MASTER_REVIEW.md`: prima revisione 7,8/10 NON APPROVATO (16 difetti D1–D16); re-revisione 8,8/10 (R1–R8); terza 9,1/10 (R1–R7 risolti, R8 parziale); quinta 9,2/10 (R8/L2/L5 chiusi); **sesta: APPROVATO 9,3/10** (§11, build 16:43, 18/12/2026: 3D completata, tema chiaro/scuro, 179/179 E2E del revisore); F1/T1 e residui doc chiusi nella build 17:13 (addendum, 181/181); preparazione pubblicazione (Worker+D1, Turnstile, retention, notice) su build 18:01 con addendum in `MASTER_REVIEW.md` |
 | Punteggio finale **> 9/10** | **9,3/10 — APPROVATO** | `MASTER_REVIEW.md` §11 (sesta revisione indipendente, build 16:43, 18/12/2026): soglia > 9 superata; 179/179 E2E rieseguiti dal revisore; F1/T1 chiusi nella build 17:13 (addendum). La pubblicazione resta comunque non eseguita perché altri cancelli (G2, G3, G5–G10) sono aperti |
+| Backend portabile su Cloudflare (G6–G9) | **Fatto** | `functions/api/[[path]].ts` + `functions/_lib/core.ts` su D1, `migrations/0001_init.sql`, `wrangler.toml`; 39/39 verifiche; rate limit `rate_events`; Turnstile server+client |
+| Notice licenze (G5) | **Fatto** | `THIRD_PARTY_NOTICES.txt` + copia servita + link in Info |
+| Privacy/retention (G10) | **Fatto lato tecnico** | 180 giorni, contatto cancellato alla moderazione, retention opportunistica su D1; conferma utente sul testo prima del go-live |
+| Account GitHub/Cloudflare (G2–G3) | **In corso** | Guida in `docs/PUBLICATION.md` §0; l'utente sta creando gli account |
+| Deploy su `*.pages.dev` | **Non eseguito** | Pronto `npm run deploy:pages` / collegamento Git; restano D1 remoto, segreti, widget Turnstile, verifiche §6 |
 | Nessuna pubblicazione prima di completezza, test e approvazione | Rispettato | Nessun deploy eseguito; `docs/PUBLICATION.md` §cancelli |
 
 ## H. Fase 8 — Pubblicazione (NON eseguita)
@@ -133,12 +141,14 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 
 ## K. Cosa manca per pubblicare (sintesi onesta)
 
-1. Porting del backend a Workers + D1 (o scelta esplicita di un backend alternativo) e verifica reale su Cloudflare.
-2. Turnstile o altra protezione anti-abuso; limiti di frequenza distribuiti (KV/Durable Objects).
-3. Pagina o file delle notice di terze parti (MapLibre, React, Vite, Workbox).
-4. Cancellazione automatica delle segnalazioni oltre i 180 giorni.
-5. Repository Git e credenziali GitHub/Cloudflare del committente per il deploy su `*.pages.dev`.
+**Fatto e verificato in locale** (build 18:01): backend Cloudflare Pages Functions + D1 (39/39 verifiche con `npm run test:worker`), migrazioni D1, Turnstile server+widget (chiavi di test), rate limit distribuito su D1, retention 180 giorni + cancellazione del contatto alla moderazione, notice di terze parti (`THIRD_PARTY_NOTICES.txt`, link in Info), `_headers`/`_routes.json`/CSP, privacy aggiornata, 181/181 E2E + 15/15 unitari, MASTER 9,3/10.
+
+**Manca ancora**:
+
+1. Account GitHub e Cloudflare dell'utente, repo con i sorgenti (G2–G3; guida `docs/PUBLICATION.md` §0).
+2. D1 remoto: `wrangler d1 create ferrara-study-map` → `database_id` in `wrangler.toml` → `npm run db:migrate:remote`.
+3. Widget Turnstile reale sul dominio `*.pages.dev`: Site Key (build `VITE_TURNSTILE_SITE_KEY`) e Secret Key (segreto `TURNSTILE_SECRET_KEY`); `ADMIN_TOKEN` come segreto.
+4. Deploy su Cloudflare Pages (collegamento Git o `npm run deploy:pages`) e verifiche post-deploy (`docs/PUBLICATION.md` §6: health, mappa, 3D, tema, API, Turnstile, notice, retention).
+5. Conferma dell'utente su privacy/base giuridica (G10) e sulle notice.
 6. Verifica su dispositivi fisici (iOS/Android/tablet), Safari/WebKit e Firefox; prova 3D su GPU reali; Lighthouse e misure di rete mobile.
 7. Eventuale revisione visiva umana degli screenshot (`.artifacts/restyle/`, `.artifacts/master-restyle/`).
-
-**Nessuna di queste voci è stata nascosta o dichiarata come fatta.**

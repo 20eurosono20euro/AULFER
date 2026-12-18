@@ -1,4 +1,4 @@
-# QA e verifiche — restyling 18 dicembre 2026 (revisione 6: chiusura F1/T1, 181 test, tema chiaro/scuro e 3D verificati)
+# QA e verifiche — restyling 18 dicembre 2026 (revisione 7: preparazione pubblicazione — Worker+D1, Turnstile, retention, notice)
 
 Registro delle verifiche sulla build di produzione dopo il restyling completo e dopo le correzioni chieste dalla revisione MASTER indipendente (`MASTER_REVIEW.md`). Ogni numero è misurato; ciò che non è stato verificato è dichiarato come limite.
 
@@ -16,11 +16,12 @@ Registro delle verifiche sulla build di produzione dopo il restyling completo e 
 | Artefatto | Peso | gzip |
 | --- | --- | --- |
 | `dist/index.html` | 2,8 kB | 1,1 kB |
-| `dist/assets/index-*.js` (React + MapLibre) | 1.428 kB | 395 kB |
-| `dist/assets/index-*.css` (design system + MapLibre) | 110 kB | 17 kB |
+| `dist/assets/index-*.js` (React + MapLibre) | 1.430 kB | 392 kB |
+| `dist/assets/index-*.css` (design system + MapLibre) | 110 kB | 18 kB |
 | `dist/assets/maplibre-gl-worker-*.mjs` | 525 kB | — |
-| Precache service worker | 20 voci, 2.239 KiB | — |
+| Precache service worker | 21 voci, 2.242 KiB | — |
 | Stile scuro `public/map-style-dark.json` | 59 kB (54 layer, generato da `scripts/build-map-style-dark.mjs`) | — |
+| Notice di terze parti `THIRD_PARTY_NOTICES.txt` | 100 kB (48 pacchetti, testi da `node_modules`, font OFL, dati, foto) | — |
 
 - Il precache include JS, CSS, HTML, SVG, PNG, font woff2 (3 file, ~91 kB), `map-style.json` e `map-style-dark.json` (~59 kB ciascuno) e il worker MapLibre; esclude foto (`/photos/`), icone (`/icons/icon-*.png`) e `og-image.png`, che restano a runtime.
 - Avviso Vite «chunk > 500 kB» noto e accettato: MapLibre è indispensabile alla prima schermata e viene caricato insieme all app; non è stato introdotto un chunk separato per non rimandare la mappa.
@@ -52,6 +53,8 @@ Storia delle esecuzioni (per trasparenza):
 | 9 | Tutta la suite (159) | esito in §9 | chiusura R8 (scala tipografica e raggi), L2 (raggio 13 px) e L5 (messaggio «rete lenta»): nessun nuovo test, aggiornata l asserzione su tessere lente |
 | 10 | Tutta la suite (179) | **179 passed, 0 failed** | revisione 5: tema chiaro/scuro (8 test) e 3D dedicata (12 test); 9 file; 4,5 minuti |
 | 11 | Tutta la suite (181) | **181 passed, 0 failed** | revisione 6: chiusura F1 (fallback scuro prima del JS) e T1 (toast in colonna sopra l attribuzione); +2 test F1 e controlli attribuzione in colonna; 9 file; 4,7 minuti |
+| 12 | Tutta la suite (181) | **181 passed, 0 failed** | preparazione pubblicazione (Worker+D1, Turnstile, retention, notice): build 18:01; 9 file; 4,6 minuti |
+| — | Worker + D1 (`npm run test:worker`) | **39/39** | `wrangler pages dev` + D1 locale: contratto API, media/upsert, rate limit, Turnstile (chiavi di test che passa e che rifiuta), moderazione, privacy, retention |
 
 ### Difetti trovati e corretti durante il QA e la revisione MASTER
 
@@ -89,6 +92,7 @@ Storia delle esecuzioni (per trasparenza):
 | 30 | **3D coperta solo da 2 test** (desktop + 390×844) e nessun test su gesti, tastiera, riduci-movimento, tablet/orizzontale, round-trip con la scheda | basso | nuovo `tests/e2e/three-d.spec.ts`: 6 test × 2 profili (camera/rampa/ritorno, rotazione mouse+tastiera, 390×844 con toast e nessuna sovrapposizione, marker in 3D → scheda → 3D ancora attiva, 768×1024 e 568×320, tastiera + reduced-motion); `tests/e2e/theme.spec.ts`: 5 × 2 (auto+runtime, scelta manuale/persistenza, contrasto token, layout scuro 6 viewport + dettaglio/Info, F1 pre-JS) |
 | 31 | **F1 — lampo chiaro prima del JS in tema scuro** (con bundle ritardato 1,2 s, a 500 ms `body` era chiaro: la media query copriva solo `html`) | basso/medio | fallback scuro esteso a `body` (`html:not([data-theme]) body`) e due `meta theme-color` con `media` (chiaro `#9a3b26`, scuro `#161513`), aggiornati dal JS. Verificato con bundle ritardato 1,8 s: a 500 ms `data-theme` assente, `html` e `body` `rgb(22,21,19)`, meta scuro `#161513`, `#root` vuoto; a bundle caricato `data-theme=dark`, entrambi i meta `#161513`, stile Dark. Test «F1» in `theme.spec.ts` |
 | 32 | **T1 — toast 3D copre l attribuzione in colonna** per 2,8 s (48×38 px a 1440/768; 42×34 a 844/568) | basso | in colonna il toast sale a `bottom: 66px` (sopra l attribuzione, 44 px + 14 px dal bordo): 568×320 → 371–556 × 181–254 (attribuzione 514–558 × 266–310, gap 12); 768×1024 → 478–756 × 903–958 (attribuzione 708–752 × 966–1010, gap 8); 844×390 → 529–832 × 269–324 (attribuzione 790–834 × 336–380, gap 12); 1440×900 → 1108–1428 × 779–834 (attribuzione 1380–1424 × 842–886, gap 8); nessuna sovrapposizione con controlli o pannello; test colonna esteso a `toast` vs `attrib` |
+| 33 | **Pubblicazione non possibile**: backend Node (`node:sqlite`, `node:fs`) non eseguibile su Cloudflare; niente Turnstile, rate limit condiviso, retention automatica, notice licenze | medio (go-live) | **Worker + D1**: `functions/api/[[path]].ts` + `functions/_lib/core.ts` (stesso contratto API, 39/39 verifiche con `npm run test:worker` su `wrangler pages dev` + D1 locale), `migrations/0001_init.sql`, `wrangler.toml`; **Turnstile** server-side + widget client (chiavi di test); **rate limit** su tabella D1 `rate_events` (40/ora, 6/ora, 10/15 min); **retention** 180 giorni + contatto cancellato alla moderazione; **notice** `THIRD_PARTY_NOTICES.txt` + link in Info; `_headers`/`_routes.json`/CSP. Dettagli in §13 e `docs/PUBLICATION.md` §0–§1.1 |
 
 Tra i difetti corretti, il n. 1 (accesso admin) e il n. 2 (errore tessere) non erano coperti dai test esistenti: sono stati scoperti con sonde browser reali e ora hanno test dedicati.
 
@@ -128,11 +132,11 @@ Note:
 - **Colonna**: pannello 320 px (768×1024), 379 px (1024×768), 420 px (1280, 1440, 1920, 2560); in orizzontale compatto 270–360 px. Tab in fondo al pannello; «Espandi/Riduci» e maniglia nascosti (non sarebbero utili); in orizzontale compatto sono nascosti anche riga del marchio e intestazione del foglio.
 - Le misure delle altezze di intestazione (153/213/226/109/231 a 1440; 1920: 232; 2560: 237) sono il risultato di `ResizeObserver` sul contenuto reale; `--map-top` e le altezze del foglio derivano da esse.
 
-**Numeri verificati sulla build 17:13** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
+**Numeri verificati sulla build 18:01** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
 
 | Voce | Valore misurato |
 | --- | --- |
-| Build | `dist/` 18/12 **17:13**, `index-DPqREk0t.js` (1.427.929 B), `index-SM9sUAMk.css` (109.884 B); suite 181 test |
+| Build | `dist/` 18/12 **18:01**, `index-Bea6CQQO.js` (1.430.273 B), `index-U_YEg3oP.css` (110.020 B); precache 21 voci 2.242 KiB; suite 181 E2E + 39 Worker + 15 unit |
 | 3D telefono 390×844 | `peek` 232 px → sheetTop **550**, mappa visibile **324 px** (header 226); pitch 57°, bearing −21°, **184 edifici**; toast 250×55 a y 487–542 |
 | 3D desktop 1440×900 | pitch 57°, bearing −21°, **276 edifici**; attribuzione 44×44, 3 link |
 | Peek a 320×568 | foglio **216 px** (striscia mappa 137 px); prima scheda 111,6/111,6 px |
@@ -215,13 +219,15 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 | Comando | Esito |
 | --- | --- |
 | `npm run test:unit` | 15/15 passed |
-| `npx playwright test` (suite completa, 9 file, 181 test) | **181/181 passed** (4,7 min, build 17:13); il revisore indipendente ha rieseguito 179/179 sulla build 16:43 (4,1 min) e dato **APPROVATO 9,3/10** (`MASTER_REVIEW.md` §11); F1/T1 chiusi nella build 17:13 (addendum in `MASTER_REVIEW.md`) |
+| `npx playwright test` (suite completa, 9 file, 181 test) | **181/181 passed** (4,6 min, build 18:01); il revisore indipendente ha rieseguito 179/179 sulla build 16:43 (4,1 min) e dato **APPROVATO 9,3/10** (`MASTER_REVIEW.md` §11); F1/T1 chiusi nella build 17:13 (addendum) |
+| `npm run test:worker` (`wrangler pages dev` + D1 locale, 39 verifiche) | **39/39 passed** su build 18:01: contratto API, media/upsert, rate limit (40/ora, 6/ora, 10/15 min), Turnstile (chiave che passa, che rifiuta, token mancante), moderazione, privacy, retention 180 giorni |
+| `npm run test:unit` | 15/15 passed |
 
-Dettaglio della run 11 (revisione 6: chiusura F1/T1; `npx playwright test`, 18/12/2026, build `dist/` del 17:13, congelata dopo l ultima correzione; anche le build 14:30, 14:56, 15:43 e 16:43 avevano dato 159/159 e 179/179):
+Dettaglio della run 12 (preparazione pubblicazione: Worker+D1, Turnstile, retention, notice; `npx playwright test`, 18/12/2026, build `dist/` del 18:01, congelata dopo l ultima correzione; le build precedenti avevano dato 159/159, 179/179 e 181/181):
 
 ```text
 Running 181 tests using 1 worker
-181 passed (4.7m)
+181 passed (4.6m)
 EXIT=0
 ```
 
@@ -243,6 +249,13 @@ Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport ×
 - `window.__fsmMap` e `#map[data-pitch]` sono esposti per QA: nessun dato personale, ma vanno ricordati come superficie di debug.
 - Amministrazione: la tabella ha `min-width: 760px` e scorre orizzontalmente nel contenitore; su schermi molto stretti è utilizzabile ma non è un layout mobile nativo (rotta riservata).
 - Il DB E2E persistente (`.tmp/e2e-data`) contiene segnalazioni e voti di test: non fanno parte del deliverable.
+
+- **Backend Cloudflare verificato solo in locale**: `npm run test:worker` usa `wrangler pages dev` con D1 locale (Miniflare) e chiavi Turnstile di test; non è stato eseguito un deploy reale né una migrazione su D1 remoto (mancano gli account). Il comportamento di D1 in produzione (latenza, consistenza tra istanze) e del widget Turnstile con una site key reale non sono stati misurati.
+- **Rate limit su D1**: la finestra scorrevole è letta e aggiornata con query separate; sotto richieste concorrenti molto ravvicinate il conteggio può essere approssimato (D1 serializza le scritture, ma non c è una transazione unica). È comunque un limite distribuito molto più solido della `Map` in memoria del server Node. I test coprono i confini esatti in sequenza (40/ora, 6/ora, 10/15 min).
+- **Retention**: la pulizia (segnalazioni e log oltre 180 giorni, eventi di rate limit oltre 24 ore) è opportunistica: gira su `POST /api/reports` e `GET /api/admin/reports`, non con un cron. Senza attività, una segnalazione vecchia resta finché non arriva una di queste richieste. Il contatto facoltativo viene cancellato alla moderazione (accepted/rejected).
+- **Turnstile**: il widget compare solo se `VITE_TURNSTILE_SITE_KEY` è impostata a build time (la `dist/` locale è costruita senza site key, quindi il widget non compare); la verifica è saltata se `TURNSTILE_SECRET_KEY` non è impostata. In produzione vanno impostate entrambe; la site key di test usata nelle prove non è quella reale.
+- **Notice**: `THIRD_PARTY_NOTICES.txt` è generato da `node_modules` e include l intero albero di produzione più i moduli Workbox (48 pacchetti, in parte sovrainclusi per sicurezza: alcuni moduli Workbox non finiscono nel service worker). I testi sono quelli dei pacchetti installati; la sezione dati/foto rimanda a `docs/IMAGE_CREDITS.md` per i crediti puntuali.
+- **–** (nessun altro limite nuovo: i limiti di prodotto restano quelli elencati sopra).
 
 ## 11. Tema chiaro/scuro
 
@@ -325,3 +338,46 @@ I valori esatti sono calcolati dal test `theme.spec.ts` («contrasto dei token d
 ### 12.4 Test
 
 `tests/e2e/three-d.spec.ts` (6 test × 2 profili): camera/rampa/ritorno; rotazione mouse+tastiera; 390×844 con toast e nessuna sovrapposizione; marker in 3D → scheda → 3D attiva; 768×1024 e 568×320; tastiera + riduci-movimento. Il test colonna verifica anche `toast` vs `attrib` e `toast` vs controlli. Restano anche i 2 test 3D in `responsive.spec.ts` (desktop e telefono).
+
+## 13. Backend Cloudflare (Pages Functions + D1), Turnstile e preparazione della pubblicazione
+
+La pubblicazione è ancora **non eseguita** (mancano gli account GitHub/Cloudflare dell'utente), ma tutto ciò che non richiede credenziali è pronto e verificato in locale. Dettagli operativi in `docs/PUBLICATION.md` §0, §1.1 e §3.
+
+### 13.1 File e architettura
+
+| File | Ruolo |
+| --- | --- |
+| `functions/api/[[path]].ts` | catch-all `/api/*` di Pages Functions; delega a `handleApi` e gestisce errori imprevisti (500 JSON) |
+| `functions/_lib/core.ts` | contratto API completo su D1: health, voti (GET/POST, media, upsert, arrotondamento 0,5), segnalazioni (POST), moderazione (session/reports/moderate), rate limit, Turnstile, retention, hash con WebCrypto, confronto a tempo costante dell hash del token admin |
+| `migrations/0001_init.sql` | schema D1: `impostazioni`, `valutazioni`, `segnalazioni`, `registro_admin`, `rate_events` + indici |
+| `wrangler.toml` | progetto Pages, binding `DB` (D1), `pages_build_output_dir = "./dist"`; `database_id` da sostituire dopo `wrangler d1 create` |
+| `public/_headers` | CSP (con Turnstile), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, cache asset/foto/icone, `no-cache` su HTML/SW/manifest |
+| `public/_routes.json` | solo `/api/*` va alle Functions; gli asset statici restano serviti dalla piattaforma (illimitati) |
+| `scripts/check-worker.mjs` | verifica end-to-end del backend su `wrangler pages dev` + D1 locale (39 controlli) |
+| `scripts/build-third-party-notices.mjs` | genera `THIRD_PARTY_NOTICES.txt` e la copia servita in `public/` |
+| `src/lib/turnstile.ts`, `ReportForm.tsx` | widget Turnstile (solo con site key), tema auto, token nel corpo del `POST /api/reports`; errore/expired gestiti; reset dopo l invio |
+| `.env.example` | variabili per il deploy (`VITE_TURNSTILE_SITE_KEY`, `ADMIN_TOKEN`, `TURNSTILE_SECRET_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) |
+
+### 13.2 Verifica `npm run test:worker` — 39/39
+
+Lo script cancella e ricrea il D1 locale (`.tmp/pages-state-check`), applica la migrazione con `wrangler d1 migrations apply --local`, avvia `wrangler pages dev` con `ADMIN_TOKEN` e `TURNSTILE_SECRET_KEY` di test, esegue i controlli e poi riavvia con la chiave Turnstile «always-fail». Copertura:
+
+- **Statici**: `/` 200, `/map-style-dark.json`, `/manifest.webmanifest`; **health** 200 `ok:true`.
+- **Voti**: sede sconosciuta 404; dispositivo mancante 400; riepilogo iniziale null; voto 7,5 → media 7,5/mine 7,5/count 1; secondo voto 6 → 6,8/count 2; upsert stesso dispositivo 8 → 7/count 2/mine 8; voto 11 e non numerico 400; sede sconosciuta 400; `PUT` 405; voti 0 e 10 validi (media 5).
+- **Rate limit voti**: 40 POST accettati, il 41esimo → 429.
+- **Segnalazioni**: troppo breve/lunga, contatto >200, token Turnstile mancante → 400; segnalazione valida con token (chiave di test che passa) → 200 + id; **rate limit**: 6 accettate, la 7a → 429.
+- **Admin**: login errato 401; corretto → 200 + cookie `fsm_admin=1; HttpOnly; SameSite=Strict`; lista senza token 401; con token → elenco; moderazione `accepted` → 200; stato aggiornato; **contatto azzerato** dopo la moderazione; stato non valido 400; id inesistente 404; **rate limit admin**: 10 tentativi 401, l 11esimo → 429; API sana dopo.
+- **Errori**: endpoint ignoto 404 JSON; JSON malformato 400; body oltre 8 KiB 400.
+- **Retention**: riga di segnalazione inserita in D1 con data 2025-01-01 → la lista admin la rimuove (pulizia a 180 giorni).
+- **Turnstile**: chiave che passa → 200; chiave che rifiuta → 400 «Verifica anti-spam non superata»; token mancante → 400; senza `TURNSTILE_SECRET_KEY` (locale) la verifica è saltata.
+- **Widget client** (build di prova con `VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA`): il widget si carica, ottiene un token e lo invia nel corpo (`turnstileToken`, 21 caratteri); la segnalazione va a buon fine e il box sparisce; 0 errori console. La `dist/` finale è ricostruita **senza** site key (widget nascosto; 0 regressioni nei test UI).
+
+### 13.3 Privacy e retention (G10, lato tecnico)
+
+- Info → Privacy: «Le segnalazioni sono conservate per 180 giorni; il contatto facoltativo viene cancellato quando la segnalazione viene chiusa e nulla viene pubblicato in automatico».
+- `core.ts`: `prune()` elimina segnalazioni e registro admin oltre 180 giorni e `rate_events` oltre 24 ore a ogni `POST /api/reports` e `GET /api/admin/reports`; la moderazione ad `accepted`/`rejected` azzera `contatto`.
+- Resta la revisione/conferma dell'utente sul testo privacy e sulla base giuridica prima del go-live (G10).
+
+### 13.4 Cosa resta per pubblicare
+
+Servono gli account e le credenziali dell'utente (guida in `docs/PUBLICATION.md` §0): repo GitHub + push; progetto Cloudflare Pages collegato al repo (o `npm run deploy:pages`); D1 reale (`wrangler d1 create ferrara-study-map` → `database_id` in `wrangler.toml` → `npm run db:migrate:remote`); widget Turnstile sul dominio `*.pages.dev` con Site Key (build) e Secret Key (segreto); `ADMIN_TOKEN` come segreto; verifica post-deploy (§6 di `PUBLICATION.md`). Nessun deploy, database remoto o token è stato creato in questa fase.

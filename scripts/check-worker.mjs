@@ -1,0 +1,235 @@
+/**
+ * Verifica end-to-end del backend Cloudflare Pages Functions + D1 (senza account Cloudflare).
+ *
+ * Avvia "wrangler pages dev" con un D1 locale (Miniflare), applica le migrazioni,
+ * esegue il contratto API completo (voti, segnalazioni, moderazione, rate limit,
+ * retention, Turnstile con chiavi di test) e poi riavvia con la chiave Turnstile
+ * "always-fail" per verificare il rifiuto. Non tocca la rete Cloudflare reale
+ * tranne siteverify di Turnstile; non richiede credenziali.
+ *
+ * Uso: npm run test:worker
+ */
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const PERSIST = join(ROOT, ".tmp", "pages-state-check");
+const ADMIN = "worker-admin-token-1234567890";
+const TURNSTILE_PASS = "1x0000000000000000000000000000000AA"; // chiave di test Cloudflare: passa sempre
+const TURNSTILE_FAIL = "2x0000000000000000000000000000000AA"; // chiave di test Cloudflare: fallisce sempre
+const PORT = 8794;
+const BASE = "http://127.0.0.1:" + PORT;
+
+const results = [];
+let failures = 0;
+function check(name, condition, detail) {
+  if (condition) {
+    results.push("PASS " + name);
+  } else {
+    failures += 1;
+    results.push("FAIL " + name + (detail !== undefined ? " -> " + JSON.stringify(detail) : ""));
+  }
+}
+
+function wranglerSync(args) {
+  return spawnSync("npx", ["wrangler", ...args], { cwd: ROOT, encoding: "utf8", env: { ...process.env, CI: "1" }, timeout: 120000 });
+}
+
+async function startServer(port, secret) {
+  const child = spawn(
+    "npx",
+    ["wrangler", "pages", "dev", "dist", "--port", String(port), "--binding", "ADMIN_TOKEN=" + ADMIN, "--binding", "TURNSTILE_SECRET_KEY=" + secret, "--persist-to", PERSIST],
+    { cwd: ROOT, detached: true, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CI: "1" } },
+  );
+  let log = "";
+  child.stdout.on("data", (chunk) => { log += String(chunk); });
+  child.stderr.on("data", (chunk) => { log += String(chunk); });
+  const base = "http://127.0.0.1:" + port;
+  for (let attempt = 0; attempt < 80; attempt += 1) {
+    try {
+      const response = await fetch(base + "/api/health");
+      if (response.ok) return { child, base, log: () => log };
+    } catch {
+      /* non ancora pronto */
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  try { process.kill(-child.pid, "SIGTERM"); } catch { /* gia' chiuso */ }
+  throw new Error("wrangler pages dev non pronto. Log:\n" + log.slice(-1500));
+}
+
+async function stopServer(server) {
+  try { process.kill(-server.child.pid, "SIGTERM"); } catch { /* gia' chiuso */ }
+  await new Promise((resolve) => setTimeout(resolve, 900));
+}
+
+async function req(base, method, path, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.device) headers["x-device-id"] = options.device;
+  if (options.token) headers.authorization = "Bearer " + options.token;
+  if (options.ip) headers["x-forwarded-for"] = options.ip;
+  if (options.body !== undefined && !headers["content-type"]) headers["content-type"] = "application/json";
+  const response = await fetch(base + path, {
+    method,
+    headers,
+    body: options.body === undefined ? undefined : typeof options.body === "string" ? options.body : JSON.stringify(options.body),
+  });
+  const text = await response.text();
+  let json = null;
+  try { json = text ? JSON.parse(text) : null; } catch { json = null; }
+  return { status: response.status, json, text, headers: response.headers };
+}
+
+// ---------- preparazione ----------
+rmSync(PERSIST, { recursive: true, force: true });
+mkdirSync(PERSIST, { recursive: true });
+const migrate = wranglerSync(["d1", "migrations", "apply", "ferrara-study-map", "--local", "--persist-to", PERSIST]);
+check("migrazione D1 locale applicata", migrate.status === 0, migrate.stderr?.slice(-300));
+
+// ================= FASE 1: chiave Turnstile che passa =================
+const server = await startServer(PORT, TURNSTILE_PASS);
+try {
+  // salute e statici
+  const health = await req(BASE, "GET", "/api/health");
+  check("GET /api/health 200 ok", health.status === 200 && health.json?.ok === true, health);
+  const index = await fetch(BASE + "/");
+  check("statico / servito (200)", index.status === 200);
+  const darkStyle = await fetch(BASE + "/map-style-dark.json");
+  check("map-style-dark.json servito", darkStyle.status === 200);
+  const manifest = await fetch(BASE + "/manifest.webmanifest");
+  check("manifest servito", manifest.status === 200);
+
+  // voti: validazione
+  const unknownVenue = await req(BASE, "GET", "/api/ratings/sede-inesistente", { device: "worker-device-0001" });
+  check("GET voto sede sconosciuta -> 404", unknownVenue.status === 404 && unknownVenue.json?.error === "Sede non riconosciuta.", unknownVenue);
+  const noDevice = await req(BASE, "GET", "/api/ratings/biblioteca-lettere");
+  check("GET voto senza dispositivo -> 400", noDevice.status === 400 && noDevice.json?.error === "Dispositivo non riconosciuto.", noDevice);
+  const empty = await req(BASE, "GET", "/api/ratings/biblioteca-lettere", { device: "worker-device-0001" });
+  check("GET voto iniziale: average null, count 0, mine null", empty.status === 200 && empty.json?.average === null && empty.json?.count === 0 && empty.json?.mine === null, empty);
+
+  // voti: scrittura, media, upsert
+  const voteA = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: { venueId: "biblioteca-lettere", score: 7.5 } });
+  check("POST voto 7.5 -> average 7.5, mine 7.5, count 1", voteA.status === 200 && voteA.json?.average === 7.5 && voteA.json?.mine === 7.5 && voteA.json?.count === 1, voteA);
+  const voteB = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0002", body: { venueId: "biblioteca-lettere", score: 6 } });
+  check("secondo voto 6 -> average 6.8, count 2", voteB.status === 200 && voteB.json?.average === 6.8 && voteB.json?.count === 2, voteB);
+  const voteA2 = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: { venueId: "biblioteca-lettere", score: 8 } });
+  check("upsert stesso dispositivo -> average 7, count 2, mine 8", voteA2.status === 200 && voteA2.json?.average === 7 && voteA2.json?.count === 2 && voteA2.json?.mine === 8, voteA2);
+  const outOfRange = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: { venueId: "biblioteca-lettere", score: 11 } });
+  check("voto 11 -> 400", outOfRange.status === 400 && outOfRange.json?.error === "Il voto deve essere compreso tra 0 e 10.", outOfRange);
+  const notNumber = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: { venueId: "biblioteca-lettere", score: "alto" } });
+  check("voto non numerico -> 400", notNumber.status === 400, notNumber);
+  const unknownPost = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: { venueId: "sede-inesistente", score: 5 } });
+  check("POST voto sede sconosciuta -> 400", unknownPost.status === 400 && unknownPost.json?.error === "Sede non riconosciuta.", unknownPost);
+  const wrongMethod = await req(BASE, "PUT", "/api/ratings");
+  check("PUT /api/ratings -> 405", wrongMethod.status === 405 && wrongMethod.json?.error === "Metodo non consentito.", wrongMethod);
+  const boundary = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0003", body: { venueId: "polo-adelardi", score: 10 } });
+  const boundary0 = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0004", body: { venueId: "polo-adelardi", score: 0 } });
+  check("voti 0 e 10 accettati; media 5", boundary.status === 200 && boundary0.status === 200 && boundary.json?.mine === 10 && boundary0.json?.mine === 0 && boundary0.json?.average === 5, { boundary, boundary0 });
+
+  // rate limit voti: 40/ora per dispositivo (41esimo -> 429)
+  let ratingOk = 0;
+  let ratingLimited = 0;
+  for (let i = 0; i < 42; i += 1) {
+    const r = await req(BASE, "POST", "/api/ratings", { device: "worker-ratelimit-device", body: { venueId: "biblioteca-lettere", score: 5 } });
+    if (r.status === 200) ratingOk += 1;
+    if (r.status === 429) { ratingLimited = r.status; break; }
+  }
+  check("rate limit voti: 40 accettati poi 429", ratingOk === 40 && ratingLimited === 429 && results.at(-1)?.startsWith("PASS") !== false, { ratingOk, ratingLimited });
+
+  // segnalazioni: validazione
+  const shortReport = await req(BASE, "POST", "/api/reports", { device: "worker-device-0001", body: { message: "corto" } });
+  check("segnalazione troppo breve -> 400", shortReport.status === 400 && String(shortReport.json?.error).includes("troppo breve"), shortReport);
+  const longReport = await req(BASE, "POST", "/api/reports", { device: "worker-device-0001", body: { message: "x".repeat(1201) } });
+  check("segnalazione troppo lunga -> 400", longReport.status === 400 && String(longReport.json?.error).includes("troppo lunga"), longReport);
+  const longContact = await req(BASE, "POST", "/api/reports", { device: "worker-device-0001", body: { message: "Messaggio valido per il test.", contact: "c".repeat(201) } });
+  check("contatto troppo lungo -> 400", longContact.status === 400, longContact);
+  const noTurnstile = await req(BASE, "POST", "/api/reports", { device: "worker-device-0001", body: { message: "Messaggio senza token anti-spam." } });
+  check("Turnstile attivo: senza token -> 400", noTurnstile.status === 400 && String(noTurnstile.json?.error).includes("verifica anti-spam"), noTurnstile);
+
+  // segnalazioni: invio valido con Turnstile (chiave di test che passa)
+  const report = await req(BASE, "POST", "/api/reports", { device: "worker-device-0001", body: { venueId: "biblioteca-lettere", message: "La porta della sala resta chiusa il sabato.", contact: "studente@example.invalid", turnstileToken: "test-token" } });
+  const reportId = Number((String(report.json?.message ?? "").split("#")[1] ?? "").match(/^[0-9]+/)?.[0] ?? 0);
+  check("segnalazione valida con Turnstile (test key) -> 200 e id", report.status === 200 && report.json?.ok === true && reportId > 0, report);
+
+  // rate limit segnalazioni: 6/ora per IP (IP dedicato)
+  let reportOk = 0;
+  let reportLimited = 0;
+  for (let i = 0; i < 8; i += 1) {
+    const r = await req(BASE, "POST", "/api/reports", { device: "worker-report-device", ip: "198.51.100.55", body: { message: "Segnalazione di prova numero " + i + " per il limite.", turnstileToken: "test-token" } });
+    if (r.status === 200) reportOk += 1;
+    if (r.status === 429) { reportLimited = r.status; break; }
+  }
+  check("rate limit segnalazioni: 6 accettate poi 429", reportOk === 6 && reportLimited === 429, { reportOk, reportLimited });
+
+  // amministrazione
+  const badLogin = await req(BASE, "POST", "/api/admin/session", { token: "codice-sbagliato-000000", ip: "198.51.100.77" });
+  check("login admin errato -> 401", badLogin.status === 401 && badLogin.json?.error === "Codice di accesso non valido.", badLogin);
+  const goodLogin = await req(BASE, "POST", "/api/admin/session", { token: ADMIN, ip: "198.51.100.88" });
+  const cookie = goodLogin.headers.get("set-cookie") ?? "";
+  check("login admin corretto -> 200 + cookie HttpOnly/SameSite/Strict", goodLogin.status === 200 && goodLogin.json?.ok === true && cookie.includes("fsm_admin=1") && cookie.includes("HttpOnly") && cookie.includes("SameSite=Strict"), { status: goodLogin.status, cookie });
+  const noAuthList = await req(BASE, "GET", "/api/admin/reports");
+  check("GET admin reports senza token -> 401", noAuthList.status === 401 && noAuthList.json?.error === "Sessione amministratore non valida.", noAuthList);
+  const list = await req(BASE, "GET", "/api/admin/reports", { token: ADMIN });
+  check("GET admin reports con token -> elenco con la segnalazione", list.status === 200 && Array.isArray(list.json?.items) && list.json.items.some((item) => item.id === reportId), { status: list.status, count: list.json?.items?.length });
+  const moderate = await req(BASE, "POST", "/api/admin/reports/" + reportId, { token: ADMIN, body: { status: "accepted" } });
+  check("moderazione accepted -> 200", moderate.status === 200 && moderate.json?.ok === true, moderate);
+  const listAfter = await req(BASE, "GET", "/api/admin/reports?status=accepted", { token: ADMIN });
+  const accepted = listAfter.json?.items?.find((item) => item.id === reportId);
+  check("segnalazione accettata nello stato giusto", Boolean(accepted) && accepted.status === "accepted", accepted);
+  check("privacy: contatto cancellato dopo la moderazione", Boolean(accepted) && accepted.contact === null, accepted?.contact);
+  const invalidStatus = await req(BASE, "POST", "/api/admin/reports/" + reportId, { token: ADMIN, body: { status: "boh" } });
+  check("moderazione con stato non valido -> 400", invalidStatus.status === 400 && invalidStatus.json?.error === "Stato non valido.", invalidStatus);
+  const missingReport = await req(BASE, "POST", "/api/admin/reports/999999", { token: ADMIN, body: { status: "rejected" } });
+  check("moderazione segnalazione inesistente -> 404", missingReport.status === 404 && missingReport.json?.error === "Segnalazione non trovata.", missingReport);
+
+  // rate limit admin: 10 tentativi / 15 min per IP (IP dedicato)
+  let admin401 = 0;
+  let admin429 = 0;
+  for (let i = 0; i < 12; i += 1) {
+    const r = await req(BASE, "POST", "/api/admin/session", { token: "codice-sbagliato-000000", ip: "198.51.100.23" });
+    if (r.status === 401) admin401 += 1;
+    if (r.status === 429) { admin429 = r.status; break; }
+  }
+  check("rate limit admin: 10 tentativi 401 poi 429", admin401 === 10 && admin429 === 429, { admin401, admin429 });
+  const healthAfter = await req(BASE, "GET", "/api/health");
+  check("dopo il rate limit l API resta sana", healthAfter.status === 200, healthAfter);
+
+  // endpoint sconosciuto e richieste malformate
+  const unknownEndpoint = await req(BASE, "GET", "/api/nope");
+  check("endpoint ignoto -> 404 JSON", unknownEndpoint.status === 404 && unknownEndpoint.json?.error === "Endpoint non trovato.", unknownEndpoint);
+  const badJson = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: "{non-json", headers: { "content-type": "application/json" } });
+  check("JSON malformato -> 400", badJson.status === 400 && badJson.json?.error === "Richiesta non valida.", badJson);
+
+  // retention 180 giorni: si inserisce una segnalazione vecchia direttamente in D1
+  // (stesso database locale usato dal server) e si verifica che la lista admin la rimuova.
+  const oldInsert = wranglerSync(["d1", "execute", "ferrara-study-map", "--local", "--persist-to", PERSIST, "--command", "INSERT INTO segnalazioni (venue_id, venue_name, messaggio, contatto, device_hash, ip_hash, creato_il, stato) VALUES ('biblioteca-lettere', 'Biblioteca', 'Segnalazione vecchia di oltre 180 giorni', 'vecchio@example.invalid', 'h', 'i', '2025-01-01T00:00:00.000Z', 'pending')"]);
+  const listPruned = await req(BASE, "GET", "/api/admin/reports", { token: ADMIN });
+  const oldPresent = Boolean(listPruned.json?.items?.some((item) => String(item.message).includes("vecchia")));
+  check("retention 180 giorni: segnalazione vecchia rimossa dalla lista", oldInsert.status === 0 && listPruned.status === 200 && !oldPresent, { insert: oldInsert.status, oldPresent, stderr: oldInsert.stderr?.slice(-200) });
+} finally {
+  await stopServer(server);
+}
+
+// ================= FASE 2: chiave Turnstile che fallisce =================
+const failServer = await startServer(PORT, TURNSTILE_FAIL);
+try {
+  const rejected = await req(failServer.base, "POST", "/api/reports", { device: "worker-device-0009", ip: "198.51.100.99", body: { message: "Segnalazione con token non valido.", turnstileToken: "token-non-valido" } });
+  check("Turnstile: token rifiutato -> 400", rejected.status === 400 && String(rejected.json?.error).includes("non superata"), rejected);
+  const missing = await req(failServer.base, "POST", "/api/reports", { device: "worker-device-0009", ip: "198.51.100.99", body: { message: "Segnalazione senza token." } });
+  check("Turnstile: token mancante -> 400", missing.status === 400 && String(missing.json?.error).includes("verifica anti-spam"), missing);
+} finally {
+  await stopServer(failServer);
+}
+
+// ---------- esito ----------
+for (const line of results) console.log(line);
+console.log("");
+if (failures === 0) {
+  console.log("Worker + D1: " + results.length + "/" + results.length + " verifiche superate.");
+  process.exit(0);
+} else {
+  console.log("Worker + D1: " + failures + " verifiche fallite su " + results.length + ".");
+  process.exit(1);
+}

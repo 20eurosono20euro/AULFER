@@ -135,7 +135,7 @@ export function InfoPage({
           <p className="small">
             Non usiamo cookie di profilazione, non registriamo indirizzi IP e non condividiamo dati con terze parti per finalità pubblicitarie.
             Le valutazioni richiedono solo un identificativo casuale conservato nel browser: serve a impedire voti duplicati, non a identificarti.
-            Le segnalazioni sono conservate per 180 giorni e non vengono pubblicate in automatico.
+            Le segnalazioni sono conservate per 180 giorni; il contatto facoltativo viene cancellato quando la segnalazione viene chiusa e nulla viene pubblicato in automatico.
           </p>
           <p className="small">La mappa carica tessere e stili da OpenFreeMap: il fornitore riceve la richiesta, come qualsiasi sito web contattato.</p>
         </section>
@@ -164,6 +164,10 @@ export function InfoPage({
             Progetto indipendente senza scopo di lucro. Le fotografie provengono da Wikimedia Commons e sono usate con licenze libere, con
             attribuzione e indicazione delle modifiche nella scheda di ogni luogo. I dati cartografici derivano da OpenStreetMap (ODbL).
             «Ferrara Study Map» non è un marchio dell&apos;Università degli Studi di Ferrara.
+          </p>
+          <p className="tiny muted" style={{ marginTop: 8 }}>
+            Licenze di terze parti (MapLibre GL JS, React, Workbox, font OFL, dati OpenStreetMap):{" "}
+            <a href="/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener noreferrer">THIRD_PARTY_NOTICES.txt</a>.
           </p>
         </section>
       </div>

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ApiError, sendReport } from "../lib/api";
+import { loadTurnstile, turnstileEnabled, TURNSTILE_SITE_KEY, type TurnstileApi } from "../lib/turnstile";
 import { AlertIcon } from "./icons";
 
 export function ReportForm({ venueId, venueName }: { venueId: string | null; venueName: string | null }) {
@@ -8,6 +9,51 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
   const [contact, setContact] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
+  // Turnstile: il widget esiste solo se la site key e configurata a build time.
+  const [token, setToken] = useState("");
+  const [widgetReady, setWidgetReady] = useState(false);
+  const [widgetError, setWidgetError] = useState<string | null>(null);
+  const widgetRef = useRef<HTMLDivElement | null>(null);
+  const widgetIdRef = useRef<string | null>(null);
+  const apiRef = useRef<TurnstileApi | null>(null);
+
+  useEffect(() => {
+    if (!open || !turnstileEnabled()) return;
+    let cancelled = false;
+    setWidgetError(null);
+    loadTurnstile()
+      .then((api) => {
+        if (cancelled || !widgetRef.current || widgetIdRef.current !== null) return;
+        apiRef.current = api;
+        widgetIdRef.current = api.render(widgetRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "auto",
+          language: "it",
+          callback: (value) => { setToken(value); setWidgetReady(true); setWidgetError(null); },
+          "expired-callback": () => { setToken(""); setWidgetReady(false); },
+          "error-callback": () => {
+            setToken("");
+            setWidgetReady(false);
+            setWidgetError("La verifica anti-spam non si e caricata. Riprova o ricarica la pagina.");
+          },
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setWidgetError("La verifica anti-spam non e disponibile. Controlla la connessione e riprova.");
+      });
+    return () => {
+      cancelled = true;
+      const api = apiRef.current;
+      const id = widgetIdRef.current;
+      if (api && id !== null) {
+        try { api.remove(id); } catch { /* widget gia rimosso */ }
+      }
+      apiRef.current = null;
+      widgetIdRef.current = null;
+      setToken("");
+      setWidgetReady(false);
+    };
+  }, [open]);
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -15,13 +61,19 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
       setError("Scrivi almeno una frase (10 caratteri) per descrivere il problema.");
       return;
     }
+    if (turnstileEnabled() && !token) {
+      setError("Completa la verifica anti-spam prima di inviare.");
+      return;
+    }
     setState("sending");
     setError(null);
-    sendReport({ venueId, message: message.trim(), contact: contact.trim() || null })
+    sendReport({ venueId, message: message.trim(), contact: contact.trim() || null, turnstileToken: token || undefined })
       .then(() => {
         setState("done");
         setMessage("");
         setContact("");
+        setToken("");
+        setOpen(false);
       })
       .catch((err: unknown) => {
         setState("idle");
@@ -41,7 +93,7 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
           </div>
         </div>
         <div className="actions">
-          <button className="btn" type="button" onClick={() => setState("idle")}>Invia un&apos;altra segnalazione</button>
+          <button className="btn" type="button" onClick={() => { setState("idle"); setOpen(true); }}>Invia un&apos;altra segnalazione</button>
         </div>
       </section>
     );
@@ -83,6 +135,16 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
               autoComplete="email"
             />
           </label>
+          {turnstileEnabled() ? (
+            <div className="turnstile-box">
+              <div ref={widgetRef} />
+              {widgetError ? (
+                <p className="tiny" role="alert" style={{ color: "var(--brick-dark)" }}>{widgetError}</p>
+              ) : !widgetReady ? (
+                <p className="tiny muted">Verifica anti-spam in caricamento…</p>
+              ) : null}
+            </div>
+          ) : null}
           {error ? <p className="small" style={{ color: "var(--brick-dark)", marginTop: 8 }}>{error}</p> : null}
           <p className="tiny muted" style={{ marginTop: 8 }}>
             Non inserire dati personali non necessari. Le segnalazioni sono conservate per 180 giorni e non vengono pubblicate automaticamente.

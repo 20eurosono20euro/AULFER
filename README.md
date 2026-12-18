@@ -32,11 +32,13 @@ Questo repository è in sviluppo attivo. La tabella riassume che cosa è già pr
 | Motore orari (`src/lib/hours.ts`) | Completo e testato | 15 test unitari superati (fuso orario, ora legale, festività, chiusure, periodi estivi, stati). |
 | Interfaccia React | Completa e verificata | Shell (`src/main.tsx`/`src/App.tsx`), mappa 2D/3D, elenco, schede sede, valutazioni, segnalazioni e pannello di moderazione; build di produzione verde. Restyling del 18/12/2026: design system in `src/styles.css`, font locali Inter + Instrument Serif, logo originale (`docs/BRAND.md`), layout adattivo (overlay / colonna) verificato su 16 viewport da 320×568 a 2560×1440; tema chiaro/scuro automatico con mappa notturna; vista 3D completata (rampa per altezza, gesti verificati, scena scura). |
 | Backend (`server/`) | Funzionante in locale | `server/index.ts` e `server/db.ts` implementano valutazioni, segnalazioni, moderazione protetta da token e servizio degli asset, con Node 22 e `node:sqlite`. Collaudo sotto carico non eseguito. |
-| PWA | Configurata e verificata in Chromium | Manifest, service worker e cache definite in `vite.config.ts`; precache di 20 voci (app shell, font, stili mappa chiaro e scuro, worker), funzionamento offline della shell verificato con Playwright. L'installabilità su dispositivo fisico non è stata provata; manifest e icone restano chiari. |
+| Backend di produzione (Cloudflare) | Pronto e verificato in locale | `functions/api/[[path]].ts` + `functions/_lib/core.ts` (Pages Functions + D1): stesso contratto del server Node, Turnstile, rate limit distribuito (`rate_events`), retention 180 giorni, contatto cancellato alla moderazione; `migrations/0001_init.sql` e `wrangler.toml`; **39/39** verifiche con `npm run test:worker` su `wrangler pages dev` + D1 locale; deploy non eseguito |
+| PWA | Configurata e verificata in Chromium | Manifest, service worker e cache definite in `vite.config.ts`; precache di 21 voci (app shell, font, stili mappa chiaro e scuro, worker, route), funzionamento offline della shell verificato con Playwright. L'installabilità su dispositivo fisico non è stata provata; manifest e icone restano chiari. |
 | Icone PWA e logo | Presenti | `public/icons/` contiene `icon-192.png`, `icon-512.png` e `icon-maskable-512.png`; ci sono anche `public/apple-touch-icon.png`, `public/favicon.svg`, `public/favicon-32.png` e `public/og-image.png`, generati da `public/favicon.svg` con `npm run icons` (Playwright/Chromium). |
 | Test end-to-end | Configurati ed eseguiti | `playwright.config.ts` con profili `mobile` (iPhone SE), `desktop` (1440×900) e `api`: 9 file di test (`app`, `detail`, `a11y`, `pwa`, `responsive`, `theme`, `three-d`, `api`, `admin`), 181 test; esito finale 181/181. Esiti e storia delle esecuzioni in `docs/QA.md`. |
 | Licenza | MIT | File `LICENSE` presente (testo MIT, 2026); foto e cartografia hanno licenze proprie, documentate in `docs/IMAGE_CREDITS.md`. |
-| Deploy | Non eseguito | È previsto su Cloudflare Pages/Workers/D1, ma nessun ambiente pubblico è stato pubblicato (procedura e cancelli in `docs/PUBLICATION.md`). |
+| Notice di terze parti | Presenti | `THIRD_PARTY_NOTICES.txt` (48 pacchetti con testi di licenza letti da `node_modules`, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), generato da `npm run notices`, servito a `/THIRD_PARTY_NOTICES.txt` e linkato in Info → Note legali |
+| Deploy | Non eseguito | È previsto su **Cloudflare Pages + Pages Functions + D1**: backend, migrazioni, Turnstile, notice e retention sono pronti e verificati in locale; mancano account/credenziali dell'utente e il deploy vero (procedura e cancelli in `docs/PUBLICATION.md` §0–§1.1). |
 | Approvazione MASTER | **Approvato** | Revisione indipendente in `MASTER_REVIEW.md`: **9,3/10** (> 9) alla sesta revisione del 18/12/2026 (build 16:43: 3D completata, tema chiaro/scuro), con R8/L2/L5 chiusi, L4 dichiarato e nessun difetto di prodotto aperto; F1/T1 chiusi nella build 17:13 (addendum in `MASTER_REVIEW.md`); restano aperti i cancelli di pubblicazione |
 
 ## Requisiti
@@ -67,7 +69,7 @@ npx playwright install chromium   # una volta sola: scarica il browser
 npm run test:e2e                  # esegue prima la build (pre-hook) e poi i test
 ```
 
-Playwright avvia da solo il backend di test su `http://127.0.0.1:8791` con `DATA_DIR=.tmp/e2e-data` e un `ADMIN_TOKEN` di test, quindi non serve tenere acceso `npm run dev:api`. La suite contiene 9 file: `app.spec.ts` (mappa, ricerca e filtri, scheda, tab, hash sconosciuto), `detail.spec.ts` (lightbox, tab, slider del voto, segnalazione, deep link), `a11y.spec.ts` (h1, nomi accessibili, contrasto calcolato, focus visibile, tablist, focus trap), `pwa.spec.ts` (manifest, service worker, offline, font locali), `responsive.spec.ts` (16 viewport da 320×568 a 2560×1440, foglio, orizzontale, resize, mappa 3D reale), `theme.spec.ts` (tema automatico e cambio a runtime, scelta manuale e persistenza, contrasto dei token nei due temi, layout scuro), `three-d.spec.ts` (camera, rampa per altezza, rotazione mouse/tastiera, toast, round-trip con la scheda, tablet/orizzontale, tastiera e riduci-movimento), `api.spec.ts` (validazione, limiti, moderazione, worker e CSP) e `admin.spec.ts` (login e moderazione dall'interfaccia). Gli esiti sono registrati in `docs/QA.md`. I test che dipendono dalla rete (mappa 3D, tessere) si saltano con motivazione esplicita se `tiles.openfreemap.org` non è raggiungibile.
+Playwright avvia da solo il backend di test su `http://127.0.0.1:8791` con `DATA_DIR=.tmp/e2e-data` e un `ADMIN_TOKEN` di test, quindi non serve tenere acceso `npm run dev:api`. La suite contiene 9 file: `app.spec.ts` (mappa, ricerca e filtri, scheda, tab, hash sconosciuto), `detail.spec.ts` (lightbox, tab, slider del voto, segnalazione, deep link), `a11y.spec.ts` (h1, nomi accessibili, contrasto calcolato, focus visibile, tablist, focus trap), `pwa.spec.ts` (manifest, service worker, offline, font locali), `responsive.spec.ts` (16 viewport da 320×568 a 2560×1440, foglio, orizzontale, resize, mappa 3D reale), `theme.spec.ts` (tema automatico e cambio a runtime, scelta manuale e persistenza, contrasto dei token nei due temi, layout scuro), `three-d.spec.ts` (camera, rampa per altezza, rotazione mouse/tastiera, toast, round-trip con la scheda, tablet/orizzontale, tastiera e riduci-movimento), `api.spec.ts` (validazione, limiti, moderazione, worker e CSP) e `admin.spec.ts` (login e moderazione dall'interfaccia). Gli esiti sono registrati in `docs/QA.md`. I test che dipendono dalla rete (mappa 3D, tessere) si saltano con motivazione esplicita se `tiles.openfreemap.org` non è raggiungibile. Il backend Cloudflare (Pages Functions + D1) ha una verifica dedicata: `npm run test:worker` (39 controlli su `wrangler pages dev` con D1 locale e chiavi Turnstile di test; nessun account richiesto).
 
 Comandi disponibili:
 
@@ -77,10 +79,15 @@ Comandi disponibili:
 | `npm run dev` | Avvia Vite (porta 5173) con proxy `/api` verso `http://127.0.0.1:8787` | Avviato: Vite serve l'app; le funzioni che chiamano `/api` richiedono il backend acceso |
 | `npm run dev:api` | Avvia il backend in watch mode con `tsx` | Eseguibile; la moderazione richiede `ADMIN_TOKEN`, altrimenti `/api/admin/*` risponde 503 |
 | `npm run serve` | Avvia il backend Node | Eseguibile con le stesse condizioni di `dev:api` |
-| `npm run build` | Typecheck e build di produzione | Verde: bundle JS 1.428 kB (392 kB gzip), CSS 110 kB (18 kB gzip), worker MapLibre 525 kB, manifest, service worker (precache 20 voci, 2.239 KiB), stili mappa chiaro e scuro, font, icone e `og-image.png` |
+| `npm run build` | Typecheck e build di produzione | Verde: bundle JS 1.430 kB (392 kB gzip), CSS 110 kB (18 kB gzip), worker MapLibre 525 kB, manifest, service worker (precache 21 voci, 2.242 KiB), stili mappa chiaro e scuro, font, icone, `og-image.png`, `THIRD_PARTY_NOTICES.txt` (100 kB), `_headers` e `_routes.json` |
 | `npm run typecheck` | Solo `tsc --noEmit` | Verde il 18/12/2026 |
 | `npm run test:unit` | Test del motore orari con `tsx --test` | **15 test su 15 superati** |
 | `npm run test:e2e` | Build (pre-hook `pretest:e2e`) e test Playwright | Eseguito: 181 test sui profili `mobile`, `desktop` e `api`, 181/181 passed; dettaglio in `docs/QA.md` §9 |
+| `npm run test:worker` | Avvia `wrangler pages dev` con D1 locale e verifica il backend Cloudflare | **39/39** verifiche: contratto API (voti, segnalazioni, moderazione), rate limit (40/ora, 6/ora, 10/15 min), Turnstile (chiavi di test che passa/rifiuta/mancante), privacy (contatto cancellato), retention 180 giorni |
+| `npm run dev:worker` | Backend Cloudflare in locale (porta 8793, D1 in `.tmp/pages-state`) | Richiede `npm run db:migrate:local` la prima volta; utile per provare le Functions senza account |
+| `npm run db:migrate:local` / `db:migrate:remote` | Applica `migrations/0001_init.sql` a D1 locale / remoto | Locale eseguito; il remoto richiede l'account Cloudflare e il `database_id` in `wrangler.toml` |
+| `npm run notices` | Rigenera `THIRD_PARTY_NOTICES.txt` e la copia in `public/` | Eseguito: 48 pacchetti, 100 kB |
+| `npm run deploy:pages` | Build + `wrangler pages deploy` | Pronto ma **non eseguito**: richiede account/credenziali Cloudflare |
 | `npm test` | `test:unit` seguito da `test:e2e` | Esegue 15 test unitari e poi la suite end-to-end; richiede i browser Playwright installati |
 | `npm run icons` | Genera icone PWA, `apple-touch-icon`, `favicon-32` da `public/favicon.svg` (Playwright/Chromium) | Eseguito: PNG 192, 512, maskable-512, 180 e 32 px presenti; `og-image.png` generata a parte con `.tmp/og.mjs` |
 | `npm run data:photos` | Converte le foto originali in WebP e aggiorna il dataset | Richiede `research/photos/raw/` e Pillow |
@@ -94,15 +101,24 @@ Nota tecnica: `node --test tests/unit/hours.test.ts` **non** funziona, perché i
 ├── data/
 │   └── venues.json        # dataset statico: sedi, orari, sale, servizi, fonti, foto, POI
 ├── docs/                  # architettura, schema dati, fonti, foto, servizi esterni, registro, note di rilascio
+├── functions/             # Pages Functions (/api/*) per Cloudflare: api/[[path]].ts + _lib/core.ts (D1, Turnstile, rate limit, retention)
+├── migrations/            # migrazioni D1: 0001_init.sql
 ├── public/
 │   ├── icons/             # icone PWA: 192, 512 e maskable-512 px
 │   └── photos/            # 26 file WebP: 13 immagini in due misure (640 e 1200 px)
 │   ├── fonts/             # Inter e Instrument Serif (woff2, subset latino) + licenze OFL
 │   ├── favicon.svg        # marchio originale (sorgente delle icone)
 │   ├── map-style.json     # stile cartografico MapLibre in stile Apple Mappe
+│   ├── map-style-dark.json # variante notturna (generata da scripts/build-map-style-dark.mjs)
+│   ├── _headers           # header di sicurezza/cache per Cloudflare Pages (CSP con Turnstile)
+│   ├── _routes.json       # solo /api/* alle Functions; statici dalla piattaforma
+│   ├── THIRD_PARTY_NOTICES.txt # copia servita delle notice (generata)
 │   └── og-image.png       # anteprima social 1200×630
 ├── research/              # materiale di ricognizione: foto originali, note, esiti del geocoding
-├── scripts/               # icone, derivati delle foto, misure di layout, smoke test, screenshot
+├── scripts/               # icone, derivati delle foto, misure di layout, smoke test, screenshot, check-worker, notice, build-map-style-dark
+├── wrangler.toml          # configurazione Cloudflare Pages + binding D1 (database_id da impostare dopo la creazione)
+├── .env.example           # variabili per il deploy (nessun valore reale)
+├── THIRD_PARTY_NOTICES.txt # licenze di terze parti (generato da npm run notices)
 ├── src/
 │   ├── components/        # mappa, barra superiore, schede, pannelli, moduli
 │   ├── data/dataset.ts    # caricamento tipizzato di venues.json

@@ -22,6 +22,11 @@ playwright-report/
 .env.*
 !.env.example
 
+# Cloudflare / wrangler (cache locale, segreti di sviluppo)
+.wrangler/
+.dev.vars
+.dev.vars.*
+
 # Sistema
 .DS_Store
 Thumbs.db

@@ -16,7 +16,13 @@
     "test:e2e": "playwright test",
     "pretest:e2e": "npm run build",
     "test": "npm run test:unit && npm run test:e2e",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev:worker": "wrangler pages dev dist --port 8793 --binding ADMIN_TOKEN=dev-admin-token-1234567890 --persist-to .tmp/pages-state",
+    "db:migrate:local": "wrangler d1 migrations apply ferrara-study-map --local --persist-to .tmp/pages-state",
+    "db:migrate:remote": "wrangler d1 migrations apply ferrara-study-map --remote",
+    "notices": "node scripts/build-third-party-notices.mjs",
+    "test:worker": "node scripts/check-worker.mjs",
+    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name ferrara-study-map"
   },
   "dependencies": {
     "maplibre-gl": "^6.22.0",
@@ -32,7 +38,8 @@
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^2.0.0",
+    "wrangler": "^4.176.0"
   },
   "license": "MIT",
   "engines": {

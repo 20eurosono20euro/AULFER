@@ -69,6 +69,16 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 
 ---
 
+### Pronto per la pubblicazione (backend, Turnstile, notice, retention)
+
+- **Backend Cloudflare**: `functions/api/[[path]].ts` + `functions/_lib/core.ts` (Pages Functions + D1) con lo stesso contratto del server Node: voti (media, upsert, arrotondamento 0,5), segnalazioni, moderazione, cookie admin, errori JSON in italiano, body max 8 KiB. `migrations/0001_init.sql` (5 tabelle) e `wrangler.toml`. Verifica: `npm run test:worker` → **39/39** su `wrangler pages dev` + D1 locale (Miniflare), senza account Cloudflare.
+- **Turnstile**: verifica server-side (`siteverify` con `TURNSTILE_SECRET_KEY`; token mancante/non valido → 400, servizio non raggiungibile → 503) e widget client (`VITE_TURNSTILE_SITE_KEY`, tema auto, solo se la site key è impostata); provato con le chiavi di test ufficiali Cloudflare (che passa e che rifiuta).
+- **Rate limit distribuito**: tabella D1 `rate_events` (finestra scorrevole): 40/ora per dispositivo sui voti, 6/ora per IP sulle segnalazioni, 10/15 min per IP sul login admin; verificato.
+- **Privacy e retention**: 180 giorni su segnalazioni e registro admin, 24 ore sugli eventi di rate limit, contatto facoltativo azzerato quando la segnalazione viene chiusa; testo privacy in Info aggiornato.
+- **Notice**: `THIRD_PARTY_NOTICES.txt` (48 pacchetti, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia) + copia servita e link in Info.
+- **Cloudflare**: `public/_headers` (CSP con Turnstile, sicurezza, cache), `public/_routes.json` (solo `/api/*` alle Functions), `.env.example`, script `dev:worker`, `db:migrate:local/remote`, `test:worker`, `notices`, `deploy:pages`. `wrangler` aggiunto come devDependency.
+- **Nessuna pubblicazione eseguita**: nessun deploy, database remoto o token creato; la `dist/` finale è costruita senza site key Turnstile (widget nascosto) e i test UI restano 181/181.
+
 ## Che cosa resta dalla 1.0.0 (invariato)
 
 - 18 sedi, 1.635 postazioni, 4 punti di interesse; orari settimanali, periodi, chiusure, aperture straordinarie; stato calcolato in `Europe/Rome` con precedenza aperture straordinarie → chiusure → validità → periodi → orario settimanale; festività italiane 2026; stati Aperto / Chiude a breve / Chiuso / Orario non indicato / Orari da verificare.
@@ -82,10 +92,10 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 - **Nessuna verifica visiva umana sistematica**: le scelte estetiche si basano su riferimenti di mercato, palette, computed style, contrasto calcolato e misure; gli screenshot sono in `.artifacts/restyle/` e `.artifacts/master-restyle/` per un controllo umano.
 - **OpenFreeMap** non offre SLA: può cambiare o interrompersi; la mappa mostra l'errore con «Riprova». Le tessere non sono scaricabili offline in blocco (scelta dichiarata).
 - **Tema scuro**: disponibile e automatico dal dispositivo (con scelta in Info → Aspetto); manifest PWA, favicon e icone restano chiari (splash/barra possono essere chiari all'avvio); la mappa viene ricreata al cambio tema e il 3D torna in pianta.
-- **Licenze di terze parti**: `LICENSE` del progetto e testi OFL presenti; le notice delle librerie JavaScript (MapLibre BSD-3-Clause, React/Vite/Workbox MIT) non sono ancora incluse nel bundle né in una pagina «Licenze»: da chiudere prima della pubblicazione (`docs/EXTERNAL_SERVICES.md` §8.4).
+- **Licenze di terze parti**: `LICENSE` del progetto, testi OFL in `public/fonts/` e `THIRD_PARTY_NOTICES.txt` (48 pacchetti con testi di licenza letti da `node_modules`, font, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), generato da `npm run notices`, servito a `/THIRD_PARTY_NOTICES.txt` e linkato in Info → Note legali.
 - **Rating dietro il tab «Valutazione»**: la discoverability è migliorabile con un riepilogo nella scheda; non introdotto per non aggiungere chiamate API e rischi di regressione.
-- **Segnalazioni**: l'informativa dichiara 180 giorni di conservazione, ma il backend locale non ha ancora una cancellazione automatica (`docs/DEVELOPMENT_LOG.md`, lacune).
-- **Deploy**: non eseguito. Procedura, cancelli e limiti dei piani gratuiti in `docs/PUBLICATION.md`; serve l'accesso del committente a GitHub/Cloudflare. Il backend locale (`node:sqlite`/`node:fs`) non è portabile così com'è su Cloudflare Pages: va portato su Workers + D1 prima di pubblicare.
+- **Segnalazioni**: l'informativa dichiara 180 giorni di conservazione; nel backend Cloudflare la retention è automatica (pulizia a 180 giorni su segnalazioni/log, 24 ore sugli eventi di rate limit) e il contatto facoltativo viene cancellato alla moderazione. Il server Node locale (sviluppo/E2E) non applica la pulizia: i dati di test stanno in `.tmp/e2e-data`.
+- **Deploy**: non eseguito. Il backend è però **pronto e verificato** su Cloudflare Pages Functions + D1 (`functions/`, `migrations/0001_init.sql`, `wrangler.toml`, 39/39 verifiche con `npm run test:worker`), con Turnstile, rate limit distribuito, retention e notice. Procedura, cancelli e limiti in `docs/PUBLICATION.md` §0–§3; servono account/credenziali GitHub e Cloudflare, D1 remoto, widget Turnstile e deploy.
 - **Dati**: permangono i limiti dichiarati in `docs/DATA_SOURCES.md` (accesso alle sale e prese elettriche non documentati, festivi non univoci, alcune coordinate geocodificate, civici divergenti).
 
 ## File principali toccati (rispetto alla 1.0.0)
