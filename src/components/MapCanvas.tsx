@@ -87,6 +87,10 @@ export function MapCanvas(props: {
     // La palette dei livelli applicativi cambia con il tema (segnaposto,
     // etichette, POI, posizione); il componente viene rimontato al cambio tema.
     const palette = MARKER_PALETTES[theme];
+    // Su telefono (o finestra stretta) i segnaposto sono più grandi e l area di
+    // tocco è ~52 px: si toccano facilmente col pollice. Su desktop restano
+    // compatti e precisi.
+    const touchLike = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 760;
     let map: MapLibreMap;
     try {
       map = new MapLibreMap({
@@ -177,9 +181,9 @@ export function MapCanvas(props: {
         type: "circle",
         source: "venues",
         paint: {
-          "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 15, 11],
+          "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], touchLike ? 21 : 15, touchLike ? 16 : 11],
           "circle-color": ["match", ["get", "status"], "open", palette.status.open, "closing-soon", palette.status["closing-soon"], "closed", palette.status.closed, "unknown", palette.status.unknown, "expired", palette.status.expired, palette.status.closed],
-          "circle-opacity": 0.16,
+          "circle-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 0.24, 0.16],
           "circle-blur": 0.4,
         },
       });
@@ -188,9 +192,9 @@ export function MapCanvas(props: {
         type: "circle",
         source: "venues",
         paint: {
-          "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 9, 7],
+          "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], touchLike ? 13 : 9, touchLike ? 10.5 : 7],
           "circle-color": ["match", ["get", "status"], "open", palette.status.open, "closing-soon", palette.status["closing-soon"], "closed", palette.status.closed, "unknown", palette.status.unknown, "expired", palette.status.expired, palette.status.closed],
-          "circle-stroke-width": 2,
+          "circle-stroke-width": touchLike ? 2.8 : 2,
           "circle-stroke-color": palette.stroke,
           "circle-stroke-opacity": 0.95,
         },
@@ -203,19 +207,19 @@ export function MapCanvas(props: {
         layout: {
           "text-field": ["get", "shortName"],
           "text-font": ["Noto Sans Regular"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 14, 10.5, 16, 12, 18, 13.5],
-          "text-offset": [0, 1.15],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 14, touchLike ? 11.5 : 10.5, 16, touchLike ? 13.5 : 12, 18, touchLike ? 15 : 13.5],
+          "text-offset": [0, touchLike ? 1.6 : 1.15],
           "text-anchor": "top",
           "text-max-width": 8,
           "text-optional": true,
-          "text-padding": 4,
+          "text-padding": touchLike ? 6 : 4,
           "text-allow-overlap": false,
           "symbol-sort-key": ["get", "seats"],
         },
         paint: {
           "text-color": palette.labelInk,
           "text-halo-color": palette.labelHalo,
-          "text-halo-width": 1.6,
+          "text-halo-width": touchLike ? 2 : 1.6,
           "text-halo-blur": 0.4,
         },
       });
@@ -225,9 +229,9 @@ export function MapCanvas(props: {
         type: "circle",
         source: "pois",
         paint: {
-          "circle-radius": 4.2,
+          "circle-radius": touchLike ? 6 : 4.2,
           "circle-color": palette.poi,
-          "circle-stroke-width": 1.6,
+          "circle-stroke-width": touchLike ? 2.2 : 1.6,
           "circle-stroke-color": palette.stroke,
         },
       });
@@ -239,16 +243,16 @@ export function MapCanvas(props: {
         layout: {
           "text-field": ["get", "name"],
           "text-font": ["Noto Sans Regular"],
-          "text-size": 10.5,
-          "text-offset": [0, 1.1],
+          "text-size": touchLike ? 11.5 : 10.5,
+          "text-offset": [0, touchLike ? 1.4 : 1.1],
           "text-anchor": "top",
           "text-optional": true,
-          "text-padding": 3,
+          "text-padding": touchLike ? 5 : 3,
         },
         paint: {
           "text-color": palette.poiLabel,
           "text-halo-color": palette.poiLabelHalo,
-          "text-halo-width": 1.5,
+          "text-halo-width": touchLike ? 1.9 : 1.5,
         },
       });
 
@@ -301,15 +305,29 @@ export function MapCanvas(props: {
     });
 
     const clickTargets = ["venues-points", "pois-points"];
+    // Area di tocco: ~52 px di lato su telefono (dito), 20 px su desktop (mouse).
+    // Tra i segnaposto nell area si sceglie il più vicino al punto toccato.
+    const hitHalf = touchLike ? 26 : 10;
     map.on("click", (event: MapMouseEvent) => {
       const heard = map.queryRenderedFeatures(
         [
-          [event.point.x - 9, event.point.y - 9],
-          [event.point.x + 9, event.point.y + 9],
+          [event.point.x - hitHalf, event.point.y - hitHalf],
+          [event.point.x + hitHalf, event.point.y + hitHalf],
         ],
         { layers: clickTargets },
       );
-      const venueHits = heard.filter((feature: MapGeoJSONFeature) => feature.layer && feature.layer.id === "venues-points");
+      const byDistance = (features: MapGeoJSONFeature[]): MapGeoJSONFeature[] =>
+        features
+          .map((feature) => {
+            const geometry = feature.geometry as unknown as { coordinates?: [number, number] } | undefined;
+            const coordinates = geometry?.coordinates;
+            if (!coordinates) return { feature, distance: Number.POSITIVE_INFINITY };
+            const point = map.project(coordinates);
+            return { feature, distance: Math.hypot(point.x - event.point.x, point.y - event.point.y) };
+          })
+          .sort((a, b) => a.distance - b.distance)
+          .map((item) => item.feature);
+      const venueHits = byDistance(heard.filter((feature: MapGeoJSONFeature) => feature.layer && feature.layer.id === "venues-points"));
       if (venueHits.length > 0) {
         const ids: string[] = [];
         for (const hit of venueHits) {
@@ -321,7 +339,7 @@ export function MapCanvas(props: {
           return;
         }
       }
-      const poiHits = heard.filter((feature: MapGeoJSONFeature) => feature.layer && feature.layer.id === "pois-points");
+      const poiHits = byDistance(heard.filter((feature: MapGeoJSONFeature) => feature.layer && feature.layer.id === "pois-points"));
       const poiHit = poiHits[0];
       if (poiHit) {
         selectRef.current("poi:" + String(poiHit.properties && poiHit.properties.id));

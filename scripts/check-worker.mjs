@@ -10,7 +10,7 @@
  * Uso: npm run test:worker
  */
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -208,8 +208,39 @@ try {
   check("endpoint ignoto -> 404 JSON", unknownEndpoint.status === 404 && unknownEndpoint.json?.error === "Endpoint non trovato.", unknownEndpoint);
   const badJson = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: "{non-json", headers: { "content-type": "application/json" } });
   check("JSON malformato -> 400", badJson.status === 400 && badJson.json?.error === "Richiesta non valida.", badJson);
+  const cookieOnly = await req(BASE, "GET", "/api/admin/reports", { headers: { cookie: "fsm_admin=1" } });
+  check("cookie fsm_admin da solo non autentica (serve Bearer) -> 401", cookieOnly.status === 401, cookieOnly);
   const oversized = await req(BASE, "POST", "/api/ratings", { device: "worker-device-0001", body: { venueId: "biblioteca-lettere", score: 5, padding: "x".repeat(9000) } });
   check("body oltre 8 KiB -> 400 (limite applicato in lettura)", oversized.status === 400 && oversized.json?.error === "Richiesta non valida.", { status: oversized.status, error: oversized.json?.error });
+
+  // R2 — rate limit atomico sotto concorrenza (richieste parallele).
+  const concReports = await Promise.all(
+    Array.from({ length: 12 }, (_, i) =>
+      req(BASE, "POST", "/api/reports", { device: "worker-conc-report", ip: "198.51.100.120", body: { message: "Segnalazione concorrente numero " + i + " per il limite.", turnstileToken: "test-token" } }),
+    ),
+  );
+  const crOk = concReports.filter((r) => r.status === 200).length;
+  const crLimited = concReports.filter((r) => r.status === 429).length;
+  check("rate limit segnalazioni atomico: 12 parallele -> 6 ok + 6 429", crOk === 6 && crLimited === 6, { crOk, crLimited });
+
+  const concRatings = await Promise.all(
+    Array.from({ length: 60 }, () => req(BASE, "POST", "/api/ratings", { device: "worker-conc-rating", ip: "198.51.100.121", body: { venueId: "biblioteca-lettere", score: 7 } })),
+  );
+  const cr2Ok = concRatings.filter((r) => r.status === 200).length;
+  const cr2Limited = concRatings.filter((r) => r.status === 429).length;
+  check("rate limit voti atomico: 60 paralleli stesso dispositivo -> 40 ok + 20 429", cr2Ok === 40 && cr2Limited === 20, { cr2Ok, cr2Limited });
+
+  // R3 — tetto per rete sui voti (60/ora per IP), oltre a 40/ora per dispositivo.
+  const ipCapA = await Promise.all(
+    Array.from({ length: 40 }, () => req(BASE, "POST", "/api/ratings", { device: "worker-ipcap-a", ip: "198.51.100.130", body: { venueId: "biblioteca-lettere", score: 7 } })),
+  );
+  const ipCapB = await Promise.all(
+    Array.from({ length: 25 }, () => req(BASE, "POST", "/api/ratings", { device: "worker-ipcap-b", ip: "198.51.100.130", body: { venueId: "biblioteca-lettere", score: 7 } })),
+  );
+  const aOk = ipCapA.filter((r) => r.status === 200).length;
+  const bOk = ipCapB.filter((r) => r.status === 200).length;
+  const bLimited = ipCapB.filter((r) => r.status === 429).length;
+  check("voti: tetto per rete 60/ora (40 + 20) poi 429", aOk === 40 && bOk === 20 && bLimited === 5, { aOk, bOk, bLimited });
 
   // retention 180 giorni: si inserisce una segnalazione vecchia direttamente in D1
   // (stesso database locale usato dal server) e si verifica che la lista admin la rimuova.
@@ -231,6 +262,30 @@ try {
 } finally {
   await stopServer(failServer);
 }
+
+// ================= FASE 3: senza TURNSTILE_SECRET_KEY (sviluppo) =================
+const openServer = await startServer(PORT, "");
+try {
+  const openReport = await req(openServer.base, "POST", "/api/reports", { device: "worker-open-device", ip: "198.51.100.140", body: { message: "Segnalazione senza Turnstile configurato (sviluppo)." } });
+  check("senza TURNSTILE_SECRET_KEY la verifica e saltata (solo sviluppo) -> 200", openReport.status === 200 && openReport.json?.ok === true, openReport);
+} finally {
+  await stopServer(openServer);
+}
+
+// R1 — nel database locale non deve comparire nessun IP in chiaro: rate limit,
+// segnalazioni e voti usano solo hash con sale (si leggono anche i file -wal).
+const d1Dir = join(PERSIST, "v3", "d1", "miniflare-D1DatabaseObject");
+let dbDump = "";
+try {
+  for (const file of readdirSync(d1Dir)) {
+    if (file.endsWith(".sqlite") || file.endsWith("-wal")) dbDump += readFileSync(join(d1Dir, file)).toString("latin1");
+  }
+} catch {
+  /* directory non leggibile: il controllo fallisce sotto */
+}
+const rawIps = ["198.51.100.23", "198.51.100.55", "198.51.100.77", "198.51.100.88", "198.51.100.99", "198.51.100.120", "198.51.100.121", "198.51.100.130", "198.51.100.140"];
+const leakedIps = rawIps.filter((ip) => dbDump.includes(ip));
+check("nessun IP in chiaro nel database D1 (solo hash con sale)", dbDump.length > 0 && leakedIps.length === 0, { dumpBytes: dbDump.length, leakedIps });
 
 // ---------- esito ----------
 for (const line of results) console.log(line);

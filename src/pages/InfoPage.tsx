@@ -133,9 +133,11 @@ export function InfoPage({
         <section className="info-card">
           <h2 className="section-title">Privacy</h2>
           <p className="small">
-            Non usiamo cookie di profilazione, non registriamo indirizzi IP e non condividiamo dati con terze parti per finalità pubblicitarie.
+            Non usiamo cookie di profilazione, non conserviamo indirizzi IP in chiaro e non condividiamo dati con terze parti per finalità pubblicitarie.
             Le valutazioni richiedono solo un identificativo casuale conservato nel browser: serve a impedire voti duplicati, non a identificarti.
             Le segnalazioni sono conservate per 180 giorni; il contatto facoltativo viene cancellato quando la segnalazione viene chiusa e nulla viene pubblicato in automatico.
+            L&apos;app è ospitata su Cloudflare Pages e, quando attiva, usa la verifica anti-spam Turnstile: hosting e anti-spam ricevono la richiesta
+            (e l&apos;IP in forma pseudonimizzata) per sicurezza e protezione dagli abusi; il database dell&apos;app conserva solo hash con sale, non indirizzi IP.
           </p>
           <p className="small">La mappa carica tessere e stili da OpenFreeMap: il fornitore riceve la richiesta, come qualsiasi sito web contattato.</p>
         </section>

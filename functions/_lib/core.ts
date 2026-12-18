@@ -206,17 +206,26 @@ async function hashes(db: D1Database, deviceId: string, ip: string): Promise<{ d
   return { deviceHash, ipHash };
 }
 
+/** Hash dell IP con lo stesso sale degli altri hash: nessun IP in chiaro su D1. */
+async function ipHashFor(db: D1Database, ip: string): Promise<string> {
+  const salt = await deviceSalt(db);
+  return sha256Hex(ip + ":ip:" + salt);
+}
+
 // ---------- rate limit distribuito ----------
 
 async function rateLimited(db: D1Database, key: string, max: number, windowMs: number, now: number): Promise<boolean> {
   const since = new Date(now - windowMs).toISOString();
-  const row = await db
-    .prepare("SELECT COUNT(*) AS totale FROM rate_events WHERE chiave = ? AND creato_il >= ?")
-    .bind(key, since)
-    .first<{ totale: number }>();
-  if ((row?.totale ?? 0) >= max) return true;
-  await db.prepare("INSERT INTO rate_events (chiave, creato_il) VALUES (?, ?)").bind(key, new Date(now).toISOString()).run();
-  return false;
+  // Conteggio e inserimento avvengono nella stessa istruzione SQL: due richieste
+  // concorrenti non possono superare il limite (D1 serializza le scritture).
+  // meta.changes = 1 se l evento e stato registrato, 0 se il limite e raggiunto.
+  const result = await db
+    .prepare(
+      "INSERT INTO rate_events (chiave, creato_il) SELECT ?, ? WHERE (SELECT COUNT(*) FROM rate_events WHERE chiave = ? AND creato_il >= ?) < ?",
+    )
+    .bind(key, new Date(now).toISOString(), key, since, max)
+    .run();
+  return Number(result.meta?.changes ?? 0) === 0;
 }
 
 // ---------- retention ----------
@@ -353,9 +362,16 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     if (method !== "POST") return fail(405, "Metodo non consentito.");
     const device = deviceFrom(request);
     if (!device) return fail(400, "Dispositivo non riconosciuto.");
-    const { deviceHash } = await hashes(db, device, clientIp(request));
+    await prune(db, now);
+    const { deviceHash, ipHash } = await hashes(db, device, clientIp(request));
+    // Limite per dispositivo (40/ora) e, in aggiunta, per rete (60/ora): il solo
+    // x-device-id e scelto dal client, quindi il tetto per IP riduce il far
+    // crescere artificialmente i voti da un unico indirizzo.
     if (await rateLimited(db, "rating:" + deviceHash, 40, 60 * 60 * 1000, now)) {
       return fail(429, "Troppe valutazioni in poco tempo. Riprova più tardi.");
+    }
+    if (await rateLimited(db, "rating-ip:" + ipHash, 60, 60 * 60 * 1000, now)) {
+      return fail(429, "Troppe valutazioni da questa rete. Riprova più tardi.");
     }
     const parsed = await readJson(request);
     if (!parsed.ok) return fail(400, "Richiesta non valida.");
@@ -412,8 +428,12 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
   if (path === "/api/admin/session") {
     if (method !== "POST") return fail(405, "Metodo non consentito.");
     if (!adminToken) return fail(503, "Amministrazione non configurata.");
-    const ip = clientIp(request);
-    if (await rateLimited(db, "admin:" + ip, 10, 15 * 60 * 1000, now)) {
+    // Anche i tentativi di accesso admin sono registrati solo come hash dell IP
+    // (mai l IP in chiaro) e la pulizia gira anche qui, cosi le righe vecchie
+    // non restano se non arrivano altre richieste.
+    await prune(db, now);
+    const adminKey = "admin:" + (await ipHashFor(db, clientIp(request)));
+    if (await rateLimited(db, adminKey, 10, 15 * 60 * 1000, now)) {
       return fail(429, "Troppi tentativi. Attendi qualche minuto.");
     }
     if (!(await adminOk(request, adminToken))) return fail(401, "Codice di accesso non valido.");

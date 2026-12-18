@@ -31,7 +31,7 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 - **Mappa notturna**: `public/map-style-dark.json` (54 layer, stesse sorgenti/filtri/font, generato da `scripts/build-map-style-dark.mjs`): fondo `#191815`, acqua `#1c2f37`, parchi `#1f2b1e`, edifici `#2a2621`, strade `#3b352d → #5a4a32`, etichette crema con alone `#1a1916` (8,24–14,93:1); segnaposto e POI con palette scura; icone MapLibre schiarite; logo con tessera schiarita (`#c96243 → #b24a30 → #983c26`).
 - **3D rifinita**: edifici con **rampa di colore legata all'altezza reale** (`render_height`) e gradiente verticale (chiaro `#efe5d3 → #c6b191`; scuro `#3b352e → #6c604f`), luce 0,90/0,72, cielo notturno nel tema scuro; **toast corretto** in «Vista 3D attiva: ruota con due dita o Ctrl + trascina» (Maiusc + trascina non ruota: verificato); in colonna il toast va in basso a destra dentro la mappa (non copre i controlli); un marker toccato in 3D apre la scheda e, chiusa, il 3D resta attivo; Invio/Spazio e «riduci il movimento» verificati.
 - **Contrasto**: tema scuro 0 violazioni (minimo 6,32; etichette mappa 8,24–14,93; segnaposto 8,63); tema chiaro invariato (0 violazioni, minimo 4,80). 23 coppie di token verificate da test automatico.
-- **Test**: `theme.spec.ts` (5 test × 2) e `three-d.spec.ts` (6 test × 2); suite completa **181/181** (9 file, 4,7 min); unit 15/15.
+- **Test**: `theme.spec.ts` (5 test × 2) e `three-d.spec.ts` (6 test × 2); suite completa **181/181** (9 file, 4,7 min; poi 187/187, 10 file, 5,5 min nella revisione 9); unit 15/15.
 
 ### Layout adattivo (tutti i telefoni, tablet, desktop, monitor)
 
@@ -69,15 +69,24 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 
 ---
 
+### Rifinitura UI e chiusura R1–R3 (revisione 9)
+
+- **Segnaposto delle aule più grandi su telefono**: raggio 10,5 px (13 selezionato), alone 16/21, bordo 2,8 px, etichette 11,5–15 px, POI 6 px; **area di tocco 52×52 px** con scelta del segnaposto più vicino al punto toccato. Su desktop restano compatti (raggio 7, area 20×20). Verificato: 390×844 tocco a `25 px → scheda; 1440 clic a `30 px → nessuna scheda.
+- **Transizioni e UI più moderna**: foglio in vetro (blur 24, `--ease-spring`), pillola attiva animata nella tabbar, **cursore scorrevole nel segmentato** (`:has`, con fallback), hover lift su schede/pulsanti/icone, ingresso della scheda (`detail-in` + zoom hero + `rise-in` a cascata), punto «Aperto» pulsante, zoom lightbox, toast con scala; `prefers-reduced-motion` azzera anche i ritardi, `prefers-reduced-transparency` toglie il blur.
+- **Tema scuro — placeholder foto**: corretto un difetto reale (8 sedi senza foto: gradiente chiaro fisso con icona schiarita → `1,8:1); ora token `--photo-empty-*` scuri, contrasto icona/fondo ≥ 4,5:1 (`5,5:1). Scansione contrasto: chiaro 103/185/120/**60**/5 min 4,80; scuro idem min 6,32; 0 fail.
+- **Backend (rilievi R1–R3 della revisione §12)**: IP admin solo come hash (`admin:<sha256(ip+sale)>`) e nessun IP in chiaro nel DB; rate limit **atomico** (12 report paralleli → 6+6; 60 voti paralleli → 40+20); tetto **60/ora per rete** sui voti oltre a 40/ora per dispositivo; cookie `fsm_admin` non autenticante (cookie-only → 401); HSTS in `_headers`; `THIRD_PARTY_NOTICES.txt` nel precache (24 voci); fail-open Turnstile solo senza secret, documentato.
+- **Privacy (D2)**: in Info è dichiarato che hosting (Cloudflare Pages) e anti-spam (Turnstile, quando attivo) ricevono la richiesta e l'IP in forma pseudonimizzata, mentre il database conserva solo hash con sale.
+- **Test**: nuova `tests/e2e/ui.spec.ts` (3 test × 2 = 6); suite **187/187** (10 file, 5,8 min, build 19:13); `test:worker` **47/47**; unit 15/15; typecheck 0.
+
 ### Pronto per la pubblicazione (backend, Turnstile, notice, retention)
 
-- **Backend Cloudflare**: `functions/api/[[path]].ts` + `functions/_lib/core.ts` (Pages Functions + D1) con lo stesso contratto del server Node: voti (media, upsert, arrotondamento 0,5), segnalazioni, moderazione, cookie admin, errori JSON in italiano, body max 8 KiB. `migrations/0001_init.sql` (5 tabelle) e `wrangler.toml`. Verifica: `npm run test:worker` → **41/41** su `wrangler pages dev` + D1 locale (Miniflare), senza account Cloudflare.
+- **Backend Cloudflare**: `functions/api/[[path]].ts` + `functions/_lib/core.ts` (Pages Functions + D1) con lo stesso contratto del server Node: voti (media, upsert, arrotondamento 0,5), segnalazioni, moderazione, cookie admin, errori JSON in italiano, body max 8 KiB. `migrations/0001_init.sql` (5 tabelle) e `wrangler.toml`. Verifica: `npm run test:worker` → **47/47** su `wrangler pages dev` + D1 locale (Miniflare), senza account Cloudflare.
 - **Turnstile**: verifica server-side (`siteverify` con `TURNSTILE_SECRET_KEY`; token mancante/non valido → 400, servizio non raggiungibile → 503) e widget client (`VITE_TURNSTILE_SITE_KEY`, tema auto, solo se la site key è impostata); provato con le chiavi di test ufficiali Cloudflare (che passa e che rifiuta).
-- **Rate limit distribuito**: tabella D1 `rate_events` (finestra scorrevole): 40/ora per dispositivo sui voti, 6/ora per IP sulle segnalazioni, 10/15 min per IP sul login admin; verificato.
-- **Privacy e retention**: 180 giorni su segnalazioni e registro admin, 24 ore sugli eventi di rate limit, contatto facoltativo azzerato quando la segnalazione viene chiusa; testo privacy in Info aggiornato.
+- **Rate limit distribuito**: tabella D1 `rate_events` con inserimento condizionale **atomico** (`INSERT … SELECT … WHERE COUNT < max`): 40/ora per dispositivo + **60/ora per rete** sui voti, 6/ora per IP sulle segnalazioni, 10/15 min per IP sul login admin; verificato in sequenza e in parallelo (12 report → 6+6; 60 voti → 40+20; 40+20 voti su due device stesso IP → 429).
+- **Privacy e retention**: 180 giorni su segnalazioni e registro admin, 24 ore sugli eventi di rate limit, contatto facoltativo azzerato quando la segnalazione viene chiusa; testo privacy in Info aggiornato; **nessun IP in chiaro** su D1 (voti, segnalazioni, rate limit e tentativi admin solo come hash con sale; verificato con dump dei file).
 - **Notice**: `THIRD_PARTY_NOTICES.txt` (48 pacchetti, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia) + copia servita e link in Info.
-- **Cloudflare**: `public/_headers` (CSP con Turnstile, sicurezza, cache), `public/_routes.json` (solo `/api/*` alle Functions), `.env.example`, script `dev:worker`, `db:migrate:local/remote`, `test:worker`, `notices`, `deploy:pages`. `wrangler` aggiunto come devDependency.
-- **Nessuna pubblicazione eseguita**: nessun deploy, database remoto o token creato; la `dist/` finale è costruita senza site key Turnstile (widget nascosto) e i test UI restano 181/181.
+- **Cloudflare**: `public/_headers` (CSP con Turnstile, HSTS, sicurezza, cache), `public/_routes.json` (solo `/api/*` alle Functions), `.env.example`, script `dev:worker`, `db:migrate:local/remote`, `test:worker` (47/47), `notices` / `notices:check`, `deploy:preflight` / `deploy:pages`, CI `.github/workflows/ci.yml`. `wrangler` aggiunto come devDependency.
+- **Nessuna pubblicazione eseguita**: nessun deploy, database remoto o token creato; la `dist/` finale è costruita senza site key Turnstile (widget nascosto) e i test UI restano 187/187.
 
 ## Che cosa resta dalla 1.0.0 (invariato)
 
@@ -95,7 +104,7 @@ Questa versione contiene il restyling completo dell'interfaccia, la mappa 3D (co
 - **Licenze di terze parti**: `LICENSE` del progetto, testi OFL in `public/fonts/` e `THIRD_PARTY_NOTICES.txt` (48 pacchetti con testi di licenza letti da `node_modules`, font, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), generato da `npm run notices`, servito a `/THIRD_PARTY_NOTICES.txt` e linkato in Info → Note legali.
 - **Rating dietro il tab «Valutazione»**: la discoverability è migliorabile con un riepilogo nella scheda; non introdotto per non aggiungere chiamate API e rischi di regressione.
 - **Segnalazioni**: l'informativa dichiara 180 giorni di conservazione; nel backend Cloudflare la retention è automatica (pulizia a 180 giorni su segnalazioni/log, 24 ore sugli eventi di rate limit) e il contatto facoltativo viene cancellato alla moderazione. Il server Node locale (sviluppo/E2E) non applica la pulizia: i dati di test stanno in `.tmp/e2e-data`.
-- **Deploy**: non eseguito. Il backend è però **pronto e verificato** su Cloudflare Pages Functions + D1 (`functions/`, `migrations/0001_init.sql`, `wrangler.toml`, 41/41 verifiche con `npm run test:worker`), con Turnstile, rate limit distribuito, retention e notice. Procedura, cancelli e limiti in `docs/PUBLICATION.md` §0–§3; servono account/credenziali GitHub e Cloudflare, D1 remoto, widget Turnstile e deploy.
+- **Deploy**: non eseguito. Il backend è però **pronto e verificato** su Cloudflare Pages Functions + D1 (`functions/`, `migrations/0001_init.sql`, `wrangler.toml`, 47/47 verifiche con `npm run test:worker`), con Turnstile, rate limit distribuito, retention e notice. Procedura, cancelli e limiti in `docs/PUBLICATION.md` §0–§3; servono account/credenziali GitHub e Cloudflare, D1 remoto, widget Turnstile e deploy.
 - **Dati**: permangono i limiti dichiarati in `docs/DATA_SOURCES.md` (accesso alle sale e prese elettriche non documentati, festivi non univoci, alcune coordinate geocodificate, civici divergenti).
 
 ## File principali toccati (rispetto alla 1.0.0)

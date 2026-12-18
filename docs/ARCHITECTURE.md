@@ -269,9 +269,9 @@ Formato degli errori: { "error": "messaggio in italiano" } con status HTTP coere
 | Rischio | Contromisura |
 | --- | --- |
 | Voti duplicati | UUID casuale del dispositivo, hash con sale sul server, unicità per sede, limiti di frequenza |
-| Automazione e spam | Limiti di frequenza per dispositivo e per hash IP, corpo massimo 8 KiB, moderazione manuale. Turnstile è **previsto** sul deploy Cloudflare, non ancora implementato: non è corretto dire che sia attivo |
+| Automazione e spam | Limiti di frequenza atomici per dispositivo, per hash IP e per rete (voti 40/ora device + 60/ora rete; segnalazioni 6/ora IP; admin 10/15 min), corpo massimo 8 KiB, moderazione manuale. **Turnstile** è implementato in `functions/_lib/core.ts` (`siteverify` con `TURNSTILE_SECRET_KEY`) e nel widget (`VITE_TURNSTILE_SITE_KEY`): attivo in produzione quando entrambe le chiavi sono impostate; in locale, senza secret, la verifica è saltata (dichiarato) |
 | Accesso alla moderazione | Token ad alta entropia in variabile d'ambiente, confronto a tempo costante, nessuna UI pubblica collegata |
-| Dati personali | Nessun account, nessuna email obbligatoria; l'IP è conservato solo come hash SHA-256 con sale, nella segnalazione, per limitare gli abusi; il contatto resta facoltativo e cancellabile |
+| Dati personali | Nessun account, nessuna email obbligatoria; **nessun IP in chiaro**: voti, segnalazioni, rate limit e tentativi admin usano solo hash SHA-256 con sale (sale in `impostazioni`); il contatto resta facoltativo e viene cancellato alla moderazione. Hosting (Cloudflare Pages) e anti-spam (Turnstile, quando attivo) ricevono la richiesta e l'IP in forma pseudonimizzata: dichiarato in Info |
 | Geolocalizzazione | Solo dopo un gesto esplicito; la posizione resta nel browser e non viene inviata al server |
 | Dipendenze | Nessun analytics, nessun font remoto, nessuna CDN di terze parti oltre a OpenFreeMap per le tessere |
 
@@ -302,7 +302,7 @@ Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 | CSS | 109.856 byte (18.383 byte gzip), MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
 | Stile mappa | `map-style.json` 58,9 kB + `map-style-dark.json` 58,9 kB (gzip 4,3 kB ciascuno) |
-| Precache del service worker | 20 voci, 2.239 KiB (2,19 MB) |
+| Precache del service worker | 24 voci, 2.352 KiB (2,30 MB; include le notice) |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.

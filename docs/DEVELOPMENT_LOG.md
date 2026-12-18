@@ -260,6 +260,24 @@ In attesa degli account GitHub/Cloudflare dell'utente, è stato preparato e veri
 - **Hardening body**: in `functions/_lib/core.ts` il limite di 8 KiB è applicato durante la lettura (rifiuto immediato su `Content-Length` eccessivo; altrimenti `reader.cancel()` appena si supera la soglia), non dopo aver letto tutto; aggiunto il controllo «body oltre 8 KiB -> 400» in `check-worker.mjs` → **41/41**.
 - **Build**: ricostruita il 18/12 18:18 durante il preflight con gli **stessi hash** della 18:01 (~index-Bea6CQQO.js~ 1.430.273 B, ~index-U_YEg3oP.css~ 110.020 B); E2E 181/181, Worker+D1 41/41, unit 15/15. Richiesta al revisore una revisione indipendente del backend/sicurezza/prontezza al deploy (§12 di ~MASTER_REVIEW.md~).
 
+
+
+### 18 dicembre, sera — revisione 9: rifinitura UI e chiusura R1–R3 (build 19:13)
+
+Richiesta del committente: «da telefono le icone per selezionare le aule studio devono essere più grandi in modo da poterle cliccare con più facilità, inoltre migliora le transizioni e rendi la ui ancora più moderna». In parallelo, chiusi i rilievi R1–R3 della revisione indipendente (§12).
+
+- **Segnaposto** (`MapCanvas.tsx`): `touchLike = (pointer: coarse) || innerWidth < 760`; telefono raggio 10,5 (13 selezionato), alone 16/21 (opacità 0,24), bordo 2,8, POI 6/2,2, etichette 11,5–15 px con offset 1,6; area di tocco **52×52** (`hitHalf` 26) con scelta del segnaposto più vicino; desktop invariato (7/9, alone 11/15, area 20×20). Verificato: 390 tocco a 25 px apre il più vicino; 1440 clic a 30 px non apre, al centro sì (`ui.spec.ts`).
+- **Transizioni/UI**: foglio in vetro (`--glass-strong` + blur 24) con `--ease-spring`; pillola tabbar `tab-pop` + icona sollevata; segmentato con cursore scorrevole (`:has`, fallback senza); hover lift −2 px schede e −1 px pulsanti/icone con `--shadow-float`; ingresso scheda `detail-in` 340 ms + `hero-in` (zoom 1,05→1) + angoli hero 22 px + `rise-in` a cascata 45/90/135/180 ms; `dot-pulse`, `zoom-in` lightbox, `toast-in` con scala, barra voto animata; reduced-motion con `animation-delay: 0s`; reduced-transparency su `.sheet`.
+- **Bug scuro trovato e corretto**: `.card-photo-empty` (8 sedi senza foto) aveva gradiente chiaro fisso e icona `--brick` schiarita → `1,8:1; ora token `--photo-empty-1/2/border` scuri, icona `#e08a6c` su `#33251e` → ≥ 4,5:1 (`5,5:1), misurato in `ui.spec.ts` sul CSS reale. La scansione precedente non lo vedeva perché lo script assumeva un fondo scuro.
+- **R1**: IP admin solo come hash (`admin:<sha256(ip+sale)>`, helper `ipHashFor`) + `prune()` su login admin e voti; dump D1 (.sqlite/-wal/-shm) senza IP in chiaro.
+- **R2**: `rateLimited` atomico (`INSERT … SELECT … WHERE COUNT < max`, `meta.changes`): 12 report paralleli → 6+6; 60 voti paralleli → 40+20; 12 login admin paralleli → 10+2 (misurati dal revisore).
+- **R3**: tetto per rete 60/ora sui voti (40 device A + 20 device B → 429); resta dichiarato che `x-device-id` è scelto dal client.
+- **R5–R10**: HSTS in `_headers`; notice nel precache (24 voci, link offline); cookie `fsm_admin` non autenticante (cookie-only → 401); fail-open senza secret testato; doc allineati (`ARCHITECTURE`, `PUBLICATION`, `QA`).
+- **D2/privacy**: in Info aggiunta la trasparenza su hosting Cloudflare e Turnstile (IP pseudonimizzato; DB solo hash); rebuild 19:13.
+- **Verifiche**: `test:worker` **47/47**; E2E **187/187** (10 file, 5,5 min, build 19:13; `ui.spec.ts` 3×2); unit 15/15; typecheck 0; contrasto chiaro 103/185/120/60/5 min 4,80, scuro idem min 6,32, 0 fail.
+- **Build 19:13**: `index-CLmgq0QN.js` (1.431.022 B), `index-CGWfxoxb.css` (113.046 B), precache 24 voci 2.351,96 KiB.
+- **Revisione indipendente §13**: **APPROVATO 9,4/10** (da 9,3): prodotto 9,4; R1–R3 chiusi e verificati; UI verificata; pubblicazione PRONTA con chiusure D1/D2 e commit 6 (fatte). O1–O3 dichiarati. Ancora nessun deploy: mancano account GitHub/Cloudflare (l'utente darà accesso a GitHub).
+
 ### Cosa non è stato fatto (e perché)
 
 - Nessun test su hardware fisico né giudizio visivo umano: il modello non ha input immagini. Le scelte estetiche sono motivate da riferimenti, palette e misure; gli screenshot sono salvati per un controllo umano.
