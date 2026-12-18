@@ -11,7 +11,15 @@ const STATUS_HELP: { kind: "open" | "closing-soon" | "closed" | "unknown" | "exp
   { kind: "expired", text: "Il periodo di validità degli orari pubblicati è terminato: i dati vanno riverificati." },
 ];
 
-export function InfoPage() {
+export function InfoPage({
+  themeMode,
+  onThemeMode,
+  resolvedTheme,
+}: {
+  themeMode: "auto" | "light" | "dark";
+  onThemeMode: (mode: "auto" | "light" | "dark") => void;
+  resolvedTheme: "light" | "dark";
+}) {
   const meta = dataset.meta;
   return (
     <div className="info-page">
@@ -78,11 +86,31 @@ export function InfoPage() {
             La mappa usa dati vettoriali OpenStreetMap distribuiti da OpenFreeMap, senza chiavi né tracciamento. Il pulsante con l&apos;icona a strati,
             accanto ai controlli della mappa, attiva la vista 3D: gli edifici vengono estrusi con le altezze indicate dai dati cartografici e la camera
             si inclina; premendolo di nuovo si torna in pianta. La vista 3D si attiva solo da un livello di zoom in cui gli edifici sono disponibili.
+            Per ruotare: due dita sul touch, Ctrl + trascina (o tasto destro) con il mouse, Maiusc + frecce da tastiera. Gli edifici hanno
+            un&apos;altezza e un colore legati ai dati e alla luce del tema.
           </p>
           <p className="small">
             Con «riduci il movimento» attivo la camera si sposta senza animazione. Se le tessere non sono raggiungibili, o se lo stile non si carica,
             compare un avviso con il pulsante «Riprova»: elenco e schede restano utilizzabili. Le etichette dipendono dai glifi di OpenFreeMap: senza di
             essi la mappa resta leggibile ma senza nomi.
+          </p>
+        </section>
+
+        <section className="info-card">
+          <h2 className="section-title">Aspetto</h2>
+          <p className="small">
+            L&apos;interfaccia e la mappa seguono il tema chiaro o scuro del dispositivo e cambiano con esso. Puoi anche forzare una modalità:
+            la scelta resta memorizzata solo in questo browser.
+          </p>
+          <div className="theme-choices" role="group" aria-label="Tema dell'interfaccia">
+            <button type="button" className="chip" aria-pressed={themeMode === "auto"} onClick={() => onThemeMode("auto")}>Automatico</button>
+            <button type="button" className="chip" aria-pressed={themeMode === "light"} onClick={() => onThemeMode("light")}>Chiaro</button>
+            <button type="button" className="chip" aria-pressed={themeMode === "dark"} onClick={() => onThemeMode("dark")}>Scuro</button>
+          </div>
+          <p className="tiny muted" style={{ marginTop: 8 }} aria-live="polite">
+            {themeMode === "auto"
+              ? "Tema automatico: ora " + (resolvedTheme === "dark" ? "scuro" : "chiaro") + ", segue il dispositivo."
+              : "Tema forzato: " + (resolvedTheme === "dark" ? "scuro" : "chiaro") + ". Con «Automatico» torna a seguire il dispositivo."}
           </p>
         </section>
 

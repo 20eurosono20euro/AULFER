@@ -1,0 +1,3295 @@
+{
+  "version": 8,
+  "name": "Ferrara Study Map - Apple-inspired Dark",
+  "metadata": {
+    "map-style:author": "map-restyler",
+    "description": "Stile cartografico ispirato ad Apple Maps (iOS 18+): terra calda, acqua azzurro polvere, parchi salvia, strade avorio con cordolo caldo, edifici 3D reali da render_height. Dati OpenMapTiles via OpenFreeMap, senza chiavi.",
+    "map-style:palette": {
+      "land": "#f8f4ec",
+      "water": "#c2dbe6",
+      "park": "#dce7cf",
+      "building": "#ede5d8",
+      "road": "#fffefb",
+      "roadCasing": "#e8dccb",
+      "label": "#4a4138"
+    }
+  },
+  "center": [
+    11.6225,
+    44.8375
+  ],
+  "zoom": 14.1,
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet"
+    }
+  },
+  "light": {
+    "anchor": "viewport",
+    "color": "#ffe6c6",
+    "intensity": 0.72,
+    "position": [
+      1.2,
+      210,
+      36
+    ]
+  },
+  "sky": {
+    "sky-color": "#0f1720",
+    "horizon-color": "#26292c",
+    "fog-color": "#191b1d",
+    "fog-ground-blend": 0.16,
+    "horizon-fog-blend": 0.42,
+    "sky-horizon-blend": 0.5,
+    "atmosphere-blend": 0.85
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#191815"
+      }
+    },
+    {
+      "id": "landcover_wood",
+      "type": "fill",
+      "source-layer": "landcover",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "wood",
+            "scrub"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#1c281c",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landcover_grass",
+      "type": "fill",
+      "source-layer": "landcover",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "grass",
+            "meadow"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#202b1f",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landcover_sand",
+      "type": "fill",
+      "source-layer": "landcover",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "sand"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#2a251b",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landcover_ice",
+      "type": "fill",
+      "source-layer": "landcover",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "ice"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#1f2a30",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landcover_wetland",
+      "type": "fill",
+      "source-layer": "landcover",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "wetland"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#1b2925",
+        "fill-opacity": 0.7
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landuse_residential",
+      "type": "fill",
+      "source-layer": "landuse",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "residential",
+            "neighbourhood"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#201f1c",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0,
+          12,
+          0.35,
+          14,
+          0.5,
+          17,
+          0.32
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landuse_commercial",
+      "type": "fill",
+      "source-layer": "landuse",
+      "minzoom": 12.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "commercial",
+            "retail",
+            "industrial"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#24221e",
+        "fill-opacity": 0.5
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landuse_pitch",
+      "type": "fill",
+      "source-layer": "landuse",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "pitch",
+            "stadium",
+            "playground",
+            "track"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#1f2b1f",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landuse_cemetery",
+      "type": "fill",
+      "source-layer": "landuse",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "cemetery"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#1f281f",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landuse_hospital",
+      "type": "fill",
+      "source-layer": "landuse",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "hospital"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#292220",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "landuse_school",
+      "type": "fill",
+      "source-layer": "landuse",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "school",
+            "college",
+            "university"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "fill-color": "#27241d",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "park",
+      "type": "fill",
+      "source-layer": "park",
+      "minzoom": 10.5,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Polygon",
+          "MultiPolygon"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#1f2b1e",
+        "fill-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "park_outline",
+      "type": "line",
+      "source-layer": "park",
+      "minzoom": 13,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Polygon",
+          "MultiPolygon"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "line-color": "#2c3a28",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          17,
+          1
+        ],
+        "line-opacity": 0.7
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source-layer": "water",
+      "minzoom": 4,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Polygon",
+          "MultiPolygon"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#1c2f37",
+        "fill-antialias": true
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "water_line",
+      "type": "line",
+      "source-layer": "water",
+      "minzoom": 6,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "LineString",
+          "MultiLineString"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "line-color": "#1c2f37",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.2,
+          12,
+          2,
+          16,
+          3.6,
+          19,
+          5.5
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "waterway",
+      "type": "line",
+      "source-layer": "waterway",
+      "minzoom": 10,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "LineString",
+          "MultiLineString"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "line-color": "#1c2f37",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.8,
+          14,
+          1.8,
+          17,
+          2.8
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "waterway_tunnel",
+      "type": "line",
+      "source-layer": "waterway",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
+      "paint": {
+        "line-color": "#1c2f37",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.8,
+          16,
+          2
+        ],
+        "line-opacity": 0.7,
+        "line-dasharray": [
+          2,
+          2
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "aeroway_fill",
+      "type": "fill",
+      "source-layer": "aeroway",
+      "minzoom": 10,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Polygon",
+          "MultiPolygon"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#24221e",
+        "fill-opacity": 0.85
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "aeroway_runway",
+      "type": "line",
+      "source-layer": "aeroway",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "runway"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "line-color": "#34302a",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          1,
+          14,
+          3.2,
+          17,
+          6
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "aeroway_taxiway",
+      "type": "line",
+      "source-layer": "aeroway",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "taxiway"
+          ],
+          true,
+          false
+        ]
+      ],
+      "paint": {
+        "line-color": "#2c2924",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0.8,
+          15,
+          2.2,
+          18,
+          4.5
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_tunnel_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 12.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "minor",
+            "service",
+            "track",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#11100e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          2.4,
+          14,
+          3,
+          16,
+          4.6,
+          18,
+          6.9
+        ],
+        "line-opacity": 0.85
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_tunnel",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 12.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "minor",
+            "service",
+            "track",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2a2722",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          1,
+          14,
+          1.6,
+          16,
+          3.2,
+          18,
+          5.5
+        ],
+        "line-opacity": 0.85
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "rail_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "rail"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#12110f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.1,
+          12,
+          1.5,
+          15,
+          2,
+          18,
+          2.8
+        ],
+        "line-opacity": 0.8
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "rail_dash",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "rail"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#4a443c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.7000000000000001,
+          12,
+          1.1,
+          15,
+          1.6,
+          18,
+          2.4
+        ],
+        "line-dasharray": [
+          2.6,
+          2.4
+        ],
+        "line-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_major_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2a2318",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          2.8,
+          11,
+          3.6,
+          13,
+          4.8,
+          15,
+          7,
+          17,
+          10.200000000000001,
+          19,
+          14.8
+        ],
+        "line-opacity": 1
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_primary_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "primary"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2a2318",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          2.4,
+          12,
+          3.2,
+          14,
+          4.5,
+          16,
+          6.9,
+          18,
+          10.3,
+          19,
+          12.5
+        ],
+        "line-opacity": 1
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_secondary_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "secondary",
+            "tertiary"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2a2318",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          2.2,
+          13,
+          3,
+          15,
+          4.3,
+          17,
+          6.5,
+          19,
+          10.1
+        ],
+        "line-opacity": 1
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_minor_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 12.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "minor",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2a2318",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          1.9,
+          14,
+          2.5999999999999996,
+          16,
+          4,
+          18,
+          6.4,
+          19,
+          8.8
+        ],
+        "line-opacity": 1
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_service_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "service",
+            "track"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#26231e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.9,
+          16,
+          2.8,
+          18,
+          4.2,
+          19,
+          5.6000000000000005
+        ],
+        "line-opacity": 1
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_major",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#5a4a32",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          11,
+          1.8,
+          13,
+          3,
+          15,
+          5.2,
+          17,
+          8.4,
+          19,
+          13
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_primary",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "primary"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#474034",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.9,
+          12,
+          1.7,
+          14,
+          3,
+          16,
+          5.4,
+          18,
+          8.8,
+          19,
+          11
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_secondary",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "secondary",
+            "tertiary"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#3d372f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0.7,
+          13,
+          1.5,
+          15,
+          2.8,
+          17,
+          5,
+          19,
+          8.6
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_minor",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 12.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "minor",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#3b352d",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          0.5,
+          14,
+          1.2,
+          16,
+          2.6,
+          18,
+          5,
+          19,
+          7.4
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_service",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "service",
+            "track"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2a2620",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.7,
+          16,
+          1.6,
+          18,
+          3,
+          19,
+          4.4
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_path",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 13.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "path",
+            "pier"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#302c27",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0.5,
+          16,
+          1,
+          19,
+          1.8
+        ],
+        "line-dasharray": [
+          1.4,
+          1.4
+        ],
+        "line-opacity": 0.9
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_bridge_casing",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "minor",
+            "service",
+            "track",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#11100e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          3.2,
+          14,
+          4.2,
+          16,
+          6.2,
+          18,
+          9.2
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "road_bridge",
+      "type": "line",
+      "source-layer": "transportation",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "minor",
+            "service",
+            "track",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#3d372f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          1,
+          14,
+          2,
+          16,
+          4,
+          18,
+          7
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "building",
+      "type": "fill",
+      "source-layer": "building",
+      "minzoom": 13.6,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Polygon",
+          "MultiPolygon"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#2a2621",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13.6,
+          0,
+          14.3,
+          0.8,
+          16,
+          0.95
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "building-outline",
+      "type": "line",
+      "source-layer": "building",
+      "minzoom": 14.6,
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Polygon",
+          "MultiPolygon"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "line-color": "#3a352e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.6,
+          0.4,
+          17,
+          0.7
+        ],
+        "line-opacity": 0.8
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "building-3d",
+      "type": "fill-extrusion",
+      "source-layer": "building",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Polygon",
+            "MultiPolygon"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "hide_3d"
+          ],
+          true
+        ]
+      ],
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          "#3b352e",
+          14,
+          "#4a4238",
+          30,
+          "#5a5042",
+          60,
+          "#6c604f"
+        ],
+        "fill-extrusion-height": [
+          "coalesce",
+          [
+            "get",
+            "render_height"
+          ],
+          10
+        ],
+        "fill-extrusion-base": [
+          "coalesce",
+          [
+            "get",
+            "render_min_height"
+          ],
+          0
+        ],
+        "fill-extrusion-opacity": 0.93
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "boundary_region",
+      "type": "line",
+      "source-layer": "boundary",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          ">=",
+          [
+            "get",
+            "admin_level"
+          ],
+          3
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "admin_level"
+          ],
+          6
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "maritime"
+          ],
+          1
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "disputed"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#3a352e",
+        "line-opacity": 0.5,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.6,
+          12,
+          1.2
+        ],
+        "line-dasharray": [
+          4,
+          2
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "id": "boundary_municipal",
+      "type": "line",
+      "source-layer": "boundary",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          ">=",
+          [
+            "get",
+            "admin_level"
+          ],
+          7
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "admin_level"
+          ],
+          8
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "maritime"
+          ],
+          1
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "disputed"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#3a352e",
+        "line-opacity": 0.45,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.5,
+          14,
+          1
+        ],
+        "line-dasharray": [
+          2,
+          3
+        ]
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "water_name",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "has",
+          "name"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "ocean",
+            "sea"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          10,
+          17,
+          12.5
+        ],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 8,
+        "text-padding": 4,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "symbol-placement": "line",
+        "text-max-angle": 30,
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-keep-upright": true
+      },
+      "paint": {
+        "text-color": "#9dc0cd",
+        "text-halo-color": "#14242b",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "water_name_label"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "transportation_name",
+      "minzoom": 12.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "ramp"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          9.5,
+          15,
+          11,
+          18,
+          12.5
+        ],
+        "text-letter-spacing": 0.03,
+        "text-max-width": 8,
+        "text-padding": 4,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "symbol-placement": "line",
+        "text-max-angle": 30,
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-keep-upright": true
+      },
+      "paint": {
+        "text-color": "#d9d0c3",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "road_label_major"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "transportation_name",
+      "minzoom": 14.3,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "tertiary",
+            "minor",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "ramp"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.3,
+          9.2,
+          17,
+          11
+        ],
+        "text-letter-spacing": 0.03,
+        "text-max-width": 8,
+        "text-padding": 4,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "symbol-placement": "line",
+        "text-max-angle": 30,
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-keep-upright": true
+      },
+      "paint": {
+        "text-color": "#c8bfb1",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "road_label_minor"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "aerodrome_label",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          9.5,
+          15,
+          11
+        ],
+        "text-letter-spacing": 0.06,
+        "text-max-width": 8,
+        "text-padding": 4,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05
+      },
+      "paint": {
+        "text-color": "#c6bcae",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.3,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "aerodrome_label"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "park",
+      "minzoom": 14.5,
+      "filter": [
+        "all",
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          10,
+          17,
+          11.5
+        ],
+        "text-letter-spacing": 0.06,
+        "text-max-width": 7,
+        "text-padding": 4,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05
+      },
+      "paint": {
+        "text-color": "#a9c1a2",
+        "text-halo-color": "#16211a",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "park_label"
+    },
+    {
+      "id": "poi-dot",
+      "type": "circle",
+      "source-layer": "poi",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "attraction",
+            "artwork",
+            "bus",
+            "cemetery",
+            "college",
+            "ferry",
+            "garden",
+            "hospital",
+            "information",
+            "library",
+            "memorial",
+            "monument",
+            "museum",
+            "park",
+            "place_of_worship",
+            "police",
+            "post",
+            "railway",
+            "school",
+            "stadium",
+            "theatre",
+            "town_hall",
+            "university",
+            "viewpoint",
+            "zoo"
+          ],
+          true,
+          false
+        ],
+        [
+          ">=",
+          [
+            "get",
+            "rank"
+          ],
+          1
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "rank"
+          ],
+          6
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "indoor"
+          ],
+          1
+        ]
+      ],
+      "paint": {
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          2,
+          17,
+          3
+        ],
+        "circle-color": "#8a7d6c",
+        "circle-opacity": 0.9,
+        "circle-stroke-color": "#1a1916",
+        "circle-stroke-width": 1.1
+      },
+      "source": "openmaptiles"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "poi",
+      "minzoom": 14.6,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "attraction",
+            "artwork",
+            "bus",
+            "cemetery",
+            "college",
+            "ferry",
+            "garden",
+            "hospital",
+            "information",
+            "library",
+            "memorial",
+            "monument",
+            "museum",
+            "park",
+            "place_of_worship",
+            "police",
+            "post",
+            "railway",
+            "school",
+            "stadium",
+            "theatre",
+            "town_hall",
+            "university",
+            "viewpoint",
+            "zoo"
+          ],
+          true,
+          false
+        ],
+        [
+          ">=",
+          [
+            "get",
+            "rank"
+          ],
+          1
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "rank"
+          ],
+          6
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "indoor"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.6,
+          10,
+          17.5,
+          11.5
+        ],
+        "text-letter-spacing": 0,
+        "text-max-width": 8,
+        "text-padding": 2,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.9
+        ],
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": "#cfc5b7",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "poi-label"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "place",
+      "minzoom": 11.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "suburb",
+            "quarter",
+            "neighbourhood"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11.5,
+          9,
+          15,
+          10.5
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-padding": 6,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "text-transform": "uppercase",
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": "#cfc6b8",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "place_suburb"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "place",
+      "minzoom": 10.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "village",
+            "hamlet"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10.5,
+          10,
+          14,
+          12
+        ],
+        "text-letter-spacing": 0,
+        "text-max-width": 8,
+        "text-padding": 6,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": "#c6bcae",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.5,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "place_village"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "place",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "town"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          10.5,
+          13,
+          13,
+          17,
+          16
+        ],
+        "text-letter-spacing": 0,
+        "text-max-width": 8,
+        "text-padding": 8,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": "#ded6c8",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "place_town"
+    },
+    {
+      "type": "symbol",
+      "source-layer": "place",
+      "minzoom": 8,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "city"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:it"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          11.5,
+          12,
+          15,
+          16,
+          20
+        ],
+        "text-letter-spacing": 0.02,
+        "text-max-width": 9,
+        "text-padding": 10,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-line-height": 1.05,
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": "#f2ecdf",
+        "text-halo-color": "#1a1916",
+        "text-halo-width": 1.8,
+        "text-halo-blur": 0.4
+      },
+      "source": "openmaptiles",
+      "id": "place_city"
+    }
+  ],
+  "theme": "dark"
+}

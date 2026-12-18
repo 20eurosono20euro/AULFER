@@ -261,7 +261,7 @@ export function FilterIcon(props: IconProps) {
  */
 export function BrandMark({ size = 32, variant = "tile" }: { size?: number; variant?: "tile" | "mono" }) {
   const glyph = (
-    <g mask="url(#fsm-brand-cut)" fill={variant === "mono" ? "currentColor" : "#fbf4e6"}>
+    <g mask="url(#fsm-brand-cut)" fill={variant === "mono" ? "currentColor" : "#fbf4e6"} style={variant === "mono" ? undefined : { fill: "var(--brand-cream)" }}>
       <path d="M32 21.6C28 18 21.2 15.8 15.8 16.4L21.6 33.4 32 50.6 42.4 33.4 48.2 16.4C42.8 15.8 36 18 32 21.6Z" />
       {variant === "mono" ? null : (
         <path
@@ -279,9 +279,10 @@ export function BrandMark({ size = 32, variant = "tile" }: { size?: number; vari
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false" className="brand-mark-svg">
       <defs>
         <linearGradient id="fsm-brand-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#b54c31" />
-          <stop offset="0.55" stopColor="#9a3b26" />
-          <stop offset="1" stopColor="#7a2c1b" />
+          {/* I colori vengono dai token --brand-*: nel tema scuro la tessera si schiarisce. */}
+          <stop offset="0" stopColor="#b54c31" style={{ stopColor: "var(--brand-1)" }} />
+          <stop offset="0.55" stopColor="#9a3b26" style={{ stopColor: "var(--brand-2)" }} />
+          <stop offset="1" stopColor="#7a2c1b" style={{ stopColor: "var(--brand-3)" }} />
         </linearGradient>
         <mask id="fsm-brand-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
           <rect width="64" height="64" fill="#fff" />

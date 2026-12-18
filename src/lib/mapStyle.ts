@@ -1,4 +1,6 @@
 export const MAP_STYLE_URL = "/map-style.json";
+/** Variante scura dello stesso stile (generata da scripts/build-map-style-dark.mjs). */
+export const MAP_STYLE_DARK_URL = "/map-style-dark.json";
 
 export const MAP_ATTRIBUTION =
   '<a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · ' +
@@ -24,6 +26,52 @@ export const POI_COLOR = "#3d352d";
 /** Colori delle etichette dei segnaposto (testo e alone). */
 export const LABEL_INK = "#201b17";
 export const LABEL_HALO = "#fffdfa";
+
+/**
+ * Palette dei livelli applicativi (segnaposto, etichette, POI, posizione)
+ * per i due temi. Nel tema scuro i colori di stato sono schiariti e l alone
+ * delle etichette diventa scuro, cosi restano leggibili sulla mappa notturna.
+ * Contrasti verificati in docs/QA.md.
+ */
+export type MarkerPalette = {
+  status: Record<"open" | "closing-soon" | "closed" | "unknown" | "expired", string>;
+  labelInk: string;
+  labelHalo: string;
+  poi: string;
+  stroke: string;
+  poiLabel: string;
+  poiLabelHalo: string;
+  user: string;
+};
+
+export const MARKER_PALETTES: Record<"light" | "dark", MarkerPalette> = {
+  light: {
+    status: STATUS_COLORS,
+    labelInk: LABEL_INK,
+    labelHalo: LABEL_HALO,
+    poi: POI_COLOR,
+    stroke: "#ffffff",
+    poiLabel: "#3d352d",
+    poiLabelHalo: "rgba(255,253,250,0.94)",
+    user: "#1d6fd4",
+  },
+  dark: {
+    status: {
+      open: "#4fca93",
+      "closing-soon": "#e7ae4b",
+      closed: "#b3aa9e",
+      unknown: "#93aac9",
+      expired: "#93aac9",
+    },
+    labelInk: "#f4eee3",
+    labelHalo: "#191815",
+    poi: "#e8dfd0",
+    stroke: "#171614",
+    poiLabel: "#f0e9de",
+    poiLabelHalo: "rgba(25,24,21,0.94)",
+    user: "#5aa7f2",
+  },
+};
 
 // Cielo/atmosfera in stile Apple Maps (tonalità desaturate). Deve restare
 // allineato al blocco `sky` di public/map-style.json; MapCanvas lo applica

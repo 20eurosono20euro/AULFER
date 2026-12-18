@@ -297,12 +297,12 @@ Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 | Voce | Valore |
 | --- | --- |
 | Moduli trasformati | 45 |
-| JavaScript | chunk principale `.js` da 1.422.279 byte (395.440 byte gzip) |
+| JavaScript | chunk principale `.js` da 1.427.921 byte (392.488 byte gzip) |
 | Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
-| CSS | 103.586 byte (17.280 byte gzip), MapLibre compreso |
+| CSS | 109.856 byte (18.383 byte gzip), MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
-| Stile mappa | `map-style.json` 58,9 kB |
-| Precache del service worker | 19 voci, 2.170 KiB (2,12 MB) |
+| Stile mappa | `map-style.json` 58,9 kB + `map-style-dark.json` 58,9 kB (gzip 4,3 kB ciascuno) |
+| Precache del service worker | 20 voci, 2.239 KiB (2,19 MB) |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
@@ -311,7 +311,7 @@ Il peso è quasi tutto MapLibre: è il primo intervento da valutare (code-splitt
 
 ## Design system, restyling e mappa 3D (18 dicembre 2026)
 
-Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/styles.css` (780 righe, da 427) e aggiornato i componenti visivi. Riferimenti: `docs/BRAND.md` (marchio, palette, tipografia), `research/map/MAP_STYLE_NOTES.md` (cartografia e 3D), `research/notes/MAP_UX_RESEARCH.md` (ricerca e decisioni), `docs/QA.md` (misure).
+Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/styles.css` (oltre 900 righe, da 427), aggiunto il tema chiaro/scuro e rifinito la vista 3D, aggiornando i componenti visivi. Riferimenti: `docs/BRAND.md` (marchio, palette, tipografia), `research/map/MAP_STYLE_NOTES.md` (cartografia e 3D), `research/notes/MAP_UX_RESEARCH.md` (ricerca e decisioni), `docs/QA.md` (misure).
 
 ### Token e tipografia
 
@@ -320,6 +320,23 @@ Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/sty
 - Tipografia: `--font-sans` = Inter (variabile, 48 kB), `--font-display` = Instrument Serif (21 kB + 21 kB corsivo); display serif per marchio, titoli dei luoghi, titoli del foglio e numero della valutazione; Inter per il resto. **Scala chiusa a 8 dimensioni** con token `--fs-11/13/15/16/17/22/28/36` (16 px solo per input e ricerca; 36 px per valutazione e titolo scheda su desktop; minimo 11 px); la radice cresce a 16,5/17,5/18,5 px su schermi ≥ 1600/2000/2400 px. Dettaglio in `docs/BRAND.md` §6.
 - Tutti i font sono in `public/fonts/` (SIL OFL) con preload in `index.html`; nessuna richiesta a CDN.
 
+### Tema chiaro/scuro
+
+- `src/lib/theme.ts`: modalità `auto` (predefinita) / `light` / `dark`; `resolveTheme`, `applyThemeMode`, `applyResolvedTheme`, `watchSystemTheme`, `storedThemeMode`, `saveThemeMode`. Scrive `<html data-theme="light|dark">`, `color-scheme` e `meta[name="theme-color"]`; la scelta manuale vive in `localStorage['fsm-theme']` (nessun dato personale).
+- `src/main.tsx` applica il tema prima di montare React; `App.tsx` tiene `themeMode`/`resolvedTheme`, ascolta `matchMedia` solo in `auto` e, al cambio del tema risolto, ricrea la mappa (chiave `mapKey + "-" + resolvedTheme`); `MapCanvas` riceve `theme` e sceglie stile, palette (`MARKER_PALETTES`), cielo/luce/rampa 3D.
+- CSS: tutti i colori sono token in `:root`; il blocco `:root[data-theme="dark"]` li ridefinisce (superfici, inchiostri, stati, CTA, vetro, marchio, icone MapLibre). `html:not([data-theme])` ha fondo scuro via media query prima del JS. Nessuno script inline (CSP invariata).
+- `InfoPage` riceve `themeMode`/`onThemeMode`/`resolvedTheme` e mostra la scheda «Aspetto» (chip Automatico/Chiaro/Scuro, `aria-pressed`, nota `aria-live`).
+- Mappa: `public/map-style-dark.json` generato da `scripts/build-map-style-dark.mjs` (54 layer, stessi filtri/sorgenti/font); entrambi gli stili sono nel precache e in `StaleWhileRevalidate`.
+- Marchio: `BrandMark` usa i token `--brand-1/2/3` e `--brand-cream` (tessera schiarita nel tema scuro); `mono` resta `currentColor`.
+
+### Vista 3D (revisione 5)
+
+- `src/lib/map3d.ts`: `SKY_SPEC`/`DARK_SKY_SPEC`, `LIGHT_SPEC`/`DARK_LIGHT_SPEC`, `BUILDING_RAMP_LIGHT`/`BUILDING_RAMP_DARK` (espressione `interpolate` su `render_height`), `applySceneTuning(map, dark)` che imposta cielo, luce, rampa, opacità 0.94 e `fill-extrusion-vertical-gradient: true`.
+- Camera: pitch 57°, bearing −21°, zoom minimo 15.2; `dragRotate` attivo solo in 3D; `touchZoomRotate.enableRotation()`; il secondo tocco riporta in pianta (pitch 0, bearing 0, layer `none`).
+- Gesti reali di MapLibre: touch a due dita, **Ctrl + trascina** o **tasto destro** col mouse, **Maiusc + frecce** da tastiera (Maiusc + trascina NON ruota: il toast è stato corretto in «Ctrl + trascina»).
+- Toast: overlay sopra il foglio; in colonna in basso a destra dentro la mappa (non copre i controlli); scompare dopo 2,8 s.
+- Test dedicati: `tests/e2e/three-d.spec.ts` (camera/rampa/ritorno, rotazione, 390×844, round-trip con la scheda, 768×1024 e 568×320, tastiera + reduced-motion); restano i 2 test in `responsive.spec.ts`.
+
 ### Layout adattivo
 
 Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
@@ -327,7 +344,7 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 - **overlay** (default sotto 760 px in verticale): mappa a tutto schermo; `.appbar` in alto; `.sheet` sopra `.tabbar`; `.map-controls` in alto a sinistra; zoom MapLibre in alto a destra; attribuzione in basso a sinistra; `.map-status` in basso al centro, sopra il foglio.
 - **colonna** (`@media (min-width: 760px), (orientation: landscape) and (max-height: 620px)`): griglia `clamp(320px, 37vw, 420px) minmax(0,1fr)` (in orizzontale compatto `clamp(270px, 42vw, 360px)`); `.panel` a sinistra con `.appbar`, `.sheet` statico e `.tabbar` in fondo; mappa a destra con controlli in colonna in basso a sinistra, zoom in alto a destra, attribuzione in basso a destra, avviso in alto al centro. Le stesse regole valgono per tablet, desktop e telefoni in orizzontale. In orizzontale compatto la riga del marchio e l intestazione del foglio sono nascoste: la lista parte subito e mostra una scheda intera.
 - Variabili runtime: `--header-h` (misurata da `AppBar` con `ResizeObserver`) e `--sheet-h` (impostata da `BottomSheet` con `useLayoutEffect` su elemento e `:root`). Da esse derivano `--map-top`, la posizione di controlli/zoom/attribuzione/avviso e l altezza del foglio a metà e a schermo intero: il foglio a metà garantisce sempre almeno 122 px di striscia sotto l intestazione, quindi i controlli non vengono mai coperti.
-- Altezze del foglio: `peek = clamp(196px, 38vh, 232px)`, `half = min(52vh, 100% − nav − safe − header − 122px)`, `full = 100% − nav − safe − header`. Snap iniziale: in overlay sempre `peek` (la mappa resta protagonista: 320 px visibili a 390×844); in colonna il foglio è statico. Il trascinamento (mouse o dito) sceglie lo snap più vicino in base alle altezze reali; il click che segue un trascinamento è soppresso; in colonna maniglia e chip «Espandi/Riduci» sono nascosti.
+- Altezze del foglio: `peek = clamp(196px, 38vh, 232px)`, `half = min(52vh, 100% − nav − safe − header − 122px)`, `full = 100% − nav − safe − header`. Snap iniziale: in overlay sempre `peek` (la mappa resta protagonista: 324 px visibili a 390×844); in colonna il foglio è statico. Il trascinamento (mouse o dito) sceglie lo snap più vicino in base alle altezze reali; il click che segue un trascinamento è soppresso; in colonna maniglia e chip «Espandi/Riduci» sono nascosti.
 - Nessuna funzione viene nascosta sugli schermi piccoli. L unica eccezione è il foglio a schermo intero (`data-snap="full"`), che copre la mappa e nasconde i controlli della mappa. In stato `data-map="error"` i controlli e lo zoom inutili sono nascosti e l avviso con «Riprova» occupa la fascia sotto l intestazione.
 - Nella scheda: hero 16:9 (full-bleed su telefono; max 860 px centrato su desktop, con alone sfumato per i pulsanti); corpo max 860 px; riga del giorno evidenziata; controllo segmentato in alto; lightbox a tutto schermo.
 

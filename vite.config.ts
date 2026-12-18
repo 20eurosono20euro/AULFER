@@ -56,7 +56,7 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: ({ url }) => url.pathname === "/map-style.json",
+            urlPattern: ({ url }) => url.pathname === "/map-style.json" || url.pathname === "/map-style-dark.json",
             handler: "StaleWhileRevalidate",
             options: { cacheName: "fsm-map-style", cacheableResponse: { statuses: [0, 200] } },
           },

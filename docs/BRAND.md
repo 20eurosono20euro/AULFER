@@ -43,6 +43,24 @@ Il foro e la costola sono **ritagli in maschera** (`mask`), non forme sovrappost
 
 Valori ricalcolati con la formula WCAG il 18/12/2026 (inchiostro 15,57:1 su carta; inchiostro tenue 8,70:1; grigio caldo 4,80:1 su carta e 5,19:1 su superficie; bianco su terracotta 6,94:1; gradiente dei pulsanti primari: minimo 6,00:1 su `#a8432b`; crema del logo `#fbf4e6` su terracotta 6,34:1 e su `#b54c31` 4,75:1). La palette cartografica (terra, acqua, parchi, edifici, strade) è documentata in [`research/map/MAP_STYLE_NOTES.md`](../research/map/MAP_STYLE_NOTES.md) ed è coordinata a questi stessi toni.
 
+### Palette del tema scuro
+
+Il tema scuro (automatico dal dispositivo o forzato da Info) ridefinisce gli stessi token; nessun componente ha colori propri. Verifiche: `docs/QA.md` §11.
+
+| Ruolo | Chiaro | Scuro | Note |
+| --- | --- | --- | --- |
+| Terracotta (accento, focus, stelle) | `#9a3b26` | `#e08a6c` | nel tema scuro è il **testo/icona**; le CTA restano terracotta scura |
+| Terracotta link / hover | `#7a2c1b` / `#5e2014` | `#f0a184` / `#f7b9a1` | link e testi attivi |
+| Terracotta tenue | `#f7ebe4` | `#3a241c` | tab attiva, righe del giorno, sfondi tenui |
+| CTA (pulsanti primari, 3D attivo) | `#a8432b → #9a3b26 → #7a2c1b` | **invariati** | testo bianco: 6,94–9,53:1 |
+| Carta / superficie / superficie 2 | `#f8f4ed` / `#fffdfa` / `#f3ede4` | `#161513` / `#201e1b` / `#282520` | fondo app, schede, campi |
+| Inchiostro / tenue / grigio caldo | `#201b17` / `#4c443d` / `#756a60` | `#f3ede3` / `#d2c9bc` / `#a99e90` | 15,7 / 10,2 / 6,32:1 su superficie |
+| Linea / linea forte | `#e9e0d5` / `#d9ccbc` | `#3a352e` / `#4a443b` | bordi e separatori |
+| Aperto / chiude presto / chiuso / da verificare | `#17603f` su `#e6f1e9` · `#7a5200` su `#fbf0d8` · `#675e56` su `#efe9e1` · `#47546a` su `#edf0f5` | `#7ad6a8` su `#173327` · `#f2c46b` su `#392e15` · `#c9c0b4` su `#2b2824` · `#a9bdd9` su `#1e2937` | 7,80 / 8,18 / 8,16 / 7,68:1 |
+| Tessera del marchio | `#b54c31 → #9a3b26 → #7a2c1b` | `#c96243 → #b24a30 → #983c26` | il simbolo resta crema `#fbf4e6` (4,90–6,37:1) |
+
+La mappa ha una variante scura completa (`map-style-dark.json`): fondo `#191815`, acqua `#1c2f37`, parchi `#1f2b1e`, edifici `#2a2621`/`#3a352e`, strade `#3b352d → #5a4a32`, etichette crema con alone `#1a1916` (8,24–14,93:1), segnaposto `#4fca93/#e7ae4b/#b3aa9e/#93aac9` con bordo `#171614`. Dettagli in [research/map/MAP_STYLE_NOTES.md](../research/map/MAP_STYLE_NOTES.md) §4.
+
 ## 4. Varianti e file
 
 | File | Contenuto | Note |
@@ -60,7 +78,13 @@ Generazione: `npm run icons` (richiede Chromium Playwright). Lo script `scripts/
 
 ### Variante chiara e variante scura
 
-L interfaccia è **solo chiara** (`color-scheme: light`): non esiste un tema scuro completo. Il marchio è progettato per funzionare su entrambi i fondi: la tessera terracotta con glifo crema ha contrasto pieno su carta chiara e su fondo scuro; la variante `mono` (`currentColor`) serve per usi monocromatici su fondi chiari o scuri scegliendo il colore del testo. Il lightbox usa il marchio solo indirettamente (nessun logo su fondo nero).
+L interfaccia supporta **tema chiaro e tema scuro** (predefinito: automatico dal dispositivo, con scelta in Info → Aspetto). Il marchio è progettato per funzionare su entrambi i fondi:
+
+- **Su fondo chiaro**: tessera con gradiente terracotta `#b54c31 → #9a3b26 → #7a2c1b` e simbolo crema `#fbf4e6` (contrasto 4,75–6,34:1).
+- **Su fondo scuro**: la tessera si schiarisce in `#c96243 → #b24a30 → #983c26` per staccare dal fondo `#161513`/`#201e1b`; il simbolo resta crema (4,90–6,37:1). Il cambio è automatico tramite i token `--brand-1/2/3`; non serve un file diverso.
+- **Monocromatico**: la variante `mono` (`currentColor`) funziona su qualsiasi fondo scegliendo il colore del testo (es. crema su scuro, inchiostro su chiaro).
+
+Favicon, icone PWA e immagine Open Graph restano nella variante chiara: sono elementi di sistema che non seguono il tema della pagina (limite dichiarato in `docs/QA.md` §10).
 
 ## 5. Regole d uso
 

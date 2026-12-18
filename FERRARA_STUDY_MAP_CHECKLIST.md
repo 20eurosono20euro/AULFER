@@ -45,14 +45,14 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Schema dati e database | Verificato | `docs/DATABASE.md`; `server/db.ts` |
 | **Palette/identità** coerente, contrasto, toni desaturati | Verificato | Token in `src/styles.css`; contrasto misurato su 5 viste, 0 violazioni, minimo 4,80:1 (`docs/QA.md` §5); `docs/BRAND.md` |
 | **Mappa** stile Apple Mappe: edifici, strade, parchi, verde, acqua, etichette, gerarchia | Verificato | `public/map-style.json` (54 layer + 7 applicativi = 61 nell istanza), `research/map/MAP_STYLE_NOTES.md`; rendering verificato con query sui layer (272 edifici, 22 acqua, 3 parchi, 171+610+214+172 strade, 9 ferrovie); etichette mappa tutte ≥ 5,2:1 |
-| **Mappa 3D** (richiesta esplicita del committente) | Verificato | Pulsante con etichetta visibile «3D» (64×44); pitch 57°, bearing −21°, `building-3d` visibile con 276 edifici a 1440×900 e 184 a 390×844 (foglio a peek 232 px: sheetTop 550, header 226, mappa visibile 324 px), ritorno a pitch 0 e layer nascosto; toast informativo; test E2E dedicati (desktop + telefono); `research/map/MAP_STYLE_NOTES.md` §4 |
-| **Logo originale** (icona + lockup, chiaro/scuro, integrato) | Verificato | `BrandMark` (tile/mono), favicon, icone PWA, apple-touch, `og-image.png`; `docs/BRAND.md`; `AppBar`/`InfoPage` |
+| **Mappa 3D** (richiesta esplicita del committente) | **Verificato e completato** (revisione 5) | Pulsante con etichetta visibile «3D» (64×44); pitch 57°, bearing −21°, zoom 15,2; `building-3d` con **rampa di colore per altezza reale** (`render_height`) e gradiente verticale, luce 0,90/0,72, cielo chiaro/scuro; edifici: 276 (1440×900), 198 (768×1024), 184 (390×844), 166 (320×568), 149 (844×390), 76 (568×320); ritorno a pitch 0/bearing 0/layer `none`; gesti verificati: due dita (touch), **Ctrl + trascina** o tasto destro (mouse), **Maiusc + frecce** (tastiera) — Maiusc + trascina NON ruota (toast corretto); modalità scura; marker in 3D → scheda → 3D ancora attiva; tastiera e riduci-movimento; test `three-d.spec.ts` (6×2) + 2 in `responsive.spec.ts`; `research/map/MAP_STYLE_NOTES.md` §4, `docs/QA.md` §12 |
+| **Logo originale** (icona + lockup, chiaro/scuro, integrato) | Verificato | `BrandMark` (tile/mono), favicon, icone PWA, apple-touch, `og-image.png`; **tessera chiara `#b54c31→#9a3b26→#7a2c1b` e scura `#c96243→#b24a30→#983c26`** via token `--brand-*`, simbolo crema `#fbf4e6` (4,90–6,37:1), variante `mono` `currentColor`; favicon/icone restano chiare (nota); `docs/BRAND.md`; `AppBar`/`InfoPage` |
 | **Layout** ordinato, gerarchia, spaziature, componenti, mappa+UI armonici | Verificato | `src/styles.css` riscritto; `docs/QA.md` §4 (16 viewport, 0 overflow, 0 sovrapposizioni); foglio di default a peek (324 px di mappa a 390×844); hero desktop 860×484 con titolo y 508, stato 589, azioni 625 e segmentato 693 entro la piega; prima scheda intera a ogni viewport |
 | **Tipografia** moderna e coerente, gerarchia chiara, nessun font straniero | Verificato | Inter + Instrument Serif (OFL, auto-ospitati), preload; **scala chiusa a 8 dimensioni** (11/13/15/16/17/22/28/36 px, token `--fs-*`), minimo 11 px; **raggi chiusi a 6 valori** (10/12/16/22/28/999 px, token `--radius-*`); `docs/BRAND.md` §6, `docs/QA.md` §8 |
 | **Layout adattivo a tutti i telefoni/PC/monitor** (direttiva del committente) | Verificato | Due modalità (overlay / colonna) decise dallo spazio; 16 viewport 320×568→2560×1440; orizzontale; resize a runtime; nessuna funzione nascosta; `tests/e2e/responsive.spec.ts`, `docs/QA.md` §4 |
 | UI interamente in italiano, date/ore italiane, fuso Europe/Rome, voto con virgola in UI e numero in DB | Verificato | Testi UI; `format.ts`; `hours.ts`; test unitari |
 | Impaginazione responsive senza dipendere da un modello | Verificato | `initialSnap()` e media query per spazio; nessun riferimento a device specifici nel codice |
-| Tema chiaro (scuro non supportato), marchio utilizzabile su entrambi i fondi | Fatto | Scelta dichiarata in `docs/BRAND.md` §4 |
+| **Tema chiaro e scuro automatico** dal dispositivo + scelta manuale, marchio su entrambi i fondi | **Verificato** | `src/lib/theme.ts`: `auto` (default, `prefers-color-scheme`, cambio a runtime) / `light` / `dark`; Info → «Aspetto» (chip 44 px, `aria-pressed`, nota `aria-live`); `localStorage['fsm-theme']`; mappa scura dedicata (`map-style-dark.json`, 54 layer), palette scura di marker/etichette, scena 3D scura, logo scuro, icone MapLibre schiarite; contrasto: chiaro 0 fail min 4,80, **scuro 0 fail min 6,32**, etichette mappa scure 8,24–14,93; test `theme.spec.ts` (4×2); `docs/QA.md` §11, `docs/BRAND.md` §3 |
 
 ## E. Fase 5 — Sviluppo locale
 
@@ -66,7 +66,7 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Foto tocco per ingrandimento (lightbox) | Verificato | `.hero-zoom` → `.lightbox` con focus trap; `detail.spec.ts` |
 | Tocco sul marker apre il pannello corretto | Verificato | Layer `venues-points` hit area 9 px; marker + scheda; selezione POI; `docs/QA.md` §7 |
 | Elementi touch adeguati (≥ 44 px) | Verificato | Matrice 16 viewport: minimo 44×44 su `.tab`, `.chip`, `.icon-btn`, `.sheet-grip`, zoom 44×44, attribuzione 44×44, clear ricerca 44×44, 3D 64×44; nessuna eccezione; `docs/QA.md` §4 |
-| Nessuna regressione funzionale dopo il restyling | Verificato | Suite E2E completa (7 file, 159 test, 159/159 passed) + 15/15 unitari; esito in `docs/QA.md` §9 |
+| Nessuna regressione funzionale dopo il restyling | Verificato | Suite E2E completa (**9 file, 181 test, 181/181 passed**, build 17:13) + 15/15 unitari; esito in `docs/QA.md` §9 |
 
 ## F. Fase 6 — Test e cicli di miglioramento
 
@@ -77,18 +77,20 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Test accessibilità (h1, nomi, contrasto, focus, tablist, focus trap) | Verificato | `a11y.spec.ts` (nessun `test.fail` residuo) |
 | Test PWA (manifest, SW, offline, font) | Verificato | `pwa.spec.ts` |
 | Test responsive (16 viewport, orizzontale, resize, 3D, drag, errore tessere) | Verificato | `responsive.spec.ts` (42 test × 2 profili) |
+| Test tema chiaro/scuro | Verificato | `theme.spec.ts` (5 test × 2 profili): automatico + cambio runtime, scelta manuale/persistenza, 23 coppie di contrasto, layout scuro 6 viewport + dettaglio/Info, F1 con bundle ritardato |
+| Test 3D dedicati | Verificato | `three-d.spec.ts` (6 test × 2 profili): camera/rampa/ritorno, rotazione mouse+tastiera, toast/sovrapposizioni a 390, round-trip con la scheda, 768×1024 e 568×320 (toast vs controlli e attribuzione), tastiera + riduci-movimento |
 | Test API (validazione, limiti, moderazione, worker/CSP) | Verificato | `api.spec.ts` |
 | Test admin UI | Verificato | `admin.spec.ts` |
 | Cicli di correzione documentati | Verificato | `docs/QA.md` §3 (22 voci tra difetti dell app, dati e test), `docs/DEVELOPMENT_LOG.md`; prima revisione MASTER 7,8/10 → correzioni D1–D16 → seconda revisione |
-| Limiti dichiarati (no dispositivi fisici, no Safari/Firefox, no screen reader, no 3D su GPU reali) | Fatto | `docs/QA.md` §1 e §10; `README.md` |
+| Limiti dichiarati (no dispositivi fisici, no Safari/Firefox, no screen reader, no 3D su GPU reali, no dita reali sul touch, splash/icone PWA chiari) | Fatto | `docs/QA.md` §10; `README.md` |
 
 ## G. Fase 7 — QA e approvazione MASTER
 
 | Requisito | Stato | Evidenza / note |
 | --- | --- | --- |
 | Report QA completo | Fatto | `docs/QA.md` |
-| Revisione MASTER indipendente su schermate e misure | Fatto | `MASTER_REVIEW.md`: prima revisione 7,8/10 NON APPROVATO (16 difetti D1–D16); re-revisione 8,8/10 (R1–R8); terza 9,1/10 (R1–R7 risolti, R8 parziale); **quinta e finale: APPROVATO 9,2/10** (§10, build 15:43, 18/12/2026), con **R8/L2/L5 chiusi**, L4 dichiarato e nessun difetto di prodotto aperto |
-| Punteggio finale **> 9/10** | **9,2/10 — APPROVATO** | `MASTER_REVIEW.md` §10 (quinta revisione indipendente, build 15:43, 18/12/2026): soglia > 9 superata; 159/159 E2E rieseguiti dal revisore. La pubblicazione resta comunque non eseguita perché altri cancelli (G2, G3, G5–G10) sono aperti |
+| Revisione MASTER indipendente su schermate e misure | Fatto | `MASTER_REVIEW.md`: prima revisione 7,8/10 NON APPROVATO (16 difetti D1–D16); re-revisione 8,8/10 (R1–R8); terza 9,1/10 (R1–R7 risolti, R8 parziale); quinta 9,2/10 (R8/L2/L5 chiusi); **sesta: APPROVATO 9,3/10** (§11, build 16:43, 18/12/2026: 3D completata, tema chiaro/scuro, 179/179 E2E del revisore); F1/T1 e residui doc chiusi nella build 17:13 (addendum in `MASTER_REVIEW.md`, 181/181) |
+| Punteggio finale **> 9/10** | **9,3/10 — APPROVATO** | `MASTER_REVIEW.md` §11 (sesta revisione indipendente, build 16:43, 18/12/2026): soglia > 9 superata; 179/179 E2E rieseguiti dal revisore; F1/T1 chiusi nella build 17:13 (addendum). La pubblicazione resta comunque non eseguita perché altri cancelli (G2, G3, G5–G10) sono aperti |
 | Nessuna pubblicazione prima di completezza, test e approvazione | Rispettato | Nessun deploy eseguito; `docs/PUBLICATION.md` §cancelli |
 
 ## H. Fase 8 — Pubblicazione (NON eseguita)
@@ -121,9 +123,10 @@ Legenda: **Fatto** = realizzato; **Verificato** = misurato/testato con prova rip
 | Direttiva | Stato | Evidenza |
 | --- | --- | --- |
 | «Non costruirla solo per iPhone SE 2020, ma per tutti i telefoni e PC in commercio, monitor e risoluzioni: adattarsi soggettivamente» | **Soddisfatta** | Due modalità layout guidate dallo spazio; 16 viewport 320→2560 px; orizzontale; resize; nessuna funzione nascosta; `docs/QA.md` §4 |
-| «Aggiungere la mappa 3D» | **Soddisfatta** | 3D reale con estrusione, verificata; toggle in `.map-controls`; test E2E; `research/map/MAP_STYLE_NOTES.md` §4 |
-| Restyling completo (palette, mappa Apple-like, logo originale, layout, tipografia, analisi prima dell'implementazione) | **Soddisfatta** | `src/styles.css`, `public/map-style.json`, `BrandMark`+icone, `docs/BRAND.md`, `research/notes/MAP_UX_RESEARCH.md` |
-| Punteggio MASTER finale > 9 | **9,2/10 — APPROVATO** (`MASTER_REVIEW.md` §10; addendum del lead per le 2 segnalazioni documentali) | Revisione indipendente; pubblicazione subordinata |
+| «Aggiungere la mappa 3D» | **Soddisfatta** | 3D reale con estrusione, rampa per altezza, luce e scena scura; gesti verificati (Ctrl/tasto destro, Maiusc+frecce, due dita); round-trip con la scheda; test E2E dedicati; `research/map/MAP_STYLE_NOTES.md` §4, `docs/QA.md` §12 |
+| «Modalità dark/light che si adatta al dispositivo» | **Soddisfatta** | Tema automatico da `prefers-color-scheme` con cambio a runtime + forzatura in Info; mappa, 3D, logo e icone adattati; contrasto AA in entrambi i temi; test dedicati; `docs/QA.md` §11 |
+| Restyling completo (palette, mappa Apple-like, logo originale, layout, tipografia, analisi prima dell'implementazione) | **Soddisfatta** | `src/styles.css`, `public/map-style.json` + `map-style-dark.json`, `BrandMark`+icone, `docs/BRAND.md`, `research/notes/MAP_UX_RESEARCH.md` |
+| Punteggio MASTER finale > 9 | **9,3/10 — APPROVATO** (`MASTER_REVIEW.md` §11; addendum del lead per F1/T1/D1–D3) | Revisione indipendente; pubblicazione subordinata |
 | Budget 0 € ricorrenti, solo free tier verificati | Rispettato nel progetto | Nessun servizio a pagamento introdotto; font locali; stile locale; OpenFreeMap keyless; limiti in `docs/EXTERNAL_SERVICES.md` |
 | Nessuna pubblicazione prima di completezza, test e approvazione | Rispettato | Nessun deploy; cancelli in `docs/PUBLICATION.md` |
 | Tutto in italiano | Verificato | UI, documenti, commenti; `lang="it"` |

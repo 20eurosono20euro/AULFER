@@ -76,17 +76,29 @@ La vista 3D è una funzione richiesta esplicitamente dal committente e **funzion
 | Dopo un tocco su «Vista 3D» (1440×900) | 57° | −21° | `visible` | 276 | `"57"` |
 | Dopo il secondo tocco | 0° | 0° | `none` | 0 | `"0"` |
 
-Sul telefono (390×844) il foglio parte da `peek` (232 px): sheetTop 550, mappa visibile **320 px** sotto l intestazione; attivando il 3D lo snap resta `peek`, la camera va a 57°/−21° e vengono disegnati 184 edifici; un toast sopra il foglio (y 468–542) spiega come ruotare. Il pulsante ha l etichetta visibile «3D» (64×44, `aria-pressed`).
+Sul telefono (390×844) il foglio parte da `peek` (232 px): sheetTop 550, mappa visibile **324 px** sotto l intestazione; attivando il 3D lo snap resta `peek`, la camera va a 57°/−21° e vengono disegnati 184 edifici; un toast sopra il foglio (y 468–542) spiega come ruotare. Il pulsante ha l etichetta visibile «3D» (64×44, `aria-pressed`).
 
-La verifica automatica è in `tests/e2e/responsive.spec.ts` (`mappa 3D: attivazione reale`, due test: desktop e telefono): legge `window.__fsmMap` (istanza MapLibre esposta solo per QA, nessun dato utente) e `#map[data-pitch]`, e controlla anche la visibilità del layer e il numero di edifici disegnati. I test vengono saltati con motivazione esplicita se `tiles.openfreemap.org` non è raggiungibile dalla macchina di test; con rete attiva passano.
+### Edifici 3D: rampa per altezza, luce e tema scuro (revisione 5)
+
+- **Rampa**: `fill-extrusion-color` non è più un colore piatto ma un'espressione `interpolate` su `render_height` (metri): chiaro `0 #efe5d3 → 10 #e4d7c1 → 22 #d6c4a9 → 38 #c6b191`; scuro `0 #3b352e → 12 #4b4339 → 26 #5c5244 → 42 #6c604f`. `fill-extrusion-vertical-gradient: true`. Altezze e basi restano `render_height`/`render_min_height` di OpenMapTiles.
+- **Luce/cielo**: intensità 0,90 con colore `#fff6e8` (chiaro) e 0,72 con `#ffe6c6` + cielo notturno (`#0f1720`, orizzonte `#26292c`, foschia `#191b1d`) nel tema scuro.
+- **Gesti**: il trascinamento col mouse ruota con **Ctrl + trascina** o **tasto destro**; la tastiera usa **Maiusc + frecce**; il touch due dita. `Maiusc + trascina` NON ruota (il vecchio toast lo citava per errore: corretto in «Ctrl + trascina»). `dragRotate` è attivo solo in 3D.
+- **Toast**: compare sopra il foglio; in colonna è in basso a destra dentro la mappa per non coprire i controlli (568×320: toast x 371–556, controlli 284–348). Edifici: 276 (1440×900), 198 (768×1024), 184 (390×844), 166 (320×568), 149 (844×390), 76 (568×320).
+- **Test**: `tests/e2e/three-d.spec.ts` (6 test × 2 profili) + i 2 test in `responsive.spec.ts`; dettagli in `docs/QA.md` §12.
+
+### Stile scuro (`map-style-dark.json`)
+
+Generato da `scripts/build-map-style-dark.mjs` a partire dallo stile chiaro: stessi 54 layer, filtri, font e sorgenti; cambiano solo i colori (fondo `#191815`, acqua `#1c2f37`, parchi `#1f2b1e`, edifici `#2a2621`/`#3a352e`, strade `#3b352d → #5a4a32`, etichette crema con alone `#1a1916` — 8,24–14,93:1). Anche `sky`/`light` del JSON sono notturni; a runtime `applySceneTuning(map, true)` li riallinea. I marker e le etichette applicative usano `MARKER_PALETTES.dark`; le icone native MapLibre vengono schiarite via CSS. Rigenerare con `node scripts/build-map-style-dark.mjs` dopo ogni modifica allo stile chiaro.
+
+La verifica automatica è in `tests/e2e/three-d.spec.ts` e `tests/e2e/responsive.spec.ts` (`mappa 3D: attivazione reale`): legge `window.__fsmMap` (istanza MapLibre esposta solo per QA, nessun dato utente) e `#map[data-pitch]`, e controlla anche la visibilità del layer e il numero di edifici disegnati. I test vengono saltati con motivazione esplicita se `tiles.openfreemap.org` non è raggiungibile dalla macchina di test; con rete attiva passano.
 
 Limite dichiarato: non è stato provato su GPU/telefoni reali; le prestazioni 3D su dispositivi modesti non sono state misurate (vedi `docs/QA.md`, «Limiti»).
 
 ## 5. Come si modifica
 
 - **Colori** dello stile: `public/map-style.json` (blocchi `paint` dei layer). Le anteprime dei token sono anche in `metadata["map-style:palette"]`.
-- **Colori dei marker/etichette**: `src/lib/mapStyle.ts` (`STATUS_COLORS`, `POI_COLOR`, `LABEL_INK`, `LABEL_HALO`, `APPLE_SKY`). Devono restare uguali ai token CSS `--open`, `--soon`, `--closed`, `--unknown`.
-- **Cielo/luce/3D**: `src/lib/map3d.ts`. `MapCanvas` riallinea il cielo a `APPLE_SKY` dopo `applySceneTuning` (il valore in `map3d.ts` è un fallback blu usato solo se lo stile non ha un proprio cielo).
+- **Colori dei marker/etichette**: `src/lib/mapStyle.ts` (`STATUS_COLORS`, `POI_COLOR`, `LABEL_INK`, `LABEL_HALO`, `APPLE_SKY`, `MARKER_PALETTES` per chiaro/scuro). Devono restare coerenti con i token CSS `--open`, `--soon`, `--closed`, `--unknown`.
+- **Cielo/luce/3D**: `src/lib/map3d.ts` (`SKY_SPEC`, `DARK_SKY_SPEC`, `LIGHT_SPEC`, `DARK_LIGHT_SPEC`, `BUILDING_RAMP_LIGHT/DARK`); `MapCanvas` chiama `applySceneTuning(map, theme === "dark")` dopo il load. **Stile scuro**: `scripts/build-map-style-dark.mjs` → `public/map-style-dark.json` (non modificare a mano il JSON scuro: rigenerarlo).
 - **Marker**: layer `venues-halo`, `venues-points`, `venues-labels`, `pois-points`, `pois-labels`, `user-ring`, `user-dot` in `MapCanvas.tsx`.
 - **Dati**: tessere OpenMapTiles via OpenFreeMap; nessun dato cartografico è ospitato nel repository (lo stile è un file di configurazione, non un archivio di tessere).
 
@@ -98,7 +110,7 @@ Lo stile usa i font del server OpenFreeMap: `Noto Sans Regular`, `Noto Sans Bold
 
 - OpenFreeMap è un servizio gratuito senza chiavi né SLA: può cambiare o interrompersi. Se le tessere non rispondono (verificato bloccando `tiles.openfreemap.org`), la mappa passa a `data-map="error"` entro ~3,2 s e mostra l avviso «Mappa non disponibile: controlla la connessione.» con credito dati e pulsante «Riprova» (44 px); controlli, zoom e attribuzione MapLibre vengono nascosti; l attribuzione è nel credito dell avviso. «Riprova» rimonta la mappa e, sbloccata la rete, la carica; se arriva l evento `online` la mappa si ricrea da sola; se una tessera di base arriva dopo il load, lo stato torna ready. Con tessere ritardate 4,5 s il watchdog (armato alla creazione a 6,5 s, poi 3 s dopo il load) non scatta e la mappa arriva a ready. L elenco delle sedi resta utilizzabile. Lo stile locale è in cache del service worker. In condizioni normali l attribuzione arriva dal TileJSON di OpenFreeMap (3 link, nessun `customAttribution`).
 - Se mancassero solo i glifi di OpenFreeMap, la mappa resterebbe leggibile ma senza etichette: non c è un avviso specifico per i glifi (limite dichiarato).
-- Le altezze 3D sono quelle di OpenMapTiles (`render_height`), non misure nostre: edifici non mappati in OSM restano piatti.
-- La vista 3D richiede zoom ≥ 15,2 e rete per le tessere; non è stata scaricata offline l intera mappa di Ferrara (per scelta: il peso sarebbe di centinaia di MB).
+- Le altezze 3D sono quelle di OpenMapTiles (`render_height`), non misure nostre: edifici non mappati in OSM restano piatti. Non ci sono ombre proiettate realistiche (MapLibre `fill-extrusion` non le supporta): il rilievo viene da rampa di colore, gradiente verticale, luce e cielo.
+- La vista 3D richiede zoom ≥ 15,2 e rete per le tessere; non è stata scaricata offline l intera mappa di Ferrara (per scelta: il peso sarebbe di centinaia di MB). La rotazione a due dita sul touch non è stata provata con dita reali (sono verificati handler, mouse e tastiera). Il tema scuro usa lo stesso stile con una tavolozza notturna; favicon e icone PWA restano chiare.
 - Nessuno sprite: i POI generici non hanno icone (puntini); i nostri POI sono cerchi scuri con etichetta.
 - La superficie dello stile è un file JSON di ~59 KB servito da `/map-style.json` e precacheato dal service worker (insieme a `map-style.json` non ci sono altri JSON di stile).

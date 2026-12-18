@@ -6,7 +6,7 @@ import type { FeatureCollection, Point as GeoPointGeometry } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Poi, Venue } from "../types";
 import type { StatusKind } from "../lib/hours";
-import { FERRARA_CENTER, LABEL_HALO, LABEL_INK, MAP_STYLE_URL, POI_COLOR, STATUS_COLORS } from "../lib/mapStyle";
+import { FERRARA_CENTER, MAP_STYLE_DARK_URL, MAP_STYLE_URL, MARKER_PALETTES } from "../lib/mapStyle";
 import { BUILDING_LAYER_ID, applySceneTuning, setThreeD as applyThreeD } from "../lib/map3d";
 import { LayersIcon, LocateIcon, MapIcon } from "./icons";
 
@@ -63,12 +63,14 @@ export function MapCanvas(props: {
   selectedId: string | null;
   userPosition: { lat: number; lng: number } | null;
   locating: boolean;
+  /** Tema risolto (chiaro/scuro): decide stile della mappa, palette e scena 3D. */
+  theme: "light" | "dark";
   onSelect: (id: string) => void;
   onLocate: () => void;
   onState: (state: MapState) => void;
   onThreeDChange?: (enabled: boolean) => void;
 }) {
-  const { venues, statuses, pois, selectedId, userPosition, locating, onSelect, onLocate, onState, onThreeDChange } = props;
+  const { venues, statuses, pois, selectedId, userPosition, locating, theme, onSelect, onLocate, onState, onThreeDChange } = props;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const loadedRef = useRef(false);
@@ -82,11 +84,14 @@ export function MapCanvas(props: {
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
+    // La palette dei livelli applicativi cambia con il tema (segnaposto,
+    // etichette, POI, posizione); il componente viene rimontato al cambio tema.
+    const palette = MARKER_PALETTES[theme];
     let map: MapLibreMap;
     try {
       map = new MapLibreMap({
         container: containerRef.current,
-        style: MAP_STYLE_URL,
+        style: theme === "dark" ? MAP_STYLE_DARK_URL : MAP_STYLE_URL,
         center: [FERRARA_CENTER.lng, FERRARA_CENTER.lat],
         zoom: 14.1,
         minZoom: 11,
@@ -173,7 +178,7 @@ export function MapCanvas(props: {
         source: "venues",
         paint: {
           "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 15, 11],
-          "circle-color": ["match", ["get", "status"], "open", STATUS_COLORS.open, "closing-soon", STATUS_COLORS["closing-soon"], "closed", STATUS_COLORS.closed, "unknown", STATUS_COLORS.unknown, "expired", STATUS_COLORS.expired, STATUS_COLORS.closed],
+          "circle-color": ["match", ["get", "status"], "open", palette.status.open, "closing-soon", palette.status["closing-soon"], "closed", palette.status.closed, "unknown", palette.status.unknown, "expired", palette.status.expired, palette.status.closed],
           "circle-opacity": 0.16,
           "circle-blur": 0.4,
         },
@@ -184,9 +189,9 @@ export function MapCanvas(props: {
         source: "venues",
         paint: {
           "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 9, 7],
-          "circle-color": ["match", ["get", "status"], "open", STATUS_COLORS.open, "closing-soon", STATUS_COLORS["closing-soon"], "closed", STATUS_COLORS.closed, "unknown", STATUS_COLORS.unknown, "expired", STATUS_COLORS.expired, STATUS_COLORS.closed],
+          "circle-color": ["match", ["get", "status"], "open", palette.status.open, "closing-soon", palette.status["closing-soon"], "closed", palette.status.closed, "unknown", palette.status.unknown, "expired", palette.status.expired, palette.status.closed],
           "circle-stroke-width": 2,
-          "circle-stroke-color": "#ffffff",
+          "circle-stroke-color": palette.stroke,
           "circle-stroke-opacity": 0.95,
         },
       });
@@ -208,8 +213,8 @@ export function MapCanvas(props: {
           "symbol-sort-key": ["get", "seats"],
         },
         paint: {
-          "text-color": LABEL_INK,
-          "text-halo-color": LABEL_HALO,
+          "text-color": palette.labelInk,
+          "text-halo-color": palette.labelHalo,
           "text-halo-width": 1.6,
           "text-halo-blur": 0.4,
         },
@@ -221,9 +226,9 @@ export function MapCanvas(props: {
         source: "pois",
         paint: {
           "circle-radius": 4.2,
-          "circle-color": POI_COLOR,
+          "circle-color": palette.poi,
           "circle-stroke-width": 1.6,
-          "circle-stroke-color": "#ffffff",
+          "circle-stroke-color": palette.stroke,
         },
       });
       map.addLayer({
@@ -241,8 +246,8 @@ export function MapCanvas(props: {
           "text-padding": 3,
         },
         paint: {
-          "text-color": "#3d352d",
-          "text-halo-color": "rgba(255,253,250,0.94)",
+          "text-color": palette.poiLabel,
+          "text-halo-color": palette.poiLabelHalo,
           "text-halo-width": 1.5,
         },
       });
@@ -251,7 +256,7 @@ export function MapCanvas(props: {
         id: "user-ring",
         type: "circle",
         source: "user",
-        paint: { "circle-radius": 16, "circle-color": "#1d6fd4", "circle-opacity": 0.18 },
+        paint: { "circle-radius": 16, "circle-color": palette.user, "circle-opacity": 0.18 },
       });
       map.addLayer({
         id: "user-dot",
@@ -259,13 +264,13 @@ export function MapCanvas(props: {
         source: "user",
         paint: {
           "circle-radius": 6.5,
-          "circle-color": "#1d6fd4",
+          "circle-color": palette.user,
           "circle-stroke-width": 2.5,
-          "circle-stroke-color": "#ffffff",
+          "circle-stroke-color": palette.stroke,
         },
       });
 
-      applySceneTuning(map);
+      applySceneTuning(map, theme === "dark");
       // applySceneTuning() di map3d.ts mostra la layer `building-3d` al load:
       // lo stato di default della mappa resta 2D, quindi la estrusione viene
       // nascosta finché l'utente non attiva il pulsante 3D (che la ri-mostra).

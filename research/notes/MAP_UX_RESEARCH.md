@@ -51,6 +51,8 @@ La ricerca di dettaglio è in [`research/design/COMPARISON.md`](../design/COMPAR
 | 14 | Attribuzione discreta ma raggiungibile | controllo compatto in basso, mai sopra foglio o controlli, espandibile al tocco, con focus visibile |
 | 15 | Mappa 3D reale | toggle a strati: pitch 57°, bearing −21°, estrusione `building-3d`, ritorno in pianta; dettagli e misure in `research/map/MAP_STYLE_NOTES.md` |
 | 16 | Design system condiviso | token in `src/styles.css` (colori, raggi, ombre, spaziature, font, movimento); contrasto AA verificato — `docs/QA.md` |
+| 17 | Tema chiaro/scuro automatico | come Apple Mappe: segue il dispositivo (`prefers-color-scheme`), cambia a runtime, con scelta esplicita in Info (Automatico/Chiaro/Scuro) e mappa notturna dedicata; contrasto AA in entrambi i temi — `docs/QA.md` §11 |
+| 18 | 3D chiara e verificata | pulsante «3D» con etichetta, inclinazione 57°, edifici estrusi con rampa per altezza, gesti documentati (due dita, Ctrl/tasto destro, Maiusc+frecce), toast corretto, round-trip con la scheda — `docs/QA.md` §12 |
 
 ## 5. Anti-pattern evitati
 

@@ -1,9 +1,19 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Poi, VenueCategory } from "./types";
 import { pois, venues } from "./data/dataset";
 import { getStatus, type Status } from "./lib/hours";
 import { distanceMeters, type LatLng } from "./lib/geo";
 import { currentRoute, navigate, subscribe, type Route } from "./lib/router";
+import {
+  applyResolvedTheme,
+  applyThemeMode,
+  resolveTheme,
+  saveThemeMode,
+  storedThemeMode,
+  watchSystemTheme,
+  type ResolvedTheme,
+  type ThemeMode,
+} from "./lib/theme";
 import { formatInteger } from "./lib/format";
 import { AppBar, type Filters } from "./components/AppBar";
 import { BottomSheet, type Snap } from "./components/BottomSheet";
@@ -49,8 +59,37 @@ export function App() {
   const [mapState, setMapState] = useState<"loading" | "ready" | "error">("loading");
   const [mapKey, setMapKey] = useState(0);
   const [slowMap, setSlowMap] = useState(false);
+  // Tema: automatico dal dispositivo (predefinito) oppure forzato dalla pagina Info.
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => storedThemeMode());
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => resolveTheme(storedThemeMode()));
+  const themeMounted = useRef(false);
 
   useEffect(() => subscribe(() => setRoute(currentRoute())), []);
+
+  // Tema: applica la modalita scelta (auto/chiaro/scuro) e, in automatico,
+  // ascolta i cambi del tema di sistema; la scelta esplicita resta in localStorage.
+  useEffect(() => {
+    const resolved = applyThemeMode(themeMode);
+    saveThemeMode(themeMode);
+    setResolvedTheme(resolved);
+    if (themeMode !== "auto") return;
+    return watchSystemTheme((next) => {
+      applyResolvedTheme(next);
+      setResolvedTheme(next);
+    });
+  }, [themeMode]);
+
+  // Cambiando il tema risolto la mappa viene ricreata con lo stile chiaro o
+  // scuro (e la scena 3D con cielo/luce/edifici del tema).
+  useEffect(() => {
+    if (!themeMounted.current) {
+      themeMounted.current = true;
+      return;
+    }
+    setMapState("loading");
+    setSlowMap(false);
+    setMapKey((value) => value + 1);
+  }, [resolvedTheme]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 30_000);
@@ -221,13 +260,14 @@ export function App() {
       ) : null}
       <div className="map-pane">
         <MapCanvas
-          key={mapKey}
+          key={mapKey + "-" + resolvedTheme}
           venues={venues}
           statuses={statusKinds}
           pois={pois}
           selectedId={selectedId}
           userPosition={user}
           locating={locating}
+          theme={resolvedTheme}
           onSelect={onSelectFromMap}
           onLocate={requestLocate}
           onState={(state) => setMapState(state)}
@@ -237,7 +277,7 @@ export function App() {
             if (!enabled) return;
             const side = window.matchMedia("(min-width: 760px), (orientation: landscape) and (max-height: 620px)").matches;
             if (!side && snap === "half") setSnap("peek");
-            showToast("Vista 3D attiva: ruota con due dita o Maiusc + trascina");
+            showToast("Vista 3D attiva: ruota con due dita o Ctrl + trascina");
           }}
         />
         {mapState === "loading" ? (
@@ -283,7 +323,7 @@ export function App() {
 
       <div className="panel">
         {tab === "info" ? (
-          <InfoPage />
+          <InfoPage themeMode={themeMode} onThemeMode={setThemeMode} resolvedTheme={resolvedTheme} />
         ) : (
           <>
             <AppBar filters={filters} onChange={setFilters} resultCount={filtered.length} />

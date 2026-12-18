@@ -1,4 +1,4 @@
-# QA e verifiche — restyling 18 dicembre 2026 (revisione 4: scala tipografica e raggi chiusi; approvata 9,2/10 dal MASTER)
+# QA e verifiche — restyling 18 dicembre 2026 (revisione 6: chiusura F1/T1, 181 test, tema chiaro/scuro e 3D verificati)
 
 Registro delle verifiche sulla build di produzione dopo il restyling completo e dopo le correzioni chieste dalla revisione MASTER indipendente (`MASTER_REVIEW.md`). Ogni numero è misurato; ciò che non è stato verificato è dichiarato come limite.
 
@@ -16,12 +16,13 @@ Registro delle verifiche sulla build di produzione dopo il restyling completo e 
 | Artefatto | Peso | gzip |
 | --- | --- | --- |
 | `dist/index.html` | 2,8 kB | 1,1 kB |
-| `dist/assets/index-*.js` (React + MapLibre) | 1.424 kB | 395 kB |
-| `dist/assets/index-*.css` (design system + MapLibre) | 107 kB | 17 kB |
+| `dist/assets/index-*.js` (React + MapLibre) | 1.428 kB | 395 kB |
+| `dist/assets/index-*.css` (design system + MapLibre) | 110 kB | 17 kB |
 | `dist/assets/maplibre-gl-worker-*.mjs` | 525 kB | — |
-| Precache service worker | 19 voci, 2.175 KiB | — |
+| Precache service worker | 20 voci, 2.239 KiB | — |
+| Stile scuro `public/map-style-dark.json` | 59 kB (54 layer, generato da `scripts/build-map-style-dark.mjs`) | — |
 
-- Il precache include JS, CSS, HTML, SVG, PNG, font woff2 (3 file, ~91 kB), `map-style.json` (~59 kB) e il worker MapLibre; esclude foto (`/photos/`), icone (`/icons/icon-*.png`) e `og-image.png`, che restano a runtime.
+- Il precache include JS, CSS, HTML, SVG, PNG, font woff2 (3 file, ~91 kB), `map-style.json` e `map-style-dark.json` (~59 kB ciascuno) e il worker MapLibre; esclude foto (`/photos/`), icone (`/icons/icon-*.png`) e `og-image.png`, che restano a runtime.
 - Avviso Vite «chunk > 500 kB» noto e accettato: MapLibre è indispensabile alla prima schermata e viene caricato insieme all app; non è stato introdotto un chunk separato per non rimandare la mappa.
 
 ## 3. Test automatici
@@ -49,6 +50,8 @@ Storia delle esecuzioni (per trasparenza):
 | 7 | Tutta la suite (155) | **155 passed, 0 failed** | dopo le correzioni della prima revisione: 8 nuovi test (errore tessere, 3D su telefono, drag del foglio, filtri a 320 px) e aspettative aggiornate; 2,1 minuti |
 | 8 | Tutta la suite (159) | **159 passed, 0 failed** | dopo le correzioni R1–R7 della re-revisione: +4 test (tessere lente, ritorno automatico su evento online) e aspettative aggiornate; 2,4 minuti |
 | 9 | Tutta la suite (159) | esito in §9 | chiusura R8 (scala tipografica e raggi), L2 (raggio 13 px) e L5 (messaggio «rete lenta»): nessun nuovo test, aggiornata l asserzione su tessere lente |
+| 10 | Tutta la suite (179) | **179 passed, 0 failed** | revisione 5: tema chiaro/scuro (8 test) e 3D dedicata (12 test); 9 file; 4,5 minuti |
+| 11 | Tutta la suite (181) | **181 passed, 0 failed** | revisione 6: chiusura F1 (fallback scuro prima del JS) e T1 (toast in colonna sopra l attribuzione); +2 test F1 e controlli attribuzione in colonna; 9 file; 4,7 minuti |
 
 ### Difetti trovati e corretti durante il QA e la revisione MASTER
 
@@ -82,6 +85,10 @@ Storia delle esecuzioni (per trasparenza):
 | 26 | **Watchdog tessere solo dopo `load`**: tessere lente → «Caricamento…» a 10 s; ritorno automatico non riprodotto | basso/medio | watchdog armato **alla creazione** (8 s) oltre che dopo il load (3 s); lo stato `ready` si raggiunge solo con almeno una tessera di base; a **5 s** di attesa l avviso di caricamento segnala la rete lenta («Caricamento lento della mappa…»); con tessere ritardate 6 s: a 5 s il messaggio «lento», mappa pronta entro 20 s (~20 s con ~20 richieste su 6 connessioni); se la connessione torna (evento `online`) la mappa si ricrea da sola; «Riprova» resta. Test E2E: «tessere lente (6 s)» e «se la connessione torna» |
 | 27 | **R5–R8**: brand-sub «1 luoghi»; attribuzione duplicata (6 link); toast 3D sopra le schede; pannello 440 a ≥1800; thumb 64 vs 62 | basso | brand-sub «1 luogo»/«N luoghi»; attribuzione dal solo TileJSON (3 link: OpenFreeMap, © OpenMapTiles, OpenStreetMap), controllo MapLibre nascosto in caricamento/errore dove il credito è nell avviso (nessun doppione); toast dentro `.map-pane` sopra il foglio (390: y 469–542, foglio 550; su 3D a 390 la mappa visibile è 324 px); pannello max 420; thumb 62 (56 a ≤359, 52 in orizzontale). Scala tipografica e raggi: prima parziali, **chiusi nella revisione 4** (vedi riga 28) |
 | 28 | **R8 (scala tipografica e raggi) + L2 (raggio 13 px) + L5 (nessun messaggio per rete lenta)** | basso | **R8 chiuso**: scala chiusa a 8 dimensioni (11/13/15/16/17/22/28/36 px) con token `--fs-*`; raggi 10/12/16/22/28/999 con token `--radius-*`; **L2**: `12px 13px 0 0` → `var(--radius-sm) var(--radius-sm) 0 0`; **L5**: messaggio «Caricamento lento della mappa…» dopo 5 s di attesa (watchdog creazione a 8 s), verificato nel test «tessere lente (6 s)». Header ricalcolate (153/213/226/109/231) e tutti i numeri aggiornati |
+| 29 | **Tema scuro assente** (era un limite dichiarato) e 3D con colore piatto + toast che citava il gesto sbagliato («Maiusc + trascina») | medio | **Tema chiaro/scuro** automatico dal dispositivo (e forzabile da Info: Automatico/Chiaro/Scuro, persistente); stile mappa scuro dedicato, palette scura di segnaposto/etichette/POI, scena 3D scura, marchio con tessera schiarita; **3D**: rampa di colore legata a `render_height`, gradiente verticale, luce 0.9/0.72; toast corretto in «Ctrl + trascina» (verificato: Shift+drag non ruota, Ctrl/right-drag sì; Maiusc+frecce ruotano/inclinano); in colonna il toast va in basso a destra dentro la mappa (non tocca i controlli). Dettagli in §11–§12 |
+| 30 | **3D coperta solo da 2 test** (desktop + 390×844) e nessun test su gesti, tastiera, riduci-movimento, tablet/orizzontale, round-trip con la scheda | basso | nuovo `tests/e2e/three-d.spec.ts`: 6 test × 2 profili (camera/rampa/ritorno, rotazione mouse+tastiera, 390×844 con toast e nessuna sovrapposizione, marker in 3D → scheda → 3D ancora attiva, 768×1024 e 568×320, tastiera + reduced-motion); `tests/e2e/theme.spec.ts`: 5 × 2 (auto+runtime, scelta manuale/persistenza, contrasto token, layout scuro 6 viewport + dettaglio/Info, F1 pre-JS) |
+| 31 | **F1 — lampo chiaro prima del JS in tema scuro** (con bundle ritardato 1,2 s, a 500 ms `body` era chiaro: la media query copriva solo `html`) | basso/medio | fallback scuro esteso a `body` (`html:not([data-theme]) body`) e due `meta theme-color` con `media` (chiaro `#9a3b26`, scuro `#161513`), aggiornati dal JS. Verificato con bundle ritardato 1,8 s: a 500 ms `data-theme` assente, `html` e `body` `rgb(22,21,19)`, meta scuro `#161513`, `#root` vuoto; a bundle caricato `data-theme=dark`, entrambi i meta `#161513`, stile Dark. Test «F1» in `theme.spec.ts` |
+| 32 | **T1 — toast 3D copre l attribuzione in colonna** per 2,8 s (48×38 px a 1440/768; 42×34 a 844/568) | basso | in colonna il toast sale a `bottom: 66px` (sopra l attribuzione, 44 px + 14 px dal bordo): 568×320 → 371–556 × 181–254 (attribuzione 514–558 × 266–310, gap 12); 768×1024 → 478–756 × 903–958 (attribuzione 708–752 × 966–1010, gap 8); 844×390 → 529–832 × 269–324 (attribuzione 790–834 × 336–380, gap 12); 1440×900 → 1108–1428 × 779–834 (attribuzione 1380–1424 × 842–886, gap 8); nessuna sovrapposizione con controlli o pannello; test colonna esteso a `toast` vs `attrib` |
 
 Tra i difetti corretti, il n. 1 (accesso admin) e il n. 2 (errore tessere) non erano coperti dai test esistenti: sono stati scoperti con sonde browser reali e ora hanno test dedicati.
 
@@ -121,12 +128,12 @@ Note:
 - **Colonna**: pannello 320 px (768×1024), 379 px (1024×768), 420 px (1280, 1440, 1920, 2560); in orizzontale compatto 270–360 px. Tab in fondo al pannello; «Espandi/Riduci» e maniglia nascosti (non sarebbero utili); in orizzontale compatto sono nascosti anche riga del marchio e intestazione del foglio.
 - Le misure delle altezze di intestazione (153/213/226/109/231 a 1440; 1920: 232; 2560: 237) sono il risultato di `ResizeObserver` sul contenuto reale; `--map-top` e le altezze del foglio derivano da esse.
 
-**Numeri verificati sulla build 15:43** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
+**Numeri verificati sulla build 17:13** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
 
 | Voce | Valore misurato |
 | --- | --- |
-| Build | `dist/` 18/12 **15:43**, `index-CjJ0-hVN.js`, `index-DlLCNwbY.css`; suite 159 test |
-| 3D telefono 390×844 | `peek` 232 px → sheetTop **550**, mappa visibile **324 px** (header 226); pitch 57°, bearing −21°, **184 edifici**; toast y 469–542 |
+| Build | `dist/` 18/12 **17:13**, `index-DPqREk0t.js` (1.427.929 B), `index-SM9sUAMk.css` (109.884 B); suite 181 test |
+| 3D telefono 390×844 | `peek` 232 px → sheetTop **550**, mappa visibile **324 px** (header 226); pitch 57°, bearing −21°, **184 edifici**; toast 250×55 a y 487–542 |
 | 3D desktop 1440×900 | pitch 57°, bearing −21°, **276 edifici**; attribuzione 44×44, 3 link |
 | Peek a 320×568 | foglio **216 px** (striscia mappa 137 px); prima scheda 111,6/111,6 px |
 | Prima scheda intera | 320: 112/112 · 360/375/390/414/430: 114/114 · 568×320 e 667×375: 122/122 · 844×390: 103/103 · 768×1024: 133/133 · 1440: 114/114 · 2560: 126/126 (valori arrotondati; fits: true) |
@@ -149,8 +156,12 @@ Misura sul DOM reale (`.tmp/contrast_audit.mjs`), con fusione dei fondi semitras
 | Mappa (390×844) | 103 | **0** | 4,80 (`brand-sub` su carta) |
 | Dettaglio — Informazioni | 185 | **0** | 4,80 (testi `muted` su carta) |
 | Dettaglio — Valutazione | 120 | **0** | 4,80 |
-| Info | 52 | **0** | 4,80 |
+| Info | 58 | **0** | 4,80 |
 | Admin (login) | 5 | **0** | 5,19 |
+
+**Tema scuro** (`.tmp/contrast_dark.mjs`, contesto `colorScheme: dark`): stessa scansione su mappa, dettaglio info/rating, Info (58 elementi) e admin → **103 / 185 / 120 / 58 / 5 elementi, 0 sotto soglia, minimo 6,32** (testi `muted` su superficie notturna).
+
+**Etichette mappa scure** (colore su alone, calcolate): strade principali `#d9d0c3` su `#1a1916` **11,52**; secondarie `#c8bfb1` **9,66**; quartieri `#cfc6b8` **10,40**; città `#f2ecdf` **14,93**; paesi `#ded6c8` **12,19**; villaggi/aerodromo `#c6bcae` **9,38**; acqua `#9dc0cd`/`#14242b` **8,24**; parchi `#a9c1a2`/`#16211a` **8,56**; POI `#cfc5b7` **10,32**; segnaposto «aperto» `#4fca93` sul fondo `#191815` **8,63**; etichette sedi `#f4eee3` sulla mappa **15,37** e sugli edifici `#2a2621` **13,01**.
 
 Coppie chiave ricalcolate (18/12/2026): inchiostro `#201b17` su carta `#f8f4ed` **15,57**; inchiostro tenue `#4c443d` **8,70**; grigio caldo `#756a60` **4,80** su carta / **5,19** su superficie; terracotta `#9a3b26` **6,33** su carta / **6,83** su superficie; bianco su terracotta **6,94**; gradiente del pulsante primario: minimo **6,00** su `#a8432b` (massimo 9,53 su `#7a2c1b`); pillole: aperto **6,52**, chiude presto **6,12**, chiuso **5,26**, da verificare **6,70**; crema del logo `#fbf4e6` su terracotta **6,34**, su `#b54c31` **4,75**.
 
@@ -162,8 +173,10 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 
 - Stile `/map-style.json`: **54 layer nello stile** + 7 layer applicativi aggiunti a runtime (venues-halo, venues-points, venues-labels, pois-points, pois-labels, user-ring, user-dot) = **61 layer** nell istanza; sorgente `openmaptiles`; 0 errori console, 0 risposte ≥ 400, 0 richieste fallite.
 - A zoom 14,1 (1440×900, mappa 1010×900): 15 sedi visibili su 18, 272 edifici, 22 poligoni d acqua, 3 parchi, 171 strade secondarie, 610 minori, 214 di servizio, 172 sentieri, 9 tratte ferroviarie, 251 puntini POI (25 classi, ranghi 1–6), 4 POI dell app con etichetta, 11 etichette di sede su 15 visibili (le altre nascoste per collisione, raggiungibili da marker/elenco).
-- **3D desktop** (1440×900): stato iniziale pitch 0, bearing 0, `building-3d` = `none`; dopo un tocco **pitch 57, bearing −21**, layer `visible`, **276 edifici** estrusi, `#map[data-pitch]="57"`; dopo il secondo tocco pitch 0, bearing 0, layer `none`, `data-pitch="0"`. Opacità 0,94. Toast «Vista 3D attiva: ruota con due dita o Maiusc + trascina», etichetta «3D» visibile sul pulsante (64×44).
-- **3D telefono** (390×844): il foglio parte da `peek` (232 px); attivando il 3D resta `peek` con sheetTop **550** e **324 px** di mappa visibile sotto l intestazione (header 226); pitch 57°, bearing −21°, layer `visible`, **184 edifici**; `aria-pressed="true"`; toast a y 469–542 (h 73), sopra il foglio (550) e non sopra le schede.
+- **3D desktop** (1440×900): stato iniziale pitch 0, bearing 0, `building-3d` = `none`; dopo un tocco **pitch 57, bearing −21**, layer `visible`, **276 edifici** estrusi, `#map[data-pitch]="57"`; dopo il secondo tocco pitch 0, bearing 0, layer `none`, `data-pitch="0"`. Etichetta «3D» visibile sul pulsante (64×44), `aria-pressed`, `dragRotate` attivo in 3D. Toast «Vista 3D attiva: ruota con due dita o Ctrl + trascina» (corretto nella revisione 5: il gesto mouse è Ctrl + trascina / tasto destro, non Maiusc).
+- **3D telefono** (390×844): il foglio parte da `peek` (232 px); attivando il 3D resta `peek` con sheetTop **550** e **324 px** di mappa visibile sotto l intestazione (header 226); pitch 57°, bearing −21°, layer `visible`, **184 edifici**; `aria-pressed="true"`; toast 250×55 a y 487–542, sopra il foglio (550) e senza sovrapposizioni con controlli (236–280) o attribuzione (500–544).
+- **3D — revisione 5**: gli edifici non hanno più un colore piatto ma una **rampa legata ad altezza reale** (`render_height`, in metri) con `fill-extrusion-vertical-gradient: true`: chiaro `0 #efe5d3 → 10 #e4d7c1 → 22 #d6c4a9 → 38 #c6b191`; scuro `0 #3b352e → 12 #4b4339 → 26 #5c5244 → 42 #6c604f`. Luce 0,90 (chiaro) / 0,72 (scuro); cielo scuro `#0f1720`, orizzonte `#26292c`. Edifici renderizzati: **276** a 1440×900 (chiaro e scuro), **198** a 768×1024, **184** a 390×844, **166** a 320×568, **149** a 844×390, **76** a 568×320. 
+- **3D — gesti verificati** (sono quelli che MapLibre supporta davvero): **due dita** in rotazione sul touch; **Ctrl + trascina** (o **tasto destro** trascinato) con il mouse; **Maiusc + frecce** da tastiera (←/→ bearing, ↑/↓ pitch). Verificato che **Maiusc + trascina NON ruota** (era il testo sbagliato del toast); Ctrl+drag e right-drag sì: right-drag porta il bearing da −21° a `67°, il pitch resta 57°. Da tastiera: Maiusc+←/→ cambia il bearing, Maiusc+↑ porta il pitch a 60° (massimo MapLibre), Maiusc+↓ lo riduce (57→37). Il secondo tocco sul pulsante 3D riporta pitch 0, bearing 0, layer `none`, `data-pitch="0"`. Invio/Spazio attivano e disattivano il 3D; con «riduci il movimento» la camera va a 57° senza animazione. 
 - **Errore tessere** (bloccando `tiles.openfreemap.org`): `data-map="error"` entro ~3,2 s, avviso `role="alert"` «Mappa non disponibile: controlla la connessione.» + credito dati + «Riprova» **77×44**, controlli, zoom e attribuzione MapLibre nascosti; sbloccando e premendo «Riprova» → `data-map="ready"`, `tilesLoaded=true`, edifici/acqua/strade renderizzati (>10 feature di base), stile «Ferrara Study Map - Apple-inspired»; nessun avviso residuo.
 - **Tessere lente** (ritardo 6 s su tutte le richieste): a 5 s l avviso di caricamento mostra «Caricamento lento della mappa…» (con credito dati); il watchdog da creazione (8 s) non scatta perché la prima tessera arriva a ~6 s; il caricamento completo (circa 20 richieste su 6 connessioni, tutte ritardate 6 s) si chiude intorno ai **20 s**, quando lo stato passa a `ready` e l avviso sparisce. Verificato dal test E2E «tessere lente (6 s)»: messaggio «lento» visibile con `data-map="loading"`, poi `ready` entro 20 s.
 - **Ritorno della connessione**: se la mappa è in errore e arriva l evento `online`, la mappa viene ricreata da sola e torna `ready` (test E2E); in alternativa «Riprova». Se le tessere arrivano dopo l errore senza nuovo tentativo, lo stato torna `ready` appena `sourcedata` riceve una tessera di base dopo il load.
@@ -181,8 +194,10 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 - **Resize a runtime**: 375×667 → 1024×768 → 320×568: overlay → colonna → overlay, senza ricaricare e senza sovrapposizioni; titoli delle card integri; prima scheda intera a 320.
 - **Mappa**: marker cliccabili (area 9 px), selezione, zoom 44×44, controlli posizione/3D/inquadra; geolocalizzazione solo su consenso (non testata con GPS reale).
 - **Ritorno dal dettaglio**: scheda aperta da «Aperto» → chiusura → `#/aperto`; da mappa o deep link → `#/mappa`.
+- **3D + scheda**: un marker toccato in 3D apre la scheda; chiusa la scheda si torna alla mappa con la vista 3D **ancora attiva** (pitch 57°, bearing −21°, `aria-pressed="true"`, edifici ancora renderizzati).
+- **Tema**: in Info → «Aspetto» → Automatico/Chiaro/Scuro; la scelta è salvata in `localStorage['fsm-theme']` e persiste al ricaricamento; «Automatico» segue il dispositivo e reagisce anche a runtime (cambio `prefers-color-scheme` con mappa ricreata e `ready`). Il tema è applicato prima del primo render; con bundle ritardato il fallback CSS copre `html` e `body` e i due `meta theme-color` con `media` danno già il colore giusto (F1; nessun lampo chiaro). Cambiando tema la mappa viene ricreata con lo stile chiaro/scuro; se il 3D era attivo torna in pianta (comportamento dichiarato).
 - **Testi e grammatica**: «1 luogo»/«N luoghi» sia nel sottotitolo del foglio sia in `brand-sub`; «1 sede aperta»/«N sedi aperte»; «1.635 posti» con punto; nessun «posti posti» (card: «137 posti», scheda: «137 posti»).
-- **Toast**: compare sopra il foglio, dentro l area mappa (390×844, 3D: y 469–542; foglio a 550), non copre le schede; con foglio a schermo intero torna sopra la barra di navigazione; in colonna è centrato nella mappa.
+- **Toast**: compare sopra il foglio, dentro l area mappa (390×844, 3D: 250×55 a y 487–542; foglio a 550), non copre le schede né controlli/attribuzione; con foglio a schermo intero torna sopra la barra di navigazione; in colonna è in basso a **destra** dentro la mappa e **sopra l attribuzione**: 568×320 → 371–556 × 181–254 (attribuzione 514–558 × 266–310, gap 12; controlli 284–348); 768×1024 → 478–756 × 903–958 (attribuzione 708–752 × 966–1010, gap 8); 844×390 → 529–832 × 269–324 (attribuzione 790–834 × 336–380, gap 12); 1440×900 → 1108–1428 × 779–834 (attribuzione 1380–1424 × 842–886, gap 8): non tocca controlli, attribuzione né pannello.
 
 ## 8. Accessibilità
 
@@ -192,6 +207,7 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 - **Tap target ≥ 44×44 senza eccezioni**: tab, chip, icon-btn, maniglia, zoom (44), attribuzione (44), clear ricerca (44), 3D (64×44); Ricerca 44–46 px con font 16 px.
 - **Tipografia**: scala chiusa a 8 dimensioni (11/13/15/16/17/22/28/36 px); il testo più piccolo è 11 px (sottotitolo del marchio, etichette dei tab, pillole, crediti, intestazioni di tabella; l attribuzione MapLibre usa 11 px nativi); 16 px solo per input e ricerca; tutti i testi a 11 px hanno contrasto ≥ 4,80:1.
 - `prefers-reduced-motion` (transizioni 0 s, animazioni 0,01 ms), `prefers-reduced-transparency` (senza blur), `prefers-contrast: more`; `-webkit-backdrop-filter` accanto a `backdrop-filter`; nessun testo obbligatorio in maiuscolo.
+- **Tema**: in Info i chip Automatico/Chiaro/Scuro sono bersagli 44 px con `aria-pressed`; la nota di stato è `aria-live="polite"`; il tema risolto è scritto su `<html data-theme="light|dark">` e `color-scheme` segue il tema (scrollbar e controlli nativi); il contrasto nel tema scuro è verificato (0 fail, minimo 6,32; etichette mappa 8,24–14,93; segnaposto 8,63).
 - Non verificati: screen reader reali (NVDA/VoiceOver), test con utenti, Lighthouse.
 
 ## 9. Esito della suite completa finale
@@ -199,30 +215,113 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 | Comando | Esito |
 | --- | --- |
 | `npm run test:unit` | 15/15 passed |
-| `npx playwright test` (suite completa, 7 file, 159 test) | **159/159 passed** (2,6 min, build 15:43); il revisore indipendente ha rieseguito 159/159 sulla build 15:43 (configurazione isolata, 2,2 min) e sulla 15:29 (1,9 min); verdetto finale **APPROVATO 9,2/10** (`MASTER_REVIEW.md` §10) |
+| `npx playwright test` (suite completa, 9 file, 181 test) | **181/181 passed** (4,7 min, build 17:13); il revisore indipendente ha rieseguito 179/179 sulla build 16:43 (4,1 min) e dato **APPROVATO 9,3/10** (`MASTER_REVIEW.md` §11); F1/T1 chiusi nella build 17:13 (addendum in `MASTER_REVIEW.md`) |
 
-Dettaglio della run 9 (revisione 4: scala tipografica e raggi chiusi, L2/L5; `npx playwright test`, 18/12/2026, build `dist/` del 15:43, congelata dopo l ultima correzione; anche le build 14:30 e 14:56 avevano dato 159/159; il revisore ha rieseguito 159/159 sulla 15:43 con configurazione isolata su 8792 in 2,2 min):
-
-> Nota di trasparenza: una run intermedia lanciata in parallelo a quella del revisore (stesso `test-results/`) è fallita in chiusura del browser (`ENOENT` su un file di trace, non nell app); la run pulita successiva su 8791 (2,3 min) e quella isolata del revisore su 8792 (1,9 min) danno entrambe 159/159. `pwa.spec.ts` è stato reso indipendente dalla porta.
+Dettaglio della run 11 (revisione 6: chiusura F1/T1; `npx playwright test`, 18/12/2026, build `dist/` del 17:13, congelata dopo l ultima correzione; anche le build 14:30, 14:56, 15:43 e 16:43 avevano dato 159/159 e 179/179):
 
 ```text
-Running 159 tests using 1 worker
-159 passed (2.6m)
+Running 181 tests using 1 worker
+181 passed (4.7m)
 EXIT=0
 ```
 
-Ripartizione: `responsive.spec.ts` **42 test × 2 profili = 84** (16 viewport × 2 + filtri a 320 + foglio/chip + drag + orizzontale + resize + 3 test tessere [errore, lente, online] + 2 test 3D); `app.spec.ts` 5 × 2 = 10; `detail.spec.ts` 6 × 2 = 12; `a11y.spec.ts` 13 × 2 = 26; `pwa.spec.ts` 6 × 2 = 12; `admin.spec.ts` 1 × 2 = 2; `api.spec.ts` 13 sul progetto `api`. Totale 84+10+12+26+12+2+13 = **159**. I test 3D e tessere richiedono rete verso `tiles.openfreemap.org` e si saltano con motivazione esplicita se il fornitore non è raggiungibile; in questa esecuzione sono stati eseguiti (non saltati).
+Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport × 2 + filtri a 320 + foglio/chip + drag + orizzontale + resize + 3 test tessere [errore, lente, online] + 2 test 3D); **`theme.spec.ts` 5 × 2 = 10** (automatico + cambio runtime, scelta manuale/persistenza, contrasto token, layout scuro + dettaglio/Info, F1 con bundle ritardato); **`three-d.spec.ts` 6 × 2 = 12** (camera/rampa/ritorno, rotazione mouse+tastiera, 390×844 con toast e nessuna sovrapposizione, marker in 3D → scheda → 3D attiva, 768×1024 e 568×320 con toast vs controlli e attribuzione, tastiera + riduci-movimento); `app.spec.ts` 5 × 2 = 10; `detail.spec.ts` 6 × 2 = 12; `a11y.spec.ts` 13 × 2 = 26; `pwa.spec.ts` 6 × 2 = 12; `admin.spec.ts` 1 × 2 = 2; `api.spec.ts` 13 sul progetto `api`. Totale 84+10+12+10+12+26+12+2+13 = **181**. I test 3D, tema in rete e tessere richiedono rete verso `tiles.openfreemap.org` e si saltano con motivazione esplicita se il fornitore non è raggiungibile; in questa esecuzione sono stati eseguiti (non saltati).
 
 ## 10. Limiti residui
 
-- Nessun test su dispositivo fisico, Safari/iOS reale, Firefox, Android reale; nessuna misura di FPS/batteria/memoria, in particolare per la vista 3D.
+- Nessun test su dispositivo fisico, Safari/iOS reale, Firefox, Android reale; nessuna misura di FPS/batteria/memoria, in particolare per la vista 3D. La rotazione a due dita sul touch non è stata provata con dita reali: sono verificati l abilitazione degli handler MapLibre, il trascinamento con mouse (Ctrl/tasto destro) e la tastiera (Maiusc + frecce).
 - OpenFreeMap non offre SLA: se cambia o si interrompe, la mappa mostra l errore con «Riprova»; le tessere non sono scaricabili offline in blocco (scelta dichiarata). Se i soli glifi non fossero raggiungibili, la mappa resterebbe leggibile ma senza etichette: non è stato aggiunto un avviso specifico per i glifi.
-- Tema scuro assente (interfaccia solo chiara).
-- **Scala tipografica e raggi: chiusi** (revisione 4). Testo: 8 dimensioni (11/13/15/16/17/22/28/36 px) con token `--fs-*`; raggi: 10/12/16/22/28/999 con token `--radius-*` (più `50%` per cerchi e punti); rimossi i valori ad hoc, compreso il 13 px del primo pulsante dello zoom (L2) e l 11,2 px del sottotitolo del marchio (ora 11 px).
-- Rilievi minori della terza revisione indipendente: **L1** chiuso (banner errore 320×568: 163–287, foglio a 290 → +3 px); **L2** chiuso (raggio 13 px eliminato); **L3** chiuso (righe storiche ripulite); **L4** resta: in orizzontale l input di ricerca è alto 42 px dentro un area di tocco di 44 px (area effettiva 44 px, nessun problema funzionale; dichiarato); **L5** mitigato: dopo 5 s di attesa l avviso mostra «Caricamento lento della mappa…», il watchdog da creazione scatta a 8 s; con tessere ritardate 6 s il messaggio compare e la mappa arriva a ready.
+- **Tema**: chiaro/scuro disponibile e automatico dal dispositivo; la mappa viene ricreata al cambio tema e l eventuale vista 3D torna in pianta (dichiarato). Con bundle ritardato, prima del JS il fallback CSS copre `html` e `body` e i due `meta theme-color` con `media` danno già il colore giusto (F1 chiuso; a 500 ms con sistema scuro `html` e `body` sono `rgb(22,21,19)`). Il manifest PWA e le icone (favicon, apple-touch) restano chiari: lo splash e la barra all avvio possono essere chiari finché il tema non viene applicato. Nel tema scuro le fotografie restano quelle originali (nessun filtro). Non c è un test con screen reader sul cambio tema.
+- **3D**: le altezze sono `render_height` di OpenMapTiles (non misure nostre); gli edifici non mappati in OSM restano piatti e non ci sono ombre proiettate realistiche (MapLibre `fill-extrusion` non le supporta: il rilievo viene da rampa di colore, gradiente verticale, luce e cielo). La vista 3D richiede zoom ≥ 15,2 e rete per le tessere. Il toast 3D copre per 2,8 s una piccola area della mappa: in overlay sopra il foglio, in colonna sopra l attribuzione (dopo T1: gap 8–12 px), mai controlli, attribuzione o schede.
+- **Maiusc + trascina** non ruota ma attiva il **box-zoom** di MapLibre (zoom 15,2 → circa 19 in un drag di 70 px): è un gesto di libreria, non pubblicizzato in Info e non interferisce con Ctrl/tasto destro/Maiusc+frecce.
+- **Storage**: il tema usa solo `localStorage['fsm-theme']`; resta anche `fsm.device.v1`, identificativo casuale preesistente per i voti (dichiarato in Info/Privacy), non usato dal tema.
+- Scala tipografica e raggi: **chiusi** (revisione 4). Testo: 8 dimensioni (11/13/15/16/17/22/28/36 px) con token `--fs-*`; raggi: 10/12/16/22/28/999 con token `--radius-*` (più `50%` per cerchi e punti); rimossi i valori ad hoc, compreso il 13 px del primo pulsante dello zoom (L2) e l 11,2 px del sottotitolo del marchio (ora 11 px).
+- Rilievi minori della terza revisione indipendente: **L1** chiuso (banner errore 320×568: 163–287, foglio a 290 → +3 px); **L2** chiuso (raggio 13 px eliminato); **L3** chiuso (righe storiche ripulite); **L4** resta: in orizzontale l input di ricerca è alto 42 px dentro un area di tocco di 44 px (area effettiva 44 px, nessun problema funzionale; dichiarato); **L5** mitigato: dopo 5 s di attesa l avviso mostra «Caricamento lento della mappa…», il watchdog da creazione scatta a 8 s; con tessere ritardate 6 s il messaggio compare e la mappa arriva a ready intorno ai 20 s.
 - A 320×568 e in orizzontale la riga dei filtri mostra 2–3 chip su 5 (sempre «Tutti» e «Aperto ora»); le altre si raggiungono con scorrimento, sfumatura, rotella, tastiera e swipe (scelta per non sacrificare la striscia di mappa). Da 360 px in su tutte e 5 sono visibili su due righe.
 - Il foglio a metà a 375×667 (253 px) è solo 21 px più alto del peek (232 px): i due snap sono quasi equivalenti su schermi bassi; il pieno resta distinto. Il default è `peek` su tutti gli overlay.
 - Il rating della community è dietro il tab «Valutazione», ora in alto: resta un tab, non un riepilogo nella scheda.
 - `window.__fsmMap` e `#map[data-pitch]` sono esposti per QA: nessun dato personale, ma vanno ricordati come superficie di debug.
 - Amministrazione: la tabella ha `min-width: 760px` e scorre orizzontalmente nel contenitore; su schermi molto stretti è utilizzabile ma non è un layout mobile nativo (rotta riservata).
 - Il DB E2E persistente (`.tmp/e2e-data`) contiene segnalazioni e voti di test: non fanno parte del deliverable.
+
+## 11. Tema chiaro/scuro
+
+**Requisito**: «modalità dark/light che si adatta in base alla modalità del dispositivo». Implementata come tema **automatico** dal dispositivo, con possibilità di forzarlo.
+
+### 11.1 Come funziona
+
+- `src/lib/theme.ts`: modalità `auto` (predefinita) | `light` | `dark`; `resolveTheme()` legge `prefers-color-scheme`; `applyThemeMode()` scrive `<html data-theme="light|dark">`, aggiorna **tutti** i `meta[name="theme-color"]` (#9a3b26 chiaro, #161513 scuro) e `color-scheme`; `watchSystemTheme()` ascolta i cambi di sistema con `matchMedia`.
+- `src/main.tsx` applica il tema **prima di montare React**. Prima del JS il fallback CSS scuro copre `html` **e `body`** (`html:not([data-theme])` + `html:not([data-theme]) body`) e `index.html` dichiara due `meta theme-color` con `media` (chiaro `#9a3b26`, scuro `#161513`), poi aggiornati dal JS; `color-scheme: light dark`. Nessuno script inline (rispetta la CSP `script-src 'self'`).
+- `App.tsx`: stato `themeMode` + `resolvedTheme`; effetto che applica/salva la scelta e, in `auto`, ascolta il sistema; al cambio del tema risolto la mappa viene ricreata (`key={mapKey-theme}`) con lo stile giusto.
+- **Info → «Aspetto»**: tre chip `Automatico / Chiaro / Scuro` (44 px, `aria-pressed`, `role="group"`), nota `aria-live` («Tema automatico: ora scuro, segue il dispositivo.» / «Tema forzato: chiaro…»). La scelta è salvata in `localStorage['fsm-theme']` (solo la modalità); resta anche `fsm.device.v1`, identificativo casuale preesistente per i voti, non usato dal tema.
+- **Mappa**: `public/map-style-dark.json` (54 layer, stesse sorgenti/filtri/font) generato da `scripts/build-map-style-dark.mjs`; palette scura di segnaposto/etichette/POI/posizione in `MARKER_PALETTES.dark`; scena 3D scura (cielo `#0f1720`, luce 0,72, rampa edifici scura); icone MapLibre schiarite via CSS; attribuzione e controlli usano i token del tema.
+- **Marchio**: la tessera usa `--brand-1/2/3` (chiaro `#b54c31 → #9a3b26 → #7a2c1b`; scuro `#c96243 → #b24a30 → #983c26`), il simbolo resta crema `#fbf4e6`; variante `mono` invariata (`currentColor`). Favicon, icone PWA e `og-image` restano chiari (nota in §10).
+- **Service worker**: entrambi gli stili sono nel precache (20 voci, 2.239 KiB) e in `StaleWhileRevalidate` (`fsm-map-style`); la mappa scura funziona anche offline come quella chiara.
+
+### 11.2 Token del tema scuro (verificati)
+
+| Token | Chiaro | Scuro | Contrasto nel tema scuro |
+| --- | --- | --- | --- |
+| `--paper` / `--surface` | `#f8f4ed` / `#fffdfa` | `#161513` / `#201e1b` | — |
+| `--ink` su carta/superficie | `#201b17` | `#f3ede3` | 15,7 / 14,3 |
+| `--ink-soft` su superficie | `#4c443d` | `#d2c9bc` | 10,2 |
+| `--muted` su superficie | `#756a60` | `#a99e90` | 6,32 (minimo UI scura) |
+| `--brick` (accento/focus) su superficie | `#9a3b26` | `#e08a6c` | 6,35 |
+| `--brick-dark` (link) su superficie | `#7a2c1b` | `#f0a184` | 8,03 |
+| `--open` su `--open-bg` | `#17603f` / `#e6f1e9` | `#7ad6a8` / `#173327` | 7,80 |
+| `--soon` su `--soon-bg` | `#7a5200` / `#fbf0d8` | `#f2c46b` / `#392e15` | 8,18 |
+| `--closed` su `--closed-bg` | `#675e56` / `#efe9e1` | `#c9c0b4` / `#2b2824` | 8,16 |
+| `--unknown` su `--unknown-bg` | `#47546a` / `#edf0f5` | `#a9bdd9` / `#1e2937` | 7,68 |
+| CTA (testo bianco su `--cta-2/3`) | `#9a3b26` / `#7a2c1b` | invariati | 6,94 / 9,53 |
+| Marchio (crema su `--brand-2/3`) | `#9a3b26` / `#7a2c1b` | `#b24a30` / `#983c26` | 4,90 / 6,37 |
+
+I valori esatti sono calcolati dal test `theme.spec.ts` («contrasto dei token di colore: WCAG AA in entrambi i temi»): 23 coppie, tutte ≥ 4,5 in chiaro e in scuro.
+
+### 11.3 Verifiche
+
+- **Automatico**: contesto `colorScheme: dark` → `data-theme=dark`, fondo `rgb(22,21,19)`, `theme-color` #161513, stile «Ferrara Study Map - Apple-inspired Dark», fondo mappa `#191815`, acqua `#1c2f37`, etichette `#f2ecdf` con alone `#1a1916`, bordo segnaposto `#171614`, etichette sedi `#f4eee3`, POI `#f0e9de`, tessera `#c96243` (`rgb(201,98,67)`); 3D: rampa scura, cielo `#0f1720`, luce 0,72, 276 edifici. Contesto chiaro → stile chiaro, fondo `#f8f4ec`, bordo segnaposto bianco, tessera `#b54c31`. Cambio `prefers-color-scheme` a runtime → `data-theme` cambia, mappa ricreata e `ready`.
+- **F1 (lampo pre-JS)**: con bundle ritardato 1,8 s e sistema scuro, a 500 ms `data-theme` assente, `html` e `body` **rgb(22,21,19)**, meta scuro `#161513`, `#root` vuoto; a bundle caricato `data-theme=dark`, entrambi i meta `#161513`, stile Dark. Test «F1» in `theme.spec.ts`.
+- **Scelta manuale** (dispositivo scuro): Chiaro → `data-theme=light`, `stored=light`, nota e `aria-pressed` coerenti, fondo chiaro; reload → resta chiaro; mappa → stile chiaro, tessera `rgb(181,76,49)`. Scuro → mappa scura, tessera `rgb(201,98,67)`. Automatico → torna a seguire il dispositivo (scuro) con `stored=auto`.
+- **Contrasto**: scansione DOM completa in scuro → mappa 103, dettaglio info 185, dettaglio rating 120, Info 58, admin 5 elementi; **0 sotto soglia, minimo 6,32** (in chiaro: 0 sotto soglia, minimo 4,80). Etichette mappa scure 8,24–14,93; segnaposto 8,63; etichette sedi 15,37 sulla mappa e 13,01 sugli edifici.
+- **Layout scuro** (6 viewport): 320×568, 360×640, 390×844, 568×320, 768×1024, 1440×900 → stessi header/sheetTop del tema chiaro (153/213/226/109/231), prima scheda intera ovunque, overflow 0; dettaglio 390: fondo `rgb(22,21,19)`, titolo `rgb(243,237,227)`, overflow 0; Info: card `rgb(32,30,27)`, chip Aspetto presenti, nota «Tema automatico: ora scuro».
+- **Nessuna regressione in chiaro**: tutti i numeri della revisione 4 restano validi (header, sheetTop, prima scheda, 3D, contrasto 103/185/120/58/5 con minimo 4,80).
+
+## 12. Vista 3D: dettagli e gesti verificati
+
+### 12.1 Cosa fa
+
+- Layer `building-3d` dello stile (`fill-extrusion`, `minzoom 14`): altezza `render_height`, base `render_min_height`, filtro `hide_3d`; il pulsante «3D» (icona a strati + etichetta, 64×44) porta la camera a **pitch 57°, bearing −21°**, zoom ≥ **15,2**, mostra il layer; il secondo tocco riporta pitch 0/bearing 0 e nasconde il layer (`dragRotate` disabilitato in 2D).
+- **Resa**: rampa di colore per altezza (`render_height`) in chiaro e in scuro, `fill-extrusion-vertical-gradient: true`, luce direzionale 0,90 (chiaro) / 0,72 (scuro), cielo/foschia dedicati; nessun colore piatto.
+- **Telefono**: il foglio resta a `peek` (390×844: sheetTop 550, mappa visibile 324 px); il toast informa «Vista 3D attiva: ruota con due dita o Ctrl + trascina»; il pulsante resta `aria-pressed="true"`.
+- **Colonna**: pulsante in basso a sinistra nella mappa; toast in basso a destra dentro la mappa (non copre i controlli né il pannello).
+- **Round-trip**: un marker toccato in 3D apre la scheda; chiusa, la camera resta inclinata (pitch 57, bearing −21) e il 3D attivo.
+- **Tema scuro**: stessa geometria e stessi edifici; rampa, cielo e luce cambiano con il tema.
+
+### 12.2 Gesti (verificati con sonde browser reali)
+
+| Gesto | Effetto | Verifica |
+| --- | --- | --- |
+| Due dita in rotazione (touch) | ruota la camera | handler `touchZoomRotate.enableRotation()` attivo in 3D; non provato con dita reali |
+| **Ctrl + trascina** (mouse) | ruota (bearing) | verificato: −21° → `+75°`, pitch invariato |
+| **Tasto destro trascinato** | ruota (bearing) | verificato: −21° → `+67°`, pitch invariato |
+| **Maiusc + ←/→** (tastiera) | ruota (bearing) | verificato: −21° → −36° / +95° |
+| **Maiusc + ↑/↓** (tastiera) | inclina (pitch) | verificato: 57° → 60° (max) / 37° |
+| **Maiusc + trascina** | **non** ruota; attiva il **box-zoom** MapLibre (zoom 15,2 → circa 19 in un drag di 70 px) | verificato: bearing invariato (per questo il vecchio testo del toast era sbagliato ed è stato corretto); è un gesto di libreria, non pubblicizzato in Info |
+| Secondo tocco sul pulsante 3D | torna in pianta: pitch 0, bearing 0, layer `none`, `data-pitch="0"` | verificato |
+| Invio / Spazio sul pulsante | attiva/disattiva | verificato |
+| «Riduci il movimento» | camera a 57° senza animazione | verificato |
+
+### 12.3 Edifici renderizzati per viewport
+
+| Viewport | Edifici 3D | Note |
+| --- | --- | --- |
+| 1440×900 | 276 | mappa 1020×900; toast 1108–1428 × 779–834, attribuzione 1380–1424 × 842–886 (gap 8), controlli 440–504 |
+| 768×1024 | 198 | colonna; toast 478–756 × 903–958, attribuzione 708–752 × 966–1010 (gap 8), controlli 340–404 |
+| 390×844 | 184 | overlay peek; strip 324 px; toast 250×55 a 487–542 |
+| 320×568 | 166 | overlay peek; toast 205×55 a 227–282 (controlli 163–207, attribuzione 240–284: nessuna sovrapposizione) |
+| 844×390 | 149 | orizzontale; toast 529–832 × 269–324, attribuzione 790–834 × 336–380 (gap 12), controlli 368–432 |
+| 568×320 | 76 | orizzontale stretto; toast 371–556 × 181–254, attribuzione 514–558 × 266–310 (gap 12), controlli 284–348: nessuna sovrapposizione |
+
+### 12.4 Test
+
+`tests/e2e/three-d.spec.ts` (6 test × 2 profili): camera/rampa/ritorno; rotazione mouse+tastiera; 390×844 con toast e nessuna sovrapposizione; marker in 3D → scheda → 3D attiva; 768×1024 e 568×320; tastiera + riduci-movimento. Il test colonna verifica anche `toast` vs `attrib` e `toast` vs controlli. Restano anche i 2 test 3D in `responsive.spec.ts` (desktop e telefono).

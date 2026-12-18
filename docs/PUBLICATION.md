@@ -10,7 +10,52 @@
 | Dominio previsto | sottodominio gratuito `<progetto>.pages.dev` (dominio custom opzionale) |
 | Costo atteso | 0 € entro i limiti Free, **senza alcuna garanzia di gratuità perpetua** |
 | Documento di riferimento per i limiti | [`EXTERNAL_SERVICES.md`](./EXTERNAL_SERVICES.md) |
-| Ultima verifica delle fonti | 2026-12-14; integrazioni 2026-12-15; restyling 2026-12-18 |
+| Ultima verifica delle fonti | 2026-12-14; integrazioni 2026-12-15; restyling 2026-12-18; tema scuro e 3D 2026-12-18 |
+
+---
+
+## 0. Come creare gli account (guida rapida per l'utente)
+
+Nessun account è stato creato da chi scrive: servono il **tuo** account GitHub e il **tuo** account Cloudflare. Sono gratuiti e non richiedono carta di credito per i piani Free usati qui (verifica i limiti aggiornati al momento della creazione: cambiano nel tempo).
+
+### 0.1 GitHub (per il codice)
+
+1. Vai su **https://github.com/signup**, crea l'account (email, password, username), verifica l'email e attiva la **2FA** (Impostazioni → Password and authentication → Two-factor authentication).
+2. Crea un **nuovo repository**: **https://github.com/new**. Nome consigliato: `ferrara-study-map`; visibilità **Public** (o Private: Cloudflare Pages funziona anche con repo privati); **non** aggiungere README, `.gitignore` o licenza (il progetto li ha già).
+3. Il progetto locale è già un repository Git con due commit. Per caricarlo, dal terminale nella cartella `FERRARA_STUDY_MAP`:
+   - `git remote add origin https://github.com/<tuo-username>/ferrara-study-map.git`
+   - `git push -u origin main`
+   - Se GitHub chiede l'autenticazione: usa un **Personal Access Token** (Settings → Developer settings → Personal access tokens → Fine-grained tokens → *Generate new token*: accesso **solo** al repository `ferrara-study-map`, permesso *Contents: Read and write*; scadenza breve) come password, oppure configura una chiave SSH. Non incollare password o token in chat/file del progetto.
+4. **Cosa mi serve da te** (perché possa fare il push e il deploy io): l'URL del repository e, se vuoi che carichi io il codice, un **fine-grained token** limitato a quel repository con *Contents: Read and write* (revocabile in qualsiasi momento). In alternativa fai tu il `git push` e mi comunichi solo l'URL.
+
+### 0.2 Cloudflare (per il sito, l'API e il database)
+
+1. Vai su **https://dash.cloudflare.com/sign-up**, crea l'account (email + password), verifica l'email, attiva la **2FA** (My Profile → Authentication).
+2. Nel dashboard, prendi l'**Account ID**: è nella barra laterale di *Workers & Pages* (o nell'URL del dashboard, `dash.cloudflare.com/<account-id>/...`).
+3. Crea un **API token** per la CLI/dashboard: **My Profile → API Tokens → Create Token → Create Custom Token**. Permessi consigliati (minimi per questo progetto):
+   - *Account → Workers Scripts → Edit* (deploy dei Worker)
+   - *Account → Cloudflare Pages → Edit* (se usiamo Pages)
+   - *Account → D1 → Edit* (database)
+   - *Account → Account Settings → Read* (lettura dell'account)
+   - *Zone → Turnstile → Edit* (solo se vuoi che crei io il widget; altrimenti lo crei dal dashboard)
+   - *Account resources*: solo il tuo account; scadenza breve (es. 7–30 giorni). Copia il token **una sola volta** e conservalo in un password manager.
+4. In alternativa al token: `npx wrangler login` apre il browser, tu autorizzi Cloudflare e la CLI salva la sessione su questa macchina; non passa da chat.
+5. **Turnstile** (per proteggere il modulo segnalazioni): dashboard → **Turnstile → Add widget**; nome `Ferrara Study Map`; hostname: `<progetto>.pages.dev` (o `*.pages.dev`, o `workers.dev` a seconda del percorso scelto); modalità *Managed*. Ottieni **Site Key** (pubblica) e **Secret Key** (segreta). Per i test locali esistono le chiavi di test Cloudflare; in produzione la Secret va impostata come segreto del Worker/Pages.
+6. **D1** (database voti/segnalazioni): dashboard → **Storage & Databases → D1 → Create**; nome `ferrara-study-map`. Il database può essere creato anche via `wrangler d1 create`. Lo schema e le migrazioni SQL li preparo io (G6–G7); il tuo Account ID e il token servono per crearli e collegarli.
+
+### 0.3 Cosa mi serve, in sintesi
+
+| Dato | Perché | Come condividerlo in sicurezza |
+| --- | --- | --- |
+| URL del repository GitHub | push del codice e collegamento a Cloudflare | è pubblico (o lo è il nome) |
+| Fine-grained token GitHub (facoltativo) | solo se carico io il codice | token limitato al repo, scadenza breve, revocabile |
+| Account ID Cloudflare | deploy, D1, Turnstile | non è un segreto, ma non serve pubblicarlo |
+| API token Cloudflare con permessi minimi | creare D1/Worker/Turnstile e pubblicare | token a scadenza breve, in un password manager; **non** in chat se evitabile: meglio salvarlo in un file `.env.deploy` locale o in variabile d'ambiente |
+| Site Key + Secret Key Turnstile | protezione del modulo segnalazioni | la Secret solo come segreto Cloudflare/`.env.deploy`, mai nel repo |
+| Nome del progetto `<progetto>.pages.dev` | sottodominio gratuito | preferenza; se occupato Cloudflare aggiunge caratteri |
+| Conferma dei cancelli G5–G10 | notice licenze, D1, Turnstile, rate limit, privacy/retention | le preparo io; serve la tua revisione/approvazione per privacy e contenuti |
+
+> Nota di sicurezza: non incollare password, token completi o codici di recupero in chat. Preferisci token a scadenza breve e revocali appena il deploy è stabile. Nessun segreto va committato: `.gitignore` esclude `.env*`, `.tmp/`, `*.db` e `.artifacts/`; `docs/PUBLICATION.md` non contiene segreti. Il repository verrà scansionato prima del push (G12).
 
 ---
 
@@ -20,9 +65,9 @@ La pubblicazione non è un singolo comando: è una sequenza di cancelli. Ogni vo
 
 | # | Cancello | Stato al 2026-12-18 | Cosa serve | Chi lo chiude |
 | --- | --- | --- | --- | --- |
-| G1 | Approvazione del MASTER alla fase 8 (> 9/10) | **chiuso**: APPROVATO **9,2/10** (`MASTER_REVIEW.md` §10, quinta revisione del 18/12/2026, build 15:43; 159/159 E2E rieseguiti dal revisore) | valutazione esplicita | MASTER |
-| G2 | Account Cloudflare dell'utente + accesso al dashboard | **mancante** (non creato) | account, 2FA, email verificata | utente |
-| G3 | Account GitHub e repository pubblico (o privato) con i sorgenti | **mancante** | repo, branch `main` | utente |
+| G1 | Approvazione del MASTER alla fase 8 (> 9/10) | **chiuso**: APPROVATO **9,3/10** (`MASTER_REVIEW.md` §11, sesta revisione, build 16:43: 3D completata e tema chiaro/scuro; 179/179 E2E del revisore); F1/T1 e residui doc chiusi nella build 17:13 (addendum, 181/181) | valutazione esplicita | MASTER |
+| G2 | Account Cloudflare dell'utente + accesso al dashboard | **in corso** (l'utente sta creando l'account; guida in §0.2) | account, 2FA, email verificata, Account ID, API token minimale | utente |
+| G3 | Account GitHub e repository pubblico (o privato) con i sorgenti | **in corso** (guida in §0.1) | repo, branch `main`; token fine-grained solo se il push lo fa il lead | utente |
 | G4 | File `LICENSE` nella radice (MIT) | **fatto** (15/12/2026) | testo MIT completo; font OFL in `public/fonts/` | sviluppo |
 | G5 | Notice delle licenze di terze parti (MapLibre BSD-3-Clause, React/Vite/Workbox MIT) | **mancante** | pagina “Licenze” o `THIRD_PARTY_NOTICES.txt` (§8.2 di `EXTERNAL_SERVICES.md`) | sviluppo |
 | G6 | Backend portabile su runtime serverless (niente `node:sqlite`, niente filesystem persistente) | **mancante** | Functions/Worker + D1 | sviluppo |
@@ -30,10 +75,10 @@ La pubblicazione non è un singolo comando: è una sequenza di cancelli. Ogni vo
 | G8 | Turnstile sui form pubblici | **mancante** (previsto, non implementato) | widget + verifica server-side | sviluppo |
 | G9 | Rate limiting affidabile su runtime distribuito | **mancante** | storage condiviso (D1/KV) o limite a monte | sviluppo |
 | G10 | Privacy e dati personali rivisti per il pubblico | **da fare** | pagina privacy, base giuridica, retention | MASTER + utente |
-| G11 | Build di produzione verde e artefatto `dist/` verificato in locale | **fatto** (build del 2026-12-18: tsc 0 errori, 15/15 unitari, 159 test E2E (159/159), 16 viewport, 3D verificata; `docs/QA.md`) | `npm run build`, `npm run preview` | sviluppo |
+| G11 | Build di produzione verde e artefatto `dist/` verificato in locale | **fatto** (build del 2026-12-18 17:13: tsc 0 errori, 15/15 unitari, **181 test E2E (181/181)**, 16 viewport, 3D e tema scuro verificati; `docs/QA.md`) | `npm run build`, `npm run preview` | sviluppo |
 | G12 | Nessun segreto nel repository (`.env`, token, chiavi) | **da verificare a ogni push** | `.gitignore`, scansione | sviluppo |
 
-Se anche uno solo dei cancelli G1–G10 è aperto, **la pubblicazione non va eseguita**. È preferibile un sito non pubblicato a un sito pubblicato con licenze o dati personali non sistemati. Al 18/12/2026 G1 (approvazione MASTER, 9,1/10), G4 (`LICENSE`) e G11 (build verificata) sono chiusi; restano aperti G2, G3, G5, G6, G7, G8, G9 e G10. La pubblicazione non è eseguita.
+Se anche uno solo dei cancelli G1–G10 è aperto, **la pubblicazione non va eseguita**. È preferibile un sito non pubblicato a un sito pubblicato con licenze o dati personali non sistemati. Al 18/12/2026 G1 (approvazione MASTER, 9,3/10), G4 (`LICENSE`) e G11 (build verificata, 181/181) sono chiusi; G2 e G3 sono in corso (l'utente sta creando gli account, §0); restano aperti G5 (notice licenze), G6–G7 (Worker + D1 + migrazioni), G8 (Turnstile), G9 (rate limit distribuito) e G10 (privacy/retention per il pubblico). La pubblicazione non è eseguita: nessun deploy, nessun database, nessun token creato o committato.
 
 ---
 

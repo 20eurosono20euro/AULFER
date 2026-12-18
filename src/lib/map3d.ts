@@ -40,6 +40,20 @@ export const SKY_SPEC = {
 };
 
 /**
+ * Cielo del tema scuro: notte desaturata, senza blu acceso, con foschia calda
+ * all'orizzonte per staccare gli edifici dal fondo.
+ */
+export const DARK_SKY_SPEC = {
+  "sky-color": "#0f1720",
+  "horizon-color": "#26292c",
+  "fog-color": "#191b1d",
+  "fog-ground-blend": 0.16,
+  "horizon-fog-blend": 0.42,
+  "sky-horizon-blend": 0.5,
+  "atmosphere-blend": 0.85,
+};
+
+/**
  * Luce direzionale. Il default MapLibre (`intensity: 0.5`, bianco pieno) non
  * distingue le facciate: i volumi sembrano macchie. Alzando l'intensità e
  * spostando la sorgente le pareti si separano per orientamento.
@@ -47,16 +61,42 @@ export const SKY_SPEC = {
 export const LIGHT_SPEC = {
   anchor: "viewport" as const,
   color: "#fff6e8",
-  intensity: 0.82,
-  position: [1.1, 205, 38] as [number, number, number],
+  intensity: 0.9,
+  position: [1.2, 210, 36] as [number, number, number],
+};
+
+/** Luce del tema scuro: più bassa e più calda, per non bruciare i volumi. */
+export const DARK_LIGHT_SPEC = {
+  anchor: "viewport" as const,
+  color: "#ffe6c6",
+  intensity: 0.72,
+  position: [1.2, 210, 36] as [number, number, number],
 };
 
 /**
- * Colore degli edifici in 3D. Lo stile usa `hsl(35,8%,85%)`: quasi bianco su
- * una base quasi bianca. Un tono più caldo e leggermente più scuro dà rilievo
- * senza diventare invadente.
+ * Colore degli edifici in 3D: una rampa legata all'altezza reale
+ * (render_height, in metri) invece di un unico tono piatto. Gli edifici bassi
+ * restano chiari e caldi, i palazzi più alti scendono verso un ocra profondo:
+ * la città acquista gerarchia e le facciate si leggono meglio.
+ * Nel tema scuro la rampa parte da un grigio caldo poco sopra il terreno e
+ * sale verso un ocra più chiaro, così i volumi emergono dal fondo notturno.
  */
-const BUILDING_3D_COLOR = "#cfc6b8";
+export const BUILDING_RAMP_LIGHT = [
+  "interpolate", ["linear"], ["coalesce", ["get", "render_height"], 8],
+  0, "#efe5d3",
+  10, "#e4d7c1",
+  22, "#d6c4a9",
+  38, "#c6b191",
+];
+
+export const BUILDING_RAMP_DARK = [
+  "interpolate", ["linear"], ["coalesce", ["get", "render_height"], 8],
+  0, "#3b352e",
+  12, "#4b4339",
+  26, "#5c5244",
+  42, "#6c604f",
+];
+
 const BUILDING_3D_OPACITY = 0.94;
 
 export function hasBuildingLayer(map: MapLibreMap): boolean {
@@ -68,24 +108,31 @@ export function hasBuildingLayer(map: MapLibreMap): boolean {
 }
 
 /**
- * Applica cielo, luce e colore degli edifici. Da chiamare dopo `load`.
- * Non lancia: se lo stile non supporta una proprietà, la salta.
+ * Applica cielo, luce e resa degli edifici per il tema corrente. Da chiamare
+ * dopo `load`. Non lancia: se lo stile non supporta una proprietà, la salta.
  */
-export function applySceneTuning(map: MapLibreMap): void {
+export function applySceneTuning(map: MapLibreMap, dark = false): void {
   try {
-    map.setSky(SKY_SPEC);
+    map.setSky(dark ? DARK_SKY_SPEC : SKY_SPEC);
   } catch {
     /* cielo non supportato: la mappa resta utilizzabile */
   }
   try {
-    map.setLight(LIGHT_SPEC);
+    map.setLight(dark ? DARK_LIGHT_SPEC : LIGHT_SPEC);
   } catch {
     /* luce non supportata */
   }
   if (!hasBuildingLayer(map)) return;
   try {
-    map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-color", BUILDING_3D_COLOR);
+    // La rampa è un'espressione: MapLibre la valuta per ogni edificio in base
+    // a render_height; niente colori piatti, niente altezze inventate.
+    // La tipizzazione di MapLibre non esporta ExpressionSpecification: il cast
+    // resta confinato a questa chiamata, l'espressione e quella dello stile.
+    // (MapLibre non esporta il tipo ExpressionSpecification: il cast resta qui.)
+    const ramp = (dark ? BUILDING_RAMP_DARK : BUILDING_RAMP_LIGHT) as unknown as never;
+    map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-color", ramp);
     map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-opacity", BUILDING_3D_OPACITY);
+    map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-vertical-gradient", true);
   } catch {
     /* paint non modificabile: si tengono i valori dello stile */
   }
