@@ -87,7 +87,7 @@ export function InfoPage({
             accanto ai controlli della mappa, attiva la vista 3D: gli edifici vengono estrusi con le altezze indicate dai dati cartografici e la camera
             si inclina; premendolo di nuovo si torna in pianta. La vista 3D si attiva solo da un livello di zoom in cui gli edifici sono disponibili.
             Per ruotare: due dita sul touch, Ctrl + trascina (o tasto destro) con il mouse, Maiusc + frecce da tastiera. Gli edifici hanno
-            un&apos;altezza e un colore legati ai dati e alla luce del tema.
+            un&apos;altezza e un colore legati ai dati e alla luce del tema. In 3D compaiono anche i <strong>monumenti modellati in 3D</strong> con Blender da footprint e altezze OpenStreetMap: Castello Estense (con le quattro torri e il fossato), Cattedrale di San Giorgio, Palazzo dei Diamanti, Palazzo della Ragione e Palazzo Municipale.
           </p>
           <p className="small">
             Con «riduci il movimento» attivo la camera si sposta senza animazione. Se le tessere non sono raggiungibili, o se lo stile non si carica,

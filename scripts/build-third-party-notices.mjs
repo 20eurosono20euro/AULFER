@@ -110,6 +110,7 @@ lines.push("- Dati © OpenStreetMap contributors — Open Database License (ODbL
 lines.push("  https://www.openstreetmap.org/copyright — https://opendatacommons.org/licenses/odbl/");
 lines.push("- OpenMapTiles — © OpenMapTiles (https://openmaptiles.org/), dati derivati da OpenStreetMap (ODbL)");
 lines.push("- OpenFreeMap (https://openfreemap.org/) — distribuzione gratuita delle tessere vettoriali e degli stili;");
+lines.push("- Modelli 3D dei monumenti (public/models/landmarks/*.glb, models-src/*.blend): derivati dai footprint e dalle altezze di OpenStreetMap (ODbL) e modellati con Blender 4.2 LTS (scripts/blender/build_landmarks.py); licenza ODbL 1.0 — © OpenStreetMap contributors. Blender e uno strumento GPL usato solo per la generazione, non distribuito con l app.");
 lines.push("  servizio senza SLA, può cambiare o interrompersi. Lo stile cartografico dell'app è un file JSON");
 lines.push("  originale del progetto (public/map-style.json e public/map-style-dark.json) ispirato ad Apple Maps;");
 lines.push("  i dati geografici e le etichette provengono dalle tessere OpenMapTiles.");

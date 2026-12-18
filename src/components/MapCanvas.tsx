@@ -8,6 +8,7 @@ import type { Poi, Venue } from "../types";
 import type { StatusKind } from "../lib/hours";
 import { FERRARA_CENTER, MAP_STYLE_DARK_URL, MAP_STYLE_URL, MARKER_PALETTES } from "../lib/mapStyle";
 import { BUILDING_LAYER_ID, applySceneTuning, setThreeD as applyThreeD } from "../lib/map3d";
+import { addLandmarksLayer, type LandmarksHandle } from "../lib/landmarks3d";
 import { LayersIcon, LocateIcon, MapIcon } from "./icons";
 
 export type MapState = "loading" | "ready" | "error";
@@ -78,6 +79,7 @@ export function MapCanvas(props: {
   const stateRef = useRef(onState);
   const [threeD, setThreeD] = useState(false);
   const [hasThreeD, setHasThreeD] = useState(false);
+  const landmarksRef = useRef<LandmarksHandle | null>(null);
 
   selectRef.current = onSelect;
   stateRef.current = onState;
@@ -419,6 +421,21 @@ export function MapCanvas(props: {
     const map = mapRef.current;
     if (!map || !loadedRef.current || !hasThreeD) return;
     applyThreeD(map, threeD, reduceMotion());
+    // Monumenti 3D (Blender + Three.js): layer aggiunto solo in 3D e caricato
+    // in modo pigro; in 2D viene rimosso. Se fallisce, la mappa resta viva.
+    if (threeD) {
+      if (!landmarksRef.current) {
+        const handle = addLandmarksLayer(map, { dark: theme === "dark" });
+        landmarksRef.current = handle;
+        void handle.ready;
+      } else {
+        landmarksRef.current.setVisible(true);
+      }
+    } else {
+      const handle = landmarksRef.current;
+      landmarksRef.current = null;
+      handle?.remove();
+    }
     const sync = () => {
       if (containerRef.current) containerRef.current.dataset.pitch = String(Math.round(map.getPitch() * 10) / 10);
     };
@@ -428,7 +445,25 @@ export function MapCanvas(props: {
       window.clearTimeout(timer);
       map.off("moveend", sync);
     };
+    // theme: la mappa viene ricreata al cambio tema (key in App), il layer
+    // vecchio sparisce con la mappa; qui basta il tema corrente alla creazione.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [threeD, hasThreeD]);
+
+  // Alla chiusura del componente (cambio tema, cambio rotta, unmount) i
+  // monumenti 3D e il renderer Three vengono rimossi insieme alla mappa.
+  useEffect(
+    () => () => {
+      const handle = landmarksRef.current;
+      landmarksRef.current = null;
+      try {
+        handle?.remove();
+      } catch {
+        /* mappa gia distrutta */
+      }
+    },
+    [],
+  );
 
   const fitAll = () => {
     const map = mapRef.current;

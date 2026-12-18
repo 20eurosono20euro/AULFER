@@ -528,6 +528,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .card-facts span { display: inline-flex; align-items: center; gap: 4px; }
 .card-foot .pill { padding: 3px 9px; font-size: var(--fs-11); }
 
+/* Schermi molto stretti (320 px): nel foglio a peek la prima scheda deve restare
+   intera anche con titoli su due righe e pillole lunghe (es. "Chiude presto").
+   Si nasconde solo l'orario dettagliato nel pie di scheda (la pillola di stato
+   resta; l'orario completo e nella scheda) e si stringono i margini del pie. */
+@media (max-width: 412px) {
+  /* Solo la scheda, non il foglio: su telefoni stretti (360-400 px) la prima
+     scheda deve restare intera nel foglio a peek anche quando il pie va su due
+     righe (es. "Chiude presto" + orario + posti). Spaziature del foglio,
+     sheetTop e altezze restano quelli di sempre. */
+  .card { padding: 9px; }
+  .card-foot { margin-top: 4px; }
+}
+@media (max-width: 359px) {
+  /* A 320 px si nasconde solo l'orario dettagliato nel pie di scheda: restano
+     pillola di stato e posti; l'orario completo e nella scheda. */
+  .card-facts > span:nth-child(2) { display: none; }
+  .card-foot { gap: 4px 6px; }
+}
+
 /* ---------- Pillole di stato ---------- */
 .pill {
   display: inline-flex; align-items: center; gap: 5px; flex: none;

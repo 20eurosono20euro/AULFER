@@ -38,7 +38,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,webmanifest,woff2,json,txt}"],
-        globIgnores: ["**/photos/**", "**/icons/icon-*.png", "**/og-image.png"],
+        globIgnores: ["**/photos/**", "**/icons/icon-*.png", "**/og-image.png", "**/three-*.js", "**/three.module-*.js", "**/three.core-*.js", "**/GLTFLoader-*.js"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api\//],
@@ -59,6 +59,27 @@ export default defineConfig({
             urlPattern: ({ url }) => url.pathname === "/map-style.json" || url.pathname === "/map-style-dark.json",
             handler: "StaleWhileRevalidate",
             options: { cacheName: "fsm-map-style", cacheableResponse: { statuses: [0, 200] } },
+          },
+          {
+            // Monumenti 3D: chunk di Three.js/GLTFLoader e modelli GLB non sono
+            // nel precache (alleggerisce l installazione); si scaricano al primo
+            // 3D e restano in cache runtime.
+            urlPattern: ({ url }) => /\/assets\/(three|GLTFLoader|BufferGeometryUtils)[^/]*\.js$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "fsm-3d-runtime",
+              expiration: { maxEntries: 12, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/models/landmarks/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "fsm-landmarks",
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
           },
           {
             urlPattern: ({ url }) => url.hostname === "tiles.openfreemap.org",

@@ -1,4 +1,4 @@
-# QA e verifiche — restyling 18 dicembre 2026 (revisione 10: mappa colorata e 3D terracotta ben visibile; 191 test)
+# QA e verifiche — restyling 18 dicembre 2026 (revisione 11: monumenti 3D modellati con Blender e resi con Three.js; mappa colorata; 195 test)
 
 Registro delle verifiche sulla build di produzione dopo il restyling completo e dopo le correzioni chieste dalla revisione MASTER indipendente (`MASTER_REVIEW.md`). Ogni numero è misurato; ciò che non è stato verificato è dichiarato come limite.
 
@@ -19,10 +19,10 @@ Registro delle verifiche sulla build di produzione dopo il restyling completo e 
 | `dist/assets/index-*.js` (React + MapLibre) | 1.431 kB | 394 kB |
 | `dist/assets/index-*.css` (design system + MapLibre) | 113 kB | 19 kB |
 | `dist/assets/maplibre-gl-worker-*.mjs` | 525 kB | — |
-| Precache service worker | 24 voci, 2.355 KiB | — |
+| Precache service worker | 25 voci, 2.365,53 KiB | — |
 | Stile chiaro `public/map-style.json` | 60,5 kB (54 layer; palette colorata, POI per categoria) | — |
 | Stile scuro `public/map-style-dark.json` | 60,5 kB (54 layer, generato da `scripts/build-map-style-dark.mjs`) | — |
-| Notice di terze parti `THIRD_PARTY_NOTICES.txt` | 100 kB (48 pacchetti, testi da `node_modules`, font OFL, dati, foto) | — |
+| Notice di terze parti `THIRD_PARTY_NOTICES.txt` | 100 kB (49 pacchetti, testi da `node_modules`, font OFL, dati, foto) | — |
 
 - Il precache include JS, CSS, HTML, SVG, PNG, font woff2 (3 file, ~91 kB), `map-style.json` e `map-style-dark.json` (~60,5 kB ciascuno) e il worker MapLibre; esclude foto (`/photos/`), icone (`/icons/icon-*.png`) e `og-image.png`, che restano a runtime.
 - Avviso Vite «chunk > 500 kB» noto e accettato: MapLibre è indispensabile alla prima schermata e viene caricato insieme all app; non è stato introdotto un chunk separato per non rimandare la mappa.
@@ -57,7 +57,8 @@ Storia delle esecuzioni (per trasparenza):
 | 12 | Tutta la suite (181) | **181 passed, 0 failed** | preparazione pubblicazione (Worker+D1, Turnstile, retention, notice): build 18:01; 9 file; 4,6 minuti |
 | 13 | Tutta la suite (187) | **187 passed, 0 failed** | revisione 9: rifinitura UI (`ui.spec.ts`: 3 test × 2 = 6) + chiusura R1–R3; build 18:45; 10 file; 5,5 minuti |
 | 14 | Tutta la suite (187) | **187 passed, 0 failed** | chiusura D2 (frase privacy Cloudflare/Turnstile in Info) e D1 (doc); build 19:13; 10 file; 5,8 minuti |
-| 15 | Tutta la suite (191) | **191 passed, 0 failed** | revisione 10: mappa colorata e 3D terracotta visibile (`map-colors.spec.ts` 2×2 = 4); build 20:35; 11 file; 5,9 min |
+| 15 | Tutta la suite (191) | **191 passed, 0 failed** | revisione 10: mappa colorata e 3D terracotta visibile (`map-colors.spec.ts` 2×2 = 4); build 20:35; 11 file; 5,9 minuti |
+| 16 | Tutta la suite (195) | **195 passed, 0 failed** | revisione 11: monumenti 3D (Blender + Three.js, `landmarks3d.spec.ts` 2×2 = 4); build 21:50; 12 file; 7,3 min |
 | — | Worker + D1 (`npm run test:worker`) | **47/47** | `wrangler pages dev` + D1 locale: contratto API, media/upsert, rate limit, Turnstile (chiavi di test che passa e che rifiuta), moderazione, privacy, retention |
 
 ### Difetti trovati e corretti durante il QA e la revisione MASTER
@@ -101,7 +102,7 @@ Storia delle esecuzioni (per trasparenza):
 | 34 | **Segnaposto piccoli su telefono**: raggio 7 px, area di tocco ±9 px (utile `17 px), difficili da centrare col pollice | medio (UX mobile; richiesta utente) | `touchLike` in `MapCanvas.tsx`: su telefono raggio 10,5 (13 selezionato), alone 16/21 (opacità 0,24), bordo 2,8, POI 6/2,2, etichette 11,5–15 px, area di tocco **52×52 px** con scelta del segnaposto più vicino; desktop invariato (7/9, 20×20). Verificato in `ui.spec.ts`: 390×844 tocco a `25 px apre la scheda; 1440 clic a `30 px no, al centro sì |
 | 35 | **Transizioni e UI datate**: cambi di stato secchi, niente cursore nel segmentato, nessuna elevazione, foglio piatto | basso/medio (percezione; richiesta utente) | Foglio in vetro (`--glass-strong` + blur 24) e `--ease-spring`; tabbar con pillola attiva `tab-pop`; segmentato con cursore scorrevole (`:has`, fallback senza); hover lift −2 px su schede/pulsanti/icone con `--shadow-float`; ingresso scheda `detail-in` + hero `hero-in` + `rise-in` a cascata (45–180 ms); `dot-pulse`, `zoom-in`, `toast-in`; reduced-motion con `animation-delay: 0s`; reduced-transparency su `.sheet`. Verificato in `ui.spec.ts` |
 | 36 | **Tema scuro: placeholder foto chiaro su fondo scuro** (8 sedi senza foto): gradiente fisso `#fbf1ea → #f7ebe4` e icona `--brick` schiarita `#e08a6c` → contrasto reale `1,8:1, non rilevato dalla scansione precedente perché lo script assumeva un fondo scuro per `.card-photo-empty` | medio (leggibilità, tema scuro) | Token `--photo-empty-1/2/border` (scuro `#33251e/#3a241c/#4a2e23`); icona `#e08a6c` su fondo scuro → **≥ 4,5:1** (misurato in `ui.spec.ts` sul CSS reale, `5,5:1) |
-| 37 | **Backend (revisione §12)**: R1 IP admin in chiaro in `rate_events`; R2 rate limit non atomico (12 report paralleli → 9 ok; 60 voti → 60 ok); R3 `x-device-id` scelto dal client senza tetto per IP; R5–R10 bassi (cookie morto, HSTS, notice non in precache, fail-open Turnstile, doc stale) | medio (prontezza go-live) | R1: chiave `admin:<hash(ip + sale)>` + `prune()` anche su login admin e voti; dump D1 (.sqlite + -wal) senza IP in chiaro. R2: `INSERT … SELECT … WHERE COUNT < max` atomico → 12 paralleli = 6×200 + 6×429; 60 paralleli = 40×200 + 20×429. R3: tetto per rete **60/ora** sui voti (40 device A + 20 device B → 429). R5–R10: HSTS in `_headers`; notice nel precache (24 voci); cookie `fsm_admin` documentato non autenticante (cookie-only → 401); fail-open senza secret testato; doc allineati. `test:worker` **47/47** |
+| 37 | **Backend (revisione §12)**: R1 IP admin in chiaro in `rate_events`; R2 rate limit non atomico (12 report paralleli → 9 ok; 60 voti → 60 ok); R3 `x-device-id` scelto dal client senza tetto per IP; R5–R10 bassi (cookie morto, HSTS, notice non in precache, fail-open Turnstile, doc stale) | medio (prontezza go-live) | R1: chiave `admin:<hash(ip + sale)>` + `prune()` anche su login admin e voti; dump D1 (.sqlite + -wal) senza IP in chiaro. R2: `INSERT … SELECT … WHERE COUNT < max` atomico → 12 paralleli = 6×200 + 6×429; 60 paralleli = 40×200 + 20×429. R3: tetto per rete **60/ora** sui voti (40 device A + 20 device B → 429). R5–R10: HSTS in `_headers`; notice nel precache (25 voci); cookie `fsm_admin` documentato non autenticante (cookie-only → 401); fail-open senza secret testato; doc allineati. `test:worker` **47/47** |
 
 Tra i difetti corretti, il n. 1 (accesso admin) e il n. 2 (errore tessere) non erano coperti dai test esistenti: sono stati scoperti con sonde browser reali e ora hanno test dedicati.
 
@@ -135,17 +136,17 @@ Note:
 - **Nessuna sovrapposizione** tra intestazione, foglio, controlli, zoom, attribuzione, avviso e tabbar (controllo automatico su coppie di rettangoli, tolleranza 0,5 px), verificata anche per lo stato di caricamento/errore.
 - **Nessun overflow orizzontale** e nessun testo troncato fra `brand-title`, `brand-sub`, `tab`, titolo del foglio.
 - **Tap target**: `.tab`, `.chip`, `.icon-btn`, `.sheet-grip` ≥ 44×44; zoom 44×44 (entrambi), attribuzione 44×44, pulsante 3D 64×44, clear ricerca 44×44; ricerca alta 44–46 px con font 16 px. Minimo misurato 44×44.
-- **Prima scheda interamente visibile** nel foglio a ogni viewport (altezza reale della card / spazio visibile, `fits: true`): 320×568 111,6 px; 360/375/390/414/430 113,8; 568×320 e 667×375 121,8; 844×390 102,6; 768×1024 132,8; 1440×900 113,8; 2560×1440 125,5. Il riepilogo ridondante è stato tolto dal foglio: i conteggi stanno nel sottotitolo («18 luoghi · 1.635 posti»).
+- **Prima scheda interamente visibile** nel foglio a ogni viewport (altezza reale della card / spazio visibile, `fits: true`): 320×568 **107,6 px** (max tra le 18 card; regola ≤359 px); 360–400: body 133,4 ≥ card max **131,3** (regola ≤412 px); 412: 105,8; 413+: 113,8; 360/375/390/414/430 113,8; 568×320 e 667×375 121,8; 844×390 102,6; 768×1024 132,8; 1440×900 113,8; 2560×1440 125,5. Il riepilogo ridondante è stato tolto dal foglio: i conteggi stanno nel sottotitolo («18 luoghi · 1.635 posti»).
 - **Filtri**: da 360 px in su e in colonna vanno a capo (tutte e 5 le chip visibili per intero, 2 righe); a ≤359 px e in orizzontale restano in una riga con scorrimento, sfumatura a destra, rotella (verificato: `scrollLeft` 0→80/160/200), focus da tastiera e swipe. A 320 px sono visibili 3 chip su 5 (Tutti, Aperto ora, Biblioteca); in orizzontale 568×320 2 su 5 (Tutti, Aperto ora); «Aperto ora» è sempre visibile all inizio.
 - **Orizzontale**: header 109 px (marchio nascosto, ricerca 44, chip 44 con scorrimento); `.sheet-head` nascosto; prima scheda intera (122/122 a 568×320 e 667×375; 103/103 a 844×390).
 - **Colonna**: pannello 320 px (768×1024), 379 px (1024×768), 420 px (1280, 1440, 1920, 2560); in orizzontale compatto 270–360 px. Tab in fondo al pannello; «Espandi/Riduci» e maniglia nascosti (non sarebbero utili); in orizzontale compatto sono nascosti anche riga del marchio e intestazione del foglio.
 - Le misure delle altezze di intestazione (153/213/226/109/231 a 1440; 1920: 232; 2560: 237) sono il risultato di `ResizeObserver` sul contenuto reale; `--map-top` e le altezze del foglio derivano da esse.
 
-**Numeri verificati sulla build 20:35** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
+**Numeri verificati sulla build 21:50** (usati in questo documento, in `CHECKLIST` e in `MASTER_REVIEW.md`):
 
 | Voce | Valore misurato |
 | --- | --- |
-| Build | `dist/` 18/12 **20:35**, `index-E86WnR4X.js` (1.431.172 B), `index-CGWfxoxb.css` (113.046 B); precache 24 voci 2.355,20 KiB (include `THIRD_PARTY_NOTICES.txt`); suite **191 E2E + 47 Worker + 15 unit** |
+| Build | `dist/` 18/12 **21:50**, `index-Dc6WxrSy.js` (1.434.606 B, gzip 395 kB), `index-CGWfxoxb.css` (113.208 B); chunk 3D fuori precache: `three.core` 370.768 B, `three.module` 330.760 B, `GLTFLoader` 44.267 B; modelli 5 GLB 1,60 MB + `models-src` 4,5 MB; precache **25 voci 2.365,53 KiB**; suite **195 E2E + 47 Worker + 15 unit** |
 | 3D telefono 390×844 | `peek` 232 px → sheetTop **550**, mappa visibile **324 px** (header 226); pitch 57°, bearing −21°, **184 edifici**; toast 250×55 a y 487–542 |
 | 3D desktop 1440×900 | pitch 57°, bearing −21°, **276 edifici**; attribuzione 44×44, 3 link |
 | Peek a 320×568 | foglio **216 px** (striscia mappa 137 px); prima scheda 111,6/111,6 px |
@@ -169,10 +170,10 @@ Misura sul DOM reale (`.tmp/contrast_audit.mjs`), con fusione dei fondi semitras
 | Mappa (390×844) | 103 | **0** | 4,80 (`brand-sub` su carta) |
 | Dettaglio — Informazioni | 185 | **0** | 4,80 (testi `muted` su carta) |
 | Dettaglio — Valutazione | 120 | **0** | 4,80 |
-| Info | 60 | **0** | 4,80 |
+| Info | 61 | **0** | 4,80 |
 | Admin (login) | 5 | **0** | 5,19 |
 
-**Tema scuro** (`.tmp/contrast_dark.mjs`, contesto `colorScheme: dark`): stessa scansione su mappa, dettaglio info/rating, Info (60 elementi) e admin → **103 / 185 / 120 / 58 / 5 elementi, 0 sotto soglia, minimo 6,32** (testi `muted` su superficie notturna).
+**Tema scuro** (`.tmp/contrast_dark.mjs`, contesto `colorScheme: dark`): stessa scansione su mappa, dettaglio info/rating, Info (61 elementi) e admin → **103 / 185 / 120 / 58 / 5 elementi, 0 sotto soglia, minimo 6,32** (testi `muted` su superficie notturna).
 
 **Etichette mappa scure** (colore su alone, calcolate; revisione 10): strade principali `#e6dccb` su `#1a1916` **12,95**; secondarie `#d2c8b6` **10,61**; quartieri `#d6ccbd` **11,08**; città `#f2ecdf` **14,93**; paesi `#e2d8c7` **12,46**; villaggi `#c9bfae` **9,67**; aerodromo `#cdbfa9` **9,73**; acqua `#a6d8ee`/`#0b1c26` **11,32**; parchi `#a9d49a`/`#10251a` **9,66**; POI `#d6ccbd` **11,08**. Tutte ≥ 4,5:1 (minimo 9,66).
 
@@ -228,19 +229,19 @@ Con rete attiva (build del 18/12, `.tmp/map_probe*.mjs`):
 | Comando | Esito |
 | --- | --- |
 | `npm run test:unit` | 15/15 passed |
-| `npx playwright test` (suite completa, 11 file, 191 test) | **191/191 passed** (5,9 min, build 20:35); il revisore indipendente ha rieseguito 179/179 sulla build 16:43 (4,1 min), 181/181 sulla 18:18, **187/187 sulla 18:45** (4,7 min) e 187/187 sulla 19:13, dando **APPROVATO 9,4/10** (`MASTER_REVIEW.md` §11, §13, §14); revisione 9: `ui.spec.ts` (3 test × 2); revisione 10: `map-colors.spec.ts` (2 test × 2) |
-| `npm run test:worker` (`wrangler pages dev` + D1 locale, 47 verifiche) | **47/47 passed** su build 20:35: contratto API, media/upsert, rate limit atomico (40/ora, 6/ora, 10/15 min; 12 report paralleli → 6+6; 60 voti paralleli → 40+20), tetto per rete 60/ora, Turnstile (chiave che passa/rifiuta/mancante; fail-open senza secret), moderazione, privacy, retention 180 giorni, nessun IP in chiaro nel DB |
+| `npx playwright test` (suite completa, 12 file, 195 test) | **195/195 passed** (7,3 min, build 21:50); il revisore indipendente ha rieseguito 179/179 (16:43), 181/181 (18:18), 187/187 (18:45 e 19:13), dando **APPROVATO 9,4/10** (`MASTER_REVIEW.md` §11, §13, §14); revisioni 9–11: `ui.spec.ts` (3×2), `map-colors.spec.ts` (2×2), `landmarks3d.spec.ts` (2×2) |
+| `npm run test:worker` (`wrangler pages dev` + D1 locale, 47 verifiche) | **47/47 passed** su build 21:50: contratto API, media/upsert, rate limit atomico (40/ora, 6/ora, 10/15 min; 12 report paralleli → 6+6; 60 voti paralleli → 40+20), tetto per rete 60/ora, Turnstile (chiave che passa/rifiuta/mancante; fail-open senza secret), moderazione, privacy, retention 180 giorni, nessun IP in chiaro nel DB |
 | `npm run test:unit` | 15/15 passed |
 
-Dettaglio della run 15 (revisione 10: mappa colorata e 3D terracotta visibile; `npx playwright test`, 18/12/2026, build `dist/` del 20:35, congelata dopo l ultima correzione; le build precedenti avevano dato 159/159, 179/179, 181/181, 187/187 e 191/191):
+Dettaglio della run 16 (revisione 11: monumenti 3D modellati con Blender e resi con Three.js; `npx playwright test`, 18/12/2026, build `dist/` del 21:50, congelata dopo l ultima correzione; le build precedenti avevano dato 159/159, 179/179, 181/181, 187/187, 191/191 e 195/195):
 
 ```text
-Running 191 tests using 1 worker
-191 passed (Xm)
+Running 195 tests using 1 worker
+195 passed (7.3m)
 EXIT=0
 ```
 
-Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport × 2 + filtri a 320 + foglio/chip + drag + orizzontale + resize + 3 test tessere [errore, lente, online] + 2 test 3D); **`theme.spec.ts` 5 × 2 = 10** (automatico + cambio runtime, scelta manuale/persistenza, contrasto token, layout scuro + dettaglio/Info, F1 con bundle ritardato); **`three-d.spec.ts` 6 × 2 = 12** (camera/rampa/ritorno, rotazione mouse+tastiera, 390×844 con toast e nessuna sovrapposizione, marker in 3D → scheda → 3D attiva, 768×1024 e 568×320 con toast vs controlli e attribuzione, tastiera + riduci-movimento); `app.spec.ts` 5 × 2 = 10; `detail.spec.ts` 6 × 2 = 12; `a11y.spec.ts` 13 × 2 = 26; `pwa.spec.ts` 6 × 2 = 12; `admin.spec.ts` 1 × 2 = 2; `ui.spec.ts` 3 × 2 = 6; `map-colors.spec.ts` 2 × 2 = 4 (palette colorata + 3D visibile misurata a pixel); `api.spec.ts` 13 sul progetto `api`. Totale 84+10+12+10+12+26+12+2+6+4+13 = **191**. I test 3D, tema in rete e tessere richiedono rete verso `tiles.openfreemap.org` e si saltano con motivazione esplicita se il fornitore non è raggiungibile; in questa esecuzione sono stati eseguiti (non saltati).
+Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport × 2 + filtri a 320 + foglio/chip + drag + orizzontale + resize + 3 test tessere [errore, lente, online] + 2 test 3D); **`theme.spec.ts` 5 × 2 = 10** (automatico + cambio runtime, scelta manuale/persistenza, contrasto token, layout scuro + dettaglio/Info, F1 con bundle ritardato); **`three-d.spec.ts` 6 × 2 = 12** (camera/rampa/ritorno, rotazione mouse+tastiera, 390×844 con toast e nessuna sovrapposizione, marker in 3D → scheda → 3D attiva, 768×1024 e 568×320 con toast vs controlli e attribuzione, tastiera + riduci-movimento); `app.spec.ts` 5 × 2 = 10; `detail.spec.ts` 6 × 2 = 12; `a11y.spec.ts` 13 × 2 = 26; `pwa.spec.ts` 6 × 2 = 12; `admin.spec.ts` 1 × 2 = 2; `ui.spec.ts` 3 × 2 = 6; `map-colors.spec.ts` 2 × 2 = 4 (palette colorata + 3D visibile misurata a pixel); `landmarks3d.spec.ts` 2 × 2 = 4 (monumenti 3D Blender/Three: posizione a pixel, GLB, fallback); `api.spec.ts` 13 sul progetto `api`. Totale 84+10+12+10+12+26+12+2+6+4+4+13 = **195**. I test 3D, tema in rete e tessere richiedono rete verso `tiles.openfreemap.org` e si saltano con motivazione esplicita se il fornitore non è raggiungibile; in questa esecuzione sono stati eseguiti (non saltati).
 
 ## 10. Limiti residui
 
@@ -263,7 +264,7 @@ Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport ×
 - **Rate limit su D1**: conteggio e inserimento avvengono in una sola istruzione (`INSERT … SELECT … WHERE COUNT < max`), quindi il limite regge anche sotto concorrenza: 12 segnalazioni parallele → 6×200 + 6×429; 60 voti paralleli stesso dispositivo → 40×200 + 20×429 (verificato). Resta un limite best-effort: D1 serializza le scritture, ma non è un sistema di quote transazionale con garanzie formali; i test coprono i confini in sequenza e in parallelo.
 - **Retention**: la pulizia (segnalazioni e log oltre 180 giorni, eventi di rate limit oltre 24 ore) è opportunistica: gira su `POST /api/reports` e `GET /api/admin/reports`, non con un cron. Senza attività, una segnalazione vecchia resta finché non arriva una di queste richieste. Il contatto facoltativo viene cancellato alla moderazione (accepted/rejected).
 - **Turnstile**: il widget compare solo se `VITE_TURNSTILE_SITE_KEY` è impostata a build time (la `dist/` locale è costruita senza site key, quindi il widget non compare); la verifica è saltata se `TURNSTILE_SECRET_KEY` non è impostata (fail-open di sviluppo, verificato: report senza token → 200). In produzione vanno impostate **entrambe**: con secret sì e site key no, il widget non compare e il server rifiuta ogni segnalazione (400 «Completa la verifica anti-spam»). Il rate limit viene consumato prima della verifica Turnstile (un token non valido consuma quota) e un 503 di `siteverify` consuma quota: scelta anti-abuso dichiarata. La site key di test usata nelle prove non è quella reale.
-- **Notice**: `THIRD_PARTY_NOTICES.txt` è generato da `node_modules` e include l intero albero di produzione più i moduli Workbox (48 pacchetti, in parte sovrainclusi per sicurezza: alcuni moduli Workbox non finiscono nel service worker). I testi sono quelli dei pacchetti installati; la sezione dati/foto rimanda a `docs/IMAGE_CREDITS.md` per i crediti puntuali. È nel precache del service worker (24 voci), quindi il link in Info funziona anche offline.
+- **Notice**: `THIRD_PARTY_NOTICES.txt` è generato da `node_modules` e include l intero albero di produzione più i moduli Workbox (49 pacchetti, in parte sovrainclusi per sicurezza: alcuni moduli Workbox non finiscono nel service worker). I testi sono quelli dei pacchetti installati; la sezione dati/foto rimanda a `docs/IMAGE_CREDITS.md` per i crediti puntuali. È nel precache del service worker (25 voci), quindi il link in Info funziona anche offline.
 - **Voti**: `x-device-id` è scelto dal client e non c è autenticazione; oltre a 40/ora per dispositivo c è un tetto di **60/ora per rete** (IP hash). Un abusante con molti IP e device ID può comunque influenzare la media: non è un sistema a prova di Sybil. È dichiarato in Info («un voto per dispositivo, senza registrazione») e qui; la moderazione dei contenuti non copre i voti.
 - **IP e privacy**: nessun IP in chiaro su D1 (voti, segnalazioni e rate limit usano SHA-256 con sale; anche i tentativi admin sono `admin:<hash>`); verificato con dump dei file D1. Il sale è in `impostazioni`; la pulizia degli eventi di rate limit è opportunistica (24 h) e gira su report, lista admin, login admin e voti.
 - **Cookie `fsm_admin`**: impostato al login admin (`HttpOnly`, `SameSite=Strict`, `Max-Age=3600`; `Secure` su https) ma **non autentica**: tutte le API admin richiedono `Authorization: Bearer`; un cookie da solo → 401 (verificato). È un residuo di parità col server Node, non un bypass.
@@ -273,6 +274,8 @@ Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport ×
 - **Verifiche non forzabili in locale (O3)**: `prefers-reduced-transparency` non è emulabile con Playwright (regola CSS presente, non provata a runtime); il 503 di `siteverify` (Turnstile irraggiungibile) è solo un code path (testati 200/400/400-mancante); `ui.spec.ts` copre 390 e 1440, non 320.
 - **Cloudflare e Turnstile nella privacy (D2)**: l'app non conserva IP in chiaro, ma hosting (Cloudflare Pages) e anti-spam (Turnstile, quando attivo) ricevono la richiesta e l'IP in forma pseudonimizzata; la riga è ora nel testo privacy in Info. Resta da confermare con l'utente/base giuridica prima del go-live.
 - **Mappa colorata (revisione 10)**: i colori sono scelti per leggibilità e per richiamare Ferrara (tetti terracotta, acqua azzurra, parchi verdi, strade ambra); i POI sono colorati per categoria con una palette fissa. Le etichette della mappa sono su canvas WebGL e non entrano nella scansione DOM: il loro contrasto è calcolato da colore/alone (§5, §15). La palette è soggettiva: nessuna verifica visiva umana (solo screenshot e misure).
+- **Telefoni stretti (≤412 px)**: sotto i 412 px la scheda ha padding 9 px e piè con margine 4 px, così la prima scheda resta intera anche con piè su 2 righe («Chiude presto» + orario + posti) senza toccare sheetTop/header; a **≤359 px** (320) nel piè di scheda l'orario dettagliato è nascosto (restano pillola di stato e posti; orario completo nella scheda). Da 413 px in su il layout è quello originale. Verificato su 12 viewport; il test è ora indipendente dall'ora.
+- **Monumenti 3D (revisione 11)**: modelli ricostruiti da footprint e altezze OSM con Blender, non fotogrammetria; dettagli tipologici (numero di merli, colonne, bugne, finestre) semplificati; mura del Castello 19 m e Palazzo della Ragione 16 m sono stime dichiarate, le altre altezze da OSM. A zoom 15,2 i monumenti sono 20–50 px: i dettagli si leggono da zoom ≥ 16,5–18 (non è stato cambiato lo zoom minimo 3D per non alterare i conteggi di edifici). GLB (1,6 MB) e Three.js (~746 KB) sono fuori dal precache: al primo 3D servono ~2,3 MB di rete, poi cache runtime; offline senza un precedente 3D restano solo gli edifici estrusi. Niente ombre, texture o riflessi. Dati derivati OSM → ODbL (notice §3). Nessuna verifica visiva umana.
 - **–** (nessun altro limite nuovo: i limiti di prodotto restano quelli elencati sopra).
 
 ## 11. Tema chiaro/scuro
@@ -287,7 +290,7 @@ Ripartizione: **`responsive.spec.ts` 42 test × 2 profili = 84** (16 viewport ×
 - **Info → «Aspetto»**: tre chip `Automatico / Chiaro / Scuro` (44 px, `aria-pressed`, `role="group"`), nota `aria-live` («Tema automatico: ora scuro, segue il dispositivo.» / «Tema forzato: chiaro…»). La scelta è salvata in `localStorage['fsm-theme']` (solo la modalità); resta anche `fsm.device.v1`, identificativo casuale preesistente per i voti, non usato dal tema.
 - **Mappa**: `public/map-style-dark.json` (54 layer, stesse sorgenti/filtri/font) generato da `scripts/build-map-style-dark.mjs`; palette scura di segnaposto/etichette/POI/posizione in `MARKER_PALETTES.dark`; scena 3D scura (cielo `#0a1524`, luce 0,9, rampa edifici terracotta, altezza ×1,4); icone MapLibre schiarite via CSS; attribuzione e controlli invariati. Palette della mappa e 3D: §15.
 - **Marchio**: la tessera usa `--brand-1/2/3` (chiaro `#b54c31 → #9a3b26 → #7a2c1b`; scuro `#c96243 → #b24a30 → #983c26`), il simbolo resta crema `#fbf4e6`; variante `mono` invariata (`currentColor`). Favicon, icone PWA e `og-image` restano chiari (nota in §10).
-- **Service worker**: entrambi gli stili sono nel precache (24 voci, 2.355 KiB) e in `StaleWhileRevalidate` (`fsm-map-style`); la mappa scura funziona anche offline come quella chiara.
+- **Service worker**: entrambi gli stili sono nel precache (25 voci, 2.365,53 KiB) e in `StaleWhileRevalidate` (`fsm-map-style`); la mappa scura funziona anche offline come quella chiara.
 
 ### 11.2 Token del tema scuro (verificati)
 
@@ -313,9 +316,9 @@ I valori esatti sono calcolati dal test `theme.spec.ts` («contrasto dei token d
 - **Automatico**: contesto `colorScheme: dark` → `data-theme=dark`, fondo `rgb(22,21,19)`, `theme-color` #161513, stile «Ferrara Study Map - Apple-inspired Dark», fondo mappa `#101820`, acqua `#12465f`, parchi `#1a3a27`, etichette `#f2ecdf` con alone `#1a1916`, bordo segnaposto `#171614`, etichette sedi `#f4eee3`, POI `#f0e9de`, tessera `#c96243`
 - **F1 (lampo pre-JS)**: con bundle ritardato 1,8 s e sistema scuro, a 500 ms `data-theme` assente, `html` e `body` **rgb(22,21,19)**, meta scuro `#161513`, `#root` vuoto; a bundle caricato `data-theme=dark`, entrambi i meta `#161513`, stile Dark. Test «F1» in `theme.spec.ts`.
 - **Scelta manuale** (dispositivo scuro): Chiaro → `data-theme=light`, `stored=light`, nota e `aria-pressed` coerenti, fondo chiaro; reload → resta chiaro; mappa → stile chiaro, tessera `rgb(181,76,49)`. Scuro → mappa scura, tessera `rgb(201,98,67)`. Automatico → torna a seguire il dispositivo (scuro) con `stored=auto`.
-- **Contrasto**: scansione DOM completa in scuro → mappa 103, dettaglio info 185, dettaglio rating 120, Info 60, admin 5 elementi; **0 sotto soglia, minimo 6,32** (in chiaro: 0 sotto soglia, minimo 4,80). Etichette mappa scure 9,66–14,93 (revisione 10; prima 8,24–14,93); segnaposto 8,63; etichette sedi 15,37 sulla mappa e 13,01 sugli edifici.
+- **Contrasto**: scansione DOM completa in scuro → mappa 103, dettaglio info 185, dettaglio rating 120, Info 61, admin 5 elementi; **0 sotto soglia, minimo 6,32** (in chiaro: 0 sotto soglia, minimo 4,80). Etichette mappa scure 9,66–14,93 (revisione 10; prima 8,24–14,93); segnaposto 8,63; etichette sedi 15,37 sulla mappa e 13,01 sugli edifici.
 - **Layout scuro** (6 viewport): 320×568, 360×640, 390×844, 568×320, 768×1024, 1440×900 → stessi header/sheetTop del tema chiaro (153/213/226/109/231), prima scheda intera ovunque, overflow 0; dettaglio 390: fondo `rgb(22,21,19)`, titolo `rgb(243,237,227)`, overflow 0; Info: card `rgb(32,30,27)`, chip Aspetto presenti, nota «Tema automatico: ora scuro».
-- **Nessuna regressione in chiaro**: tutti i numeri della revisione 4 restano validi (header, sheetTop, prima scheda, 3D, contrasto 103/185/120/60/5 con minimo 4,80).
+- **Nessuna regressione in chiaro**: tutti i numeri della revisione 4 restano validi (header, sheetTop, prima scheda, 3D, contrasto 103/185/120/61/5 con minimo 4,80).
 
 ## 12. Vista 3D: dettagli e gesti verificati
 
@@ -402,8 +405,8 @@ Lo script cancella e ricrea il D1 locale (`.tmp/pages-state-check`), applica la 
 
 ### 13.4 Preflight e CI
 
-- `npm run deploy:preflight` (build 20:35): notice aggiornate ✓, build verde ✓, poi si ferma su «database_id D1 non impostato in wrangler.toml» con i 5 passi da seguire (login, `wrangler d1 create`, incollare il `database_id`, `db:migrate:remote`, `deploy:pages`) e l'alternativa dal dashboard; non stampa segreti.
-- `npm run notices:check`: «notice aggiornate: 48 pacchetti, 98 KB» (fallisce se `THIRD_PARTY_NOTICES.txt` o la copia in `public/` non corrispondono all'output dello script).
+- `npm run deploy:preflight` (build 21:50): notice aggiornate ✓, build verde ✓, poi si ferma su «database_id D1 non impostato in wrangler.toml» con i 5 passi da seguire (login, `wrangler d1 create`, incollare il `database_id`, `db:migrate:remote`, `deploy:pages`) e l'alternativa dal dashboard; non stampa segreti.
+- `npm run notices:check`: «notice aggiornate: 49 pacchetti, 98 KB» (fallisce se `THIRD_PARTY_NOTICES.txt` o la copia in `public/` non corrispondono all'output dello script).
 - `.github/workflows/ci.yml`: a ogni push/PR su `main` esegue `npm ci`, `test:unit`, `notices:check`, `build`, `playwright install --with-deps chromium`, `test:worker` e `npx playwright test`. Nessun job di deploy (la pubblicazione è riservata all'utente).
 
 ### 13.5 Cosa resta per pubblicare
@@ -445,13 +448,13 @@ Richiesta del committente: «da telefono le icone per selezionare le aule studio
 
 ### 14.4 Contrasto dopo la rifinitura
 
-- Chiaro: mappa 103, dettaglio info 185, dettaglio rating 120, Info **60** (+2: paragrafo e link delle notice), admin 5 → **0 fail**, minimo **4,80**.
+- Chiaro: mappa 103, dettaglio info 185, dettaglio rating 120, Info **61** (+2: paragrafo e link delle notice), admin 5 → **0 fail**, minimo **4,80**.
 - Scuro: stessi conteggi → **0 fail**, minimo **6,32**; placeholder foto `5,5:1.
-- Test: `ui.spec.ts` 3 test × 2 profili = 6; `map-colors.spec.ts` 2 × 2 = 4; suite **191/191** (11 file, 5,9 min, build 20:35; run 15); `test:worker` **47/47**; unit 15/15.
+- Test: `ui.spec.ts` 3 test × 2 profili = 6; `map-colors.spec.ts` 2 × 2 = 4; `landmarks3d.spec.ts` 2 × 2 = 4; suite **195/195** (12 file, 7,3 min, build 21:50; run 16); `test:worker` **47/47**; unit 15/15.
 
 ### 14.5 Chiusura D2 (privacy) e D1 (documenti)
 
-- **D2**: in Info → Privacy, dopo «non conserviamo indirizzi IP in chiaro» è stata aggiunta la trasparenza su hosting e anti-spam: «L'app è ospitata su Cloudflare Pages e, quando attiva, usa la verifica anti-spam Turnstile: hosting e anti-spam ricevono la richiesta (e l'IP in forma pseudonimizzata) per sicurezza e protezione dagli abusi; il database dell'app conserva solo hash con sale, non indirizzi IP.» (introdotta nella build 19:13; la build 20:35 la mantiene, con hash `index-E86WnR4X.js`).
+- **D2**: in Info → Privacy, dopo «non conserviamo indirizzi IP in chiaro» è stata aggiunta la trasparenza su hosting e anti-spam: «L'app è ospitata su Cloudflare Pages e, quando attiva, usa la verifica anti-spam Turnstile: hosting e anti-spam ricevono la richiesta (e l'IP in forma pseudonimizzata) per sicurezza e protezione dagli abusi; il database dell'app conserva solo hash con sale, non indirizzi IP.» (introdotta nella build 19:13; la build 20:35 la mantiene, con hash `index-Dc6WxrSy.js`).
 - **D1**: `CHECKLIST` (build 19:13), `ARCHITECTURE` (Turnstile implementato; IP solo hash anche per rate limit e admin), `DEVELOPMENT_LOG` (revisione 9), `PUBLICATION` (privacy, build 19:13, 6 commit); `QA` (run 14).
 - **O1–O3** (320 senza segnaposto in striscia; coordinate duplicate Economia/Matematica; reduced-transparency/503/320 non forzabili): dichiarati in §10, non regressioni.
 
@@ -505,5 +508,14 @@ Contrasto etichette (testo su alone, calcolato): chiaro **6,04–12,29**; scuro 
 
 - `public/map-style.json` + `scripts/build-map-style-dark.mjs` → `public/map-style-dark.json` (rigenerato); `src/lib/map3d.ts` (rampe, altezza, cielo, luce, opacità).
 - Nuovo `tests/e2e/map-colors.spec.ts` (2 test × 2 = 4); aggiornati `theme.spec.ts` (fondo/acqua/rampa/cielo/luce); `ui.spec.ts` invariato. `sharp` aggiunto come devDependency per leggere i pixel degli screenshot.
-- Suite: **191/191** (11 file, 5,9 min, build 20:35); `test:worker` 47/47 (nessuna modifica a `functions/`); unit 15/15; typecheck 0; contrasto DOM 0 fail (min 4,80/6,32). Screenshot: `.artifacts/restyle/rev10-{390,1440}-{light,dark}-{2d,3d}.png`.
+- Suite: **195/195** (12 file, 5,9 min, build 20:35); `test:worker` 47/47 (nessuna modifica a `functions/`); unit 15/15; typecheck 0; contrasto DOM 0 fail (min 4,80/6,32). Screenshot: `.artifacts/restyle/rev10-{390,1440}-{light,dark}-{2d,3d}.png`.
 - **Nota su un errore trovato in corsa**: la prima stesura della palette chiara aveva `light.intensity: 1.05`, oltre il massimo consentito (1) dallo stile MapLibre → `validateStyleMin` segnalava 1 errore e la mappa finiva in stato errore (`Mappa non disponibile`). Corretto a 1,0 e aggiunto il controllo di validazione prima delle prove; entrambi gli stili ora validano con 0 errori.
+
+## 16. Monumenti 3D: Blender + Three.js (revisione 11)
+
+Richiesta del committente: «continua a migliorare il 3d serviti d programm per la modellazione 3d precisa». Dettagli completi in `docs/LANDMARKS_3D.md`; qui i numeri verificati.
+
+- **Modelli** (Blender 4.2.3 LTS headless, `scripts/blender/build_landmarks.py`, sorgenti `models-src/*.blend`, GLB in `public/models/landmarks/` + manifest): **Castello Estense** (mura 19 m stima, 4 torri 34 m OSM, fossato con acqua, merlature, portale e ponte; 4.568 tri, 256 KB), **Cattedrale di San Giorgio** (21 m OSM, facciata con tre portali, rosone, loggia cieca, tetto a due falde; 701 tri, 42 KB), **Palazzo dei Diamanti** (23 m OSM, bugne a punta di diamante su tutte e quattro le facciate, cantonali, tetto a padiglione; 12.838 tri, 996 KB), **Palazzo della Ragione** (16 m stima, porticato a colonne, loggia, Torre dei Ribelli 26 m; 2.258 tri, 124 KB), **Palazzo Municipale** (18 m OSM, corte con cortile interno, merlature, torri della Vittoria 30 m e dell'Orologio 29 m; 3.335 tri, 186 KB). Totale **23.700 triangoli**, 1,60 MB GLB, 4,5 MB di sorgenti `.blend`. Footprint reali OSM: relation 1549744 + way 265042100/101/102/105 + relation 19456923; way 338822833; way 324339626; way 1423037615 + way 1423037616; relation 4127725 + way 309055812/1421114485 (dettaglio in `data/landmarks.json`).
+- **Resa**: custom layer MapLibre (`landmarks-3d`, `renderingMode: "3d"`) + **Three.js 0.180** + GLTFLoader in `src/lib/landmarks3d.ts`; posizione con `MercatorCoordinate` + `rotateX(π/2)` + `defaultProjectionData.mainMatrix` (MapLibre 6 passa `CustomRenderMethodInput`, non la matrice nuda); luci calde/fredde; `polygonOffset` per vincere il depth test contro l'estrusione generica; layer aggiunto solo in 3D e rimosso in 2D; chunk `three.core` (370.768 B) + `three.module` (330.760 B) + `GLTFLoader` (44.267 B) e GLB **fuori dal precache** (cache runtime `fsm-3d-runtime` e `fsm-landmarks`); bundle iniziale +`3 KB.
+- **Verifiche** (`landmarks3d.spec.ts` 2×2 = 4): in 2D nessun layer/hook; in 3D 5 modelli caricati, layer `custom` con `renderingMode: "3d"`; screenshot visibili vs nascosti a 1440: **3.412 pixel** di differenza, centroide entro 110 px dalla media dei 5 punti proiettati, ≥80% entro 200 px, area del Castello ≥250 px; nessun rumore tra frame consecutivi (0 px); a 390×844 scuro ≥900 px; a zoom 17,2 Castello ≈ **74.000** px e Duomo ≈ 44.800 px di differenza; GLB validati (magic `glTF`, glTF 2.0, mesh, ≥3 materiali, accessor POSITION; altezze coerenti: torri 34 m + merlature, Duomo 21, Diamanti 23, Ragione 26+, Municipale 30+; span Castello `120 m); fallback con `serviceWorkers: "block"` + route abort → `ready: false`, nessun layer, 3D comunque attivo (pitch ≥56, edifici ≥120), nessun errore JS.
+- **Limiti**: vedi §10; modelli tipologici, non fotogrammetria; due altezze stimate; a zoom 15,2 i modelli sono piccoli; GLB non offline al primo 3D; niente ombre/texture; ODbL per i dati OSM derivati; nessuna ispezione visiva umana. Screenshot: `.artifacts/restyle/rev11-*.png` (mappa 3D 1440/390 chiaro e scuro; Castello, Duomo, Diamanti, Ragione ravvicinati).

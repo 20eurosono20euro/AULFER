@@ -1,0 +1,213 @@
+{
+  "source": "Modelli 3D dei monumenti di Ferrara — generati con Blender 4.2 LTS (headless) da scripts/blender/build_landmarks.py",
+  "footprintData": "OpenStreetMap (ODbL) — data/landmarks.json; altezze: tag OSM dove presenti, altrimenti stime dichiarate",
+  "license": "ODbL 1.0 per i dati derivati da OpenStreetMap — © OpenStreetMap contributors",
+  "generated": "2026-12-18",
+  "upAxis": "Y",
+  "units": "metri",
+  "orientation": "X est, Z sud (glTF), origine al centro del footprint",
+  "landmarks": [
+    {
+      "id": "castello-estense",
+      "name": "Castello Estense",
+      "short": "Castello",
+      "file": "models/landmarks/castello-estense.glb",
+      "origin": [
+        44.8375617,
+        11.6194228
+      ],
+      "height": 19.0,
+      "kind": "castle",
+      "tris": 4568,
+      "verts": 9324,
+      "objects": 1,
+      "bounds": {
+        "x": [
+          -60.4,
+          60.3
+        ],
+        "y": [
+          -66.6,
+          77.9
+        ],
+        "z": [
+          0.0,
+          35.2
+        ]
+      },
+      "osm": [
+        "relation/1549744",
+        "way/1552359754",
+        "way/109066905",
+        "way/265042100",
+        "way/265042101",
+        "way/265042102",
+        "way/265042105",
+        "relation/19456923",
+        "way/1422108607"
+      ],
+      "sources": {
+        "height": "stima 19 m per le mura (nessun tag OSM); torri 34 m da OSM (height)",
+        "footprint": "OSM relation 1549744 (mura e cortile Largo Castello), torri way 265042100/101/102/105, fossato relation 19456923"
+      },
+      "note": "Mura con merlature, 4 torri angolari (Marchesana, dei Leoni, Santa Caterina, San Paolo) a 34 m, fossato con acqua.",
+      "glbBytes": 256148
+    },
+    {
+      "id": "cattedrale-san-giorgio",
+      "name": "Cattedrale di San Giorgio Martire",
+      "short": "Duomo",
+      "file": "models/landmarks/cattedrale-san-giorgio.glb",
+      "origin": [
+        44.8355676,
+        11.6203964
+      ],
+      "height": 21.0,
+      "kind": "cathedral",
+      "tris": 701,
+      "verts": 1369,
+      "objects": 1,
+      "bounds": {
+        "x": [
+          -65.0,
+          64.9
+        ],
+        "y": [
+          -44.7,
+          45.7
+        ],
+        "z": [
+          0.0,
+          21.2
+        ]
+      },
+      "osm": [
+        "way/338822833"
+      ],
+      "sources": {
+        "height": "21 m da OSM (height)",
+        "footprint": "OSM way 338822833 (area ~4.479 m²)"
+      },
+      "note": "Facciata marmorea con rosone e tre portali, navata con tetto a due falde, abside.",
+      "glbBytes": 42040
+    },
+    {
+      "id": "palazzo-diamanti",
+      "name": "Palazzo dei Diamanti",
+      "short": "Diamanti",
+      "file": "models/landmarks/palazzo-diamanti.glb",
+      "origin": [
+        44.8421585,
+        11.6210704
+      ],
+      "height": 23.0,
+      "kind": "diamond-palace",
+      "tris": 12838,
+      "verts": 38118,
+      "objects": 1,
+      "bounds": {
+        "x": [
+          -36.9,
+          26.5
+        ],
+        "y": [
+          -29.2,
+          34.4
+        ],
+        "z": [
+          0.0,
+          23.2
+        ]
+      },
+      "osm": [
+        "way/324339626"
+      ],
+      "sources": {
+        "height": "23 m da OSM (height)",
+        "footprint": "OSM way 324339626 (area ~1.016 m²)"
+      },
+      "note": "Bugne a punta di diamante sulle facciate, cantonali, tetto a padiglione.",
+      "glbBytes": 996064
+    },
+    {
+      "id": "palazzo-della-ragione",
+      "name": "Palazzo della Ragione",
+      "short": "Ragione",
+      "file": "models/landmarks/palazzo-della-ragione.glb",
+      "origin": [
+        44.835166,
+        11.619504
+      ],
+      "height": 16.0,
+      "kind": "loggia-palace",
+      "tris": 2258,
+      "verts": 4286,
+      "objects": 1,
+      "bounds": {
+        "x": [
+          -33.6,
+          37.8
+        ],
+        "y": [
+          -27.7,
+          27.5
+        ],
+        "z": [
+          0.0,
+          27.2
+        ]
+      },
+      "osm": [
+        "way/1423037615",
+        "way/1423037616"
+      ],
+      "sources": {
+        "height": "stima 16 m (nessun tag OSM; edificio storico su tre livelli)",
+        "footprint": "OSM way 1423037615 (area ~1.271 m²)"
+      },
+      "note": "Porticato a colonne al piano terra, loggia superiore, tetto a due falde.",
+      "glbBytes": 123716
+    },
+    {
+      "id": "palazzo-municipale",
+      "name": "Palazzo Municipale",
+      "short": "Municipio",
+      "file": "models/landmarks/palazzo-municipale.glb",
+      "origin": [
+        44.8363856,
+        11.6188716
+      ],
+      "height": 18.0,
+      "kind": "civic-palace",
+      "tris": 3335,
+      "verts": 6749,
+      "objects": 1,
+      "bounds": {
+        "x": [
+          -57.5,
+          60.6
+        ],
+        "y": [
+          -73.2,
+          109.8
+        ],
+        "z": [
+          0.0,
+          31.2
+        ]
+      },
+      "osm": [
+        "relation/4127725",
+        "way/309055812, way/1421114485"
+      ],
+      "sources": {
+        "height": "18 m da OSM (height); 3 piani (building:levels)",
+        "footprint": "OSM relation 4127725 (area ~10.322 m², cortile interno)"
+      },
+      "note": "Corpo a corte con cortile interno, coronamento merlato, due torri (Torre della Vittoria e Torre dell'Orologio) vicine.",
+      "glbBytes": 186200
+    }
+  ],
+  "totalTris": 23700,
+  "totalBytes": 1604168
+}
