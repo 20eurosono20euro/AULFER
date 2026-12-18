@@ -74,6 +74,12 @@ export function InfoPage({
               <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap — dati cartografici</a>
             </li>
             <li className="small">
+              <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles — dati derivati da OpenStreetMap</a>
+            </li>
+            <li className="small">
+              <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap — tessere vettoriali e stili</a>
+            </li>
+            <li className="small">
               <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons — fotografie e licenze</a>
             </li>
           </ul>
@@ -133,21 +139,32 @@ export function InfoPage({
         <section className="info-card">
           <h2 className="section-title">Privacy</h2>
           <p className="small">
-            Non usiamo cookie di profilazione, non conserviamo indirizzi IP in chiaro e non condividiamo dati con terze parti per finalità pubblicitarie.
-            Le valutazioni richiedono solo un identificativo casuale conservato nel browser: serve a impedire voti duplicati, non a identificarti.
-            Le segnalazioni sono conservate per 180 giorni; il contatto facoltativo viene cancellato quando la segnalazione viene chiusa e nulla viene pubblicato in automatico.
-            L&apos;app è ospitata su Cloudflare Pages e, quando attiva, usa la verifica anti-spam Turnstile: hosting e anti-spam ricevono la richiesta
-            (e l&apos;IP in forma pseudonimizzata) per sicurezza e protezione dagli abusi; il database dell&apos;app conserva solo hash con sale, non indirizzi IP.
+            Non usiamo cookie di profilazione e non condividiamo dati con terze parti per finalità pubblicitarie. Il voto è anonimo: conserviamo solo
+            un hash tecnico del dispositivo (irreversibile, con sale) per impedire voti duplicati e permetterti di modificare il tuo voto; i voti restano
+            finché la sede è pubblicata. Per limitare gli abusi conserviamo per 24 ore un hash dell&apos;indirizzo IP (mai l&apos;IP in chiaro) e, per le
+            segnalazioni, un hash dell&apos;IP per 180 giorni. Le segnalazioni sono conservate per 180 giorni; il contatto facoltativo viene cancellato
+            quando la segnalazione viene chiusa e nulla viene pubblicato in automatico. Il pannello di amministrazione usa un cookie tecnico
+            (fsm_admin), necessario alla sessione e senza finalità di tracciamento.
           </p>
-          <p className="small">La mappa carica tessere e stili da OpenFreeMap: il fornitore riceve la richiesta, come qualsiasi sito web contattato.</p>
+          <p className="small">
+            L&apos;app è ospitata su Cloudflare Pages e, quando attiva, usa la verifica anti-spam Turnstile: Cloudflare e il servizio Turnstile ricevono
+            la richiesta e l&apos;indirizzo IP in chiaro, come per qualsiasi sito ospitato, per sicurezza e protezione dagli abusi; il database
+            dell&apos;app conserva solo hash con sale, non indirizzi IP. La mappa carica tessere e stili da OpenFreeMap: il fornitore riceve la richiesta,
+            come qualsiasi sito web contattato.
+          </p>
+          <p className="small">
+            Titolare del trattamento e contatti per i diritti (accesso, rettifica, cancellazione): il gestore del progetto, tramite le issue pubbliche del
+            repository <a href="https://github.com/20eurosono20euro/AULFER/issues" target="_blank" rel="noopener noreferrer">github.com/20eurosono20euro/AULFER</a>.
+          </p>
         </section>
 
         <section className="info-card">
           <h2 className="section-title">Accessibilità</h2>
           <p className="small">
-            L&apos;interfaccia usa dimensioni dei bersagli tattili di almeno 44 px per tutti i controlli, compresi lo zoom della mappa, il pulsante
-            dell&apos;attribuzione e la cancellazione della ricerca; contrasti conformi alle linee guida WCAG 2.2 AA per il testo; etichette ARIA in
-            italiano; focus visibile su ogni controllo; rispetto di «riduci il movimento» e nessun testo obbligatorio in maiuscolo. Le informazioni
+            L&apos;interfaccia usa dimensioni dei bersagli tattili di almeno 44 px per tutti i controlli, compresi lo zoom della mappa e la cancellazione
+            della ricerca; i tre link del credito dati sono link testuali inline (esenti dalla soglia dei 44 px ai sensi di WCAG 2.5.8) con focus visibile;
+            contrasti conformi alle linee guida WCAG 2.2 AA per il testo; etichette ARIA in italiano; focus visibile su ogni controllo; rispetto di
+            «riduci il movimento» e nessun testo informativo lungo in maiuscolo (solo titoli di sezione ed etichette brevi). Le informazioni
             sull&apos;accessibilità fisica delle sedi sono quelle dichiarate dagli enti; dove non è documentata viene scritto «Non indicato».
           </p>
         </section>

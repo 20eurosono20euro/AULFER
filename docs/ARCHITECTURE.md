@@ -111,7 +111,7 @@ parseHash normalizza #/, rimuove la barra finale e ricade su mappa per qualunque
 
 ### Mappa
 
-MapCanvas crea una sola istanza MapLibre (center 44.8375 / 11.6225, zoom 14.1, intervallo 11–19) e la riusa per tutta la vita dell'app finché non si preme «Riprova» dopo un errore. Lo stile è il file locale `/map-style.json` (54 layer, palette calda desaturata, POI filtrati; 61 layer nell istanza con i 7 aggiunti a runtime: cfr. `research/map/MAP_STYLE_NOTES.md`); le tessere vettoriali e i glifi arrivano da OpenFreeMap. Rotazione e pitch da gesto sono disattivati in pianta e vengono abilitati solo dalla vista 3D; l'animazione di dissolvenza è ridotta (120 ms) e rispetta prefers-reduced-motion.
+MapCanvas crea una sola istanza MapLibre (center 44.8375 / 11.6225, zoom 14.1, intervallo 11–19) e la riusa per tutta la vita dell'app finché non si preme «Riprova» dopo un errore. Lo stile è il file locale `/map-style.json` (54 layer, palette calda desaturata, POI filtrati; 61 layer nell'istanza con i 7 aggiunti a runtime: cfr. `research/map/MAP_STYLE_NOTES.md`); le tessere vettoriali e i glifi arrivano da OpenFreeMap. Rotazione e pitch da gesto sono disattivati in pianta e vengono abilitati solo dalla vista 3D; l'animazione di dissolvenza è ridotta (120 ms) e rispetta prefers-reduced-motion.
 
 All'evento load vengono aggiunte tre sorgenti GeoJSON:
 
@@ -132,7 +132,7 @@ Colori di stato, definiti in src/lib/mapStyle.ts:
 | Chiuso | #675e56 |
 | Orario non indicato / da verificare | #47546a |
 
-Credito dati: riga statica `.map-credit` (nessun controllo attribuzione MapLibre, nessun cerchio «i» da aprire) con i tre link © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap; in overlay sta in basso a sinistra sopra il foglio (lascia il posto al toast 3D per 2,8 s), in colonna in basso a destra; in caricamento/errore il credito è nell avviso; zoom nativo MapLibre 44×44 in alto a destra; pulsanti applicativi «La mia posizione», «Vista 3D» e «Inquadra tutte le sedi» in alto a sinistra in overlay (in colonna in basso a sinistra nella mappa). Il pulsante 3D si abilita se lo stile espone `building-3d` e inclina la camera a pitch 57°, bearing −21° con estrusione degli edifici (`src/lib/map3d.ts`); un secondo tocco riporta in pianta. La posizione è gestita dall'app (il componente riceve userPosition e locating): nessuna richiesta di geolocalizzazione parte senza un gesto esplicito dell'utente. L'istanza MapLibre è esposta come `window.__fsmMap` e il pitch come `#map[data-pitch]` solo per le verifiche automatiche.
+Credito dati: riga statica `.map-credit` (nessun controllo attribuzione MapLibre, nessun cerchio «i» da aprire) con i tre link © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap; in overlay sta in basso a sinistra sopra il foglio (lascia il posto al toast 3D per 2,8 s), in colonna in basso a destra; in caricamento/errore il credito è nell'avviso; zoom nativo MapLibre 44×44 in alto a destra; pulsanti applicativi «La mia posizione», «Vista 3D» e «Inquadra tutte le sedi» in alto a sinistra in overlay (in colonna in basso a sinistra nella mappa). Il pulsante 3D si abilita se lo stile espone `building-3d` e inclina la camera a pitch 57°, bearing −21° con estrusione degli edifici (`src/lib/map3d.ts`); un secondo tocco riporta in pianta. La posizione è gestita dall'app (il componente riceve userPosition e locating): nessuna richiesta di geolocalizzazione parte senza un gesto esplicito dell'utente. L'istanza MapLibre è esposta come `window.__fsmMap` e il pitch come `#map[data-pitch]` solo per le verifiche automatiche.
 
 La mappa ha role="application" e un'aria-label: le informazioni essenziali non vivono solo nella mappa, ma anche nell'elenco e nella scheda, così chi usa screen reader o tastiera non dipende dal canvas.
 
@@ -290,19 +290,19 @@ Il testo completo delle informative è nella pagina #/info. L'unico cookie intro
 
 ## Prestazioni
 
-Scelte presenti: font auto-ospitati (Inter + Instrument Serif, ~90 kB totali, preload dei due file principali, nessun CDN), icone SVG inline, dataset locale caricato una volta, mappa inizializzata una sola volta (rimontata solo su «Riprova»), marker come layer vettoriali (non DOM), stile cartografico locale precacheato, foto WebP in due misure (640 e 1200 px) con src/thumb, service worker che evita di riscaricare shell, font, stile e tessere viste.
+Scelte presenti: font auto-ospitati (Inter + Instrument Serif, ~90 kB totali, preload dei due file principali, nessun CDN), icone SVG inline, dataset locale caricato una volta, mappa inizializzata una sola volta (rimontata solo su «Riprova»), marker come layer vettoriali (non DOM), stile cartografico locale precacheato, foto WebP in tre misure (160, 640 e 1200 px; 39 file) con src/thumb, service worker che evita di riscaricare shell, font, stile e tessere viste.
 
 Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 
 | Voce | Valore |
 | --- | --- |
 | Moduli trasformati | 45 |
-| JavaScript | chunk principale `.js` da 1.427.921 byte (392.488 byte gzip) |
+| JavaScript | chunk principale `index-CouS5dcr.js` da 1.436.851 byte (395.777 byte gzip) |
 | Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
-| CSS | 109.856 byte (18.383 byte gzip), MapLibre e tema scuro compresi |
+| CSS | `index-DXsYBLiJ.css` da 112.323 byte (19.006 byte gzip), MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
 | Stile mappa | `map-style.json` 60,5 kB + `map-style-dark.json` 60,5 kB (gzip 4,2 + 4,2 kB; palette colorata, POI per categoria) |
-| Precache del service worker | 25 voci, 2.365,53 KiB (2,30 MB; include le notice) |
+| Precache del service worker | 22 voci uniche, ~2.610,10 KiB effettivi (incl. 3 icone app ~249 KB; il log di build riporta 25 voci / 2.366,93 KiB per 3 duplicati e senza le icone del manifest; include le notice) |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
@@ -311,7 +311,7 @@ Il peso è quasi tutto MapLibre: è il primo intervento da valutare (code-splitt
 
 ## Design system, restyling e mappa 3D (18 dicembre 2026)
 
-Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/styles.css` (oltre 900 righe, da 427), aggiunto il tema chiaro/scuro e rifinito la vista 3D, aggiornando i componenti visivi. Riferimenti: `docs/BRAND.md` (marchio, palette, tipografia), `research/map/MAP_STYLE_NOTES.md` (cartografia e 3D), `research/notes/MAP_UX_RESEARCH.md` (ricerca e decisioni), `docs/QA.md` (misure).
+Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/styles.css` (oltre 1.000 righe, da 427), aggiunto il tema chiaro/scuro e rifinito la vista 3D, aggiornando i componenti visivi. Riferimenti: `docs/BRAND.md` (marchio, palette, tipografia), `research/map/MAP_STYLE_NOTES.md` (cartografia e 3D), `research/notes/MAP_UX_RESEARCH.md` (ricerca e decisioni), `docs/QA.md` (misure).
 
 ### Token e tipografia
 
@@ -344,10 +344,10 @@ Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/sty
 Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 
 - **overlay** (default sotto 760 px in verticale): mappa a tutto schermo; `.appbar` in alto; `.sheet` sopra `.tabbar`; `.map-controls` in alto a sinistra; zoom MapLibre in alto a destra; credito dati (`.map-credit`) in basso a sinistra sopra il foglio; `.map-status` in basso al centro, sopra il foglio.
-- **colonna** (`@media (min-width: 760px), (orientation: landscape) and (max-height: 620px)`): griglia `clamp(320px, 37vw, 420px) minmax(0,1fr)` (in orizzontale compatto `clamp(270px, 42vw, 360px)`); `.panel` a sinistra con `.appbar`, `.sheet` statico e `.tabbar` in fondo; mappa a destra con controlli in colonna in basso a sinistra, zoom in alto a destra, attribuzione in basso a destra, avviso in alto al centro. Le stesse regole valgono per tablet, desktop e telefoni in orizzontale. In orizzontale compatto la riga del marchio e l intestazione del foglio sono nascoste: la lista parte subito e mostra una scheda intera.
-- Variabili runtime: `--header-h` (misurata da `AppBar` con `ResizeObserver`) e `--sheet-h` (impostata da `BottomSheet` con `useLayoutEffect` su elemento e `:root`). Da esse derivano `--map-top`, la posizione di controlli/zoom/credito/avviso e l altezza del foglio a metà e a schermo intero: il foglio a metà garantisce sempre almeno 122 px di striscia sotto l intestazione, quindi i controlli non vengono mai coperti.
+- **colonna** (`@media (min-width: 760px), (orientation: landscape) and (max-height: 620px)`): griglia `clamp(320px, 37vw, 420px) minmax(0,1fr)` (in orizzontale compatto `clamp(270px, 42vw, 360px)`); `.panel` a sinistra con `.appbar`, `.sheet` statico e `.tabbar` in fondo; mappa a destra con controlli in colonna in basso a sinistra, zoom in alto a destra, credito dati in basso a destra, avviso in alto al centro. Le stesse regole valgono per tablet, desktop e telefoni in orizzontale. In orizzontale compatto la riga del marchio e l'intestazione del foglio sono nascoste: la lista parte subito e mostra una scheda intera.
+- Variabili runtime: `--header-h` (misurata da `AppBar` con `ResizeObserver`) e `--sheet-h` (impostata da `BottomSheet` con `useLayoutEffect` su elemento e `:root`). Da esse derivano `--map-top`, la posizione di controlli/zoom/credito/avviso e l'altezza del foglio a metà e a schermo intero: il foglio a metà garantisce sempre almeno 122 px di striscia sotto l'intestazione, quindi i controlli non vengono mai coperti.
 - Altezze del foglio: `peek = clamp(196px, 38vh, 232px)`, `half = min(52vh, 100% − nav − safe − header − 122px)`, `full = 100% − nav − safe − header`. Snap iniziale: in overlay sempre `peek` (la mappa resta protagonista: 324 px visibili a 390×844); in colonna il foglio è statico. Il trascinamento (mouse o dito) sceglie lo snap più vicino in base alle altezze reali; il click che segue un trascinamento è soppresso; in colonna maniglia e chip «Espandi/Riduci» sono nascosti.
-- Nessuna funzione viene nascosta sugli schermi piccoli. L unica eccezione è il foglio a schermo intero (`data-snap="full"`), che copre la mappa e nasconde i controlli della mappa. In stato `data-map="error"` i controlli e lo zoom inutili sono nascosti e l avviso con «Riprova» occupa la fascia sotto l intestazione.
+- Nessuna funzione viene nascosta sugli schermi piccoli. L'unica eccezione è il foglio a schermo intero (`data-snap="full"`), che copre la mappa e nasconde i controlli della mappa. In stato `data-map="error"` i controlli e lo zoom inutili sono nascosti e l'avviso con «Riprova» occupa la fascia sotto l'intestazione.
 - Nella scheda: hero 16:9 (full-bleed su telefono; max 860 px centrato su desktop, con alone sfumato per i pulsanti); corpo max 860 px; riga del giorno evidenziata; controllo segmentato in alto; lightbox a tutto schermo.
 
 ### Mappa, stile e 3D
@@ -369,9 +369,17 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 - `icons.tsx`: `BrandMark` (libro-segnaposto, varianti `tile`/`mono`, maschera per foro e costola).
 - `src/lib/router.ts`: `navigate()` canonico con `#/`.
 
+### Hardening pre-pubblicazione (revisione 13, build 23:51)
+
+- **Ricerca e filtri** (`src/App.tsx`, `src/components/AppBar.tsx`): `foldSearch()` normalizza minuscole e accenti («universita» → 18 sedi); la ricerca copre nome, nome breve, via, ente, categoria (anche «sede esterna»), id e i sinonimi «aula sala studio posti»; categorie e ricerca valgono su entrambe le tab (Mappa/Aperto), il filtro persiste su Mappa, «Tutti» azzera, «Aperto ora» è un toggle su Mappa e un chip nascosto su «Aperto» (4 chip); empty state «Aperto» invariato. Nota POI Lidl ripulita in `data/venues.json`. Test: `hardening.spec.ts` 2×2 = 4.
+- **Privacy e copy** (`src/pages/InfoPage.tsx`, `src/components/RatingPanel.tsx`): Info → Privacy riscritta — Cloudflare (hosting) e Turnstile (anti-spam) ricevono la richiesta e l'IP in chiaro; il DB dell'app conserva solo hash con sale (IP 24 h per il limite di frequenza, 180 gg nelle segnalazioni); voti anonimi con hash tecnico del dispositivo; cookie tecnico `fsm_admin`; titolare e contatti per i diritti via issue GitHub (`https://github.com/20eurosono20euro/AULFER/issues`). `RatingPanel`: «Non chiediamo dati personali: il voto è anonimo… hash temporaneo 24 ore». Info → Accessibilità: link del credito inline esenti da 44 px (WCAG 2.5.8), niente «pulsante dell'attribuzione», nessun testo informativo lungo in maiuscolo. Info → «Da dove vengono i dati» elenca anche OpenMapTiles e OpenFreeMap; ordine del credito unificato (`© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap`) anche in loading/errore; rimosso il CSS morto del vecchio pulsante attribuzione.
+- **Backend e sicurezza** (`functions/_lib/core.ts`, `server/index.ts`, `public/_headers`): **SEC-01** rate limit admin 10/15 min su tutte le rotte `/api/admin/*` (stesso bucket `admin:<ipHash>`), reset del bucket dopo un login valido, `ADMIN_TOKEN` ≥ 24 caratteri (Node allineato); **SEC-04** quota segnalazioni 6/ora consumata solo dopo validazione e Turnstile; **SEC-06** cache in `_headers` per `/models/landmarks/*` (30 gg), `/fonts/*` (1 anno immutable), `/map-style*.json` (1 h), `/og-image.png` (7 gg), `/THIRD_PARTY_NOTICES.txt` (1 gg), favicon/apple-touch (7 gg); **SEC-07** header di sicurezza anche sulle risposte API (CSP `default-src 'none'`, HSTS, `X-Frame-Options DENY`, `Referrer-Policy`, `Permissions-Policy`, nosniff).
+- **Prestazioni e 3D**: miniature 160 px in `public/photos/*-160.webp` (13 file, ~68 KB; `scripts/build-photo-thumbs.mjs`, `npm run photos:thumbs`; `thumb` in `venues.json`: 10 richieste in lista ~50 KB invece di 640 px ~409 KB); `preconnect` a `https://tiles.openfreemap.org` in `index.html`; `src/lib/landmarks3d.ts`: GLB con timeout 20 s + `parseAsync`, toast «Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.» in fallback.
+- **Pubblicazione in un comando**: `scripts/cloudflare-publish.mjs` (`publish:check`/`publish:dry`/`publish`), `scripts/verify-deploy.mjs` (`publish:verify`), `docs/PUBLISH_RUNBOOK.md`; `publish` esegue auth → D1 create/`database_id` → migrazioni remote → Pages project → widget Turnstile → segreti → build con `VITE_TURNSTILE_SITE_KEY` → deploy → verify.
+
 ### Verifica
 
-Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (6,5 s), ritorno automatico su evento `online`, attribuzione dal TileJSON (3 link) con credito in caricamento/errore, 159 test E2E. Revisione indipendente in `MASTER_REVIEW.md`.
+Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (8 s), ritorno automatico su evento `online`, credito dati statico `.map-credit` (3 link, nessun cerchio «i») con credito nell'avviso in caricamento/errore, **203 test E2E** (14 file, build 23:51). Revisione indipendente in `MASTER_REVIEW.md`; audit in `docs/reviews/README.md`.
 
 ---
 
@@ -383,4 +391,4 @@ Cloudflare Pages  ──►  asset statici (dist/) + service worker
         └──►  /api/*  ──►  Worker  ──►  D1 (valutazioni, segnalazioni, log)
 ~~~
 
-Il frontend è completamente statico: qualunque hosting di file può servirlo. Variabili d'ambiente del backend locale: `PORT` (8787), `STATIC_DIR` (`dist`), `DATA_DIR` (cartella del database), `ADMIN_TOKEN` (obbligatorio per la moderazione), `API_TARGET` per il proxy di sviluppo di Vite. Il deploy Cloudflare aggiungerebbe il segreto Turnstile e il binding D1. I limiti dei piani gratuiti sono documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md) e vanno riverificati: non sono garantiti.
+Il frontend è completamente statico: qualunque hosting di file può servirlo. Variabili d'ambiente del backend locale: `PORT` (8787), `STATIC_DIR` (`dist`), `DATA_DIR` (cartella del database), `ADMIN_TOKEN` (obbligatorio per la moderazione; ≥ 24 caratteri), `API_TARGET` per il proxy di sviluppo di Vite. Il deploy Cloudflare aggiunge il segreto Turnstile (`TURNSTILE_SECRET_KEY`), la site key di build (`VITE_TURNSTILE_SITE_KEY`), il binding D1 e gli header di sicurezza/cache di `public/_headers`; il percorso completo è `npm run publish` (`docs/PUBLISH_RUNBOOK.md`), che orchestra auth → D1 → migrazioni → Pages → Turnstile → segreti → build → deploy → `publish:verify`; `publish:check`/`publish:dry` funzionano senza credenziali. I limiti dei piani gratuiti sono documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md) e vanno riverificati: non sono garantiti.

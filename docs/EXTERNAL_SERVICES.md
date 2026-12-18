@@ -60,7 +60,7 @@ L'attribuzione richiesta è:
 
 > "OpenFreeMap © OpenMapTiles Data from OpenStreetMap"
 
-La parte "OpenFreeMap" è opzionale; MapLibre GL JS inserisce automaticamente l'attribuzione OpenStreetMap. Va comunque mantenuto il controllo di attribuzione visibile sulla mappa.
+La parte «OpenFreeMap» è opzionale; MapLibre GL JS inserirebbe automaticamente l'attribuzione OpenStreetMap, ma nel progetto il controllo attribuzione è stato rimosso su richiesta del committente (revisione 12): il credito obbligatorio resta la riga statica `.map-credit` sempre visibile, con i 3 link (OpenStreetMap, OpenMapTiles, OpenFreeMap), in overlay sopra il foglio e in colonna in basso a destra.
 
 > Fonte: <https://openfreemap.org/>, consultato il 2026-12-14.
 
@@ -261,7 +261,7 @@ Nei Terms of Service **non è stata trovata alcuna clausola sull'inattività** d
 
 Alla cancellazione dell'account: "we will delete your full profile and the Content of your repositories within 90 days of cancellation or termination". Inoltre:
 
-> "GitHub has the right to suspend or terminate your access to all or any part of the Website at any time, with or without cause, with or without notice, effective immediately."
+> "GitHub has the right to suspend or terminate your access to all'or any part of the Website at any time, with or without cause, with or without notice, effective immediately."
 
 > Fonte: <https://docs.github.com/en/site-policy/github-terms/github-terms-of-service>, consultato il 2026-12-14.
 
@@ -274,7 +274,7 @@ Quindi: nessuna policy specifica di cancellazione per inattività è **reperita*
 ### 5.1 Regola generale
 Ogni file ha la sua licenza, indicata nella pagina di descrizione:
 
-> "The license that applies to an image or media file must be indicated clearly on the file description page using a copyright tag. All information required by that license must be provided on the description page."
+> "The license that applies to an image or media file must be indicated clearly on the file description page using a copyright tag. All'information required by that license must be provided on the description page."
 
 > Fonte: <https://commons.wikimedia.org/wiki/Commons:Licensing>, consultato il 2026-12-14.
 
@@ -421,12 +421,10 @@ MIT e BSD-3-Clause sono licenze permissive: consentono uso commerciale, modifica
 
 ### 8.2 Stato attuale del bundle (verifica del 2026-12-18)
 
-Nel bundle costruito (`dist/assets/index-*.js`) la ricerca testuale di `BSD-3-Clause`, della riga di copyright di MapLibre e delle notice MIT **non trova nulla**: la minificazione rimuove i commenti. La licenza non cambia, ma l'obbligo di riportare le notice **non è oggi assolto** in modo riconoscibile. Il file `LICENSE` del progetto esiste (MIT, 15/12/2026) e i font hanno i testi OFL in `public/fonts/`; restano da pubblicare le notice delle librerie JavaScript. Prima di una pubblicazione serve una delle due soluzioni:
+Nel bundle costruito (`dist/assets/index-*.js`) la ricerca testuale di `BSD-3-Clause`, della riga di copyright di MapLibre e delle notice MIT **non trova nulla**: la minificazione rimuove i commenti. La licenza non cambia e l'obbligo di riportare le notice è assolto **fuori dal bundle**, con il file statico `THIRD_PARTY_NOTICES.txt` (49 pacchetti, testi letti da `node_modules`, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), servito a `/THIRD_PARTY_NOTICES.txt`, linkato in Info → Note legali e incluso nel precache del service worker. Il file `LICENSE` del progetto è presente (MIT, 15/12/2026), i font hanno i testi OFL in `public/fonts/` e `npm run notices:check` verifica in CI e nel preflight che le notice siano allineate. La soluzione adottata è la (2) dell'elenco seguente:
 
 1. una pagina o route “Licenze” con il testo delle licenze di terze parti, collegata dal footer; oppure
-2. un file statico `THIRD_PARTY_NOTICES.txt` servito da `dist/` e linkato dalla UI.
-
-Nessuna delle due è oggi presente: è un lavoro software mancante, non un documento.
+2. un file statico `THIRD_PARTY_NOTICES.txt` servito da `dist/` e linkato dalla UI. **Adottata.**
 
 ### 8.3 MapLibre non è i dati
 
@@ -435,10 +433,10 @@ MapLibre GL JS è solo il motore di rendering: la licenza BSD-3-Clause non conce
 ### 8.4 Cosa manca nel repository (aggiornato al 2026-12-18)
 
 - ~~file `LICENSE` nella radice~~ → presente dal 15/12/2026 (MIT, «Ferrara Study Map contributors»);
-- pagina o file delle notice di terze parti (MapLibre BSD-3-Clause, React/Vite/vite-plugin-pwa/Workbox MIT): **ancora assente**; i font OFL sono coperti dai file in `public/fonts/`;
-- nessun controllo automatico delle licenze in build o in CI.
+- ~~pagina o file delle notice di terze parti~~ → `THIRD_PARTY_NOTICES.txt` + copia in `public/` (49 pacchetti), linkato in Info → Note legali, servito a `/THIRD_PARTY_NOTICES.txt` e incluso nel precache; i font OFL restano coperti dai file in `public/fonts/`;
+- ~~nessun controllo automatico~~ → `npm run notices:check` verifica l'allineamento delle notice in CI e nel `deploy:preflight`.
 
-Tutte e tre le voci vanno chiuse **prima** di una distribuzione pubblica.
+Queste voci sono chiuse: resta la verifica post-deploy del link in Info → Note legali (§6 di `docs/PUBLICATION.md`).
 
 ---
 
@@ -529,7 +527,7 @@ Avvertenza: solo le voci marcate come verificate hanno una fonte controllata; tu
 6. **Nessuna garanzia di correttezza legale delle licenze Commons.** La WMF dichiara di non fornire garanzie sullo stato copyright; la verifica caso per caso resta nostra.
 7. **Nessun uso del logo/identità Cloudflare come endorsement**, e nessuna indicazione che il progetto sia "ufficiale" o sponsorizzato.
 8. **Nessuna consulenza legale.** Questo documento è una raccolta di fonti, non un parere legale.
-9. **Nessuna copertura completa delle licenze del software distribuito.** Le notice di terze parti (BSD-3-Clause di MapLibre, MIT di React/Vite/Workbox) non sono ancora incluse nel bundle né in una pagina «Licenze» (§8.2): il file `LICENSE` del progetto e i testi OFL dei font ci sono, ma le notice delle librerie vanno aggiunte prima di pubblicare.
+9. **Nessuna garanzia che le notice restino allineate da sole.** Le notice di terze parti (BSD-3-Clause di MapLibre, MIT di React/Vite/Workbox) sono incluse in `THIRD_PARTY_NOTICES.txt` (§8.2 e Aggiornamento 18/12/2026), linkate in Info → Note legali e verificate da `notices:check` in CI e nel preflight; vanno rigenerate a ogni cambio di dipendenze.
 
 ---
 
@@ -591,8 +589,9 @@ Avvertenza: solo le voci marcate come verificate hanno una fonte controllata; tu
 
 ## Aggiornamento 18/12/2026 — stato di attuazione
 
-- **Notice di terze parti (G5)**: implementate in `THIRD_PARTY_NOTICES.txt` (49 pacchetti con testi di licenza letti da `node_modules`, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), generate da `scripts/build-third-party-notices.mjs` (~npm run notices~), servite a `/THIRD_PARTY_NOTICES.txt` e linkate in Info → Note legali.
-- **Turnstile (G8)**: implementato lato server (`functions/_lib/core.ts`: `siteverify` con `TURNSTILE_SECRET_KEY`, rifiuto di token mancanti/non validi, 503 se non raggiungibile) e lato client (widget in `ReportForm` solo con `VITE_TURNSTILE_SITE_KEY`, tema auto). Provato con le chiavi di test Cloudflare; in produzione va creato il widget sul dominio ~*.pages.dev~. I limiti Free di Turnstile (20 widget, 10 hostname, analytics 7 giorni) restano quelli verificati al 14/12/2026.
+- **Notice di terze parti (G5)**: implementate in `THIRD_PARTY_NOTICES.txt` (49 pacchetti con testi di licenza letti da `node_modules`, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), generate da `scripts/build-third-party-notices.mjs` (`npm run notices`), servite a `/THIRD_PARTY_NOTICES.txt` e linkate in Info → Note legali.
+- **Turnstile (G8)**: implementato lato server (`functions/_lib/core.ts`: `siteverify` con `TURNSTILE_SECRET_KEY`, rifiuto di token mancanti/non validi, 503 se non raggiungibile) e lato client (widget in `ReportForm` solo con `VITE_TURNSTILE_SITE_KEY`, tema auto). Provato con le chiavi di test Cloudflare; in produzione va creato il widget sul dominio `*.pages.dev`. I limiti Free di Turnstile (20 widget, 10 hostname, analytics 7 giorni) restano quelli verificati al 14/12/2026.
 - **Rate limit distribuito (G9)**: tabella D1 `rate_events` con finestra scorrevole (40/ora voti, 6/ora segnalazioni, 10/15 min admin); non è più una `Map` in memoria.
 - **Retention (G10)**: 180 giorni su segnalazioni e registro admin, 24 ore sugli eventi di rate limit, contatto facoltativo azzerato alla moderazione.
-- **Backend (G6–G7)**: Pages Functions + D1 in `functions/` e `migrations/0001_init.sql`; ~npm run test:worker~ → 39/39 su ~wrangler pages dev~ + D1 locale. Nessun deploy reale, nessun database remoto, nessun token creato: i numeri dei piani Free restano quelli documentati sopra e vanno riverificati al momento della creazione dell'account.
+- **Hardening (revisione 13)**: rate limit admin 10/15 min su tutte le rotte (SEC-01), `ADMIN_TOKEN` ≥ 24 caratteri, quota segnalazioni dopo validazione/Turnstile (SEC-04), cache `_headers` (SEC-06), header di sicurezza anche su `/api/*` (SEC-07); `npm run publish` orchestra il deploy (`docs/PUBLISH_RUNBOOK.md`; `publish:dry` ok senza auth, `publish:verify` locale 21 PASS / 7 SKIP).
+- **Backend (G6–G7)**: Pages Functions + D1 in `functions/` e `migrations/0001_init.sql`; `npm run test:worker` → **50/50** su `wrangler pages dev` + D1 locale; `npm run publish:check`/`publish:dry` ok senza auth; `publish:verify` locale 21 PASS / 7 SKIP. Nessun deploy reale, nessun database remoto, nessun token Cloudflare creato; il repository GitHub pubblico è già popolato (manca solo l'autorizzazione Cloudflare): i numeri dei piani Free restano quelli documentati sopra e vanno riverificati al momento della creazione dell'account.

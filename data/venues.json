@@ -258,7 +258,7 @@
       },
       "photo": {
         "src": "/photos/biblioteca-architettura-1200.webp",
-        "thumb": "/photos/biblioteca-architettura-640.webp",
+        "thumb": "/photos/biblioteca-architettura-160.webp",
         "width": 1600,
         "height": 900,
         "author": "Sistema Bibliotecario dell'Università di Ferrara",
@@ -450,7 +450,7 @@
       },
       "photo": {
         "src": "/photos/biblioteca-chimico-biologica-1200.webp",
-        "thumb": "/photos/biblioteca-chimico-biologica-640.webp",
+        "thumb": "/photos/biblioteca-chimico-biologica-160.webp",
         "width": 1600,
         "height": 900,
         "author": "Cristina Baldi - Sistema Bibliotecario dell'Università di Ferrara",
@@ -607,7 +607,7 @@
       },
       "photo": {
         "src": "/photos/biblioteca-economia-1200.webp",
-        "thumb": "/photos/biblioteca-economia-640.webp",
+        "thumb": "/photos/biblioteca-economia-160.webp",
         "width": 1600,
         "height": 900,
         "author": "Sistema Bibliotecario dell'Università di Ferrara",
@@ -763,7 +763,7 @@
       },
       "photo": {
         "src": "/photos/biblioteca-giurisprudenza-1200.webp",
-        "thumb": "/photos/biblioteca-giurisprudenza-640.webp",
+        "thumb": "/photos/biblioteca-giurisprudenza-160.webp",
         "width": 1600,
         "height": 945,
         "author": "Sistema Bibliotecario dell'Università di Ferrara",
@@ -907,7 +907,7 @@
       },
       "photo": {
         "src": "/photos/biblioteca-lettere-1200.webp",
-        "thumb": "/photos/biblioteca-lettere-640.webp",
+        "thumb": "/photos/biblioteca-lettere-160.webp",
         "width": 1600,
         "height": 1067,
         "author": "Lungoleno",
@@ -1399,7 +1399,7 @@
       },
       "photo": {
         "src": "/photos/dipartimento-architettura-1200.webp",
-        "thumb": "/photos/dipartimento-architettura-640.webp",
+        "thumb": "/photos/dipartimento-architettura-160.webp",
         "width": 1600,
         "height": 900,
         "author": "Sistema Bibliotecario dell'Università di Ferrara",
@@ -1532,7 +1532,7 @@
       },
       "photo": {
         "src": "/photos/dipartimento-economia-1200.webp",
-        "thumb": "/photos/dipartimento-economia-640.webp",
+        "thumb": "/photos/dipartimento-economia-160.webp",
         "width": 1600,
         "height": 1200,
         "author": "Threecharlie",
@@ -1705,7 +1705,7 @@
       },
       "photo": {
         "src": "/photos/dipartimento-giurisprudenza-1200.webp",
-        "thumb": "/photos/dipartimento-giurisprudenza-640.webp",
+        "thumb": "/photos/dipartimento-giurisprudenza-160.webp",
         "width": 1600,
         "height": 1200,
         "author": "Lungoleno",
@@ -2592,7 +2592,7 @@
       },
       "photo": {
         "src": "/photos/complessi-santa-maria-1200.webp",
-        "thumb": "/photos/complessi-santa-maria-640.webp",
+        "thumb": "/photos/complessi-santa-maria-160.webp",
         "width": 1600,
         "height": 1268,
         "author": "Nicola Quirico",
@@ -2720,7 +2720,7 @@
       },
       "photo": {
         "src": "/photos/darsena-city-1200.webp",
-        "thumb": "/photos/darsena-city-640.webp",
+        "thumb": "/photos/darsena-city-160.webp",
         "width": 1600,
         "height": 1200,
         "author": "Nick Chase",
@@ -2759,7 +2759,7 @@
       "note": "Cattedrale di San Giorgio, punto di riferimento del centro storico.",
       "photo": {
         "src": "/photos/duomo-1200.webp",
-        "thumb": "/photos/duomo-640.webp",
+        "thumb": "/photos/duomo-160.webp",
         "width": 1600,
         "height": 1186,
         "author": "3impact",
@@ -2786,7 +2786,7 @@
       "note": "Punto di riferimento centrale, a pochi minuti dalle sale studio di Via degli Adelardi.",
       "photo": {
         "src": "/photos/castello-estense-1200.webp",
-        "thumb": "/photos/castello-estense-640.webp",
+        "thumb": "/photos/castello-estense-160.webp",
         "width": 1600,
         "height": 1299,
         "author": "Vanni Lazzari",
@@ -2813,7 +2813,7 @@
       "note": "Stazione FS di Ferrara, collegamenti regionali e nazionali.",
       "photo": {
         "src": "/photos/stazione-1200.webp",
-        "thumb": "/photos/stazione-640.webp",
+        "thumb": "/photos/stazione-160.webp",
         "width": 1600,
         "height": 1200,
         "author": "Palickap",
@@ -2837,7 +2837,7 @@
         "precision": "edificio",
         "source": "OpenStreetMap / Nominatim"
       },
-      "note": "Supermercato indicato nel prompt come punto di riferimento nella zona della stazione.",
+      "note": "Supermercato in zona stazione, punto di riferimento per chi studia nei dintorni.",
       "photo": null
     }
   ]

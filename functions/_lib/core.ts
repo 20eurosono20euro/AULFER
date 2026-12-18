@@ -63,6 +63,13 @@ function jsonResponse(status: number, payload: unknown, extra: Record<string, st
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
+    // _headers di Pages non si applica alle Functions: gli header di sicurezza
+    // viaggiano anche sulle risposte API.
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-frame-options": "DENY",
+    "permissions-policy": "geolocation=(), camera=(), microphone=()",
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
     ...extra,
   };
   return new Response(JSON.stringify(payload), { status, headers });
@@ -179,7 +186,7 @@ function constantTimeEqual(left: string, right: string): boolean {
 }
 
 async function adminOk(request: Request, token: string): Promise<boolean> {
-  if (token.length < 16) return false;
+  if (token.length < 24) return false;
   const header = request.headers.get("authorization");
   if (!header || !header.startsWith("Bearer ")) return false;
   const given = header.slice(7);
@@ -390,10 +397,6 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     const device = deviceFrom(request);
     if (!device) return fail(400, "Dispositivo non riconosciuto.");
     const ip = clientIp(request);
-    const { deviceHash, ipHash } = await hashes(db, device, ip);
-    if (await rateLimited(db, "report:" + ipHash, 6, 60 * 60 * 1000, now)) {
-      return fail(429, "Hai inviato molte segnalazioni. Riprova più tardi.");
-    }
     const parsed = await readJson(request);
     if (!parsed.ok) return fail(400, "Richiesta non valida.");
     const body = parsed.body;
@@ -411,6 +414,13 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
       const verdict = await verifyTurnstile(turnstileSecret, token, ip);
       if (verdict === "fail") return fail(400, "Verifica anti-spam non superata. Riprova.");
       if (verdict === "unavailable") return fail(503, "Verifica anti-spam non disponibile. Riprova tra poco.");
+    }
+
+    // Limite di frequenza solo DOPO validazione e anti-spam: una richiesta
+    // malformata o senza token non consuma la quota oraria (6/ora per IP).
+    const { deviceHash, ipHash } = await hashes(db, device, ip);
+    if (await rateLimited(db, "report:" + ipHash, 6, 60 * 60 * 1000, now)) {
+      return fail(429, "Hai inviato molte segnalazioni. Riprova più tardi.");
     }
 
     await prune(db, now);
@@ -437,6 +447,9 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
       return fail(429, "Troppi tentativi. Attendi qualche minuto.");
     }
     if (!(await adminOk(request, adminToken))) return fail(401, "Codice di accesso non valido.");
+    // Accesso valido: azzera il bucket dei tentativi falliti di questo IP, cosi
+    // 10 login legittimi (o un errore) non bloccano un NAT condiviso.
+    await db.prepare("DELETE FROM rate_events WHERE chiave = ?").bind(adminKey).run();
     await db
       .prepare("INSERT INTO registro_admin (azione, dettaglio, creato_il) VALUES (?, ?, ?)")
       .bind("accesso", "sessione amministratore", new Date(now).toISOString())
@@ -448,7 +461,13 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
 
   if (path === "/api/admin/reports") {
     if (method !== "GET") return fail(405, "Metodo non consentito.");
-    if (!(await adminOk(request, adminToken))) return fail(401, "Sessione amministratore non valida.");
+    // Il limite dei 10 tentativi/15 min vale su TUTTE le rotte admin (prima
+    // solo su /session: si poteva tentare il token via GET senza 429).
+    if (!(await adminOk(request, adminToken))) {
+      const key = "admin:" + (await ipHashFor(db, clientIp(request)));
+      if (await rateLimited(db, key, 10, 15 * 60 * 1000, now)) return fail(429, "Troppi tentativi. Attendi qualche minuto.");
+      return fail(401, "Sessione amministratore non valida.");
+    }
     await prune(db, now);
     const status = url.searchParams.get("status");
     const filter: ReportStatus | undefined = status === "pending" || status === "accepted" || status === "rejected" ? status : undefined;
@@ -458,7 +477,11 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
   const moderate = /^\/api\/admin\/reports\/(\d+)$/.exec(path);
   if (moderate) {
     if (method !== "POST") return fail(405, "Metodo non consentito.");
-    if (!(await adminOk(request, adminToken))) return fail(401, "Sessione amministratore non valida.");
+    if (!(await adminOk(request, adminToken))) {
+      const key = "admin:" + (await ipHashFor(db, clientIp(request)));
+      if (await rateLimited(db, key, 10, 15 * 60 * 1000, now)) return fail(429, "Troppi tentativi. Attendi qualche minuto.");
+      return fail(401, "Sessione amministratore non valida.");
+    }
     const parsed = await readJson(request);
     if (!parsed.ok) return fail(400, "Richiesta non valida.");
     const status = parsed.body.status;

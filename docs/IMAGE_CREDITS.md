@@ -9,10 +9,11 @@ Nessuna immagine è generata, acquistata o presa da motori di ricerca. Non ci so
 | Posizione | File | Formato |
 | --- | --- | --- |
 | Scheda della sede, immagine grande | public/photos/<slug>-1200.webp | WebP, 1200 px di lato maggiore |
-| Elenco e mappa, miniatura | public/photos/<slug>-640.webp | WebP, 640 px di lato maggiore |
+| Elenco e mappa, miniatura | public/photos/<slug>-160.webp | WebP, 160 px di lato maggiore (revisione 13: 13 file, ~68 KB; 10 richieste in lista ~50 KB invece di ~409 KB) |
+| Scheda, foto media | public/photos/<slug>-640.webp | WebP, 640 px di lato maggiore |
 | Originale di lavoro, non pubblicato | research/photos/raw/<slug>.jpg | JPEG scaricato da Commons |
 
-Le immagini sono derivate dagli originali: ridimensionate mantenendo le proporzioni e convertite in WebP. La modifica è dichiarata in ogni scheda («Ridimensionata e convertita in WebP per il web») ed è compatibile con le licenze CC BY-SA e CC0. Le immagini non sono precaricate dal service worker: vengono messe in cache alla prima visualizzazione (cache fsm-photos, 40 voci, 30 giorni). Nel dataset il campo width conserva 1600 px per tutte le foto, mentre i file pubblicati sono larghi 1200 px: è un'incongruenza nota, senza effetto sul layout perché le proporzioni coincidono.
+Le immagini sono derivate dagli originali: ridimensionate mantenendo le proporzioni e convertite in WebP; dal 18/12/2026 (revisione 13) esistono anche le miniature 160 px (`public/photos/<slug>-160.webp`, 13 file, ~68 KB, generate da `scripts/build-photo-thumbs.mjs` / `npm run photos:thumbs`), usate in elenco e mappa. La modifica è dichiarata in ogni scheda («Ridimensionata e convertita in WebP per il web») ed è compatibile con le licenze CC BY-SA e CC0. Le immagini non sono precaricate dal service worker: vengono messe in cache alla prima visualizzazione (cache fsm-photos, 40 voci, 30 giorni). Nel dataset il campo width conserva 1600 px per tutte le foto, mentre i file pubblicati sono larghi 1200 px: è un'incongruenza nota, senza effetto sul layout perché le proporzioni coincidono.
 
 ## Foto pubblicate
 

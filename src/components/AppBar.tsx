@@ -15,8 +15,10 @@ export function AppBar(props: {
   filters: Filters;
   onChange: (next: Filters) => void;
   resultCount: number;
+  /** Sulla tab "Aperto" il filtro "Aperto ora" e implicito: il chip non serve. */
+  hideOnlyOpen?: boolean;
 }) {
-  const { filters, onChange, resultCount } = props;
+  const { filters, onChange, resultCount, hideOnlyOpen = false } = props;
   const headerRef = useRef<HTMLElement | null>(null);
 
   // L altezza reale dell intestazione (che cambia con font, lingua e larghezza)
@@ -86,20 +88,22 @@ export function AppBar(props: {
         <button
           className="chip"
           type="button"
-          aria-pressed={filters.categories.length === 0 && !filters.onlyOpen}
+          aria-pressed={filters.categories.length === 0 && (hideOnlyOpen || !filters.onlyOpen)}
           onClick={() => onChange({ ...filters, categories: [], onlyOpen: false })}
         >
           Tutti
         </button>
-        <button
-          className="chip"
-          type="button"
-          aria-pressed={filters.onlyOpen}
-          onClick={() => onChange({ ...filters, onlyOpen: !filters.onlyOpen })}
-        >
-          <span className="dot" style={{ background: "var(--open)" }} aria-hidden="true" />
-          Aperto ora
-        </button>
+        {hideOnlyOpen ? null : (
+          <button
+            className="chip"
+            type="button"
+            aria-pressed={filters.onlyOpen}
+            onClick={() => onChange({ ...filters, onlyOpen: !filters.onlyOpen })}
+          >
+            <span className="dot" style={{ background: "var(--open)" }} aria-hidden="true" />
+            Aperto ora
+          </button>
+        )}
         {ALL.map((category) => (
           <button
             key={category}

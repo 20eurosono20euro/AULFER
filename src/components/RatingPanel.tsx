@@ -106,8 +106,9 @@ export function RatingPanel({ venueId }: { venueId: string }) {
       </div>
       {error && summary ? <p className="tiny" style={{ color: "var(--brick-dark)", marginTop: 8 }}>{error}</p> : null}
       <p className="tiny muted" style={{ marginTop: 8 }}>
-        Un voto per dispositivo, senza registrazione. Non raccogliamo indirizzi IP né dati personali: viene conservato solo un identificativo casuale
-        del browser, usato per impedire voti duplicati e per permetterti di modificare il tuo voto.
+        Un voto per dispositivo, senza registrazione. Non chiediamo dati personali: il voto è anonimo e conserviamo solo un hash tecnico del
+        dispositivo (con sale) per impedire voti duplicati e permetterti di modificare il tuo voto. L&apos;indirizzo IP non viene mai salvato in
+        chiaro: resta solo un hash temporaneo (24 ore) per il limite di frequenza.
       </p>
     </section>
   );

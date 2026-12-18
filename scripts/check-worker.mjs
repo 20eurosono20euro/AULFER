@@ -200,6 +200,26 @@ try {
     if (r.status === 429) { admin429 = r.status; break; }
   }
   check("rate limit admin: 10 tentativi 401 poi 429", admin401 === 10 && admin429 === 429, { admin401, admin429 });
+
+  // SEC-01: il limite tentativi admin vale su TUTTE le rotte admin, non solo su /session.
+  let route401 = 0;
+  let route429 = 0;
+  for (let i = 0; i < 12; i += 1) {
+    const r = await req(BASE, "GET", "/api/admin/reports", { token: "codice-sbagliato-000000", ip: "198.51.100.24" });
+    if (r.status === 401) route401 += 1;
+    if (r.status === 429) { route429 = r.status; break; }
+  }
+  check("rate limit admin anche su GET reports: 10 tentativi 401 poi 429", route401 === 10 && route429 === 429, { route401, route429 });
+  const okAfter = await req(BASE, "GET", "/api/admin/reports", { token: ADMIN, ip: "198.51.100.24" });
+  check("token admin valido non bloccato dai tentativi falliti altrui", okAfter.status === 200, okAfter.status);
+  let mod401 = 0;
+  let mod429 = 0;
+  for (let i = 0; i < 12; i += 1) {
+    const r = await req(BASE, "POST", "/api/admin/reports/" + reportId, { token: "codice-sbagliato-000000", ip: "198.51.100.26", body: { status: "accepted" } });
+    if (r.status === 401) mod401 += 1;
+    if (r.status === 429) { mod429 = r.status; break; }
+  }
+  check("rate limit admin su moderazione: 10 tentativi 401 poi 429", mod401 === 10 && mod429 === 429, { mod401, mod429 });
   const healthAfter = await req(BASE, "GET", "/api/health");
   check("dopo il rate limit l API resta sana", healthAfter.status === 200, healthAfter);
 

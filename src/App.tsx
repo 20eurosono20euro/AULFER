@@ -25,6 +25,11 @@ import { ClockIcon, InfoIcon, LocateIcon, MapIcon } from "./components/icons";
 import { InfoPage } from "./pages/InfoPage";
 import { AdminPage } from "./pages/AdminPage";
 
+/** Normalizza per la ricerca: minuscole e senza accenti ("universita" trova "Università"). */
+function foldSearch(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 function routeTab(route: Route): "mappa" | "aperto" | "info" | "admin" {
   if (route.name === "admin") return "admin";
   if (route.name === "sede") return "mappa";
@@ -144,20 +149,24 @@ export function App() {
     return map;
   }, [statuses]);
 
-  const skipFilter = tab === "aperto";
-
+  // Categorie e ricerca valgono su entrambe le tab (prima sulla tab "Aperto"
+  // i chip erano inerti ma restavano attivi al ritorno su "Mappa").
+  // "Aperto" mostra gli aperti e, sotto, i chiusi; "Mappa" mostra tutto o,
+  // con il chip "Aperto ora", solo gli aperti.
   const filtered = useMemo(() => {
-    const query = filters.query.trim().toLowerCase();
+    const query = foldSearch(filters.query.trim());
     const list: VenueListItem[] = [];
     for (const venue of venues) {
       const status = statuses.get(venue.id);
       if (!status) continue;
-      if (!skipFilter) {
-        if (filters.categories.length > 0 && !filters.categories.includes(venue.category)) continue;
-        if (filters.onlyOpen && status.kind !== "open" && status.kind !== "closing-soon") continue;
-      }
+      if (filters.categories.length > 0 && !filters.categories.includes(venue.category)) continue;
       if (query) {
-        const haystack = (venue.name + " " + venue.shortName + " " + venue.address.street + " " + venue.operator).toLowerCase();
+        const categoryWords = venue.category === "sede-esterna" ? "sede esterna" : venue.category;
+        // "aula", "sala", "studio" sono sinonimi di "sale studio" (placeholder);
+        // "universita" trova l ente anche senza accento; categorie e vie cercabili.
+        const haystack = foldSearch(
+          [venue.name, venue.shortName, venue.address.street, venue.operator, categoryWords, venue.id, "aula sala studio posti"].join(" "),
+        );
         if (!haystack.includes(query)) continue;
       }
       list.push({
@@ -173,7 +182,7 @@ export function App() {
       list.sort((a, b) => order[a.venue.category] - order[b.venue.category] || a.venue.name.localeCompare(b.venue.name, "it"));
     }
     return list;
-  }, [filters, statuses, user, skipFilter]);
+  }, [filters, statuses, user]);
 
   const openNow = useMemo(
     () => filtered.filter((item) => item.status.kind === "open" || item.status.kind === "closing-soon"),
@@ -183,6 +192,9 @@ export function App() {
     () => filtered.filter((item) => item.status.kind !== "open" && item.status.kind !== "closing-soon"),
     [filtered],
   );
+  // Elenco effettivamente mostrato: su "Mappa" il chip "Aperto ora" restringe
+  // agli aperti; su "Aperto" la lista e gestita sopra (aperti + chiusi).
+  const shown = tab === "aperto" ? filtered : filters.onlyOpen ? openNow : filtered;
 
   const selectedId = detailId;
 
@@ -279,16 +291,15 @@ export function App() {
             if (!side && snap === "half") setSnap("peek");
             showToast("Vista 3D attiva: ruota con due dita o Ctrl + trascina");
           }}
+          onLandmarksUnavailable={() => showToast("Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.")}
         />
         {mapState === "loading" ? (
           <div className="map-status" role="status">
             <span>{slowMap ? "Caricamento lento della mappa…" : "Caricamento della mappa…"}</span>
             <span className="map-status-credit">
-              <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> ·{" "}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> ·{" "}
               <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> ·{" "}
-              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
-                OSM<span className="sr-only"> — OpenStreetMap contributors</span>
-              </a>
+              <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
             </span>
           </div>
         ) : null}
@@ -297,9 +308,9 @@ export function App() {
             <span>Mappa non disponibile: controlla la connessione.</span>
             <span className="map-status-credit">
               Dati:{" "}
-              <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> ·{" "}
-              <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a> ·{" "}
-              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> ·{" "}
+              <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> ·{" "}
+              <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
             </span>
             <button
               className="map-status-retry"
@@ -326,7 +337,7 @@ export function App() {
           <InfoPage themeMode={themeMode} onThemeMode={setThemeMode} resolvedTheme={resolvedTheme} />
         ) : (
           <>
-            <AppBar filters={filters} onChange={setFilters} resultCount={filtered.length} />
+            <AppBar filters={filters} onChange={setFilters} resultCount={shown.length} hideOnlyOpen={tab === "aperto"} />
             <BottomSheet
               snap={snap}
               onSnap={setSnap}
@@ -360,7 +371,7 @@ export function App() {
               ) : (
                 <>
                   <VenueList
-                    items={filtered}
+                    items={shown}
                     onOpen={openVenue}
                     emptyTitle="Nessun risultato"
                     emptyText="Prova a cambiare i filtri o a cercare per indirizzo."

@@ -1,6 +1,6 @@
 # Pubblicazione su Cloudflare — procedura operativa
 
-> **Stato: NON eseguita.** Questo documento descrive *come* pubblicare la PWA, non pubblica nulla. Non sono stati creati account, progetti, database o credenziali. La pubblicazione è la **fase 8** del progetto e richiede l'approvazione del MASTER (punteggio **> 9/10**, come richiesto dal committente) e l'**account Cloudflare e GitHub dell'utente**, con le sue credenziali. Nessun segreto va scritto in questo file o nel repository.
+> **Stato: NON eseguita.** Questo documento descrive *come* pubblicare la PWA, non pubblica nulla. Non sono stati creati account, progetti, database o credenziali. La pubblicazione è la **fase 8** del progetto e richiede l'approvazione del MASTER (punteggio **> 9/10**, come richiesto dal committente) e l'**account Cloudflare dell'utente** con le sue credenziali (GitHub è già fatto: repository pubblico). Il comando unico è `npm run publish` (runbook: [`PUBLISH_RUNBOOK.md`](./PUBLISH_RUNBOOK.md)); `publish:dry` funziona senza autorizzazione. Nessun segreto va scritto in questo file o nel repository.
 
 | Campo | Valore |
 | --- | --- |
@@ -10,22 +10,22 @@
 | Dominio previsto | sottodominio gratuito `<progetto>.pages.dev` (dominio custom opzionale) |
 | Costo atteso | 0 € entro i limiti Free, **senza alcuna garanzia di gratuità perpetua** |
 | Documento di riferimento per i limiti | [`EXTERNAL_SERVICES.md`](./EXTERNAL_SERVICES.md) |
-| Ultima verifica delle fonti | 2026-12-14; integrazioni 2026-12-15; restyling 2026-12-18; tema scuro e 3D 2026-12-18; monumenti 3D e revisione 12 (credito dati senza cerchio «i») 2026-12-18 |
+| Ultima verifica delle fonti | 2026-12-14; integrazioni 2026-12-15; restyling 2026-12-18; tema scuro e 3D 2026-12-18; monumenti 3D e revisione 12 (credito dati senza cerchio «i») 2026-12-18; hardening pre-pubblicazione (revisione 13) 2026-12-18 |
 
 ---
 
 ## 0. Come creare gli account (guida rapida per l'utente)
 
-GitHub: **fatto** (repository pubblico dell'utente, push via SSH). Cloudflare: **da fare** (account dell'utente; serve solo l'autorizzazione, guida in §0.2). Sono gratuiti e non richiedono carta di credito per i piani Free usati qui (verifica i limiti aggiornati al momento della creazione: cambiano nel tempo).
+GitHub: **fatto** (repository pubblico dell'utente, push via SSH). Cloudflare: **da fare** (account dell'utente; serve solo l'autorizzazione, guida in §0.2 e `PUBLISH_RUNBOOK.md`; poi `npm run publish`). Sono gratuiti e non richiedono carta di credito per i piani Free usati qui (verifica i limiti aggiornati al momento della creazione: cambiano nel tempo).
 
 ### 0.1 GitHub (per il codice) — **fatto**
 
 - **Repository pubblico**: **https://github.com/20eurosono20euro/AULFER** (account `20eurosono20euro`, branch `main`).
-- **Stato al 18/12/2026**: il repository è **già popolato** con tutto il progetto: gli 8 commit di progetto (`f94e491` → `e09deac`, revisione 11, più il commit della revisione 12; prima `f2ae415`), il commit iniziale del repo (`2eaf882`), il merge (`dab91e9`, mantiene il `README.md` del progetto) e gli aggiornamenti di documentazione post-push (`095772b` e successivi). Il push è stato fatto via **SSH** (`git@github.com:20eurosono20euro/AULFER.git`): la chiave SSH presente su questa macchina è autenticata come `20eurosono20euro`, quindi non servono token né password.
-- **CI verde**: run 8 (`7719052`) e run 9 (`3677380`, con i test E2E robusti: frame stabili + maschera di rumore per i monumenti 3D, attesa `document.fonts.ready`, reporter `github` + artifact su fallimento) **conclusi con successo** il 18/12/2026; i run 5–7 erano falliti per flakiness sul runner (non riprodotta in locale né dal revisore: 199/199 in entrambe).
-- **CI**: a ogni push su `main` parte `.github/workflows/ci.yml` (GitHub Actions, runner `ubuntu-latest`: `npm ci`, unit, `notices:check`, build, Chromium, `test:worker`, E2E 199). Il primo run è partito con il push `dab91e9`; esito e log su `https://github.com/20eurosono20euro/AULFER/actions`.
+- **Stato al 18/12/2026**: il repository è **già popolato** con tutto il progetto: i commit di progetto da `f94e491` a `5ad80ba` (`e09deac` revisione 11, `e0933c4` revisione 12, `b709fff`, `7719052` §16, `3677380` test CI, `5ad80ba` CI verde), più il commit della revisione 13 (HEAD; build 23:51), il commit iniziale del repo (`2eaf882`), il merge (`dab91e9`, mantiene il `README.md` del progetto) e gli aggiornamenti di documentazione post-push (`095772b`, `9aae90b`). Il push è stato fatto via **SSH** (`git@github.com:20eurosono20euro/AULFER.git`): la chiave SSH presente su questa macchina è autenticata come `20eurosono20euro`, quindi non servono token né password.
+- **CI verde**: run 8 (`7719052`), run 9 (`3677380`, con i test E2E robusti: frame stabili + maschera di rumore per i monumenti 3D, attesa `document.fonts.ready`, reporter `github` + artifact su fallimento) e run 10 (`5ad80ba`) **conclusi con successo** il 18/12/2026; **run 11 sul commit della revisione 13 in corso**; i run 5–7 erano falliti per flakiness sul runner (non riprodotta in locale né dal revisore: 203/203 sulla build 23:51).
+- **CI**: a ogni push su `main` parte `.github/workflows/ci.yml` (GitHub Actions, runner `ubuntu-latest`: `npm ci`, unit, `notices:check`, build, Chromium, `test:worker`, E2E 203). Il primo run è partito con il push `dab91e9`; esito e log su `https://github.com/20eurosono20euro/AULFER/actions`.
 - **Per lavorare in locale**: `git clone git@github.com:20eurosono20euro/AULFER.git` (oppure `git pull` nella copia esistente). `node_modules/`, `dist/`, `.tmp/`, `.env*` e i segreti non sono versionati (vedi `.gitignore`): dopo il clone servono `npm ci` e `npm run build`.
-- **Cosa mi serve da te**: nulla per GitHub (fatto). Per il deploy resta **Cloudflare**: account/Account ID e un API token minimale (o `npx wrangler login` fatto da te su questa macchina), più il widget Turnstile quando il dominio esiste (vedi §0.2 e §3).
+- **Cosa mi serve da te**: nulla per GitHub (fatto). Per il deploy resta **Cloudflare**: account/Account ID e un API token minimale (o `npx wrangler login` fatto da te su questa macchina), più il widget Turnstile quando il dominio esiste (vedi §0.2 e §3). Il percorso completo è `npm run publish` (runbook: `docs/PUBLISH_RUNBOOK.md`): auth → D1 → migrazioni remote → Pages → widget Turnstile → segreti `ADMIN_TOKEN`/`TURNSTILE_SECRET_KEY` → build con `VITE_TURNSTILE_SITE_KEY` → deploy → `publish:verify`.
 
 ### 0.2 Cloudflare (per il sito, l'API e il database)
 
@@ -64,34 +64,36 @@ La pubblicazione non è un singolo comando: è una sequenza di cancelli. Ogni vo
 
 | # | Cancello | Stato al 2026-12-18 | Cosa serve | Chi lo chiude |
 | --- | --- | --- | --- | --- |
-| G1 | Approvazione del MASTER alla fase 8 (> 9/10) | **chiuso**: APPROVATO **9,5/10** (`MASTER_REVIEW.md` §15, verifica indipendente finale, build 21:50: 195/195 E2E in due run e 47/47 worker del revisore; percorso 7,8 → 8,8 → 9,1 → 9,2 → 9,3 → 9,4 → **9,5**); §11/§13/§14: 9,3 → 9,4; revisione 12 (credito senza cerchio «i», build 22:11) verificata da `attribution.spec.ts` 2×2 e suite 199/199 | — | revisore + lead |
+| G1 | Approvazione del MASTER alla fase 8 (> 9/10) | **chiuso**: APPROVATO **9,5/10** (`MASTER_REVIEW.md` §15, verifica indipendente finale, build 21:50: 195/195 E2E in due run e 47/47 worker del revisore; percorso 7,8 → 8,8 → 9,1 → 9,2 → 9,3 → 9,4 → **9,5**); §11/§13/§14: 9,3 → 9,4; **§16: 9,5/10 confermato** (build 22:11, 199/199 E2E e 47/47 worker del revisore, `attribution.spec.ts` 2×2) | — | revisore + lead |
 | G2 | Account Cloudflare dell'utente + accesso al dashboard | **in corso** (l'utente sta creando l'account; guida in §0.2) | account, 2FA, email verificata, Account ID, API token minimale | utente |
-| G3 | Account GitHub e repository pubblico (o privato) con i sorgenti | **fatto**: repository pubblico **https://github.com/20eurosono20euro/AULFER**, branch `main`, push via SSH (commit `e09deac` + revisione 12), CI attiva; guida in §0.1 | — | utente (fatto) |
+| G3 | Account GitHub e repository pubblico (o privato) con i sorgenti | **fatto**: repository pubblico **https://github.com/20eurosono20euro/AULFER**, branch `main`, push via SSH (commit fino a `5ad80ba` + commit revisione 13), CI attiva (run 8, 9, 10 verdi; run 11 in corso); guida in §0.1 | — | utente (fatto) |
 | G4 | File `LICENSE` nella radice (MIT) | **fatto** (15/12/2026) | testo MIT completo; font OFL in `public/fonts/` | sviluppo |
 | G5 | Notice delle licenze di terze parti (MapLibre BSD-3-Clause, React/Vite/Workbox MIT) | **fatto** (18/12/2026): `THIRD_PARTY_NOTICES.txt` (49 pacchetti + font + dati + foto), generato da `npm run notices`, servito a `/THIRD_PARTY_NOTICES.txt` e linkato in Info → Note legali | — | sviluppo |
-| G6 | Backend portabile su runtime serverless (niente `node:sqlite`, niente filesystem persistente) | **fatto** (18/12/2026): Pages Functions (`functions/api/[[path]].ts` + `functions/_lib/core.ts`) su D1, stesso contratto del server Node; 47/47 verifiche con `npm run test:worker` | — | sviluppo |
+| G6 | Backend portabile su runtime serverless (niente `node:sqlite`, niente filesystem persistente) | **fatto** (18/12/2026): Pages Functions (`functions/api/[[path]].ts` + `functions/_lib/core.ts`) su D1, stesso contratto del server Node; 50/50 verifiche con `npm run test:worker`; header di sicurezza anche su `/api/*` (SEC-07); cache in `_headers` (SEC-06) | — | sviluppo |
 | G7 | Schema D1 e migrazioni | **fatto** (18/12/2026): `migrations/0001_init.sql` + `wrangler.toml`; applicata in locale con `npm run db:migrate:local`; `db:migrate:remote` pronta per l'account | — | sviluppo |
-| G8 | Turnstile sui form pubblici | **fatto** (18/12/2026): verifica server-side (`siteverify` con `TURNSTILE_SECRET_KEY`) + widget client (`VITE_TURNSTILE_SITE_KEY`, tema auto); provato con chiavi di test Cloudflare (passa / rifiuta / mancante) e build di prova; in produzione creare il widget e impostare le chiavi | — | sviluppo |
-| G9 | Rate limiting affidabile su runtime distribuito | **fatto** (18/12/2026): tabella D1 `rate_events` con inserimento condizionale **atomico** (`INSERT … SELECT … WHERE COUNT < max`); 40/ora voti per dispositivo + **60/ora per rete**, 6/ora segnalazioni per IP, 10/15 min admin; verificati 47/47 (12 report paralleli → 6+6; 60 voti paralleli → 40+20) | — | sviluppo |
-| G10 | Privacy e dati personali rivisti per il pubblico | **fatto lato tecnico** (18/12/2026): privacy in Info aggiornata (180 giorni, contatto cancellato alla chiusura; **hosting Cloudflare e anti-spam Turnstile** citati per trasparenza: ricevono richiesta e IP pseudonimizzato); retention automatica 180 giorni su segnalazioni/log e 24 h sugli eventi; **nessun IP in chiaro** su D1 (voti, segnalazioni, rate limit e tentativi admin solo come hash con sale); resta la revisione/conferma dell'utente prima del go-live | conferma revisione | MASTER + utente |
-| G11 | Build di produzione verde e artefatto `dist/` verificato in locale | **fatto** (build del 2026-12-18 **22:11**: tsc 0 errori, 15/15 unitari, **199 test E2E (199/199, 13 file, 7,4 min)**, **47/47 verifiche Worker+D1** con `npm run test:worker`, 16 viewport, 3D terracotta e mappa colorata verificati anche a pixel, tema scuro, rifinitura UI e testo privacy aggiornato; `docs/QA.md` §9, §14, §15) | `npm run build`, `npm run preview` | sviluppo |
+| G8 | Turnstile sui form pubblici | **fatto** (18/12/2026): verifica server-side (`siteverify` con `TURNSTILE_SECRET_KEY`) + widget client (`VITE_TURNSTILE_SITE_KEY`, tema auto); provato con chiavi di test Cloudflare (passa / rifiuta / mancante) e build di prova; **SEC-03**: `npm run publish` crea/collega il widget, imposta site key e secret e ricostruisce `dist/` con `VITE_TURNSTILE_SITE_KEY`; `publish:check`/`publish:dry` segnalano se la site key manca nel bundle | — | sviluppo |
+| G9 | Rate limiting affidabile su runtime distribuito | **fatto** (18/12/2026): tabella D1 `rate_events` con inserimento condizionale **atomico** (`INSERT … SELECT … WHERE COUNT < max`); 40/ora voti per dispositivo + **60/ora per rete**, 6/ora segnalazioni per IP, **10/15 min su tutte le rotte admin** (SEC-01: stesso bucket `admin:<ipHash>`, reset dopo login valido, `ADMIN_TOKEN` ≥ 24 caratteri); **SEC-04**: quota segnalazioni consumata solo dopo validazione e Turnstile; verificati 50/50 (12 report paralleli → 6+6; 60 voti paralleli → 40+20; 3 nuovi check SEC-01) | — | sviluppo |
+| G10 | Privacy e dati personali rivisti per il pubblico | **fatto lato tecnico** (18/12/2026; **SEC-02 chiuso in revisione 13**): Info → Privacy riscritta — Cloudflare (hosting) e Turnstile (anti-spam) ricevono la richiesta e l'**IP in chiaro**; il DB conserva solo hash con sale (IP 24 h per il limite di frequenza, 180 gg nelle segnalazioni); voti anonimi con hash tecnico del dispositivo; cookie tecnico `fsm_admin`; titolare/contatti via issue GitHub; `RatingPanel` allineato («Non chiediamo dati personali: il voto è anonimo… hash temporaneo 24 ore»); retention automatica 180 giorni su segnalazioni/log e 24 h sugli eventi; resta la conferma dell'utente prima del go-live | conferma revisione | MASTER + utente |
+| G11 | Build di produzione verde e artefatto `dist/` verificato in locale | **fatto** (build del 2026-12-18 **23:51**: `index-CouS5dcr.js` 1.436.851 B, `index-DXsYBLiJ.css` 112.323 B; tsc 0 errori, 15/15 unitari, **203 test E2E (203/203, 14 file, ~7,5 min)**, **50/50 verifiche Worker+D1** con `npm run test:worker`, 16 viewport, 3D terracotta e mappa colorata verificati anche a pixel, tema scuro, hardening pre-pubblicazione; `docs/QA.md` §9, §14–§18) | `npm run build`, `npm run preview`, `npm run publish:check` | sviluppo |
 | G12 | Nessun segreto nel repository (`.env`, token, chiavi) | **da verificare a ogni push** | `.gitignore`, scansione | sviluppo |
 
-Se anche uno solo dei cancelli G1–G10 è aperto, **la pubblicazione non va eseguita**. È preferibile un sito non pubblicato a un sito pubblicato con licenze o dati personali non sistemati. Al 18/12/2026 sono **chiusi** G1 (approvazione MASTER **9,5/10** (§15), §13 e §14; prima 9,3), G4 (`LICENSE`), G5 (notice), G6 (Pages Functions + D1), G7 (migrazioni), G8 (Turnstile), G9 (rate limit su D1) e G11 (build 21:50: 195/195 E2E + 47/47 Worker+D1); G10 è **fatto lato tecnico** (privacy/retention implementate e verificate; resta la conferma dell'utente); G2 (Cloudflare) e G3 (GitHub: **fatto**, repo pubblico https://github.com/20eurosono20euro/AULFER) sono in corso; G12 va verificato a ogni push. La pubblicazione **non è eseguita**: nessun deploy, nessun database remoto, nessun token creato o committato.
+Se anche uno solo dei cancelli G1–G10 è aperto, **la pubblicazione non va eseguita**. È preferibile un sito non pubblicato a un sito pubblicato con licenze o dati personali non sistemati. Al 18/12/2026 sono **chiusi** G1 (approvazione MASTER **9,5/10**: §15 e §16; prima 9,3), G3 (GitHub: repo pubblico https://github.com/20eurosono20euro/AULFER, commit fino a `5ad80ba`), G4 (`LICENSE`), G5 (notice), G6 (Pages Functions + D1), G7 (migrazioni), G8 (Turnstile; SEC-03 gestito da `publish`), G9 (rate limit su D1; SEC-01/SEC-04 chiusi) e G11 (build **23:51**: 203/203 E2E su 14 file + 50/50 Worker+D1, hardening revisione 13); G10 è **fatto lato tecnico** (privacy riscritta, SEC-02 chiuso; resta la conferma dell'utente); **G2 (Cloudflare) è l'unico cancello in corso**: manca l'autorizzazione/account dell'utente e il deploy, che `npm run publish` esegue in un comando (`docs/PUBLISH_RUNBOOK.md`); G12 va verificato a ogni push. La pubblicazione **non è eseguita**: nessun deploy, nessun database remoto, nessun token creato o committato.
 
 ### 1.1 Cosa è già pronto nel repository (18/12/2026)
 
-- **Backend**: `functions/api/[[path]].ts` (catch-all `/api/*`) + `functions/_lib/core.ts`: stesso contratto del server Node, su D1; Turnstile, rate limit distribuito **atomico** (`rate_events`: 40/ora device + 60/ora rete sui voti, 6/ora per IP sulle segnalazioni, 10/15 min admin), retention 180 giorni, contatto cancellato alla moderazione, **nessun IP in chiaro** (solo hash con sale). Verifica: `npm run test:worker` → **47/47** (avvia `wrangler pages dev` con D1 locale, chiavi Turnstile di test che passano e che rifiutano).
+- **Backend**: `functions/api/[[path]].ts` (catch-all `/api/*`) + `functions/_lib/core.ts`: stesso contratto del server Node, su D1; Turnstile, rate limit distribuito **atomico** (`rate_events`: 40/ora device + 60/ora rete sui voti, 6/ora per IP sulle segnalazioni, 10/15 min su tutte le rotte admin con reset dopo login valido), retention 180 giorni, contatto cancellato alla moderazione, **nessun IP in chiaro** (solo hash con sale), header di sicurezza anche su `/api/*`. Verifica: `npm run test:worker` → **50/50** (avvia `wrangler pages dev` con D1 locale, chiavi Turnstile di test che passano e che rifiutano).
 - **Revisione indipendente §12** (revisore): prodotto APPROVATO 9,3/10; rilievi R1–R3 (IP admin in chiaro, rate limit non atomico, device ID senza tetto per IP) **chiusi** nella revisione 9 e verificati (dump D1 senza IP, 12 report paralleli → 6+6, 60 voti paralleli → 40+20, tetto 60/ora per rete); R5–R10 bassi chiusi o dichiarati (HSTS, notice nel precache, cookie non autenticante, fail-open solo senza secret, doc allineati).
 - **Database**: `migrations/0001_init.sql` (5 tabelle + indici) e `wrangler.toml` (binding `DB`, `pages_build_output_dir = "./dist"`); in locale `npm run db:migrate:local`.
 - **Turnstile**: verifica server-side in `core.ts`; widget in `src/components/ReportForm.tsx` + `src/lib/turnstile.ts` (compare solo se `VITE_TURNSTILE_SITE_KEY` è impostata; tema auto). Provato con site key/secret di test Cloudflare.
 - **Sicurezza e cache**: `public/_headers` (CSP con Turnstile, `X-Frame-Options`, cache asset/foto), `public/_routes.json` (solo `/api/*` alle Functions; statici illimitati), CSP allineata nel server Node.
 - **Notice**: `THIRD_PARTY_NOTICES.txt` + copia servita `public/THIRD_PARTY_NOTICES.txt` (49 pacchetti, testi letti da `node_modules`, font OFL, dati OSM/OpenMapTiles/OpenFreeMap, foto Wikimedia), link in Info → Note legali.
-- **Comandi pronti**: `npm run test:worker` (47 controlli, incluso il bundle di produzione delle Functions), `npm run dev:worker` (porta 8793, D1 locale in `.tmp/pages-state`), `npm run db:migrate:local`, `npm run db:migrate:remote`, `npm run notices` / `notices:check`, `npm run deploy:preflight` (notice, build, `database_id`, autenticazione; non stampa segreti), `npm run deploy:pages` (preflight + `wrangler pages deploy`). Variabili in `.env.example`.
-- **CI**: `.github/workflows/ci.yml` esegue a ogni push/PR: `npm ci`, unit, `notices:check`, build, installazione Chromium, `test:worker` (Worker+D1 locale) e suite E2E (199 test). Nessun deploy automatico: la pubblicazione resta un azione esplicita dell'utente (Pages Git integration o `npm run deploy:pages`).
+- **Comandi pronti**: `npm run test:worker` (47 controlli, incluso il bundle di produzione delle Functions), `npm run dev:worker` (porta 8793, D1 locale in `.tmp/pages-state`), `npm run db:migrate:local`, `npm run db:migrate:remote`, `npm run notices` / `notices:check`, `npm run deploy:preflight` (notice, build, `database_id`, autenticazione; non stampa segreti), `npm run deploy:pages` (preflight + `wrangler pages deploy`), **`npm run publish:check` / `publish:dry` / `publish` / `publish:verify`** (`scripts/cloudflare-publish.mjs`, `scripts/verify-deploy.mjs`; runbook `docs/PUBLISH_RUNBOOK.md`; `publish:dry` ok senza auth, `publish:verify` locale 21 PASS / 7 SKIP), `npm run photos:thumbs`. Variabili in `.env.example`.
+- **CI**: `.github/workflows/ci.yml` esegue a ogni push/PR: `npm ci`, unit, `notices:check`, build, installazione Chromium, `test:worker` (Worker+D1 locale) e suite E2E (203 test). Nessun deploy automatico: la pubblicazione resta un azione esplicita dell'utente (`npm run publish`, `docs/PUBLISH_RUNBOOK.md`, oppure Pages Git integration).
 - **Credito dati senza cerchio «i» (revisione 12)**: rimosso il controllo attribuzione MapLibre (niente cerchio «i» né popup); riga statica `.map-credit` sempre visibile nella mappa con i 3 link obbligatori (© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap), 11 px, contrasto 9,3:1 chiaro / 10,2:1 scuro; overlay in basso a sinistra sopra il foglio (nascosta 2,8 s durante il toast 3D), colonna in basso a destra; in caricamento/errore il credito è nell'avviso; `attribution.spec.ts` 2×2 = 4, suite 199/199; dettagli in `docs/QA.md` §17.
-- **Monumenti 3D (revisione 11)**: 5 monumenti (Castello Estense, Cattedrale di San Giorgio, Palazzo dei Diamanti, Palazzo della Ragione, Palazzo Municipale) modellati con **Blender 4.2.3 LTS** da footprint e altezze OpenStreetMap (`data/landmarks.json`, `scripts/blender/build_landmarks.py`, sorgenti `models-src/*.blend`, GLB in `public/models/landmarks/`) e resi in 3D con Three.js in un custom layer MapLibre (`src/lib/landmarks3d.ts`): solo in 3D, caricamento pigro, fallback sicuro. Verificati a pixel: 3.412 px di differenza a 1440, Castello `74k px a zoom 17,2; 4 test `landmarks3d.spec.ts`. Dettagli in `docs/LANDMARKS_3D.md` e `docs/QA.md` §16.
+- **Monumenti 3D (revisione 11)**: 5 monumenti (Castello Estense, Cattedrale di San Giorgio, Palazzo dei Diamanti, Palazzo della Ragione, Palazzo Municipale) modellati con **Blender 4.2.3 LTS** da footprint e altezze OpenStreetMap (`data/landmarks.json`, `scripts/blender/build_landmarks.py`, sorgenti `models-src/*.blend`, GLB in `public/models/landmarks/`) e resi in 3D con Three.js in un custom layer MapLibre (`src/lib/landmarks3d.ts`): solo in 3D, caricamento pigro, fallback sicuro. Verificati a pixel: 3.412–3.716 px di differenza a 1440 e 2.576–2.763 a 390 a seconda di frame/timing (sonda QA/lead vs revisore §15; il test asserisce ≥1.600 / ≥800), Castello 74k px a zoom 17,2; 4 test `landmarks3d.spec.ts`. Dettagli in `docs/LANDMARKS_3D.md` e `docs/QA.md` §16.
 - **Mappa e 3D (revisione 10)**: palette colorata in chiaro e scuro (acqua azzurra, parchi verdi, tetti terracotta, strade ambra, POI per categoria, etichette colorate con contrasto ≥ 6,04:1 chiaro / ≥ 9,66:1 scuro), edifici 3D in terracotta con rampa per altezza, altezza `max(7, render_height × 1,4)`, opacità 1, luce/cielo dedicati; verificato a pixel (terracotta 2D 0,07% → 3D 16,7% a 390 chiaro, 44,6% a 390 scuro); stili validati con `validateStyleMin` (0 errori). Dettagli in `docs/QA.md` §15.
+- **Hardening pre-pubblicazione (revisione 13, build 23:51)**: SEC-01 rate limit admin 10/15 min su tutte le rotte + reset dopo login valido + `ADMIN_TOKEN` ≥ 24; SEC-02 privacy riscritta e `RatingPanel`; SEC-04 quota report dopo validazione/Turnstile; SEC-06 cache `_headers`; SEC-07 header di sicurezza su `/api/*`; UX P1 ricerca/filtri; PERF miniature 160 px, preconnect, timeout 20 s GLB + toast; `hardening.spec.ts` 2×2; 203/203 E2E (14 file), 50/50 worker, 15/15 unit; audit in `docs/reviews/`; dettagli in `docs/QA.md` §18.
+- **Pubblicazione in un comando**: `npm run publish:check` / `publish:dry` (ok senza auth) / `publish` / `publish:verify` (21 PASS / 7 SKIP in locale); runbook `docs/PUBLISH_RUNBOOK.md`.
 - **Cosa resta per il deploy** (10–15 minuti con il tuo account Cloudflare; GitHub è già fatto): autorizzare Cloudflare (`npx wrangler login` o `npx wrangler login --device`, oppure token in `/.config/fsm/cloudflare-token`), creare D1 (`wrangler d1 create ferrara-study-map` → `database_id` in `wrangler.toml`), applicare `npm run db:migrate:remote`, creare/collegare il progetto Pages e il widget Turnstile, impostare `ADMIN_TOKEN`, `TURNSTILE_SECRET_KEY` e `VITE_TURNSTILE_SITE_KEY`, eseguire `npm run deploy:preflight` e `npm run deploy:pages`, poi le verifiche §6.
 
 ---
@@ -177,8 +179,8 @@ Limiti che riguardano questa fase (piano Free, verificati il 2026-12-14): 500 bu
 | `STATIC_DIR` | solo server Node locale | `dist` | su Pages non serve: gli asset li serve la piattaforma |
 | `PORT` | solo server Node locale | `8787` | irrilevante su Pages |
 | `DATA_DIR` / `DB_PATH` | **solo locale** | `data/app`, `data/app/app.db` | **non funzionano** su Pages: il filesystem non è persistente; in produzione la persistenza è D1 |
-| `TURNSTILE_SECRET_KEY` | runtime Functions | segreto | previsto, non ancora implementato |
-| `VITE_TURNSTILE_SITE_KEY` | build (pubblico) | chiave pubblica del widget | previsto, non ancora implementato |
+| `TURNSTILE_SECRET_KEY` | runtime Functions | segreto | implementato (`siteverify` in `core.ts`); da impostare in produzione |
+| `VITE_TURNSTILE_SITE_KEY` | build (pubblico) | chiave pubblica del widget | implementato (widget in `ReportForm`); da impostare in produzione |
 
 Regole: i segreti si impostano nel dashboard (**Settings → Variables and Secrets**, tipo *Secret*), non in `wrangler.toml` versionato e non in `.env` committato. `ADMIN_TOKEN` va generato con un CSPRNG (es. `openssl rand -hex 32`), conservato in un password manager e ruotato se esposto. La chiave pubblica di Turnstile è pubblica per definizione; quella segreta no.
 
@@ -274,7 +276,7 @@ Da configurare prima del go-live: un promemoria/controllo periodico delle quote 
 
 ## 6. Verifiche post-deploy (da eseguire dopo la pubblicazione)
 
-Ogni voce va provata sull'URL pubblico, da rete mobile e desktop, con cache svuotata. Il risultato va annotato con data.
+Ogni voce va provata sull'URL pubblico, da rete mobile e desktop, con cache svuotata. Il risultato va annotato con data. I controlli sono verificabili anche con `npm run publish:verify https://<progetto>.pages.dev` (tabella PASS/FAIL/SKIP/WARN; in locale: 21 PASS / 7 SKIP, con i 7 SKIP attesi senza dominio pubblico).
 
 **Statico e PWA**
 1. La home carica e la mappa mostra i tile; nessun errore di licenza/attribuzione.
@@ -299,7 +301,7 @@ Ogni voce va provata sull'URL pubblico, da rete mobile e desktop, con cache svuo
 16. `ADMIN_TOKEN` non appare in URL, log o messaggi di errore.
 
 **Contenuti e legale**
-17. Attribuzione OpenFreeMap/OSM visibile; pagina “Licenze” con le notice di terze parti raggiungibile.
+17. Credito dati OpenFreeMap/OSM visibile (riga statica `.map-credit`, 3 link, nessun cerchio «i»); notice di terze parti raggiungibili da Info → Note legali.
 18. Crediti fotografici con autore, licenza e indicazione di modifica; nessuna foto usata con licenza incompatibile.
 19. Pagina privacy aggiornata (se pubblicata), con contatti e trattamento dei dati (voti anonimi, segnalazioni, log).
 20. Nessun dato reale di persone terze (nomi, contatti) pubblicato senza consenso.
@@ -317,24 +319,26 @@ Ogni voce va provata sull'URL pubblico, da rete mobile e desktop, con cache svuo
 
 ## 8. Checklist finale pre-pubblicazione (firma)
 
-- [ ] G1 approvazione MASTER ≥ 9/10 registrata.
-- [x] G3 repository GitHub pubblico e popolato (**https://github.com/20eurosono20euro/AULFER**, branch `main`, CI attiva); [ ] G2 account Cloudflare e autorizzazione (`npx wrangler login` / token).
-- [ ] G4 `LICENSE` MIT presente nella radice.
-- [ ] G5 notice di terze parti pubblicate e linkate.
-- [ ] G6–G9 backend portato su Functions/Worker + D1, Turnstile e rate limit affidabili.
-- [ ] G10 privacy e dati personali rivisti.
-- [ ] G11 build verde e `dist/` verificato in locale (`npm run build`, `npm run preview`).
-- [ ] G12 nessun segreto o dato personale nel repository.
+- [x] G1 approvazione MASTER ≥ 9/10 registrata (§15 e §16: **9,5/10**).
+- [x] G3 repository GitHub pubblico e popolato (**https://github.com/20eurosono20euro/AULFER**, branch `main`, commit fino a `5ad80ba`, CI attiva). [ ] G2 account Cloudflare e autorizzazione (`npx wrangler login` / token): **unico cancello aperto**.
+- [x] G4 `LICENSE` MIT presente nella radice.
+- [x] G5 notice di terze parti pubblicate e linkate.
+- [x] G6–G9 backend portato su Functions/Worker + D1, Turnstile e rate limit affidabili.
+- [x] G10 privacy e dati personali rivisti (lato tecnico; resta la conferma dell'utente).
+- [x] G11 build verde e `dist/` verificato in locale (build 23:51: 203/203 E2E su 14 file, 50/50 Worker+D1, hardening revisione 13).
+- [ ] G12 nessun segreto o dato personale nel repository (verifica a ogni push).
 - [ ] Migrazioni D1 applicate e backup eseguito.
 - [ ] Checklist della sezione 6 eseguita sull'URL pubblico, con esito annotato.
 - [ ] Rollback provato almeno una volta (statico e D1).
+- [x] `npm run publish:check` e `npm run publish:dry` eseguiti senza errori (ok senza auth).
+- [ ] `npm run publish:verify https://<progetto>.pages.dev` senza FAIL (in locale: 21 PASS / 7 SKIP).
 - [ ] Limiti Free riverificati alla data del go-live.
 
 Solo quando tutte le caselle sono spuntate la pubblicazione può essere eseguita. **Questo documento non autorizza nulla: l'autorizzazione è del MASTER.**
 
 ---
 
-## 9. Comandi di riferimento (locale; non eseguiti in questa fase)
+## 9. Comandi di riferimento (locale)
 
 ```bash
 # verifica locale
@@ -353,21 +357,22 @@ npx wrangler pages deploy dist --project-name <progetto>
 npx wrangler d1 export <nome-db> --remote --output backup.sql
 ```
 
-Avvertenza: i comandi `wrangler` e le loro opzioni non sono stati eseguiti né verificati in questa fase. Prima dell'uso vanno controllati con `npx wrangler --help` e con la documentazione corrente: le interfacce CLI cambiano. Il deploy da dashboard (Fase C) non richiede la CLI.
+Avvertenza: i comandi `wrangler` di deploy e le loro opzioni non sono stati eseguiti né verificati in questa fase. Prima dell'uso vanno controllati con `npx wrangler --help` e con la documentazione corrente: le interfacce CLI cambiano. Il deploy da dashboard (Fase C) non richiede la CLI.
 
 ---
 
 ## 10. Cosa non è stato fatto e rischi residui
 
-1. **Nessuna pubblicazione**: non esistono progetto Pages, database D1, dominio o URL pubblico.
-2. **Nessuna credenziale**: nessun account o token è stato creato o usato.
+1. **Nessuna pubblicazione**: non esistono progetto Pages, database D1, dominio o URL pubblico. **È l'unico passo mancante**: GitHub è fatto; backend, Turnstile, notice e retention sono pronti e verificati in locale.
+2. **Nessuna credenziale Cloudflare**: nessun account, token o database Cloudflare è stato creato o usato; l'account GitHub è già attivo.
 3. **Nessun test su Cloudflare**: il comportamento del runtime (header IP, cookie, limiti reali, tempi di build) non è stato misurato. Le stime e i limiti citati provengono solo dalla documentazione ufficiale.
-4. **Turnstile non implementato** e non testato end-to-end.
-5. **Nessuna migrazione D1**: lo schema di produzione non esiste.
+4. **Turnstile non testato su Cloudflare**: implementato e verificato in locale con le chiavi di test (50/50); il widget con una site key reale e il comportamento sul dominio `*.pages.dev` non sono stati provati (SEC-03: `publish` crea il widget e ricostruisce `dist/` con `VITE_TURNSTILE_SITE_KEY`; `publish:check` avvisa se manca).
+5. **Nessuna migrazione D1 remota**: lo schema esiste (`migrations/0001_init.sql`) ed è applicato in locale con `npm run db:migrate:local`; il database di produzione non esiste ancora.
 6. **Nessun load test**: il carico atteso non è quantificato; il progetto non è mai stato testato sotto traffico.
-7. **Licenze incomplete**: manca `LICENSE` e mancano le notice di terze parti.
-8. **Privacy da rivedere** per un sito pubblico (voti anonimi, segnalazioni, log, cookie di moderazione).
+7. **Licenze complete in repository, da verificare dopo il deploy**: `LICENSE` MIT, `THIRD_PARTY_NOTICES.txt` (49 pacchetti) e crediti foto sono presenti; resta la verifica del link in Info → Note legali sull'URL pubblico.
+8. **Privacy da confermare**: testo aggiornato e retention/anti-spam implementati (G10 lato tecnico); resta la conferma dell'utente su privacy e base giuridica prima del go-live.
 9. **Nessuna garanzia di gratuità o disponibilità**: vedi §7 e “Cosa NON possiamo promettere all'utente” in `EXTERNAL_SERVICES.md`.
+10. **P1/P2 aperti dagli audit indipendenti** (`docs/reviews/README.md`): monumenti 3D — P1 maschera `building-3d` sui 5 monumenti e Diamanti sul footprint reale, P2 ancoraggi portale/ponte Castello e portale/finestre Municipale, tetti su OBB Duomo/Ragione (precisione 6,5/10); UX — P2 mappa non protagonista su telefoni bassi, tap area link credito 15 px (O1 accettato: esente inline, miglioramento opzionale), empty «Aperto» tagliato dopo le 22:00, scoperta monumenti 3D, focus canvas; sicurezza — P3 SEC-05/08/09/10/11/12/13/14/15/16/17 documentati; performance — P1 compressione GLB da verificare post-deploy; 404.html/soft-404 Cloudflare da verificare post-deploy. Nessuno blocca il deploy.
 
 ---
 

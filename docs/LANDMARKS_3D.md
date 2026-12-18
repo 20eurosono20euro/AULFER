@@ -25,7 +25,7 @@ Totale: **23.700 triangoli**, 1,60 MB di GLB. I sorgenti modificabili sono in `m
 
 - pareti estrude dai footprint (anelli esterni + cortili), coperture con `tessellate_polygon` (anche con fori: Castello e Municipale), tetti a due falde o a padiglione da OBB del footprint con colmo e gronde;
 - dettagli architettonici: merlature lungo i perimetri, torri poligonali con merlature e feritoie, colonne e travi per il porticato della Ragione, bugne piramidali per le facciate dei Diamanti, cantonali, portali, rosoni, cornici e finestre;
-- materiali PBR (base color, roughness, metallic; double-sided) in 12 tinte: cotto, cotto chiaro/scuro, tetto, pietra, pietra calda/scura, intonaco, scuro, acqua, oro;
+- materiali PBR (base color, roughness, metallic; double-sided) in 12 tinte: cotto, cotto chiaro/scuro, tetto, tetto scuro, pietra, pietra calda/scura, intonaco, scuro, acqua, oro;
 - esporta un **GLB** per monumento (`export_yup=True`, glTF 2.0 Y-up), salva il **.blend** sorgente e aggiorna il manifest con triangoli, vertici, bounding box, byte.
 
 Rigenerazione (richiede Blender 4.2 nel PATH; su questa macchina è stato usato il binario portatile in `.tmp/`, non versionato):
@@ -41,15 +41,15 @@ Il comando riscrive `public/models/landmarks/*.glb`, `manifest.json` e `models-s
 `src/lib/landmarks3d.ts`:
 
 - **Custom layer MapLibre** (`id: "landmarks-3d"`, `type: "custom"`, `renderingMode: "3d"`), inserito **prima** dei segnaposto delle sedi (così marker, etichette e POI restano sopra) e **solo quando il 3D è attivo**; tornando in pianta il layer viene rimosso e l'eventuale hook `window.__fsmLandmarks` cancellato.
-- **Three.js 0.180 + GLTFLoader** caricati in modo **pigro** con `import()` dinamico: sono chunk separati (`three.core`, `three.module`, `GLTFLoader`, ~746 KB raw / ~193 KB gzip) e **non** sono nel precache del service worker; i GLB (1,6 MB) nemmeno. Il service worker li mette in cache runtime (`fsm-3d-runtime`, `fsm-landmarks`) alla prima richiesta. Il bundle iniziale cresce solo di ~3 KB.
+- **Three.js 0.180 + GLTFLoader** caricati in modo **pigro** con `import()` dinamico: i GLB sono scaricati con **timeout 20 s** e poi passati a `parseAsync` (revisione 13: prima, su rete lenta, il primo 3D restava senza feedback); in fallback compare il toast «Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.». sono chunk separati (`three.core`, `three.module`, `GLTFLoader`, ~746 KB raw / ~193 KB gzip) e **non** sono nel precache del service worker; i GLB (1,6 MB) nemmeno. Il service worker li mette in cache runtime (`fsm-3d-runtime`, `fsm-landmarks`) alla prima richiesta. Il bundle iniziale cresce solo di ~3 KB.
 - **Posizionamento geografico**: per ogni monumento `MercatorCoordinate.fromLngLat([lon, lat], 0)`; matrice del modello = `translate(origin) · rotateX(π/2) · scale(meterInMercatorCoordinateUnits)`; la matrice di proiezione è `defaultProjectionData.mainMatrix` (MapLibre 6 passa un oggetto `CustomRenderMethodInput`, non più la matrice nuda; layout column-major). Verificato a pixel: i modelli cadono esattamente sui punti proiettati da `map.project`.
 - **Luci**: ambiente caldo + luce direzionale (più intensa in chiaro, più bassa e calda in scuro) + riempimento freddo; materiali double-sided con `polygonOffset` per vincere il depth test contro l'estrusione generica della mappa.
-- **Fallback**: se manifest, GLB o Three non si caricano, il layer non viene aggiunto, l'errore finisce solo in `window.__fsmLandmarks.error` e la mappa resta pienamente utilizzabile (3D compreso). Verificato con `serviceWorkers: "block"` + route abort sui modelli.
+- **Fallback**: se manifest, GLB o Three non si caricano (o superano il timeout di 20 s), il layer non viene aggiunto, l'errore finisce solo in `window.__fsmLandmarks.error`, compare il toast «Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.» e la mappa resta pienamente utilizzabile (3D compreso). Verificato con `serviceWorkers: "block"` + route abort sui modelli.
 
 ## 4. Verifiche (`tests/e2e/landmarks3d.spec.ts`, 2 test × 2 profili = 4)
 
-- **Layer e posizione**: in 2D nessun hook/layer; attivando il 3D 5 modelli caricati (`ready`, `count=5`, id attesi), layer `custom` con `renderingMode: "3d"`; screenshot con modelli visibili vs nascosti: **3.412 pixel** di differenza a 1440×900, centroide entro 110 px dalla media dei 5 punti proiettati, ≥80% dei pixel entro 200 px da un monumento, area del Castello ≥250 px; nessun rumore tra due schermate consecutive; tornando in 2D layer e hook rimossi, pitch 0.
-- **390×844 scuro**: modelli visibili (≥900 pixel di differenza), centroidi coerenti, nessun errore console.
+- **Layer e posizione**: in 2D nessun hook/layer; attivando il 3D 5 modelli caricati (`ready`, `count=5`, id attesi), layer `custom` con `renderingMode: "3d"`; screenshot con modelli visibili vs nascosti: **3.412–3.716 pixel** di differenza a 1440×900 e **2.576–2.763** a 390 a seconda di frame/timing (sonda QA/lead 3.412/2.576; revisore §15 3.716/2.763; il test asserisce ≥1.600 / ≥800; on/on2 = 0), centroide entro 110 px dalla media dei 5 punti proiettati, ≥80% dei pixel entro 200 px da un monumento, area del Castello ≥250 px; nessun rumore tra due schermate consecutive; tornando in 2D layer e hook rimossi, pitch 0.
+- **390×844 scuro**: modelli visibili (2.576–2.763 pixel di differenza a seconda di frame/timing; il test asserisce ≥800), centroidi coerenti, nessun errore console.
 - **Precisione dei modelli**: GLB con magic `glTF`, versione 2, chunk JSON, mesh, ≥3 materiali, accessor POSITION; altezze massime coerenti (torri 34 m + merlature, Duomo 21, Diamanti 23, Ragione 26+, Municipale 30+); span planimetrici plausibili; origini nel centro storico; `.blend` presenti; somma triangoli/byte coerente col manifest.
 - **Fallback**: manifest/GLB bloccati → `ready: false`, `count: 0`, `error` valorizzato, nessun layer, 3D comunque attivo (pitch ≥ 56, edifici estrusi), nessun errore JavaScript.
 - **A zoom ravvicinato** (17,2–17,4): Castello ≈ 74.000 pixel di differenza, Duomo ≈ 44.800 → i dettagli (merlature, bugne, rosone, porticato) si leggono; a zoom 15,2 (attivazione 3D) i monumenti sono 20–50 px, riconoscibili come volumi terracotta.
@@ -62,3 +62,13 @@ Il comando riscrive `public/models/landmarks/*.glb`, `manifest.json` e `models-s
 - I GLB non sono nel precache: al primo 3D servono ~2,3 MB di rete (Three.js + modelli), poi il service worker li tiene in cache; offline senza un precedente 3D restano solo gli edifici estrusi.
 - Nessuna ombra proiettata, nessun riflesso, nessuna texture fotografica: materiali a colore pieno.
 - Nessuna ispezione visiva umana (modello senza input immagini): la qualità è verificata con misure, differenze a pixel, validazione GLB e screenshot in `.artifacts/restyle/rev11-*.png` (mappa 3D 1440/390 chiaro e scuro, Castello, Duomo, Diamanti, Ragione ravvicinati).
+
+## 6. Audit indipendente (18/12/2026) e P1/P2 aperti
+
+Report completo: [`docs/reviews/LANDMARKS_3D_AUDIT.md`](reviews/LANDMARKS_3D_AUDIT.md). **Precisione 6,5/10 — nessun P0; 2 P1, 4 P2, 6 P3.**
+
+- **Posizione, orientamento, scala: 9/10** — i GLB riproducono i footprint OSM (0,00 m), l'orientamento non è specchiato, la proiezione runtime coincide con quella indipendente (Diamanti: IoU 0,931, centroide entro 1,0 px); l'offset −18/−18 px a zoom 17 è la proiezione attesa dell'altezza, non un errore di piazzamento. **GLB: 9/10** (validi, coerenti con manifest/altezze; `models-src` non ispezionati). **Modellazione vs realtà: 5,5/10**.
+- **P1 (a)**: le estrusioni generiche `building-3d` (altezza OSM × 1,4) sono più alte dei modelli e sporgono sopra/li occultano — Diamanti 32,2 m vs 23,2 m: sporge ~35 px e a bearing 90 copre il 46,6% del modello. Da chiudere con una maschera `building-3d` sui 5 monumenti.
+- **P1 (b)**: il Palazzo dei Diamanti costruisce tetto, bugne e finestre sull'OBB 51,6 × 52 m (2.680 m²) invece del footprint OSM (1.016 m², forma a uncino attorno al giardino): 3.108 punte su 3.108 finiscono fuori dal footprint, fino a 37 m. Da ricostruire sul footprint reale.
+- **P2**: portale e ponte del Castello in acqua/fuori dal fossato; portale/finestre del Municipale; tetti su OBB di Duomo/Ragione. **P3**: metrica equirettangolare (errore max 0,585 m), e altri minori nel report.
+- Lo stato è dichiarato in `docs/QA.md` §10 e §18 e in `docs/reviews/README.md`; nessuno di questi rilievi blocca il deploy.

@@ -70,8 +70,10 @@ export function MapCanvas(props: {
   onLocate: () => void;
   onState: (state: MapState) => void;
   onThreeDChange?: (enabled: boolean) => void;
+  /** Chiamata se i monumenti 3D non si caricano (rete lenta/assente): la mappa resta viva. */
+  onLandmarksUnavailable?: () => void;
 }) {
-  const { venues, statuses, pois, selectedId, userPosition, locating, theme, onSelect, onLocate, onState, onThreeDChange } = props;
+  const { venues, statuses, pois, selectedId, userPosition, locating, theme, onSelect, onLocate, onState, onThreeDChange, onLandmarksUnavailable } = props;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const loadedRef = useRef(false);
@@ -80,6 +82,7 @@ export function MapCanvas(props: {
   const [threeD, setThreeD] = useState(false);
   const [hasThreeD, setHasThreeD] = useState(false);
   const landmarksRef = useRef<LandmarksHandle | null>(null);
+  const landmarksWarnedRef = useRef(false);
 
   selectRef.current = onSelect;
   stateRef.current = onState;
@@ -410,13 +413,19 @@ export function MapCanvas(props: {
       if (!landmarksRef.current) {
         const handle = addLandmarksLayer(map, { dark: theme === "dark" });
         landmarksRef.current = handle;
-        void handle.ready;
+        void handle.ready.then((ok) => {
+          if (!ok && !landmarksWarnedRef.current) {
+            landmarksWarnedRef.current = true;
+            onLandmarksUnavailable?.();
+          }
+        });
       } else {
         landmarksRef.current.setVisible(true);
       }
     } else {
       const handle = landmarksRef.current;
       landmarksRef.current = null;
+      landmarksWarnedRef.current = false;
       handle?.remove();
     }
     const sync = () => {

@@ -8,7 +8,7 @@ Il marchio unisce i due elementi che definiscono il prodotto: **il libro** (sale
 
 Un libro aperto visto di fronte: le due pagine si alzano verso la costola centrale, poi si chiudono in basso in una punta — la punta di un segnaposto. La costola scende fino alla punta e un piccolo foro circolare, in alto, richiama il foro di un pin cartografico. Il risultato è un glifo unico, simmetrico, leggibile a 16 px, che non usa il classico pin generico né lo scudo universitario.
 
-La tessera è un quadrato arrotondato in gradiente terracotta, richiamo ai mattoni e ai tetti di Ferrara; il glifo è color crema, lo stesso tono della carta dell interfaccia.
+La tessera è un quadrato arrotondato in gradiente terracotta, richiamo ai mattoni e ai tetti di Ferrara; il glifo è color crema, lo stesso tono della carta dell'interfaccia.
 
 ## 2. Costruzione geometrica (viewBox 64 × 64)
 
@@ -30,7 +30,7 @@ Il foro e la costola sono **ritagli in maschera** (`mask`), non forme sovrappost
 | Terracotta scuro | `#7a2c1b` | Gradienti, hover, testi su fondo chiaro |
 | Terracotta profondo | `#5e2014` | Pressione dei pulsanti primari |
 | Terracotta tenue | `#f7ebe4` | Sfondi di stato attivo, tab selezionata, righe del giorno |
-| Carta | `#f8f4ed` | Fondo dell app |
+| Carta | `#f8f4ed` | Fondo dell'app |
 | Superficie | `#fffdfa` | Schede, pannelli, campi |
 | Inchiostro | `#201b17` | Testo principale (15,57:1 su carta) |
 | Inchiostro tenue | `#4c443d` | Testo secondario (8,70:1 su carta) |
@@ -70,7 +70,7 @@ La mappa ha una variante chiara e una scura complete: chiaro fondo `#f7f0e2`, ac
 | `public/favicon-32.png` | 32 × 32 | Fallback favicon |
 | `public/icons/icon-192.png` | 192 × 192, angoli trasparenti | Manifest PWA (`purpose: any`) |
 | `public/icons/icon-512.png` | 512 × 512, angoli trasparenti | Manifest PWA (`purpose: any`) |
-| `public/icons/icon-maskable-512.png` | 512 × 512, fondo pieno, glifo al 76% | Manifest PWA (`purpose: maskable`); glifo entro l 80% centrale |
+| `public/icons/icon-maskable-512.png` | 512 × 512, fondo pieno, glifo al 76% | Manifest PWA (`purpose: maskable`); glifo entro l'80% centrale |
 | `public/apple-touch-icon.png` | 180 × 180, fondo pieno | iOS aggiunge il proprio arrotondamento |
 | `public/og-image.png` | 1200 × 630 | Anteprima social: marchio + wordmark + payoff |
 
@@ -78,7 +78,7 @@ Generazione: `npm run icons` (richiede Chromium Playwright). Lo script `scripts/
 
 ### Variante chiara e variante scura
 
-L interfaccia supporta **tema chiaro e tema scuro** (predefinito: automatico dal dispositivo, con scelta in Info → Aspetto). Il marchio è progettato per funzionare su entrambi i fondi:
+L'interfaccia supporta **tema chiaro e tema scuro** (predefinito: automatico dal dispositivo, con scelta in Info → Aspetto). Il marchio è progettato per funzionare su entrambi i fondi:
 
 - **Su fondo chiaro**: tessera con gradiente terracotta `#b54c31 → #9a3b26 → #7a2c1b` e simbolo crema `#fbf4e6` (contrasto misurato sui pixel del glifo: **5,40–6,77:1**).
 - **Su fondo scuro**: la tessera si schiarisce in `#c96243 → #b24a30 → #983c26` per staccare dal fondo `#161513`/`#201e1b`; il simbolo resta crema (contrasto misurato sui pixel del glifo: **4,16–5,16:1**). Il cambio è automatico tramite i token `--brand-1/2/3`; non serve un file diverso.
@@ -88,9 +88,9 @@ Le forchette di contrasto sono misurate direttamente sui pixel del gradiente cop
 
 Favicon, icone PWA e immagine Open Graph restano nella variante chiara: sono elementi di sistema che non seguono il tema della pagina (limite dichiarato in `docs/QA.md` §10).
 
-## 5. Regole d uso
+## 5. Regole d'uso
 
-- Dimensione minima del marchio su tessera: **16 px** (favicon); nell interfaccia non scende sotto 26 px.
+- Dimensione minima del marchio su tessera: **16 px** (favicon); nell'interfaccia non scende sotto 26 px.
 - Spazio di rispetto: almeno 1/4 del lato della tessera su tutti i lati.
 - Non ruotare, non deformare, non cambiare i colori del glifo o del gradiente, non aggiungere ombre interne.
 - Il wordmark «Ferrara Study Map» è composto in **Instrument Serif** (400) con il sottotitolo in **Inter** maiuscolo spaziato; non è un tracciato separato, così resta selezionabile e traducibile.
@@ -100,12 +100,12 @@ Favicon, icone PWA e immagine Open Graph restano nella variante chiara: sono ele
 
 | Font | Licenza | File | Uso |
 | --- | --- | --- | --- |
-| **Inter** (variabile, 100–900) | SIL Open Font License 1.1 — `public/fonts/OFL-Inter.txt` | `public/fonts/inter-latin-var.woff2` (48 KB, subset latino) | Testo dell interfaccia, etichette, pulsanti, dati |
+| **Inter** (variabile, 100–900) | SIL Open Font License 1.1 — `public/fonts/OFL-Inter.txt` | `public/fonts/inter-latin-var.woff2` (48 KB, subset latino) | Testo dell'interfaccia, etichette, pulsanti, dati |
 | **Instrument Serif** (400, normale e corsivo) | SIL Open Font License 1.1 — `public/fonts/OFL-InstrumentSerif.txt` | `public/fonts/instrument-serif-latin.woff2` (21 KB), `instrument-serif-latin-italic.woff2` (22 KB) | Wordmark, titoli delle schede e dei luoghi, numeri grandi (valutazione) |
 
-I font sono **auto-ospitati** (nessun CDN, nessuna richiesta a terze parti), con `font-display: swap` e preload dei due file principali in `index.html`. La licenza OFL consente l uso e la ridistribuzione; i file di licenza sono serviti in `public/fonts/`.
+I font sono **auto-ospitati** (nessun CDN, nessuna richiesta a terze parti), con `font-display: swap` e preload dei due file principali in `index.html`. La licenza OFL consente l'uso e la ridistribuzione; i file di licenza sono serviti in `public/fonts/`.
 
-La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter per tutto il resto; il corsivo serif non è usato nell interfaccia corrente (file pronto per usi editoriali futuri).
+La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter per tutto il resto; il corsivo serif non è usato nell'interfaccia corrente (file pronto per usi editoriali futuri).
 
 ### Scala tipografica (chiusa, 8 dimensioni)
 
@@ -113,14 +113,14 @@ La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter p
 | --- | --- | --- |
 | `--fs-11` | 0,6875 rem (11 px) | Sottotitolo del marchio, etichette dei tab, pillole, crediti, intestazioni di tabella, titoli di sezione, etichetta «3D» |
 | `--fs-13` | 0,8125 rem (13 px) | Testi secondari brevi (`tiny`), metadati delle card, fatti, chip, contatore del foglio, avvisi, toast, celle di tabella |
-| `--fs-15` | 0,9375 rem (15 px) | Corpo dell interfaccia (`small`), titoli delle card, pulsanti, voci di orari/servizi/sale, controlli segmentati |
+| `--fs-15` | 0,9375 rem (15 px) | Corpo dell'interfaccia (`small`), titoli delle card, pulsanti, voci di orari/servizi/sale, controlli segmentati |
 | `--fs-16` | 1 rem (16 px) | Solo campi di input e ricerca (evita lo zoom automatico su iOS) |
 | `--fs-17` | 1,0625 rem (17 px) | Sottotitolo della scheda, enfasi (`empty strong`), testi introduttivi |
 | `--fs-22` | 1,375 rem (22 px) | Titoli del foglio, del marchio, finestre modali e login |
 | `--fs-28` | 1,75 rem (28 px) | Titolo della scheda su telefono, titolo della pagina Info |
 | `--fs-36` | 2,25 rem (36 px) | Numero della valutazione, titolo della scheda su desktop (≥ 1200 px) |
 
-La radice cresce a 16,5 / 17,5 / 18,5 px su schermi ≥ 1600 / 2000 / 2400 px, così l intera scala si adatta ai monitor grandi. All interno della mappa, l attribuzione MapLibre mantiene 11 px nativi.
+La radice cresce a 16,5 / 17,5 / 18,5 px su schermi ≥ 1600 / 2000 / 2400 px, così l'intera scala si adatta ai monitor grandi. All'interno della mappa, la riga statica di credito `.map-credit` usa 11 px (il minimo della scala; nessun cerchio «i» né controllo attribuzione MapLibre).
 
 ### Raggi
 
@@ -128,4 +128,4 @@ Sei valori, tutti da token: `--radius-xs` 10 px, `--radius-sm` 12 px, `--radius`
 
 ## 7. Proprietà
 
-Il marchio è un lavoro originale realizzato per questo progetto (geometria e gradienti definiti in questo repository); non deriva da loghi di terzi né da marchi dell Università degli Studi di Ferrara. Il progetto non è un servizio ufficiale dell ateneo.
+Il marchio è un lavoro originale realizzato per questo progetto (geometria e gradienti definiti in questo repository); non deriva da loghi di terzi né da marchi dell Università degli Studi di Ferrara. Il progetto non è un servizio ufficiale dell'ateneo.

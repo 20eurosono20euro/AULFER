@@ -53,12 +53,23 @@ function clientIp(req: IncomingMessage): string {
   return first || req.socket.remoteAddress || "sconosciuto";
 }
 
+/** Azzera il bucket di rate limit per una chiave (usato dopo un login admin valido). */
+function resetRateLimit(key: string): void {
+  hits.delete(key);
+}
+
 function json(res: ServerResponse, status: number, payload: unknown): void {
   const body = JSON.stringify(payload);
   res.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
+    // Come su Cloudflare: header di sicurezza anche sulle risposte API.
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-frame-options": "DENY",
+    "permissions-policy": "geolocation=(), camera=(), microphone=()",
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
     "content-length": Buffer.byteLength(body),
   });
   res.end(body);
@@ -112,7 +123,7 @@ function deviceFrom(req: IncomingMessage): string {
 
 function adminOk(req: IncomingMessage): boolean {
   const header = req.headers.authorization;
-  if (!header || !header.startsWith("Bearer ") || ADMIN_TOKEN.length < 16) return false;
+  if (!header || !header.startsWith("Bearer ") || ADMIN_TOKEN.length < 24) return false;
   const given = Buffer.from(header.slice(7));
   const expected = Buffer.from(ADMIN_TOKEN);
   if (given.length !== expected.length) return false;
@@ -196,6 +207,7 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL): Promise
       return fail(res, 429, "Troppi tentativi. Attendi qualche minuto."), true;
     }
     if (!adminOk(req)) return fail(res, 401, "Codice di accesso non valido."), true;
+    resetRateLimit("admin:" + clientIp(req));
     db.prepare("INSERT INTO registro_admin (azione, dettaglio, creato_il) VALUES (?, ?, ?)").run(
       "accesso",
       "sessione amministratore",
@@ -208,7 +220,10 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL): Promise
 
   if (path === "/api/admin/reports") {
     if (method !== "GET") return fail(res, 405, "Metodo non consentito."), true;
-    if (!adminOk(req)) return fail(res, 401, "Sessione amministratore non valida."), true;
+    if (!adminOk(req)) {
+      if (rateLimited("admin:" + clientIp(req), 10, 15 * 60 * 1000)) return fail(res, 429, "Troppi tentativi. Attendi qualche minuto."), true;
+      return fail(res, 401, "Sessione amministratore non valida."), true;
+    }
     const status = url.searchParams.get("status");
     const filter: ReportStatus | undefined = status === "pending" || status === "accepted" || status === "rejected" ? status : undefined;
     json(res, 200, { items: listReports(filter) });
@@ -218,7 +233,10 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL): Promise
   const moderate = /^\/api\/admin\/reports\/(\d+)$/.exec(path);
   if (moderate) {
     if (method !== "POST") return fail(res, 405, "Metodo non consentito."), true;
-    if (!adminOk(req)) return fail(res, 401, "Sessione amministratore non valida."), true;
+    if (!adminOk(req)) {
+      if (rateLimited("admin:" + clientIp(req), 10, 15 * 60 * 1000)) return fail(res, 429, "Troppi tentativi. Attendi qualche minuto."), true;
+      return fail(res, 401, "Sessione amministratore non valida."), true;
+    }
     const body = await readJson(req).catch(() => null);
     const status = body?.status;
     if (status !== "accepted" && status !== "rejected" && status !== "pending") {

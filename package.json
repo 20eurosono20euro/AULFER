@@ -25,7 +25,12 @@
     "deploy:pages": "node scripts/deploy-pages.mjs",
     "notices:check": "node scripts/build-third-party-notices.mjs --check",
     "deploy:preflight": "node scripts/deploy-pages.mjs --check",
-    "models": "blender --background --python scripts/blender/build_landmarks.py"
+    "publish:check": "node scripts/cloudflare-publish.mjs --check",
+    "publish:dry": "node scripts/cloudflare-publish.mjs --dry-run",
+    "publish": "node scripts/cloudflare-publish.mjs",
+    "publish:verify": "node scripts/verify-deploy.mjs",
+    "models": "blender --background --python scripts/blender/build_landmarks.py",
+    "photos:thumbs": "node scripts/build-photo-thumbs.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.22.0",

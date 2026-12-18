@@ -144,8 +144,22 @@ export function addLandmarksLayer(map: MapLibreMap, options: { dark: boolean }):
       if (!response.ok) throw new Error("manifest " + response.status);
       const manifest = (await response.json()) as LandmarksManifest;
       const loader = new gltfModule.GLTFLoader();
+      // I GLB vengono scaricati con un timeout (20 s) e poi passati a parseAsync:
+      // su rete molto lenta il 3D non resta appeso e la mappa usa il fallback.
       const loaded = await Promise.all(
-        manifest.landmarks.map(async (landmark) => ({ landmark, gltf: await loader.loadAsync("/" + landmark.file) })),
+        manifest.landmarks.map(async (landmark) => {
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 20_000);
+          try {
+            const response = await fetch("/" + landmark.file, { signal: controller.signal });
+            if (!response.ok) throw new Error("modello " + landmark.id + ": " + response.status);
+            const buffer = await response.arrayBuffer();
+            const gltf = await loader.parseAsync(buffer, "/models/landmarks/");
+            return { landmark, gltf };
+          } finally {
+            window.clearTimeout(timer);
+          }
+        }),
       );
       if (disposed) return false;
 
