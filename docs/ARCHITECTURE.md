@@ -297,12 +297,12 @@ Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 | Voce | Valore |
 | --- | --- |
 | Moduli trasformati | 45 |
-| JavaScript | chunk principale `index-BaXruBPt.js` da 1.439.349 byte (396.390 byte gzip) |
+| JavaScript | **deploy** (sitekey) `index-ymRAtAM_.js` da 1.448.719 byte (399.562 byte gzip); **test** (senza sitekey) `index-DfcbkUKC.js` da 1.448.695 byte (399.540 byte gzip) |
 | Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
-| CSS | `index-LwW9IeqT.css` da 123.316 byte (20.738 byte gzip): `styles.css` (772 righe) + `styles-detail.css` (185) + `styles-info.css` (121) + `styles-admin.css` (193), MapLibre e tema scuro compresi |
+| CSS | `index-Bue_3cpe.css` da 123.413 byte (20.646 byte gzip): `styles.css` + `styles-detail.css` + `styles-info.css` + `styles-admin.css`, MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
 | Stile mappa | `map-style.json` 60,5 kB + `map-style-dark.json` 60,5 kB (gzip 4,2 + 4,2 kB; palette colorata, POI per categoria) |
-| Precache del service worker | 22 voci uniche, ~2.623,2 KiB effettivi (2.686.192 B; incl. 3 icone app 248.963 B; il log di build riporta 25 voci / 2.380,11 KiB per 3 duplicati e senza le icone del manifest; include le notice) |
+| Precache del service worker | 22 voci uniche, ~2.632,5 KiB effettivi sulla build di deploy (2.695.659 B; incl. 3 icone app 248.963 B; il log di build riporta 25 voci / 2.389,35 KiB per 3 duplicati e senza le icone del manifest; include le notice); build di test: 25 voci / 2.389,33 KiB |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
@@ -320,7 +320,7 @@ Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/sty
 - Tipografia: `--font-sans` = Inter (variabile, 48 kB), `--font-display` = Instrument Serif (21 kB + 21 kB corsivo); display serif per marchio, titoli dei luoghi, titoli del foglio e numero della valutazione; Inter per il resto. **Scala chiusa a 8 dimensioni** con token `--fs-11/13/15/16/17/22/28/36` (16 px solo per input e ricerca; 36 px per valutazione e titolo scheda su desktop; minimo 11 px); la radice cresce a 16,5/17,5/18,5 px su schermi ≥ 1600/2000/2400 px. Dettaglio in `docs/BRAND.md` §6.
 - Tutti i font sono in `public/fonts/` (SIL OFL) con preload in `index.html`; nessuna richiesta a CDN.
 
-### Redesign UI «Quiet map» (revisione 15, build 19/12 01:48)
+### Redesign UI «Quiet map» (revisione 15, build 19/12 01:48; rifiniture in revisione 17)
 
 Richiesta del committente: «migliora tutto il progetto in modo che non sembri ai generato, rendi la ui più semplice e le info non essenziali nascondile in sottogruppi o organizza meglio in generale la ui deve essere pulita». La design review indipendente (`docs/reviews/DESIGN_REVIEW_BEFORE.md`) misura la baseline 00:03: 6,5/10 prodotto, 5,5/10 «non sembra generato» (header 226 px/26,8%, Info 10 sezioni/998 parole/5,74 schermate, dettaglio 3,16 schermate, 20 `backdrop-filter`, 41 ombre, 12 gradienti, serif in 7 ruoli, 18 pillole piene, card 105,8 px/~25 parole).
 
@@ -365,7 +365,7 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 
 - `public/map-style.json`: 54 layer derivati dalla base `liberty` con palette e gerarchia riscritte (dettagli in `research/map/MAP_STYLE_NOTES.md`), servito da `/map-style.json` e precacheato; 7 layer applicativi aggiunti a runtime.
 - `src/lib/mapStyle.ts`: URL, `MAP_ATTRIBUTION` (testo di riferimento del credito), `STATUS_COLORS`, `POI_COLOR`, `LABEL_INK`/`LABEL_HALO`, `APPLE_SKY`.
-- `src/lib/map3d.ts`: `BUILDING_LAYER_ID = "building-3d"`, `THREE_D_PITCH = 57`, `THREE_D_BEARING = -21`, `setThreeD`, `applySceneTuning`, luce e cielo.
+- `src/lib/map3d.ts`: `BUILDING_LAYER_ID = "building-3d"`, `THREE_D_PITCH = 57`, `THREE_D_BEARING = -21`, `setThreeD`, `applySceneTuning`, luce e cielo; **revisione 17**: `BUILDING_HEIGHT_SPEC` e colore della `building-3d` usano la maschera `distance` sui 14 poligoni/MultiPolygon di `src/data/monument-masks.json` (generato da `scripts/build-monument-masks.mjs`, `npm run masks`, da `data/landmarks.json`): dentro la maschera l'estrusione scende a 0,01 m e il colore è la base 2D (#f0d6b4 chiaro / #3d3229 scuro); 45 edifici OSM spenti (Castello 19, Duomo 11, Municipale 10, Ragione 4, Diamanti 1). MapLibre non supporta `within` sui poligoni (filtrava solo punti): si usa `distance`.
 - Layer applicativi aggiunti a runtime: `venues-halo`, `venues-points`, `venues-labels` (da zoom 13,7, collision detection, `symbol-sort-key` per posti), `pois-points`, `pois-labels` (da 12,8), `user-ring`, `user-dot`.
 - `window.__fsmMap` e `#map[data-pitch]` sono esposti per le verifiche; nessun dato utente.
 
@@ -388,18 +388,25 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 - **Prestazioni e 3D**: miniature 160 px in `public/photos/*-160.webp` (13 file, ~68 KB; `scripts/build-photo-thumbs.mjs`, `npm run photos:thumbs`; `thumb` in `venues.json`: 10 richieste in lista ~50 KB invece di 640 px ~409 KB); `preconnect` a `https://tiles.openfreemap.org` in `index.html`; `src/lib/landmarks3d.ts`: GLB con timeout 20 s + `parseAsync`, toast «Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.» in fallback.
 - **Pubblicazione in un comando**: `scripts/cloudflare-publish.mjs` (`publish:check`/`publish:dry`/`publish`), `scripts/verify-deploy.mjs` (`publish:verify`), `docs/PUBLISH_RUNBOOK.md`; `publish` esegue auth → D1 create/`database_id` → migrazioni remote → Pages project → widget Turnstile → segreti → build con `VITE_TURNSTILE_SITE_KEY` → deploy → verify.
 
+### Revisione 17 — fix 3D Castello, rifiniture UI, deploy (19/12/2026, commit `811bbd9`)
+
+- **3D**: maschera `building-3d` (`distance` su `src/data/monument-masks.json`, 14 poligoni/MultiPolygon: Castello fossato/mura/cortile/4 torri; Ragione corpo+Torre dei Ribelli; Duomo; Municipale corpo+2 torri; Diamanti) → 45 edifici OSM spenti, niente copertura/z-fighting; portale e ponte del Castello ricostruiti sul lato sud-ovest in `scripts/blender/build_landmarks.py` (ponticello OSM way 265042968): portale in pietra sul muro di cinta, ponte fino al bordo del fossato; GLB ricostruiti: Castello 4.616 tri/259.548 B, totale 23.748 tri/1.607.568 B, manifest 5.351 B. Pixel cambiati vs build 01:48: 1440 b0 371.930, b90 262.616, piazza 344.519, 390 50.759. D1/D3 risolti; D2/D4/D5/P3 aperti.
+- **UI**: titolo foglio «Dove studiare» (brand-sub «Ferrara · sale studio»; «Aperto adesso» su Aperto); `--fs-12` su `.brand-sub`/`.tab`/`.map-3d-label` (credito/legale/FIT restano 11 px); empty ricerca/filtri con pulsante 44 px «Azzera ricerca e filtri»; «Aperto adesso» con 0 sedi: blocco compatto + heading «Chiuse o da verificare»; focus ring sul canvas (`#map canvas:focus-visible`); rimossi 19 token chiaro/16 scuro non usati e `.update-banner`; micro-polish. Geometrie invariate (header 172/153/180/109, sheetTop invariato, card 108/111/131); contrasto 0 fail (85/174/103/68/5; min 4,80/6,32).
+- **File**: `src/lib/map3d.ts`, `src/data/monument-masks.json`, `scripts/build-monument-masks.mjs`, `package.json` (`masks`), `scripts/blender/build_landmarks.py`, `public/models/landmarks/castello-estense.glb` + `manifest.json`, `models-src/*.blend`, `src/App.tsx`, `src/components/VenueList.tsx`, `src/styles.css`, `src/styles-detail.css`.
+- **Test**: E2E **203/203** (14 file, 8,4 min) sulla build di test senza sitekey; nessun test modificato; 50/50 worker; 15/15 unit; tsc 0; `notices:check` verde. Nota: l'E2E va eseguita senza `VITE_TURNSTILE_SITE_KEY` (con la sitekey il modulo segnalazioni richiede Turnstile e in locale il widget non si carica: comportamento atteso, non un bug).
+
 ### Verifica
 
 Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (8 s), ritorno automatico su evento `online`, credito dati statico `.map-credit` (3 link, nessun cerchio «i») con credito nell'avviso in caricamento/errore, **203 test E2E** (14 file, build 19/12 01:48, 7,3 min) con il redesign «Quiet map» (revisione 15). Revisione indipendente in `MASTER_REVIEW.md`; audit in `docs/reviews/README.md`.
 
 ---
 
-## Deploy previsto
+## Deploy (eseguito il 19/12/2026)
 
 ~~~text
-Cloudflare Pages  ──►  asset statici (dist/) + service worker
+https://ferrara-study-map.pages.dev  ──►  asset statici (dist/) + service worker
         │
         └──►  /api/*  ──►  Worker  ──►  D1 (valutazioni, segnalazioni, log)
 ~~~
 
-Il frontend è completamente statico: qualunque hosting di file può servirlo. Variabili d'ambiente del backend locale: `PORT` (8787), `STATIC_DIR` (`dist`), `DATA_DIR` (cartella del database), `ADMIN_TOKEN` (obbligatorio per la moderazione; ≥ 24 caratteri), `API_TARGET` per il proxy di sviluppo di Vite. Il deploy Cloudflare aggiunge il segreto Turnstile (`TURNSTILE_SECRET_KEY`), la site key di build (`VITE_TURNSTILE_SITE_KEY`), il binding D1 e gli header di sicurezza/cache di `public/_headers`; il percorso completo è `npm run publish` (`docs/PUBLISH_RUNBOOK.md`), che orchestra auth → D1 → migrazioni → Pages → Turnstile → segreti → build → deploy → `publish:verify`; `publish:check`/`publish:dry` funzionano senza credenziali. I limiti dei piani gratuiti sono documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md) e vanno riverificati: non sono garantiti.
+Il frontend è completamente statico: qualunque hosting di file può servirlo. Variabili d'ambiente del backend locale: `PORT` (8787), `STATIC_DIR` (`dist`), `DATA_DIR` (cartella del database), `ADMIN_TOKEN` (obbligatorio per la moderazione; ≥ 24 caratteri), `API_TARGET` per il proxy di sviluppo di Vite. Il deploy Cloudflare è **online** su <https://ferrara-study-map.pages.dev> (Cloudflare Pages + Functions + D1; deployment `6f250c99`, 19/12 13:40; verifica `publish:verify` 28 PASS / 0 FAIL / 0 SKIP; primo deploy 11:31 con 3 FAIL, fix 11:42, build 01:48, redeploy revisione 17 13:40). Aggiunge il segreto Turnstile (`TURNSTILE_SECRET_KEY`), la site key di build (`VITE_TURNSTILE_SITE_KEY`), il binding D1 e gli header di sicurezza/cache di `public/_headers`; il percorso completo è `npm run publish` (`docs/PUBLISH_RUNBOOK.md`), che orchestra auth → D1 → migrazioni → Pages → Turnstile → segreti → build → deploy → `publish:verify`; `publish:check`/`publish:dry` funzionano senza credenziali. I limiti dei piani gratuiti sono documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md) e vanno riverificati: non sono garantiti.

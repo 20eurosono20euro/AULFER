@@ -132,3 +132,9 @@ In pixel (zoom 17,5, pitch 57, bearing −21, origine y=450): il tetto del Diama
 ## 8. Artefatti e riproducibilità
 
 Script e dati in `.tmp/audit-landmarks/` (non versionati): `glb.mjs` + `glb-report.txt` (parse GLB, confronto OSM/WGS84, materiali, protrusioni, bugne, torri), `measure.mjs` / `measure2.mjs` + `measure2.json` (on/off, proiezione 3D indipendente, IoU, occlusioni), `checks.mjs` (portali/ponte/OBB), `geom.mjs`, `plot.mjs`, `osm-scan.mjs`/`osm-context.mjs`/`osm-diam*.mjs` + `osm/*.json` + `osm/area.xml`, `diffmap.mjs`, `shots/clean-*.png`, `shots/*-on/off.png`, `shots/diam-*.png`. Le misure sono state prese su `http://127.0.0.1:8787`, build `dist/` 22:11, il 18/12/2026 tra le 23:24 e le 23:38; il server 8794 avviato per l'audit non è stato usato per i numeri finali (le misure finali sono tutte su 8787 dopo il riavvio). La build 23:40 (`index-H4ZcMtOA.js`, `index-emF2_YZJ.css`, cfr. nota in testa) non è stata rimisurata: l'unica modifica di codice è il timeout di caricamento GLB; resta da rifare almeno la verifica di D1 (estrusione generica) e del fallback sulla nuova build.
+
+---
+
+## Nota del lead (revisione 17 — 19/12/2026)
+
+**D1 risolto**: maschera `building-3d` sui 5 monumenti (`src/data/monument-masks.json`, 14 poligoni/MultiPolygon; `distance` in `src/lib/map3d.ts`; 45 edifici OSM spenti: Castello 19, Duomo 11, Municipale 10, Ragione 4, Diamanti 1). **D3 risolto**: portale e ponte del Castello ricostruiti sul lato sud-ovest (ponticello OSM way 265042968). **GLB ricostruiti**: Castello 4.616 tris / 259.548 B; manifest 23.748 tris / 1.607.568 B. **Aperti**: D2 (Diamanti sul footprint reale), D4 (portale/finestre Municipale), D5 (tetti su OBB Duomo/Ragione), P3. Il report resta la misura storica della build 22:11; misure e stato aggiornati in `docs/LANDMARKS_3D.md` §6 e §8, `docs/QA.md` §22, `docs/reviews/README.md`.

@@ -144,3 +144,7 @@ Richiesta del committente: «migliora tutto il progetto in modo che non sembri a
 ## 7. Proprietà
 
 Il marchio è un lavoro originale realizzato per questo progetto (geometria e gradienti definiti in questo repository); non deriva da loghi di terzi né da marchi dell Università degli Studi di Ferrara. Il progetto non è un servizio ufficiale dell'ateneo.
+
+## 9. Revisione 17 — rifiniture UI (19/12/2026)
+
+Aggiornamenti al design language v3 senza cambiare palette né logo: **titolo del foglio «Dove studiare»** (prima «Sale studio»; brand-sub «Ferrara · sale studio» invariato; su «Aperto» resta «Aperto adesso»); **12 px** su `.brand-sub`, etichette `.tab` e `.map-3d-label` (nuovo token `--fs-12`; credito/legale/FIT restano 11 px; header invariato 172/153/180/109); empty state ricerca/filtri con scheda tenue e pulsante 44 px «Azzera ricerca e filtri»; «Aperto adesso» con 0 sedi in blocco compatto + heading «Chiuse o da verificare»; focus ring terracotta sul canvas; igiene token/CSS (rimossi 19 token chiaro / 16 scuro non usati e la regola morta `.update-banner`; i 32 token letti dai test di contrasto restano invariati); micro-polish (`::selection` terracotta tenue, anelli focus, hover, `text-wrap: balance`, `scrollbar-color`). Geometrie e contrasto invariati (0 fail; min 4,80 chiaro / 6,32 scuro). Dettagli in `docs/QA.md` §22.
