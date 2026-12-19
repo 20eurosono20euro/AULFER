@@ -498,11 +498,13 @@ export function MapCanvas(props: {
           className="icon-btn map-3d-btn"
           type="button"
           onClick={() => {
-            setThreeD((value) => {
-              const next = !value;
-              onThreeDChange?.(next);
-              return next;
-            });
+            // Gli effetti collaterali (toast, riduzione del foglio) stanno FUORI
+            // dall updater: chiamare onThreeDChange dentro setThreeD eseguiva
+            // setState del genitore durante il render e su CI il toast a volte
+            // non compariva (run 14). Qui e un normale handler di evento.
+            const next = !threeD;
+            setThreeD(next);
+            onThreeDChange?.(next);
           }}
           aria-pressed={threeD}
           aria-label="Vista 3D degli edifici"

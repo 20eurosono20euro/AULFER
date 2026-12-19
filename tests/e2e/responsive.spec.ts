@@ -626,6 +626,10 @@ test.describe("mappa 3D: attivazione reale", () => {
     await expect(page.locator(".app")).toHaveAttribute("data-snap", "peek");
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    // Il toast di aiuto dura 2,8 s: si fotografa SUBITO, prima di attendere
+    // camera ed edifici (su CI lenta arrivano dopo la sua scomparsa).
+    await page.waitForSelector(".toast", { timeout: 6000 });
+    const toast = await page.evaluate(() => { const t = document.querySelector(".toast"); if (!t) return null; const r = t.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, text: t.textContent ?? "" }; });
     await expect(page.locator(".app")).toHaveAttribute("data-snap", "peek");
     await expect.poll(async () => (await readMap(page)).pitch ?? 0, { timeout: 8_000 }).toBeGreaterThan(20);
     await expect.poll(async () => (await readMap(page)).buildingFeatures ?? 0, { timeout: 10_000 }).toBeGreaterThan(10);
@@ -635,7 +639,6 @@ test.describe("mappa 3D: attivazione reale", () => {
     const headerBottom = await page.evaluate(() => Math.round(document.querySelector(".appbar")?.getBoundingClientRect().bottom ?? 0));
     expect(sheetTop - headerBottom, "mappa visibile sotto l intestazione in 3D (>= 300 px)").toBeGreaterThanOrEqual(300);
     // Il toast informativo compare sopra il foglio, non sopra le schede.
-    const toast = await page.evaluate(() => { const t = document.querySelector(".toast"); if (!t) return null; const r = t.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, text: t.textContent ?? "" }; });
     expect(toast, "toast 3D presente").not.toBeNull();
     if (toast) {
       expect(toast.text).toMatch(/3D/);

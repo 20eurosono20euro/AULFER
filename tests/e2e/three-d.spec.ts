@@ -45,7 +45,16 @@ async function skipIfOffline(page: Page): Promise<void> {
   test.skip(!res || !res.ok(), "tessere OpenFreeMap non raggiungibili: verifica 3D dipendente dalla rete, saltata");
 }
 
-type ToastSnap = { text: string; rect: { x: number; y: number; right: number; bottom: number; width: number; height: number } } | null;
+type Box = { x: number; y: number; right: number; bottom: number; width: number; height: number };
+type ToastSnap = {
+  text: string;
+  rect: Box;
+  credit: Box | null;
+  creditDisplay: string;
+  controls: Box | null;
+  sheet: Box | null;
+  header: Box | null;
+} | null;
 
 /**
  * Attiva il 3D e restituisce il toast di aiuto catturato SUBITO dopo il clic.
@@ -61,10 +70,27 @@ async function activate(page: Page): Promise<ToastSnap> {
   try {
     await page.waitForSelector(".toast", { timeout: 2500 });
     toast = await page.evaluate(() => {
+      const box = (selector: string) => {
+        const el = document.querySelector(selector);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+      };
       const element = document.querySelector(".toast");
       if (!element) return null;
       const r = element.getBoundingClientRect();
-      return { text: element.textContent ?? "", rect: { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height } };
+      const credit = document.querySelector(".map-credit");
+      // Fotografa toast e riquadri nello STESSO istante: il toast dura 2,8 s,
+      // su CI lenta la camera e gli edifici possono arrivare dopo.
+      return {
+        text: element.textContent ?? "",
+        rect: { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height },
+        credit: box(".map-credit"),
+        creditDisplay: credit ? getComputedStyle(credit).display : "",
+        controls: box(".map-controls"),
+        sheet: box(".sheet"),
+        header: box(".appbar"),
+      };
     });
   } catch {
     toast = null;
@@ -174,24 +200,9 @@ test.describe("Vista 3D reale: camera, edifici e gesti", () => {
     await waitReady(page);
     await expect(page.locator(".app")).toHaveAttribute("data-snap", "peek");
     const hint = await activate(page);
-
-    const m = await page.evaluate(() => {
-      const box = (selector: string) => {
-        const element = document.querySelector(selector);
-        if (!element) return null;
-        const r = element.getBoundingClientRect();
-        return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
-      };
-      const controls = box(".map-controls");
-      const sheet = box(".sheet");
-      // In overlay, durante il toast 3D il credito lascia il posto al messaggio
-      // (display:none): quindi qui attrib e null e non puo sovrapporsi.
-      const attrib = box(".map-credit");
-      const header = box(".appbar");
-      return { controls, sheet, attrib, header };
-    });
     const map = await mapInfo(page);
-    // Riquadro del toast fotografato all apparizione; overlap calcolato qui.
+    // Toast e riquadri sono fotografati nello stesso istante (all apparizione):
+    // durante il toast il credito in overlay e display:none.
     const toast = hint?.rect ?? null;
     const overlap = (a: { x: number; y: number; right: number; bottom: number } | null, b: { x: number; y: number; right: number; bottom: number } | null) =>
       Boolean(a && b && a.x < b.right - 0.5 && b.x < a.right - 0.5 && a.y < b.bottom - 0.5 && b.y < a.bottom - 0.5);
@@ -200,12 +211,13 @@ test.describe("Vista 3D reale: camera, edifici e gesti", () => {
     expect(toast, "toast 3D presente").not.toBeNull();
     expect(hint?.text ?? "", "testo del toast 3D").toContain("Vista 3D attiva");
     expect(hint?.text ?? "", "testo del toast 3D").toContain("due dita");
-    expect(overlap(toast, m.sheet), "il toast non copre il foglio").toBe(false);
-    expect(overlap(toast, m.controls), "il toast non copre i controlli").toBe(false);
-    expect(overlap(toast, m.attrib), "il toast non copre l attribuzione").toBe(false);
-    expect(m.sheet?.y, "foglio a peek: sheetTop 550").toBeGreaterThanOrEqual(548);
-    expect(m.sheet?.y, "foglio a peek: sheetTop 550").toBeLessThanOrEqual(552);
-    expect((m.sheet?.y ?? 0) - (m.header?.bottom ?? 0), "mappa visibile in 3D (378 px)").toBeGreaterThanOrEqual(360);
+    expect(overlap(toast, hint?.sheet ?? null), "il toast non copre il foglio").toBe(false);
+    expect(overlap(toast, hint?.controls ?? null), "il toast non copre i controlli").toBe(false);
+    expect(overlap(toast, hint?.credit ?? null), "il toast non copre l attribuzione").toBe(false);
+    expect(hint?.creditDisplay, "durante il toast il credito lascia il posto al messaggio").toBe("none");
+    expect(hint?.sheet?.y, "foglio a peek: sheetTop 550").toBeGreaterThanOrEqual(548);
+    expect(hint?.sheet?.y, "foglio a peek: sheetTop 550").toBeLessThanOrEqual(552);
+    expect((hint?.sheet?.y ?? 0) - (hint?.header?.bottom ?? 0), "mappa visibile in 3D (378 px)").toBeGreaterThanOrEqual(360);
     await expect(page.locator(".app")).toHaveAttribute("data-snap", "peek");
     await expect(page.locator(".map-3d-btn")).toHaveAttribute("aria-pressed", "true");
 
@@ -258,62 +270,51 @@ test.describe("Vista 3D reale: camera, edifici e gesti", () => {
 
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.waitForTimeout(1100);
-    await activate(page);
-    const rects = () => page.evaluate(() => {
-      const r = (selector: string) => { const el = document.querySelector(selector); if (!el) return null; const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, right: b.right, bottom: b.bottom }; };
-      const overlap = (a: { x: number; y: number; right: number; bottom: number } | null, b: { x: number; y: number; right: number; bottom: number } | null) => Boolean(a && b && a.x < b.right - 0.5 && b.x < a.right - 0.5 && a.y < b.bottom - 0.5 && b.y < a.bottom - 0.5);
-      const toast = r(".toast"); const attrib = r(".map-credit"); const controls = r(".map-controls");
-      return { toast, attrib, controls, overlapAttrib: overlap(toast, attrib), overlapControls: overlap(toast, controls) };
-    });
-    const tablet = await page.evaluate(() => {
+    const snap = await activate(page);
+    const overlap = (a: Box | null, b: Box | null) => Boolean(a && b && a.x < b.right - 0.5 && b.x < a.right - 0.5 && a.y < b.bottom - 0.5 && b.y < a.bottom - 0.5);
+    const tablet = await page.evaluate((toastRect) => {
       const m = window.__fsmMap!;
       const panel = document.querySelector(".panel")?.getBoundingClientRect();
-      const toast = document.querySelector(".toast")?.getBoundingClientRect();
-      const attrib = document.querySelector(".map-credit")?.getBoundingClientRect();
       return {
         pitch: Math.round(m.getPitch()),
         buildings: m.queryRenderedFeatures({ layers: ["building-3d"] }).length,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        toastInsideMap: Boolean(panel && toast && toast.left >= panel.right - 1),
-        attribVisible: Boolean(attrib && attrib.width >= 80),
+        toastInsideMap: Boolean(panel && toastRect && toastRect.x >= panel.right - 1 && toastRect.bottom <= window.innerHeight + 1),
       };
-    });
+    }, snap?.rect ?? null);
     expect(tablet.pitch).toBeGreaterThanOrEqual(56);
     expect(tablet.buildings, "edifici a 768x1024").toBeGreaterThanOrEqual(120);
     expect(tablet.overflow, "nessun overflow orizzontale a 768").toBe(0);
     expect(tablet.toastInsideMap, "toast dentro l area mappa in colonna").toBe(true);
-    expect(tablet.attribVisible, "attribuzione visibile in colonna").toBe(true);
-    const tabletRects = await rects();
-    expect(tabletRects.overlapAttrib, "tablet: il toast non copre l attribuzione").toBe(false);
-    expect(tabletRects.overlapControls, "tablet: il toast non copre i controlli").toBe(false);
+    expect(snap?.credit && snap.credit.width >= 80, "attribuzione visibile in colonna durante il toast").toBe(true);
+    expect(overlap(snap?.rect ?? null, snap?.credit ?? null), "tablet: il toast non copre l attribuzione").toBe(false);
+    expect(overlap(snap?.rect ?? null, snap?.controls ?? null), "tablet: il toast non copre i controlli").toBe(false);
     await page.locator(".map-3d-btn").click();
     await page.waitForFunction(() => Math.round(window.__fsmMap?.getPitch() ?? 99) === 0, undefined, { timeout: 10_000 });
 
     await page.setViewportSize({ width: 568, height: 320 });
     await page.waitForTimeout(1200);
-    await activate(page);
-    const landscape = await page.evaluate(() => {
+    const ls = await activate(page);
+    const landscape = await page.evaluate((toastRect) => {
       const m = window.__fsmMap!;
       const panel = document.querySelector(".panel")?.getBoundingClientRect();
-      const toast = document.querySelector(".toast")?.getBoundingClientRect();
       const button = document.querySelector(".map-3d-btn")?.getBoundingClientRect();
       return {
         pitch: Math.round(m.getPitch()),
         buildings: m.queryRenderedFeatures({ layers: ["building-3d"] }).length,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        toastInsideMap: Boolean(panel && toast && toast.left >= panel.right - 1 && toast.bottom <= window.innerHeight + 1),
+        toastInsideMap: Boolean(panel && toastRect && toastRect.x >= panel.right - 1 && toastRect.bottom <= window.innerHeight + 1),
         buttonVisible: Boolean(button && button.top >= 0 && button.bottom <= window.innerHeight),
       };
-    });
+    }, ls?.rect ?? null);
     expect(landscape.pitch).toBeGreaterThanOrEqual(56);
     expect(landscape.buildings, "edifici a 568x320").toBeGreaterThanOrEqual(30);
     expect(landscape.overflow, "nessun overflow orizzontale a 568").toBe(0);
     expect(landscape.toastInsideMap, "toast dentro la mappa in orizzontale").toBe(true);
     expect(landscape.buttonVisible, "pulsante 3D visibile in orizzontale").toBe(true);
-    const landscapeRects = await rects();
-    expect(landscapeRects.attrib, "attribuzione presente in orizzontale").not.toBeNull();
-    expect(landscapeRects.overlapAttrib, "orizzontale: il toast non copre l attribuzione").toBe(false);
-    expect(landscapeRects.overlapControls, "orizzontale: il toast non copre i controlli").toBe(false);
+    expect(ls?.credit && ls.credit.width >= 80, "attribuzione presente in orizzontale").toBe(true);
+    expect(overlap(ls?.rect ?? null, ls?.credit ?? null), "orizzontale: il toast non copre l attribuzione").toBe(false);
+    expect(overlap(ls?.rect ?? null, ls?.controls ?? null), "orizzontale: il toast non copre i controlli").toBe(false);
   });
 
   test("tastiera e riduci-movimento: Invio/Spazio attivano il 3D e la camera va a 57 gradi senza animazione", async ({ page }) => {
