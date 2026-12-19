@@ -138,3 +138,15 @@ Script e dati in `.tmp/audit-landmarks/` (non versionati): `glb.mjs` + `glb-repo
 ## Nota del lead (revisione 17 — 19/12/2026)
 
 **D1 risolto**: maschera `building-3d` sui 5 monumenti (`src/data/monument-masks.json`, 14 poligoni/MultiPolygon; `distance` in `src/lib/map3d.ts`; 45 edifici OSM spenti: Castello 19, Duomo 11, Municipale 10, Ragione 4, Diamanti 1). **D3 risolto**: portale e ponte del Castello ricostruiti sul lato sud-ovest (ponticello OSM way 265042968). **GLB ricostruiti**: Castello 4.616 tris / 259.548 B; manifest 23.748 tris / 1.607.568 B. **Aperti**: D2 (Diamanti sul footprint reale), D4 (portale/finestre Municipale), D5 (tetti su OBB Duomo/Ragione), P3. Il report resta la misura storica della build 22:11; misure e stato aggiornati in `docs/LANDMARKS_3D.md` §6 e §8, `docs/QA.md` §22, `docs/reviews/README.md`.
+
+---
+
+## Nota del lead (revisione 20 — 19/12/2026)
+
+Dopo la nota della revisione 17 (D1 e D3 risolti), la revisione 20 chiude anche **D2, D4 e D5**:
+
+- **D2 (Diamanti)**: modello ricostruito sul footprint reale a uncino (1.016 m² attorno al giardino): tetto ad anello che segue l'uncino (vertici fuori footprint max 0,4 m, era 36,7), **1.284 bugne** solo sulle facciate su strada (niente bugne sul giardino; erano 3.108/3.108 punte fuori), 6 cantonali sui vertici del footprint, portale sul lato est (Corso Ercole I d'Este) e 82 finestre appoggiate al muro (max 0,5 m fuori; erano 588/588 vertici fuori, media 8,8 m).
+- **D4 (Municipale)**: portale e 6 finestre sul muro reale lato piazza (max 0,4 m fuori; prima portale a 4,2 m e 492/492 vertici di finestre fuori). Restano fuori solo le feritoie delle torri Vittoria/Orologio (torri separate: atteso).
+- **D5 (tetti)**: Duomo e Ragione con tetto sul footprint (vertici fuori max 0,5 m e 1,0 m; erano 14,9 e 9,6 m, 14/14 vertici fuori). In più: portico/loggia della Ragione sulla catena reale del muro (18 colonne; prima fino a 10,4 m fuori) e finestre del Duomo sui fianchi sul muro reale (dark max 2,2 m; prima 6,3 m).
+
+**Restano aperti**: D6/P3 (torri OSM +1,2 m di merlature, `roof:height`, fossato piatto, `bounds` manifest, metrica equirettangolare) e la facciata del Duomo in pietra (portali/rosone/frontone) ancora sull'OBB ruotato (≤2,2 m fuori footprint agli angoli, dichiarato). Modelli: 16.920 tris / 1.062.784 B (erano 23.748 / 1.607.568); commit `ebd79b1`; deploy 16:01 `d584f3b8`; verifica 28/28; E2E 203/203. Dettaglio in `docs/LANDMARKS_3D.md` §10 e `docs/QA.md` §24.
