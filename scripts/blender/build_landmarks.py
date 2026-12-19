@@ -20,6 +20,7 @@ Uso (Blender 4.2 LTS, headless):
 Con BLENDER_BIN si puo indicare il binario; altrimenti 'blender' nel PATH.
 """
 import bpy
+import hashlib
 import json
 import math
 import os
@@ -550,7 +551,13 @@ def build_one(lm, mats):
     blend = os.path.join(SRC_DIR, lm["id"] + ".blend")
     bpy.ops.wm.save_as_mainfile(filepath=blend)
     stats["glbBytes"] = os.path.getsize(glb)
-    print("BUILT", lm["id"], "tris", tris, "verts", len(builder.verts), "glb", stats["glbBytes"], "bounds", stats["bounds"])
+    # Hash del contenuto (12 hex): l app lo accoda come ?v= al GLB. Serve da
+    # cache-busting: i GLB hanno URL stabili e vengono tenuti in cache a lungo
+    # (HTTP 30 giorni + service worker), quindi senza ?v= un modello aggiornato
+    # non arriverebbe mai ai client che l hanno gia scaricato.
+    with open(glb, "rb") as fh:
+        stats["sha1"] = hashlib.sha1(fh.read()).hexdigest()[:12]
+    print("BUILT", lm["id"], "tris", tris, "verts", len(builder.verts), "glb", stats["glbBytes"], "sha1", stats["sha1"], "bounds", stats["bounds"])
     return stats
 
 def main():
@@ -560,7 +567,8 @@ def main():
         "source": "Modelli 3D dei monumenti di Ferrara — generati con Blender 4.2 LTS (headless) da scripts/blender/build_landmarks.py",
         "footprintData": "OpenStreetMap (ODbL) — data/landmarks.json; altezze: tag OSM dove presenti, altrimenti stime dichiarate",
         "license": "ODbL 1.0 per i dati derivati da OpenStreetMap — © OpenStreetMap contributors",
-        "generated": "2026-12-18",
+        "generated": "2026-12-19",
+        "cacheBust": "sha1 (12 hex) del GLB, accodato come ?v= nell URL di fetch per aggirare le cache lunghe di HTTP e service worker",
         "upAxis": "Y", "units": "metri", "orientation": "X est, Z sud (glTF), origine al centro del footprint",
         "landmarks": [],
     }

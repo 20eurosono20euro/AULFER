@@ -2,7 +2,8 @@
   "source": "Modelli 3D dei monumenti di Ferrara — generati con Blender 4.2 LTS (headless) da scripts/blender/build_landmarks.py",
   "footprintData": "OpenStreetMap (ODbL) — data/landmarks.json; altezze: tag OSM dove presenti, altrimenti stime dichiarate",
   "license": "ODbL 1.0 per i dati derivati da OpenStreetMap — © OpenStreetMap contributors",
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
+  "cacheBust": "sha1 (12 hex) del GLB, accodato come ?v= nell URL di fetch per aggirare le cache lunghe di HTTP e service worker",
   "upAxis": "Y",
   "units": "metri",
   "orientation": "X est, Z sud (glTF), origine al centro del footprint",
@@ -51,7 +52,8 @@
         "footprint": "OSM relation 1549744 (mura e cortile Largo Castello), torri way 265042100/101/102/105, fossato relation 19456923"
       },
       "note": "Mura con merlature, 4 torri angolari (Marchesana, dei Leoni, Santa Caterina, San Paolo) a 34 m, fossato con acqua.",
-      "glbBytes": 259548
+      "glbBytes": 259548,
+      "sha1": "8d13d2a437b3"
     },
     {
       "id": "cattedrale-san-giorgio",
@@ -89,7 +91,8 @@
         "footprint": "OSM way 338822833 (area ~4.479 m²)"
       },
       "note": "Facciata marmorea con rosone e tre portali, navata con tetto a due falde, abside.",
-      "glbBytes": 42040
+      "glbBytes": 42040,
+      "sha1": "2c8b466e0829"
     },
     {
       "id": "palazzo-diamanti",
@@ -127,7 +130,8 @@
         "footprint": "OSM way 324339626 (area ~1.016 m²)"
       },
       "note": "Bugne a punta di diamante sulle facciate, cantonali, tetto a padiglione.",
-      "glbBytes": 996064
+      "glbBytes": 996064,
+      "sha1": "af61d674f1ad"
     },
     {
       "id": "palazzo-della-ragione",
@@ -166,7 +170,8 @@
         "footprint": "OSM way 1423037615 (area ~1.271 m²)"
       },
       "note": "Porticato a colonne al piano terra, loggia superiore, tetto a due falde.",
-      "glbBytes": 123716
+      "glbBytes": 123716,
+      "sha1": "5642b5bc0cf4"
     },
     {
       "id": "palazzo-municipale",
@@ -205,7 +210,8 @@
         "footprint": "OSM relation 4127725 (area ~10.322 m², cortile interno)"
       },
       "note": "Corpo a corte con cortile interno, coronamento merlato, due torri (Torre della Vittoria e Torre dell'Orologio) vicine.",
-      "glbBytes": 186200
+      "glbBytes": 186200,
+      "sha1": "52acc61c2512"
     }
   ],
   "totalTris": 23748,

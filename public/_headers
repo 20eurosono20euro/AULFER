@@ -26,10 +26,17 @@
 /manifest.webmanifest
   Cache-Control: no-cache
 
-# Modelli 3D (GLB): cambiano raramente e pesano 1,6 MB; il service worker li
-# mette comunque in cache runtime (fsm-landmarks).
+# Modelli 3D (GLB): pesano 1,6 MB; l URL e versionato con ?v=<sha1> (hash nel
+# manifest), quindi la cache lunga e sicura: un modello aggiornato ha un URL
+# nuovo. Il service worker li tiene in cache runtime (fsm-landmarks-v2).
 /models/landmarks/*
   Cache-Control: public, max-age=2592000
+
+# Manifest dei modelli: NON va in cache (contiene gli hash ?v= dei GLB; se
+# restasse in cache i client non vedrebbero mai i modelli aggiornati). La
+# regola e DOPO /models/landmarks/* perche l ultima regola che matcha vince.
+/models/landmarks/manifest.json
+  Cache-Control: no-cache
 
 # Font locali (woff2, nomi stabili).
 /fonts/*

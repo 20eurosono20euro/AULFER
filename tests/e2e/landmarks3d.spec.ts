@@ -1,4 +1,5 @@
 import { test, expect, type Browser, type Page } from "@playwright/test";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -158,6 +159,14 @@ test.describe("Monumenti 3D: modelli Blender nella mappa", () => {
       page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
       page.on("console", (m) => { if (m.type() === "error") errors.push(m.text().slice(0, 160)); });
 
+      // Cache-busting dei modelli: i GLB devono essere chiesti con ?v=<sha1>,
+      // altrimenti HTTP/SW (30 giorni) continuerebbero a servire il modello vecchio.
+      const modelRequests: string[] = [];
+      page.on("request", (request) => {
+        const url = request.url();
+        if (/\/models\/landmarks\/[^/]+\.glb/.test(url)) modelRequests.push(url);
+      });
+
       const before = await hook(page);
       expect(before.hook, "in 2D non c e nessun modello 3D").toBeNull();
       expect(before.layer, "layer landmarks-3d assente in 2D").toBe(false);
@@ -177,6 +186,10 @@ test.describe("Monumenti 3D: modelli Blender nella mappa", () => {
       expect(after.hook?.count, "5 modelli caricati").toBe(5);
       expect(after.hook?.ids).toEqual(["castello-estense", "cattedrale-san-giorgio", "palazzo-diamanti", "palazzo-della-ragione", "palazzo-municipale"]);
       expect(after.hook?.error, "nessun errore di caricamento").toBeNull();
+      expect(modelRequests.length, "GLB richiesti con URL versionato").toBeGreaterThanOrEqual(5);
+      for (const url of modelRequests) {
+        expect(url, "cache-busting ?v=<sha1> sul GLB: " + url).toMatch(/\.glb\?v=[0-9a-f]{12}$/);
+      }
       expect(after.layer, "layer landmarks-3d presente in 3D").toBe(true);
       const styleLayer = await page.evaluate(() => {
         const l = window.__fsmMap!.getLayer("landmarks-3d") as { type?: string; renderingMode?: string; implementation?: { renderingMode?: string } } | undefined;
@@ -267,7 +280,7 @@ test.describe("Monumenti 3D: modelli Blender nella mappa", () => {
     const root = process.cwd();
     const manifest = JSON.parse(readFileSync(join(root, "public/models/landmarks/manifest.json"), "utf8")) as {
       totalTris: number; totalBytes: number;
-      landmarks: Array<{ id: string; name: string; file: string; origin: [number, number]; height: number; kind: string; tris: number; verts: number; glbBytes: number; bounds: { x: [number, number]; y: [number, number]; z: [number, number] }; osm: string[]; sources: { height: string; footprint: string } }>;
+      landmarks: Array<{ id: string; name: string; file: string; sha1?: string; origin: [number, number]; height: number; kind: string; tris: number; verts: number; glbBytes: number; bounds: { x: [number, number]; y: [number, number]; z: [number, number] }; osm: string[]; sources: { height: string; footprint: string } }>;
     };
     const data = JSON.parse(readFileSync(join(root, "data/landmarks.json"), "utf8")) as { landmarks: Array<{ id: string; origin: [number, number]; towers?: Array<{ name: string; height: number }>; moat?: unknown[] }> };
     expect(manifest.landmarks).toHaveLength(5);
@@ -315,6 +328,11 @@ test.describe("Monumenti 3D: modelli Blender nella mappa", () => {
       expect(l.origin[1]).toBeLessThan(11.626);
     }
 
+    // Cache-busting: ogni modello ha lo sha1 (12 hex) del proprio GLB nel manifest.
+    for (const l of manifest.landmarks) {
+      expect(l.sha1, "sha1 (12 hex) nel manifest per " + l.id).toMatch(/^[0-9a-f]{12}$/);
+    }
+
     // GLB: magic, JSON chunk, mesh/materiali, accessor POSITION; somma triangoli e byte.
     let tris = 0;
     let bytes = 0;
@@ -335,6 +353,8 @@ test.describe("Monumenti 3D: modelli Blender nella mappa", () => {
       expect(l.tris, "triangoli " + l.id).toBeGreaterThan(500);
       expect(l.tris, "triangoli " + l.id).toBeLessThan(14000);
       expect(l.glbBytes, "byte GLB " + l.id).toBe(buf.length);
+      const sha1 = createHash("sha1").update(buf).digest("hex").slice(0, 12);
+      expect(l.sha1, "sha1 del GLB combacia col manifest: " + l.id).toBe(sha1);
       tris += l.tris;
       bytes += l.glbBytes;
     }

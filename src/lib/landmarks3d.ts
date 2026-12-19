@@ -21,6 +21,8 @@ export interface LandmarkModel {
   name: string;
   short: string;
   file: string;
+  /** sha1 (12 hex) del GLB: accodato come ?v= per il cache-busting. */
+  sha1?: string;
   origin: [number, number];
   height: number;
   kind: string;
@@ -140,7 +142,11 @@ export function addLandmarksLayer(map: MapLibreMap, options: { dark: boolean }):
         import("three/examples/jsm/loaders/GLTFLoader.js"),
       ]);
       if (disposed) return false;
-      const response = await fetch(LANDMARKS_MANIFEST_URL, { cache: "force-cache" });
+      // Manifest sempre fresco lato HTTP (no-store); il service worker lo
+      // serve con NetworkFirst e tiene la copia in cache solo come fallback
+      // offline. Contiene gli hash ?v= dei GLB: se restasse in cache vecchia,
+      // i client continuerebbero a chiedere i modelli vecchi.
+      const response = await fetch(LANDMARKS_MANIFEST_URL, { cache: "no-store" });
       if (!response.ok) throw new Error("manifest " + response.status);
       const manifest = (await response.json()) as LandmarksManifest;
       const loader = new gltfModule.GLTFLoader();
@@ -151,7 +157,11 @@ export function addLandmarksLayer(map: MapLibreMap, options: { dark: boolean }):
           const controller = new AbortController();
           const timer = window.setTimeout(() => controller.abort(), 20_000);
           try {
-            const response = await fetch("/" + landmark.file, { signal: controller.signal });
+            // Cache-busting: i GLB hanno URL stabili e cache lunga (HTTP 30
+            // giorni + CacheFirst del service worker). Senza ?v=<sha1> un
+            // modello aggiornato resterebbe quello vecchio sul dispositivo.
+            const version = landmark.sha1 ? "?v=" + landmark.sha1 : "";
+            const response = await fetch("/" + landmark.file + version, { signal: controller.signal });
             if (!response.ok) throw new Error("modello " + landmark.id + ": " + response.status);
             const buffer = await response.arrayBuffer();
             const gltf = await loader.parseAsync(buffer, "/models/landmarks/");

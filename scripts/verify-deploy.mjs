@@ -259,9 +259,9 @@ async function checks() {
     const json = safeJson(r.text);
     if (r.status !== 200 || !json || !Array.isArray(json.landmarks)) return fail("HTTP " + r.status + " · manifest non valido");
     landmarks = json.landmarks;
-    const invalid = landmarks.filter((item) => !item?.id || typeof item.file !== "string" || !item.file.endsWith(".glb"));
-    if (landmarks.length < 5 || invalid.length) return fail("attesi 5 monumenti con file .glb; trovati " + landmarks.length + ", non validi " + invalid.length);
-    return pass("200 · JSON · " + landmarks.length + " monumenti: " + landmarks.map((item) => item.id).join(", "));
+    const invalid = landmarks.filter((item) => !item?.id || typeof item.file !== "string" || !item.file.endsWith(".glb") || !/^[0-9a-f]{12}$/.test(String(item.sha1 ?? "")));
+    if (landmarks.length < 5 || invalid.length) return fail("attesi 5 monumenti con file .glb e sha1 (cache-busting); trovati " + landmarks.length + ", non validi " + invalid.length);
+    return pass("200 · JSON · " + landmarks.length + " monumenti con sha1: " + landmarks.map((item) => item.id + "@" + item.sha1).join(", "));
   });
 
   await run("landmarks-glb", async () => {
@@ -270,7 +270,8 @@ async function checks() {
     let bytes = 0;
     const bad = [];
     for (const item of landmarks) {
-      const r = await http("/" + String(item.file).replace(/^\/+/, ""));
+      // Come l app: URL versionato ?v=<sha1> (cache-busting dei GLB).
+      const r = await http("/" + String(item.file).replace(/^\/+/, "") + "?v=" + item.sha1);
       const magic = r.buffer.subarray(0, 4).toString("latin1");
       if (r.status === 200 && magic === "glTF" && r.buffer.length > 1000) { ok += 1; bytes += r.buffer.length; }
       else bad.push(item.id + ": HTTP " + r.status + (magic !== "glTF" ? " magic=" + JSON.stringify(magic) : ""));

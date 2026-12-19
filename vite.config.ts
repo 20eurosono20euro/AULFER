@@ -73,11 +73,27 @@ export default defineConfig({
             },
           },
           {
+            // Manifest dei modelli: SEMPRE dalla rete quando possibile (contiene
+            // gli hash ?v= dei GLB); la cache resta solo come fallback offline.
+            // Va registrata PRIMA della regola generica su /models/landmarks/.
+            urlPattern: ({ url }) => url.pathname === "/models/landmarks/manifest.json",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "fsm-landmarks-manifest",
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 7 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // GLB: CacheFirst e sicuro perche l URL e versionato (?v=<sha1>):
+            // un modello aggiornato ha un URL nuovo e non trova la cache vecchia.
+            // CacheName nuovo (v2) per non riusare i GLB non versionati di prima.
             urlPattern: ({ url }) => url.pathname.startsWith("/models/landmarks/"),
             handler: "CacheFirst",
             options: {
-              cacheName: "fsm-landmarks",
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheName: "fsm-landmarks-v2",
+              expiration: { maxEntries: 24, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
