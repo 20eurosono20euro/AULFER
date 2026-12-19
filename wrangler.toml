@@ -11,7 +11,7 @@ pages_build_output_dir = "./dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "ferrara-study-map"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "f968c6c9-862f-4204-8fdf-b56818da492c"
 
 # Segreti (NON in questo file, si impostano nel dashboard o con wrangler pages secret put):
 #   ADMIN_TOKEN            codice di accesso alla moderazione (>= 16 caratteri)

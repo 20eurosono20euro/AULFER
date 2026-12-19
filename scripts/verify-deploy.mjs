@@ -150,7 +150,10 @@ async function checks() {
     if (!/<div id="root">/.test(r.text)) problems.push("div#root assente");
     if (!/Ferrara Study Map/.test(r.text)) problems.push("titolo assente");
     if (!r.js || !r.css) problems.push("asset /assets/index-*.js|css non referenziati");
-    if (!ccOf(r).includes("no-cache")) problems.push("cache-control " + (ccOf(r) || "assente") + " (atteso no-cache)");
+    // HTML: no-cache, oppure l equivalente di Pages (max-age=0 + must-revalidate:
+    // il browser rivalida sempre la copia prima di usarla).
+    const cc = ccOf(r);
+    if (!cc.includes("no-cache") && !(/max-age=0\b/.test(cc) && cc.includes("must-revalidate"))) problems.push("cache-control " + (cc || "assente") + " (atteso no-cache o max-age=0 + must-revalidate)");
     if (problems.length) return fail(problems.join("; "));
     return pass("200 · HTML " + r.buffer.length + " B · no-cache · " + r.js.split("/").pop() + " + " + r.css.split("/").pop());
   });
@@ -445,7 +448,9 @@ async function checks() {
   await run("bundle-secrets", async () => {
     const js = await getMainJs();
     if (!js) return skip("bundle JS non leggibile: ricerca segreti non eseguita");
-    const needles = ["ADMIN_TOKEN", "TURNSTILE_SECRET_KEY", "CLOUDFLARE_API_TOKEN", "siteverify", "cloudflare-token", "fsm_admin"];
+    // "fsm_admin" da solo e il nome del cookie tecnico citato nella pagina Info: qui
+    // si cerca un valore assegnato (fsm_admin=...), che non deve mai finire nel bundle.
+    const needles = ["ADMIN_TOKEN", "TURNSTILE_SECRET_KEY", "CLOUDFLARE_API_TOKEN", "siteverify", "cloudflare-token", "fsm_admin="];
     const found = needles.filter((needle) => js.includes(needle));
     if (found.length) return fail("possibili segreti o riferimenti interni nel bundle pubblico: " + found.join(", "));
     return pass("nessun segreto o riferimento interno nel bundle (" + fmtKb(js.length) + " analizzati)");

@@ -38,7 +38,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,webmanifest,woff2,json,txt}"],
-        globIgnores: ["**/photos/**", "**/icons/icon-*.png", "**/og-image.png", "**/three-*.js", "**/three.module-*.js", "**/three.core-*.js", "**/GLTFLoader-*.js"],
+        globIgnores: ["**/photos/**", "**/icons/icon-*.png", "**/og-image.png", "**/404.html", "**/three-*.js", "**/three.module-*.js", "**/three.core-*.js", "**/GLTFLoader-*.js"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api\//],
