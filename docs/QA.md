@@ -19,7 +19,7 @@ Registro delle verifiche sulla build di produzione dopo il restyling completo e 
 | `dist/assets/index-*.js` (React + MapLibre; build di deploy `index-CloZo5YL.js`; build di test `index-XzbU6g0m.js`) | 1.454 kB | 401 kB |
 | `dist/assets/index-*.css` (design system v3 + MapLibre; `index-D0vw3OQF.css`) | 125 kB | 21 kB |
 | `dist/assets/maplibre-gl-worker-*.mjs` | 525 kB | — |
-| Precache service worker | 22 voci uniche, ~2.639,3 KiB effettivi misurati sulla build di deploy (≈2.702.664 B; incl. 3 icone app 248.963 B; log build: 25 voci / 2.396,22 KiB per 3 duplicati e senza le icone del manifest); build di test: 25 voci / 2.396,19 KiB | — |
+| Precache service worker | 22 voci uniche, ~2.639,3 KiB effettivi (misurati 2.702.664 B sulla build di test; deploy ≈2.702.688 B; incl. 3 icone app 248.963 B; log build: 25 voci / 2.396,22 KiB per 3 duplicati e senza le icone del manifest); build di test: 25 voci / 2.396,19 KiB | — |
 | Stile chiaro `public/map-style.json` | 60,5 kB (54 layer; palette colorata, POI per categoria) | — |
 | Stile scuro `public/map-style-dark.json` | 60,5 kB (54 layer, generato da `scripts/build-map-style-dark.mjs`) | — |
 | Notice di terze parti `THIRD_PARTY_NOTICES.txt` | 99 KB (49 pacchetti, testi da `node_modules`, font OFL, dati, foto) | — |
