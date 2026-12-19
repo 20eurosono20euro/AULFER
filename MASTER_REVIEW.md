@@ -777,13 +777,13 @@ Richiesta del committente: «togli il lidl di via oroboni come punto saliente ed
 
 ---
 
-## Addendum del lead — revisione 15: redesign UI «Quiet map» (build 19/12 00:58)
+## Addendum del lead — revisione 15: redesign UI «Quiet map» (build 19/12 01:48)
 
 Richiesta del committente: «migliora tutto il progetto in modo che non sembri ai generato, rendi la ui più semplice e le info non essenziali nascondile in sottogruppi o organizza meglio in generale la ui deve essere pulita». Revisione 15: riscrittura del design system e delle schermate, con due audit indipendenti del design reviewer (before e after) e tre agenti in parallelo su dettaglio, Info e Admin.
 
 ### Prima → dopo (misurato; 390×844 salvo nota)
 
-| Indicatore | Prima (build 00:03) | Dopo (build 00:58) |
+| Indicatore | Prima (build 00:03) | Dopo (build 01:48) |
 |---|---|---|
 | Appbar | 226,3 px (26,8%); 360: 213; colonna: 231 | **172 px**; 360×640: **153** (regola telefoni corti); 320: 153; colonna: **180**; orizzontale: 109 |
 | Mappa visibile (overlay) | 323,7 px (38,4%); 360: 133 | **378 px** (44,8%); 360×640: **193**; 320: 137 |
@@ -813,13 +813,13 @@ Richiesta del committente: «migliora tutto il progetto in modo che non sembri a
 ### Verifiche e audit
 
 - **Design review BEFORE** (`docs/reviews/DESIGN_REVIEW_BEFORE.md`, design-reviewer, 00:18–00:31): **6,5/10 prodotto, 5,5/10 «non sembra generato»**; tell misurati: header 226 px/26,8%, Info 10 sezioni/998 parole/5,74 schermate, dettaglio 3,16 schermate, 20 backdrop-filter, 41 ombre, 12 gradienti, serif in 7 ruoli, micro-label 11 px uppercase con trattino, 18 pillole piene, card 105,8 px/25 parole, «posti» non filtrati, POI sopra foglio+credito. Piano P0: Info a gruppi, header/card, design token, dettaglio a gruppi.
-- **Design review AFTER** (`docs/reviews/DESIGN_REVIEW_AFTER.md`, design-reviewer, 00:58–01:05): **8,5/10 prodotto (era 6,5), 8/10 «non sembra generato» (era 5,5), APPROVATO** con un giro P1; 0 uppercase, 0 blur, 0 gradienti decorativi, serif solo wordmark, 0 pillole piene, POI a pannello unico, admin a schede; identità intatta e nessuna regressione; overflow 0 a 320/360/390/430/768/1440; PWA offline ok. Nota del reviewer: giudizio senza visione immagini → consigliata una verifica visiva umana su 3–4 screenshot.
-- **P1/P2 del reviewer AFTER applicati nella build 00:58**: P1 #1 telefoni corti (360×640: header 172→**153**, mappa 174→**193**); P1 #2 «Tutti» sticky + niente mask fade; P1 #3 Info prima apertura 997→**714 px** (1,86→**1,49** schermate); P2 #4 credito dati visibile anche con POI aperto (overlay e colonna). **Restano aperti** (non bloccanti, documentati): P2 #5 igiene token (31 token inutilizzati, 68 hex/28 rgba, 6 radius token) e 11 px su brand-sub/tab/crediti; P3 animazioni residue, canvas senza focus ring, «Sale studio» ripetuto in brand-sub e titolo, POI in orizzontale 568×320 sotto i controlli (geometria preesistente), «Aperto adesso» con 0 sedi.
+- **Design review AFTER** (`docs/reviews/DESIGN_REVIEW_AFTER.md`, design-reviewer, 01:48–01:05): **8,5/10 prodotto (era 6,5), 8/10 «non sembra generato» (era 5,5), APPROVATO** con un giro P1; 0 uppercase, 0 blur, 0 gradienti decorativi, serif solo wordmark, 0 pillole piene, POI a pannello unico, admin a schede; identità intatta e nessuna regressione; overflow 0 a 320/360/390/430/768/1440; PWA offline ok. Nota del reviewer: giudizio senza visione immagini → consigliata una verifica visiva umana su 3–4 screenshot.
+- **P1/P2 del reviewer AFTER applicati nella build 01:48**: P1 #1 telefoni corti (360×640: header 172→**153**, mappa 174→**193**); P1 #2 «Tutti» sticky + niente mask fade; P1 #3 Info prima apertura 997→**714 px** (1,86→**1,49** schermate); P2 #4 credito dati visibile anche con POI aperto (overlay e colonna). **Restano aperti** (non bloccanti, documentati): P2 #5 igiene token (31 token inutilizzati, 68 hex/28 rgba, 6 radius token) e 11 px su brand-sub/tab/crediti; P3 animazioni residue, canvas senza focus ring, «Sale studio» ripetuto in brand-sub e titolo, POI in orizzontale 568×320 sotto i controlli (geometria preesistente), «Aperto adesso» con 0 sedi.
 - **Contrasto**: audit DOM light+dark → 0 falliti; mappa 85, dettaglio-info 174, dettaglio-rating 103, Info 68, admin 5; min 4,80 chiaro (muted 11/13 px) / 6,32 scuro.
-- **Build 19/12 00:58**: `index-BTsCU-5d.js` 1.439.338 B (gzip 396.373), `index-LwW9IeqT.css` 123.316 B (gzip 20.738); chunk 3D, GLB, map-style e miniature invariati; precache **22 voci uniche / 2.686.181 B = 2.623,2 KiB** (log 25 voci / 2.380,10 KiB, 3 duplicati, senza 3 icone 248.963 B).
+- **Build 19/12 01:48** (redesign `72826fc` + fix 3D `a9e23b5` + toast 6 s `be3e7c3` + test pixel `87c6f11`): `index-BaXruBPt.js` 1.439.349 B (gzip 396.390), `index-LwW9IeqT.css` 123.316 B (gzip 20.738); chunk 3D, GLB, map-style e miniature invariati; precache **22 voci uniche / 2.686.192 B = 2.623,2 KiB** (log 25 voci / 2.380,11 KiB, 3 duplicati, senza 3 icone 248.963 B).
 - **E2E**: 203/203 (14 file, `7,3 min) sulla build del redesign; `three-d` 12/12 dopo il fix del toast; la suite completa è stata rieseguita anche dopo i fix P1 (esito in PUBLICATION/CHECKLIST).
 - **CI**: run 8, 9, 10, 11 (revisione 13, `f1316c6`) **verdi**; run 12 (`94adfb2`) e 13 (`63d6f73`, revisione 14) **falliti per un solo test flaky**: `three-d` leggeva il toast di aiuto (2,8 s) dopo l'inclinazione della camera; su CI lenta il toast era già sparito. In revisione 15 il test cattura testo e riquadro del toast all'apparizione (e lo usa per i controlli di sovrapposizione): `three-d` 12/12 in locale; run 14 sul commit revisione 15 in corso.
-- **CI — nota**: i run 12–13 non indicano un difetto dell'app (la funzione 3D e il toast erano corretti in locale e negli altri run): era un test dipendente dal tempo. Il fix è nel test, non nel comportamento.
+- **CI — nota**: run 12–13: test dipendente dal tempo; run 14: **vero bug di scheduling React** (`onThreeDChange`/toast dentro l updater di `setThreeD`: su CI il toast a volte non compariva); run 15: il suggerimento di 2,8 s non era osservabile su CI lenta; run 16: il suggerimento di 6 s finiva nei frame del test pixel `landmarks3d`. Fix: effetti nel click handler (`a9e23b5`), suggerimento 3D a **6 s** e attese 15–16 s con snapshot (`be3e7c3`), attesa fine suggerimento prima dei frame pixel (`87c6f11`). `three-d` 12/12, `responsive` 96/96, `attribution` 4/4, `landmarks3d`+`map-colors` 8/8, suite **203/203** (7,4 min) in locale; run 17 (`87c6f11`) **verde**.
 
 ### Cosa resta aperto (onestamente)
 

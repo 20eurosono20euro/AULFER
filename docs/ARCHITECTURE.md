@@ -297,12 +297,12 @@ Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 | Voce | Valore |
 | --- | --- |
 | Moduli trasformati | 45 |
-| JavaScript | chunk principale `index-BTsCU-5d.js` da 1.439.338 byte (396.373 byte gzip) |
+| JavaScript | chunk principale `index-BaXruBPt.js` da 1.439.349 byte (396.390 byte gzip) |
 | Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
 | CSS | `index-LwW9IeqT.css` da 123.316 byte (20.738 byte gzip): `styles.css` (772 righe) + `styles-detail.css` (185) + `styles-info.css` (121) + `styles-admin.css` (193), MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
 | Stile mappa | `map-style.json` 60,5 kB + `map-style-dark.json` 60,5 kB (gzip 4,2 + 4,2 kB; palette colorata, POI per categoria) |
-| Precache del service worker | 22 voci uniche, ~2.623,2 KiB effettivi (2.686.181 B; incl. 3 icone app 248.963 B; il log di build riporta 25 voci / 2.380,10 KiB per 3 duplicati e senza le icone del manifest; include le notice) |
+| Precache del service worker | 22 voci uniche, ~2.623,2 KiB effettivi (2.686.192 B; incl. 3 icone app 248.963 B; il log di build riporta 25 voci / 2.380,11 KiB per 3 duplicati e senza le icone del manifest; include le notice) |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
@@ -320,7 +320,7 @@ Il restyling non ha cambiato il modello dati né i flussi: ha riscritto `src/sty
 - Tipografia: `--font-sans` = Inter (variabile, 48 kB), `--font-display` = Instrument Serif (21 kB + 21 kB corsivo); display serif per marchio, titoli dei luoghi, titoli del foglio e numero della valutazione; Inter per il resto. **Scala chiusa a 8 dimensioni** con token `--fs-11/13/15/16/17/22/28/36` (16 px solo per input e ricerca; 36 px per valutazione e titolo scheda su desktop; minimo 11 px); la radice cresce a 16,5/17,5/18,5 px su schermi ≥ 1600/2000/2400 px. Dettaglio in `docs/BRAND.md` §6.
 - Tutti i font sono in `public/fonts/` (SIL OFL) con preload in `index.html`; nessuna richiesta a CDN.
 
-### Redesign UI «Quiet map» (revisione 15, build 19/12 00:58)
+### Redesign UI «Quiet map» (revisione 15, build 19/12 01:48)
 
 Richiesta del committente: «migliora tutto il progetto in modo che non sembri ai generato, rendi la ui più semplice e le info non essenziali nascondile in sottogruppi o organizza meglio in generale la ui deve essere pulita». La design review indipendente (`docs/reviews/DESIGN_REVIEW_BEFORE.md`) misura la baseline 00:03: 6,5/10 prodotto, 5,5/10 «non sembra generato» (header 226 px/26,8%, Info 10 sezioni/998 parole/5,74 schermate, dettaglio 3,16 schermate, 20 `backdrop-filter`, 41 ombre, 12 gradienti, serif in 7 ruoli, 18 pillole piene, card 105,8 px/~25 parole).
 
@@ -329,7 +329,7 @@ Richiesta del committente: «migliora tutto il progetto in modo che non sembri a
 - **Dettaglio sede**: hero 16:9 (223 px a 390; 560×339 a 1440, max-width 560), titolo Inter 28/650, 1 CTA primaria «Indicazioni» + «Chiama»/«Sito»; segmented 2 tab; Orari aperti (7 righe, oggi con pallino) + 5 sottogruppi chiusi (`<details>`): Dettagli degli orari, Spazi e servizi, Contatti, Dati e verifiche, Segnala un problema; scroll 390: 1,87 schermate (1.471/787 px) e 99 parole visibili (prima 3,16/325); 1440: 1,78 (1.488/837); Valutazione: rating 36 Inter, barra 4 px, nota privacy verbatim.
 - **Info full-page**: 5 gruppi richiudibili («Come funziona» aperto; «Mappa, 3D e installazione»; «Dati, fonti e licenze»; «Privacy e dati personali»; «Accessibilità»); a 390 prima apertura 714 px / 140 parole, pagina 1,49 schermate (1.168/782), 174 parole visibili; a 1440: 1,03 schermate (858/837); tutte aperte ≈850 parole; in colonna la pagina usa tutto lo schermo (mappa nascosta, shell 760 centrata; prima 5,11 schermate nel pannello da 420); footer 5 chip → 1 riga; testi privacy/WCAG/theme invariati.
 - **Admin**: login card centrata 420 px, toolbar chip «In attesa (N)»/«Tutte (N)» + «Aggiorna», tabella pulita che sotto 760 px diventa elenco a schede (niente scroll orizzontale), stati pallino+testo, azioni Accetta/Scarta, errori `role=alert`, token minimo client 24 allineato al server.
-- **Test**: 203/203 (14 file, 7,3 min; conteggio invariato: `theme`, `three-d`, `ui`, `responsive`, `hardening`, `detail` aggiornati; `three-d` cattura il toast all'apparizione, deterministico su CI lenta); 50/50 worker; 15/15 unit; tsc 0. Contrasto: mappa 85, dettaglio 174/103, Info 68, admin 5; 0 fail; min 4,80/6,32. Design review AFTER: **8,5/10 prodotto, 8/10 non-sembra-generato**, APPROVATO; fix P1 #1–#3 e P2 #4 applicati nella build finale 00:58 (dettagli in `docs/QA.md` §20 e `docs/reviews/`).
+- **Test**: 203/203 (14 file, 7,3 min; conteggio invariato: `theme`, `three-d`, `ui`, `responsive`, `hardening`, `detail` aggiornati; `three-d` cattura il toast all'apparizione, deterministico su CI lenta); 50/50 worker; 15/15 unit; tsc 0. Contrasto: mappa 85, dettaglio 174/103, Info 68, admin 5; 0 fail; min 4,80/6,32. Design review AFTER: **8,5/10 prodotto, 8/10 non-sembra-generato**, APPROVATO; fix P1 #1–#3 e P2 #4 applicati nella build finale 01:48 (dettagli in `docs/QA.md` §20 e `docs/reviews/`).
 
 ### Tema chiaro/scuro
 
@@ -390,7 +390,7 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 
 ### Verifica
 
-Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (8 s), ritorno automatico su evento `online`, credito dati statico `.map-credit` (3 link, nessun cerchio «i») con credito nell'avviso in caricamento/errore, **203 test E2E** (14 file, build 19/12 00:58, 7,3 min) con il redesign «Quiet map» (revisione 15). Revisione indipendente in `MASTER_REVIEW.md`; audit in `docs/reviews/README.md`.
+Tutte le misure e gli esiti sono in `docs/QA.md`: 16 viewport senza overflow né sovrapposizioni, tap target ≥ 44 px senza eccezioni, contrasto minimo 4,80:1, 3D verificata (pitch 57°, 276 edifici estrusi su desktop, 184 su telefono, ritorno a 0°), errore tessere/stile con retry, watchdog alla creazione (8 s), ritorno automatico su evento `online`, credito dati statico `.map-credit` (3 link, nessun cerchio «i») con credito nell'avviso in caricamento/errore, **203 test E2E** (14 file, build 19/12 01:48, 7,3 min) con il redesign «Quiet map» (revisione 15). Revisione indipendente in `MASTER_REVIEW.md`; audit in `docs/reviews/README.md`.
 
 ---
 

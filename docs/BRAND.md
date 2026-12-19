@@ -128,7 +128,7 @@ Token ridotti: `--radius-xs` 8 px, `--radius-sm` 10 px, `--radius` 14 px, `--rad
 
 ## 8. Design language v3 «Quiet map» (revisione 15, 19/12/2026)
 
-Richiesta del committente: «migliora tutto il progetto in modo che non sembri ai generato, rendi la ui più semplice e le info non essenziali nascondile in sottogruppi o organizza meglio in generale la ui deve essere pulita». La design review indipendente (`docs/reviews/DESIGN_REVIEW_BEFORE.md`) misura la baseline 00:03: **6,5/10 prodotto, 5,5/10 «non sembra generato»**; l'AFTER (`DESIGN_REVIEW_AFTER.md`, build 00:46) dà **8,5/10 prodotto, 8/10 «non-sembra-generato»**, APPROVATO con 3 P1 e 2 P2; i P1 e il credito con POI sono applicati nella build finale 00:58. **Il marchio e la palette non cambiano**: logo, tessera, crema, terracotta e token di colore restano quelli delle sezioni 1–4 (test contrasto verdi).
+Richiesta del committente: «migliora tutto il progetto in modo che non sembri ai generato, rendi la ui più semplice e le info non essenziali nascondile in sottogruppi o organizza meglio in generale la ui deve essere pulita». La design review indipendente (`docs/reviews/DESIGN_REVIEW_BEFORE.md`) misura la baseline 00:03: **6,5/10 prodotto, 5,5/10 «non sembra generato»**; l'AFTER (`DESIGN_REVIEW_AFTER.md`, build 00:46) dà **8,5/10 prodotto, 8/10 «non-sembra-generato»**, APPROVATO con 3 P1 e 2 P2; i P1 e il credito con POI sono applicati nella build finale 01:48. **Il marchio e la palette non cambiano**: logo, tessera, crema, terracotta e token di colore restano quelli delle sezioni 1–4 (test contrasto verdi).
 
 | Aspetto | Prima (rev. 9–14) | Dopo (rev. 15 «Quiet map») |
 | --- | --- | --- |
