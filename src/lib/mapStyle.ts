@@ -23,6 +23,15 @@ export const STATUS_COLORS = {
 
 export const POI_COLOR = "#3d352d";
 
+/**
+ * Colori delle aree verdi e dell'acqua, allineati a park/water in
+ * public/map-style.json e public/map-style-dark.json (usati dalla legenda).
+ */
+export const MAP_AREA_COLORS = {
+  light: { park: "#c3e0ad", water: "#9fd0ec" },
+  dark: { park: "#1a3a27", water: "#12465f" },
+} as const;
+
 /** Colori delle etichette dei segnaposto (testo e alone). */
 export const LABEL_INK = "#201b17";
 export const LABEL_HALO = "#fffdfa";

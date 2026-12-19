@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Poi, VenueCategory } from "./types";
 import { pois, venues } from "./data/dataset";
-import { getStatus, type Status } from "./lib/hours";
+import { getStatus, nextOpeningKey, type Status } from "./lib/hours";
 import { distanceMeters, type LatLng } from "./lib/geo";
 import { currentRoute, navigate, subscribe, type Route } from "./lib/router";
 import {
@@ -18,6 +18,7 @@ import { formatInteger } from "./lib/format";
 import { AppBar, type Filters } from "./components/AppBar";
 import { BottomSheet, type Snap } from "./components/BottomSheet";
 import { MapCanvas } from "./components/MapCanvas";
+import { LegendDialog } from "./components/LegendDialog";
 import { PoiDetail } from "./components/PoiDetail";
 import { VenueDetail } from "./components/VenueDetail";
 import { VenueList, type VenueListItem } from "./components/VenueList";
@@ -55,6 +56,10 @@ export function App() {
   const [filters, setFilters] = useState<Filters>({ query: "", categories: [], onlyOpen: false });
   const [snap, setSnap] = useState<Snap>(() => initialSnap());
   const [selectedPoi, setSelectedPoi] = useState<Poi | null>(null);
+  // Legenda della mappa: dialogo con i colori di segnaposto/aree e i monumenti 3D.
+  const [legendOpen, setLegendOpen] = useState(false);
+  const openLegend = useCallback(() => setLegendOpen(true), []);
+  const closeLegend = useCallback(() => setLegendOpen(false), []);
   // Da quale elenco si e aperta la scheda: chiudendola si torna li (mappa o Aperto).
   const [returnTab, setReturnTab] = useState<"mappa" | "aperto">("mappa");
   const [user, setUser] = useState<LatLng | null>(null);
@@ -190,10 +195,25 @@ export function App() {
     () => filtered.filter((item) => item.status.kind === "open" || item.status.kind === "closing-soon"),
     [filtered],
   );
-  const closedNow = useMemo(
-    () => filtered.filter((item) => item.status.kind !== "open" && item.status.kind !== "closing-soon"),
-    [filtered],
-  );
+  // In «Aperto adesso» le sedi chiuse si leggono in ordine di riapertura: prima
+  // chi riapre prima (chiave ISO data+ora), in fondo quelle senza una data
+  // prevista (orari da verificare, nessuna apertura nei prossimi 21 giorni) che
+  // restano nell ordine originale.
+  const closedNow = useMemo(() => {
+    const list = filtered.filter((item) => item.status.kind !== "open" && item.status.kind !== "closing-soon");
+    const keyed = list.map((item, index) => ({
+      item,
+      index,
+      key: item.status.kind === "closed" ? nextOpeningKey(item.venue.hours, now) : null,
+    }));
+    keyed.sort((a, b) => {
+      if (a.key && b.key) return a.key.localeCompare(b.key) || a.index - b.index;
+      if (a.key) return -1;
+      if (b.key) return 1;
+      return a.index - b.index;
+    });
+    return keyed.map((entry) => entry.item);
+  }, [filtered, now]);
   // Elenco effettivamente mostrato: su "Mappa" il chip "Aperto ora" restringe
   // agli aperti; su "Aperto" la lista e gestita sopra (aperti + chiusi).
   const shown = tab === "aperto" ? filtered : filters.onlyOpen ? openNow : filtered;
@@ -300,6 +320,7 @@ export function App() {
             showToast("Vista 3D attiva: ruota con due dita o Ctrl + trascina", 6000);
           }}
           onLandmarksUnavailable={() => showToast("Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.", 4500)}
+          onLegend={openLegend}
         />
         {mapState === "loading" ? (
           <div className="map-status" role="status">
@@ -363,7 +384,7 @@ export function App() {
                     {closedNow.length > 0 ? (
                       <>
                         <h3 className="section-title" style={{ marginTop: 16 }}>Chiuse o da verificare</h3>
-                        <VenueList items={closedNow} onOpen={openVenue} emptyTitle="" emptyText="" />
+                        <VenueList items={closedNow} onOpen={openVenue} emptyTitle="" emptyText="" showNextOpen />
                       </>
                     ) : null}
                   </>
@@ -386,10 +407,10 @@ export function App() {
                       onOpen={openVenue}
                       compact
                       emptyTitle="Nessuna sede aperta in questo momento"
-                      emptyText="Le sedi chiuse o da verificare sono qui sotto: apri una scheda per orari e prossima apertura."
+                      emptyText="Le sedi chiuse o da verificare sono qui sotto, in ordine di riapertura."
                     />
                     <h3 className="section-title" style={{ marginTop: 8, marginBottom: 4 }}>Chiuse o da verificare</h3>
-                    <VenueList items={closedNow} onOpen={openVenue} emptyTitle="" emptyText="" />
+                    <VenueList items={closedNow} onOpen={openVenue} emptyTitle="" emptyText="" showNextOpen />
                   </>
                 )
               ) : (
@@ -452,6 +473,8 @@ export function App() {
           </div>
         </div>
       ) : null}
+
+      {legendOpen ? <LegendDialog theme={resolvedTheme} onClose={closeLegend} /> : null}
 
       <span className="sr-only" aria-live="polite">
         {openNow.length} sedi aperte su {filtered.length}

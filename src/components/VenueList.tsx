@@ -18,8 +18,10 @@ export function VenueList(props: {
   onReset?: () => void;
   /** Variante compatta (senza icona): usata quando non ci sono sedi aperte. */
   compact?: boolean;
+  /** In «Aperto adesso»: le sedi chiuse mostrano la prossima apertura. */
+  showNextOpen?: boolean;
 }) {
-  const { items, onOpen, emptyTitle, emptyText, onReset, compact = false } = props;
+  const { items, onOpen, emptyTitle, emptyText, onReset, compact = false, showNextOpen = false } = props;
   if (items.length === 0) {
     return (
       <div className={"empty" + (compact ? " empty-compact" : "")}>
@@ -43,7 +45,14 @@ export function VenueList(props: {
   return (
     <div>
       {items.map((item) => (
-        <VenueCard key={item.venue.id} venue={item.venue} status={item.status} distance={item.distance} onOpen={onOpen} />
+        <VenueCard
+          key={item.venue.id}
+          venue={item.venue}
+          status={item.status}
+          distance={item.distance}
+          onOpen={onOpen}
+          showNextOpen={showNextOpen}
+        />
       ))}
     </div>
   );

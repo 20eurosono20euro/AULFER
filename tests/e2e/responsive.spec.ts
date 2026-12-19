@@ -108,7 +108,7 @@ async function boxes(page: Page) {
     const tap = (selector: string) => { const el = document.querySelector(selector); if (!el) return null; const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; };
     return {
       b, chips, chipScroll, firstCard, cardIssues,
-      tap: { zoom: tap("#map .maplibregl-ctrl-zoom-in"), zoomOut: tap("#map .maplibregl-ctrl-zoom-out"), map3d: tap(".map-3d-btn"), locate: tap(".map-controls .icon-btn"), fit: tap(".map-controls .icon-btn:last-child") },
+      tap: { zoom: tap("#map .maplibregl-ctrl-zoom-in"), zoomOut: tap("#map .maplibregl-ctrl-zoom-out"), map3d: tap(".map-3d-btn"), locate: tap(".map-controls .icon-btn"), fit: tap(".map-fit-btn"), legend: tap(".map-legend-btn") },
       overlaps: {
         controlsHeader: overlap(b.controls, b.header), controlsSheet: overlap(b.controls, b.sheet), controlsZoom: overlap(b.controls, b.zoom),
         zoomHeader: overlap(b.zoom, b.header), zoomSheet: overlap(b.zoom, b.sheet),
@@ -415,11 +415,12 @@ test.describe("telefono in orizzontale", () => {
     await expect(page.locator(".sheet-grip")).toBeHidden();
     await expect(page.locator(".sheet-head")).toBeHidden();
     await expect(page.locator(".map-controls")).toBeVisible();
-    await expect(page.locator(".map-controls .icon-btn")).toHaveCount(3);
+    await expect(page.locator(".map-controls .icon-btn")).toHaveCount(4);
     const labels = await page.locator(".map-controls .icon-btn").evaluateAll((els) => els.map((el) => el.getAttribute("aria-label") ?? ""));
-    expect(labels.join(" | "), "controlli: posizione, 3D, inquadra").toMatch(/posizione/i);
-    expect(labels.join(" | "), "controlli: posizione, 3D, inquadra").toMatch(/3D/i);
-    expect(labels.join(" | "), "controlli: posizione, 3D, inquadra").toMatch(/Inquadra/i);
+    expect(labels.join(" | "), "controlli: posizione, 3D, inquadra, legenda").toMatch(/posizione/i);
+    expect(labels.join(" | "), "controlli: posizione, 3D, inquadra, legenda").toMatch(/3D/i);
+    expect(labels.join(" | "), "controlli: posizione, 3D, inquadra, legenda").toMatch(/Inquadra/i);
+    expect(labels.join(" | "), "controlli: posizione, 3D, inquadra, legenda").toMatch(/Legenda/i);
     await expect(page.locator(".map-3d-label")).toHaveText("3D");
     // Credito dati: riga statica se la mappa e pronta, altrimenti nell avviso.
     const creditBox = await page.locator(".map-credit").boundingBox();

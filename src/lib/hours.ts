@@ -130,6 +130,18 @@ export function describeOpening(point: OpeningPoint): string {
   return `Apre ${formatShortDateIt(point.date)} alle ${point.time}`;
 }
 
+/**
+ * Chiave ordinabile (data ISO + ora, nel fuso di Ferrara) della prossima
+ * apertura, oppure null se non ne e prevista una nei prossimi 21 giorni o se
+ * gli orari non sono validi. Serve a ordinare le sedi chiuse in «Aperto adesso»
+ * per riapertura imminente (confronto lessicografico di date ISO + ora).
+ */
+export function nextOpeningKey(hours: HoursData, now: Date = new Date()): string | null {
+  const local = localNow(now);
+  const opening = nextOpening(hours, local.date, local.minutes);
+  return opening ? `${opening.date}T${opening.time}` : null;
+}
+
 const CLOSING_SOON_MINUTES = 30;
 
 /** Calcola lo stato di apertura di una sede in un dato istante (default: adesso). */

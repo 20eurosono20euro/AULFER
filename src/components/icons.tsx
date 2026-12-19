@@ -259,6 +259,25 @@ export function FilterIcon(props: IconProps) {
  * maschera, così il marchio funziona sia su tessera terracotta sia in
  * monocromia (variant="mono", colore currentColor).
  */
+export function FitIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+    </svg>
+  );
+}
+
+export function LegendIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="5.5" cy="7" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="5.5" cy="17" r="1.3" fill="currentColor" stroke="none" />
+      <path d="M9.5 7h10M9.5 12h10M9.5 17h10" />
+    </svg>
+  );
+}
+
 export function BrandMark({ size = 32, variant = "tile" }: { size?: number; variant?: "tile" | "mono" }) {
   const glyph = (
     <g mask="url(#fsm-brand-cut)" fill={variant === "mono" ? "currentColor" : "#fbf4e6"} style={variant === "mono" ? undefined : { fill: "var(--brand-cream)" }}>

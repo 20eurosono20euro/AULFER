@@ -242,6 +242,21 @@ test.describe('Accessibilita: mappa, tab e focus', () => {
       const text = (await controls.nth(index).innerText()).trim();
       expect((label + ' ' + text).trim().length, 'nome accessibile per il controllo mappa ' + index).toBeGreaterThan(0);
     }
+
+    // Legenda: il quarto controllo apre un dialogo etichettato con le righe
+    // della legenda; Escape lo chiude e riporta il focus sul pulsante.
+    const legendButton = page.locator('.map-legend-btn');
+    await expect(legendButton, 'pulsante legenda con nome accessibile').toHaveAttribute('aria-label', /Legenda della mappa/i);
+    await expect(legendButton, 'la legenda parte chiusa').toHaveAttribute('aria-haspopup', 'dialog');
+    await legendButton.click();
+    const legend = page.getByRole('dialog', { name: 'Legenda della mappa' });
+    await expect(legend, 'dialogo legenda visibile').toBeVisible();
+    await expect(legend.locator('.legend-row'), 'righe della legenda (4 stati + 4 elementi mappa)').toHaveCount(8);
+    await expect(legend, 'la legenda cita i 5 monumenti 3D').toContainText('Cinque monumenti sono modellati in 3D');
+    await expect(legend.getByRole('button', { name: 'Chiudi la legenda' }), 'pulsante di chiusura con nome').toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(legend, 'Escape chiude la legenda').toBeHidden();
+    await expect(legendButton, 'il focus torna al pulsante legenda').toBeFocused();
   });
 
   test('la scheda sede espone una tablist con due tab e uno solo selezionato', async ({ page }) => {

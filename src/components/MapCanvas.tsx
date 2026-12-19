@@ -9,7 +9,7 @@ import type { StatusKind } from "../lib/hours";
 import { FERRARA_CENTER, MAP_STYLE_DARK_URL, MAP_STYLE_URL, MARKER_PALETTES } from "../lib/mapStyle";
 import { BUILDING_LAYER_ID, applySceneTuning, setThreeD as applyThreeD } from "../lib/map3d";
 import { addLandmarksLayer, type LandmarksHandle } from "../lib/landmarks3d";
-import { LayersIcon, LocateIcon, MapIcon } from "./icons";
+import { FitIcon, LayersIcon, LegendIcon, LocateIcon, MapIcon } from "./icons";
 
 export type MapState = "loading" | "ready" | "error";
 
@@ -72,6 +72,8 @@ export function MapCanvas(props: {
   onThreeDChange?: (enabled: boolean) => void;
   /** Chiamata se i monumenti 3D non si caricano (rete lenta/assente): la mappa resta viva. */
   onLandmarksUnavailable?: () => void;
+  /** Apre la legenda della mappa (dialogo gestito da App). */
+  onLegend?: () => void;
 }) {
   const { venues, statuses, pois, selectedId, userPosition, locating, theme, onSelect, onLocate, onState, onThreeDChange, onLandmarksUnavailable } = props;
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -514,8 +516,18 @@ export function MapCanvas(props: {
           <LayersIcon size={19} />
           <span className="map-3d-label" aria-hidden="true">3D</span>
         </button>
-        <button className="icon-btn" type="button" onClick={fitAll} aria-label="Inquadra tutte le sedi" title="Tutte le sedi">
-          <span aria-hidden="true" style={{ fontSize: "var(--fs-11)", fontWeight: 700 }}>FIT</span>
+        <button className="icon-btn map-fit-btn" type="button" onClick={fitAll} aria-label="Inquadra tutte le sedi" title="Inquadra tutte le sedi">
+          <FitIcon size={20} />
+        </button>
+        <button
+          className="icon-btn map-legend-btn"
+          type="button"
+          onClick={() => props.onLegend?.()}
+          aria-label="Legenda della mappa"
+          aria-haspopup="dialog"
+          title="Legenda della mappa"
+        >
+          <LegendIcon size={20} />
         </button>
       </div>
     </>

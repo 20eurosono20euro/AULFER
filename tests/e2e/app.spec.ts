@@ -67,6 +67,13 @@ test.describe("Mappa e schede", () => {
     await expect(page).toHaveURL(/#\/?aperto$/);
     await expect(page.locator(".sheet-head h2")).toContainText(/Aperto adesso/i);
     await expect(page.locator(".sheet-count")).toContainText(/sedi aperte/);
+    // Le sedi chiuse mostrano quando riaprono (al posto della distanza):
+    // "Apre oggi/domani/lunedì alle …"; le prime della lista sono le più vicine
+    // a riaprire. Se in questo momento sono tutte aperte, la lista chiusa non c'è.
+    const nextOpen = page.locator(".card .card-next");
+    if ((await nextOpen.count()) > 0) {
+      await expect(nextOpen.first(), "prossima apertura leggibile nella scheda chiusa").toContainText(/^Apre /);
+    }
 
     await tabs.nth(2).click();
     await expect(page).toHaveURL(/#\/?info$/);
