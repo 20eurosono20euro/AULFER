@@ -115,6 +115,120 @@ def facade_frame(o, target):
     t = (-n[1], n[0])
     return {"n": n, "t": t, "center": center, "half": half}
 
+
+def ring_signed_area(xy):
+    a = 0.0
+    for i in range(len(xy)):
+        x1, y1 = xy[i]; x2, y2 = xy[(i + 1) % len(xy)]
+        a += x1 * y2 - x2 * y1
+    return a / 2.0
+
+def convex_hull(points):
+    pts = sorted(set((round(p[0], 3), round(p[1], 3)) for p in points))
+    if len(pts) <= 2:
+        return pts
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo = []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    up = []
+    for p in reversed(pts):
+        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0:
+            up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+def point_in_poly(xy, p):
+    x, y = p; inside = False; n = len(xy); j = n - 1
+    for i in range(n):
+        xi, yi = xy[i]; xj, yj = xy[j]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+def street_edges(xy):
+    """Lati di facciata su strada: la normale uscente porta FUORI dall involucro
+    convesso. Esclude le baie interne (es. il lato sul giardino del Diamanti o il
+    cortile del Municipale), che cadono dentro l hull."""
+    sg = 1.0 if ring_signed_area(xy) > 0 else -1.0
+    hull = convex_hull(xy)
+    res = []; n = len(xy)
+    for i in range(n):
+        a = xy[i]; b = xy[(i + 1) % n]
+        dx = b[0] - a[0]; dy = b[1] - a[1]; seg = math.hypot(dx, dy)
+        if seg < 0.05:
+            continue
+        nx, ny = sg * dy / seg, -sg * dx / seg
+        mid = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
+        if not point_in_poly(hull, (mid[0] + nx * 2.5, mid[1] + ny * 2.5)):
+            res.append((a, b, seg, (nx, ny)))
+    return res
+
+def best_street_edge(xy, target):
+    """Lato su strada piu esposto verso target (prodotto normale-target, poi lunghezza)."""
+    tl = math.hypot(target[0], target[1]) or 1.0
+    t = (target[0] / tl, target[1] / tl)
+    best = None
+    for a, b, seg, nrm in street_edges(xy):
+        score = (nrm[0] * t[0] + nrm[1] * t[1]) * 2.0 + seg / 100.0
+        if best is None or score > best[0]:
+            best = (score, a, b, seg, nrm)
+    _, a, b, seg, nrm = best
+    tx, ty = (b[0] - a[0]) / seg, (b[1] - a[1]) / seg
+    return {"a": a, "b": b, "center": ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0), "n": nrm, "t": (tx, ty), "half": seg / 2.0, "seg": seg}
+
+
+def facade_chain(xy, target, cos_min=0.6):
+    """Catena di lati su strada consecutivi con normale vicina a target (es. il
+    porticato della Ragione): restituisce un frame unico (cordale) appoggiato
+    al muro reale, cosi portico/colonne/loggia non sporgono piu dall OBB."""
+    tl = math.hypot(target[0], target[1]) or 1.0
+    tgt = (target[0] / tl, target[1] / tl)
+    sg = 1.0 if ring_signed_area(xy) > 0 else -1.0
+    n = len(xy)
+    edges = []
+    for i in range(n):
+        a = xy[i]; b = xy[(i + 1) % n]
+        dx = b[0] - a[0]; dy = b[1] - a[1]; seg = math.hypot(dx, dy)
+        if seg < 0.05:
+            edges.append(None)
+            continue
+        edges.append((a, b, seg, (sg * dy / seg, -sg * dx / seg)))
+    hull = convex_hull(xy)
+    ok = []
+    for e in edges:
+        if e is None:
+            ok.append(False)
+            continue
+        a, b, seg, nrm = e
+        mid = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
+        if point_in_poly(hull, (mid[0] + nrm[0] * 2.5, mid[1] + nrm[1] * 2.5)):
+            ok.append(False)
+            continue
+        ok.append(nrm[0] * tgt[0] + nrm[1] * tgt[1] > cos_min)
+    best = (0, 0, 0)
+    for start in range(n):
+        if not ok[start] or ok[(start - 1) % n]:
+            continue
+        l = 0
+        while l < n and ok[(start + l) % n]:
+            l += 1
+        if l > best[0]:
+            best = (l, start, (start + l - 1) % n)
+    l, start, end = best
+    a = edges[start][0]; b = edges[end][1]
+    seg = math.hypot(b[0] - a[0], b[1] - a[1])
+    nx = 0.0; ny = 0.0
+    for k in range(l):
+        e = edges[(start + k) % n]
+        nx += e[3][0] * e[2]; ny += e[3][1] * e[2]
+    nl = math.hypot(nx, ny) or 1.0
+    return {"a": a, "b": b, "center": ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0), "n": (nx / nl, ny / nl), "t": ((b[0] - a[0]) / seg, (b[1] - a[1]) / seg), "half": seg / 2.0, "seg": seg}
+
 class MeshBuilder:
     def __init__(self, name, origin):
         self.name = name; self.origin = origin
@@ -214,6 +328,61 @@ class MeshBuilder:
             self.face([A, B, R2, R1], mat); self.face([C, D, R1, R2], mat)
             self.face([B, C, R2], mat); self.face([D, A, R1], mat)
             self.box_ob(c[0], c[1], z_ridge - 0.05, z_ridge + 0.22, u[0], u[1], v[0], v[1], L * hip * 0.98, 0.3, "roof_dark")
+
+
+    def roof_poly(self, xy, o, z_eaves, z_ridge, style, mat="roof", overhang=0.4):
+        """Tetto che segue il FOOTPRINT (non l OBB): colmo lungo l asse u dell OBB,
+        falde dalle grondaie (anello, con sporgenza) al colmo. A due falde: il
+        colmo arriva alle testate (frontoni verticali); a padiglione: colmo piu
+        corto (0,58 della semi-lunghezza)."""
+        c = o["center"]; u = o["u"]; v = o["v"]; L = o["L"]
+        tr = L * (0.58 if style == "hipped" else 1.0)
+        ring = []
+        for p in xy:
+            dx = p[0] - c[0]; dy = p[1] - c[1]; d = math.hypot(dx, dy)
+            k = (d + overhang) / d if d > 0.01 else 1.0
+            ring.append((c[0] + dx * k, c[1] + dy * k))
+
+        def ridge(p):
+            t = (p[0] - c[0]) * u[0] + (p[1] - c[1]) * u[1]
+            t = max(-tr, min(tr, t))
+            return (c[0] + u[0] * t, c[1] + u[1] * t, z_ridge)
+
+        n = len(ring)
+        for i in range(n):
+            a = ring[i]; b = ring[(i + 1) % n]
+            ra = ridge(a); rb = ridge(b)
+            if abs(ra[0] - rb[0]) < 1e-6 and abs(ra[1] - rb[1]) < 1e-6:
+                self.face([(a[0], a[1], z_eaves), (b[0], b[1], z_eaves), ra], mat)
+            else:
+                self.face([(a[0], a[1], z_eaves), (b[0], b[1], z_eaves), rb, ra], mat)
+        self.box_ob(c[0], c[1], z_ridge - 0.05, z_ridge + 0.2, u[0], u[1], v[0], v[1], tr * 0.99, 0.28, "roof_dark")
+
+
+    def roof_follow(self, xy, z_eaves, z_ridge, inset=3.2, mat="roof", overhang=0.35):
+        """Tetto ad anello che segue un footprint non convesso (es. l uncino del
+        Diamanti attorno al giardino): gronda lungo l anello esterno (con
+        sporgenza), colmo su un anello interno spostato verso l interno lungo le
+        normali, cap di chiusura in quota. Tutto resta dentro il footprint."""
+        sg = 1.0 if ring_signed_area(xy) > 0 else -1.0
+        n = len(xy)
+        outs = []
+        for i in range(n):
+            a = xy[i]; b = xy[(i + 1) % n]
+            dx = b[0] - a[0]; dy = b[1] - a[1]; seg = math.hypot(dx, dy) or 1.0
+            outs.append((sg * dy / seg, -sg * dx / seg))
+        outer = []; inner = []
+        for i, p in enumerate(xy):
+            p1 = outs[(i - 1) % n]; p2 = outs[i]
+            ex = p1[0] + p2[0]; ey = p1[1] + p2[1]; el = math.hypot(ex, ey) or 1.0
+            ex, ey = ex / el, ey / el
+            outer.append((p[0] + ex * overhang, p[1] + ey * overhang))
+            inner.append((p[0] - ex * inset, p[1] - ey * inset))
+        for i in range(n):
+            a = outer[i]; b = outer[(i + 1) % n]
+            c = inner[(i + 1) % n]; d = inner[i]
+            self.face([(a[0], a[1], z_eaves), (b[0], b[1], z_eaves), (c[0], c[1], z_ridge), (d[0], d[1], z_ridge)], mat)
+        self.cap(inner, [], z_ridge, mat)
 
     def windows(self, frame, offsets, z0, z1, width, mat="dark", front=0.07):
         n = frame["n"]; t = frame["t"]; c = frame["center"]
@@ -319,7 +488,7 @@ def build_duomo(lm):
     # corpo (muratura romanica) e tetto a due falde
     mb.walls(outer, 0.0, eaves, "stone_warm")
     mb.cap(outer, [], eaves, "stone_warm")
-    mb.roof(o, eaves, H, "gabled", "roof", overhang=0.45)
+    mb.roof_poly(outer, o, eaves, H, "gabled", "roof", overhang=0.45)
     # facciata marmorea (lato ovest, verso la piazza)
     fr = facade_frame(o, (-1.0, 0.12))
     c, n, t, half = fr["center"], fr["n"], fr["t"], fr["half"]
@@ -351,10 +520,19 @@ def build_duomo(lm):
     for s in (-0.8, -0.55, -0.3, -0.05, 0.2, 0.45, 0.7):
         px = c[0] + t[0] * half * s; py = c[1] + t[1] * half * s
         mb.box_ob(px + n[0] * 0.94, py + n[1] * 0.94, 8.15, 10.9, t[0], t[1], n[0], n[1], 0.52, 0.08, "dark")
-    # finestre alte sui fianchi
+    # finestre alte sui fianchi, sul muro reale (non sull OBB): due file di
+    # finestre lungo i lati esposti a sud/sud-est
     for target in ((0.9, 0.6), (-0.2, 1.0)):
-        fr2 = facade_frame(o, target)
-        mb.windows(fr2, (-0.55, 0.0, 0.55), 12.4, 15.2, 1.0)
+        fr2 = best_street_edge(outer, target)
+        a = fr2["a"]; b = fr2["b"]; seg = fr2["seg"]; nrm = fr2["n"]; tx, ty = fr2["t"]
+        if seg < 5.0:
+            continue
+        count = max(1, int((seg - 2.4) / 3.4))
+        step = (seg - 2.4) / count
+        for i in range(count):
+            s = -seg / 2.0 + 1.2 + step * (i + 0.5)
+            wx = a[0] + tx * (s + seg / 2.0); wy = a[1] + ty * (s + seg / 2.0)
+            mb.box_ob(wx + nrm[0] * 0.06, wy + nrm[1] * 0.06, 12.4, 15.2, tx, ty, nrm[0], nrm[1], 0.5, 0.08, "dark")
     return mb
 
 def build_diamanti(lm):
@@ -367,55 +545,101 @@ def build_diamanti(lm):
     eaves = H - ridge_h
     mb.walls(outer, 0.0, eaves, "stone_warm")
     mb.cap(outer, [], eaves, "stone_warm")
-    mb.roof(o, eaves, H, "hipped", "roof", overhang=0.4)
-    # bugne a punta di diamante su tutte e quattro le facciate
-    surfaces = [
-        (o["center"][0] + o["u"][0] * o["L"], o["center"][1] + o["u"][1] * o["L"], o["u"], o["v"], o["W"]),
-        (o["center"][0] - o["u"][0] * o["L"], o["center"][1] - o["u"][1] * o["L"], (-o["u"][0], -o["u"][1]), o["v"], o["W"]),
-        (o["center"][0] + o["v"][0] * o["W"], o["center"][1] + o["v"][1] * o["W"], o["v"], o["u"], o["L"]),
-        (o["center"][0] - o["v"][0] * o["W"], o["center"][1] - o["v"][1] * o["W"], (-o["v"][0], -o["v"][1]), o["u"], o["L"]),
-    ]
-    for (fx, fy, n, t, half) in surfaces:
-        n = (n[0], n[1]) if len(n) == 2 else n
-    for (fx, fy, n, t, half) in surfaces:
-        nx, ny = n[0], n[1]
-        tx, ty = t[0], t[1]
+    # Tetto e decorazione sul FOOTPRINT reale (uncino attorno al giardino), non
+    # sull OBB 51,6x52: niente bugne/tetto sospesi sul giardino.
+    mb.roof_follow(outer, eaves, H, inset=3.2, mat="roof", overhang=0.35)
+    streets = [e for e in street_edges(outer) if e[2] >= 3.0]
+    def edge_key(e):
+        a, b, seg, nrm = e
+        return ((round((a[0] + b[0]) / 2.0, 1), round((a[1] + b[1]) / 2.0, 1)), round(seg, 1))
+    # Portale sul lato est (Corso Ercole I d Este), appoggiato al muro reale.
+    fr = best_street_edge(outer, (1.0, 0.35))
+    pc, pn, pt = fr["center"], fr["n"], fr["t"]
+    portal_edge = None
+    for e in streets:
+        a, b, seg, nrm = e
+        if abs((a[0] + b[0]) / 2.0 - pc[0]) < 0.2 and abs((a[1] + b[1]) / 2.0 - pc[1]) < 0.2:
+            portal_edge = e
+            break
+    if portal_edge is None:
+        portal_edge = (fr["a"], fr["b"], fr["seg"], fr["n"])
+    portal_key = edge_key(portal_edge)
+    mb.box_ob(pc[0] + pn[0] * 0.10, pc[1] + pn[1] * 0.10, 0.0, 5.4, pt[0], pt[1], pn[0], pn[1], 2.3, 0.25, "stone")
+    mb.box_ob(pc[0] + pn[0] * 0.32, pc[1] + pn[1] * 0.32, 0.0, 4.8, pt[0], pt[1], pn[0], pn[1], 1.7, 0.16, "dark")
+    # Finestre: due file su tutte le facciate su strada.
+    win_pos = {}
+    for e in streets:
+        a, b, seg, nrm = e
+        if seg < 5.0:
+            continue
+        tx, ty = (b[0] - a[0]) / seg, (b[1] - a[1]) / seg
+        mid = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
+        count = max(1, int((seg - 2.4) / 2.6))
+        step = (seg - 2.4) / count
+        k = edge_key(e)
+        win_pos[k] = set()
+        for i in range(count):
+            s = -seg / 2.0 + 1.2 + step * (i + 0.5)
+            win_pos[k].add(round(s, 2))
+            bx = mid[0] + tx * s; by = mid[1] + ty * s
+            for z0 in (8.4, 11.6):
+                mb.box_ob(bx + nrm[0] * 0.06, by + nrm[1] * 0.06, z0, z0 + 2.0, tx, ty, nrm[0], nrm[1], 0.45, 0.08, "dark")
+    # Bugne a punta di diamante SOLO sulle facciate su strada (non sul giardino),
+    # con buchi per portale e finestre.
+    for e in streets:
+        a, b, seg, nrm = e
+        nx, ny = nrm
+        tx, ty = (b[0] - a[0]) / seg, (b[1] - a[1]) / seg
+        mid = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
+        half = seg / 2.0
+        k = edge_key(e)
+        wins = win_pos.get(k, set())
         s = -half + 0.65
         while s <= half - 0.65:
             z = 1.5
             while z <= 14.3:
-                bx = fx + tx * s; by = fy + ty * s
-                d = 0.44
-                p1 = (bx + tx * d + nx * 0.04, by + ty * d + ny * 0.04, z)
-                p2 = (bx + tx * d - nx * 0.04 + tx * 0, by + ty * d, z)  # placeholder
-                base = [
-                    (bx - tx * d - nx * 0.02, by - ty * d - ny * 0.02, z - d),
-                    (bx + tx * d - nx * 0.02, by + ty * d - ny * 0.02, z - d),
-                    (bx + tx * d + nx * 0.03, by + ty * d + ny * 0.03, z + d),
-                    (bx - tx * d + nx * 0.03, by - ty * d + ny * 0.03, z + d),
-                ]
-                apex = (bx + nx * 0.42, by + ny * 0.42, z)
-                mb.face([base[0], base[1], apex], "stone")
-                mb.face([base[1], base[2], apex], "stone")
-                mb.face([base[2], base[3], apex], "stone")
-                mb.face([base[3], base[0], apex], "stone")
+                skip = False
+                if k == portal_key and abs(s) < 3.1 and z < 6.4:
+                    skip = True
+                if not skip:
+                    for sw in wins:
+                        if abs(s - sw) < 0.95 and 8.1 <= z <= 13.9:
+                            skip = True
+                            break
+                if not skip:
+                    bx = mid[0] + tx * s; by = mid[1] + ty * s
+                    d = 0.44
+                    base = [
+                        (bx - tx * d - nx * 0.02, by - ty * d - ny * 0.02, z - d),
+                        (bx + tx * d - nx * 0.02, by + ty * d - ny * 0.02, z - d),
+                        (bx + tx * d + nx * 0.03, by + ty * d + ny * 0.03, z + d),
+                        (bx - tx * d + nx * 0.03, by - ty * d + ny * 0.03, z + d),
+                    ]
+                    apex = (bx + nx * 0.42, by + ny * 0.42, z)
+                    mb.face([base[0], base[1], apex], "stone")
+                    mb.face([base[1], base[2], apex], "stone")
+                    mb.face([base[2], base[3], apex], "stone")
+                    mb.face([base[3], base[0], apex], "stone")
                 z += 0.98
             s += 0.92
-    # cantonali (lesene d angolo)
-    for su in (-1, 1):
-        for sv in (-1, 1):
-            cx = o["center"][0] + o["u"][0] * o["L"] * su + o["v"][0] * o["W"] * sv
-            cy = o["center"][1] + o["u"][1] * o["L"] * su + o["v"][1] * o["W"] * sv
-            mb.box_ob(cx - o["u"][0] * 0.55 * su - o["v"][0] * 0.55 * sv, cy - o["u"][1] * 0.55 * su - o["v"][1] * 0.55 * sv, 0.0, eaves, o["u"][0], o["u"][1], o["v"][0], o["v"][1], 0.55, 0.55, "stone")
-    # portale su il lato est (Corso Ercole I d Este) e finestre
-    fr = facade_frame(o, (1.0, 0.35))
-    c, n, t, half = fr["center"], fr["n"], fr["t"], fr["half"]
-    mb.box_ob(c[0] + n[0] * 0.1, c[1] + n[1] * 0.1, 0.0, 5.4, t[0], t[1], n[0], n[1], 2.3, 0.25, "stone")
-    mb.box_ob(c[0] + n[0] * 0.32, c[1] + n[1] * 0.32, 0.0, 4.8, t[0], t[1], n[0], n[1], 1.7, 0.16, "dark")
-    for side_target in ((1.0, 0.35), (-1.0, -0.3), (0.2, 1.0)):
-        fr2 = facade_frame(o, side_target)
-        for z0 in (8.4, 11.6):
-            mb.windows(fr2, (-0.6, -0.2, 0.2, 0.6), z0, z0 + 2.0, 0.9)
+    # Cantonali: lesene d angolo sui vertici del footprint toccati da facciate su strada.
+    street_pts = set()
+    for e in streets:
+        a, b, seg, nrm = e
+        street_pts.add((round(a[0], 1), round(a[1], 1)))
+        street_pts.add((round(b[0], 1), round(b[1], 1)))
+    n = len(outer)
+    for i in range(n):
+        p = outer[i]; q = outer[(i - 1) % n]; r = outer[(i + 1) % n]
+        if (round(p[0], 1), round(p[1], 1)) not in street_pts:
+            continue
+        d1 = (q[0] - p[0], q[1] - p[1]); l1 = math.hypot(*d1) or 1.0
+        d2 = (r[0] - p[0], r[1] - p[1]); l2 = math.hypot(*d2) or 1.0
+        bi = (d1[0] / l1 + d2[0] / l2, d1[1] / l1 + d2[1] / l2)
+        bl = math.hypot(*bi) or 1.0
+        bi = (bi[0] / bl, bi[1] / bl)
+        ti = (-bi[1], bi[0])
+        mb.box_ob(p[0] + bi[0] * 0.55, p[1] + bi[1] * 0.55, 0.0, eaves, ti[0], ti[1], bi[0], bi[1], 0.85, 0.6, "stone")
     return mb
 
 def build_ragione(lm):
@@ -428,9 +652,10 @@ def build_ragione(lm):
     eaves = H - ridge_h
     mb.walls(outer, 0.0, eaves, "plaster")
     mb.cap(outer, [], eaves, "stone_warm")
-    mb.roof(o, eaves, H, "gabled", "roof", overhang=0.4)
-    # facciata principale verso la piazza (nord-est)
-    fr = facade_frame(o, (0.25, -1.0))
+    mb.roof_poly(outer, o, eaves, H, "gabled", "roof", overhang=0.4)
+    # facciata principale verso la piazza (nord-est): catena di lati sul muro
+    # reale (non il lato OBB, che sporgeva di ~10 m alle estremita)
+    fr = facade_chain(outer, (0.25, -1.0))
     c, n, t, half = fr["center"], fr["n"], fr["t"], fr["half"]
     # porticato: colonne in pietra, trave, arcate scure
     bays = max(4, int(round(2 * half / 3.4)))
@@ -457,10 +682,18 @@ def build_ragione(lm):
     # Torre dei Ribelli (26 m) addossata
     for tower in lm.get("towers", []):
         mb.add_tower(origin, tower, mat="brick_light", cap_mat="brick_dark", wall_mat="brick_dark")
-    # finestre sui fianchi
+    # finestre sui fianchi, sul muro reale
     for target in ((1.0, -0.2), (-1.0, 0.2)):
-        fr2 = facade_frame(o, target)
-        mb.windows(fr2, (-0.55, 0.0, 0.55), 7.2, 9.4, 0.9)
+        fr2 = best_street_edge(outer, target)
+        if fr2["a"] is None or fr2["seg"] < 5.0:
+            continue
+        a = fr2["a"]; b = fr2["b"]; seg = fr2["seg"]; nrm = fr2["n"]; tx, ty = fr2["t"]
+        count = max(1, int((seg - 2.0) / 3.0))
+        step = (seg - 2.0) / count
+        for i in range(count):
+            s = -seg / 2.0 + 1.0 + step * (i + 0.5)
+            wx = a[0] + tx * (s + seg / 2.0); wy = a[1] + ty * (s + seg / 2.0)
+            mb.box_ob(wx + nrm[0] * 0.06, wy + nrm[1] * 0.06, 7.2, 9.4, tx, ty, nrm[0], nrm[1], 0.45, 0.08, "dark")
     return mb
 
 def build_municipale(lm):
@@ -479,14 +712,26 @@ def build_municipale(lm):
     # torri (Vittoria 30 m, Orologio 29 m)
     for tower in lm.get("towers", []):
         mb.add_tower(origin, tower, mat="brick_light", cap_mat="brick_dark", wall_mat="brick_dark")
-    # portale e finestre sulla facciata verso la piazza
-    o = obb(outer)
-    fr = facade_frame(o, (0.55, 0.85))
-    c, n, t, half = fr["center"], fr["n"], fr["t"], fr["half"]
-    mb.box_ob(c[0] + n[0] * 0.15, c[1] + n[1] * 0.15, 0.0, 6.8, t[0], t[1], n[0], n[1], 2.6, 0.3, "stone")
-    mb.box_ob(c[0] + n[0] * 0.38, c[1] + n[1] * 0.38, 0.0, 5.6, t[0], t[1], n[0], n[1], 1.9, 0.16, "dark")
-    for z0 in (7.6, 11.2):
-        mb.windows(fr, (-0.7, -0.45, -0.2, 0.2, 0.45, 0.7), z0, z0 + 2.2, 1.0)
+    # Portale e finestre sul MURO reale (non sull OBB): lato piu esposto verso la
+    # piazza. Il portale resta nella posizione prevista (proiezione del vecchio
+    # centro OBB sul lato reale), ma ora e appoggiato alla facciata.
+    fr = best_street_edge(outer, (0.55, 0.85))
+    a = fr["a"]; b = fr["b"]; seg = fr["seg"]; n = fr["n"]
+    tx, ty = fr["t"]
+    old = (40.4, 20.5)
+    t_old = (old[0] - a[0]) * tx + (old[1] - a[1]) * ty
+    t_old = max(4.0, min(seg - 4.0, t_old))
+    s_old = t_old - seg / 2.0
+    px = a[0] + tx * t_old; py = a[1] + ty * t_old
+    mb.box_ob(px + n[0] * 0.12, py + n[1] * 0.12, 0.0, 6.8, tx, ty, n[0], n[1], 2.6, 0.3, "stone")
+    mb.box_ob(px + n[0] * 0.36, py + n[1] * 0.36, 0.0, 5.6, tx, ty, n[0], n[1], 1.9, 0.16, "dark")
+    for i in (-3, -2, -1, 1, 2, 3):
+        s = s_old + i * 4.2
+        if abs(s) > seg / 2.0 - 1.4:
+            continue
+        wx = a[0] + tx * (s + seg / 2.0); wy = a[1] + ty * (s + seg / 2.0)
+        for z0 in (7.6, 11.2):
+            mb.box_ob(wx + n[0] * 0.07, wy + n[1] * 0.07, z0, z0 + 2.2, tx, ty, n[0], n[1], 0.5, 0.08, "dark")
     return mb
 
 BUILDERS = {

@@ -66,17 +66,17 @@
       ],
       "height": 21.0,
       "kind": "cathedral",
-      "tris": 701,
-      "verts": 1369,
+      "tris": 770,
+      "verts": 1512,
       "objects": 1,
       "bounds": {
         "x": [
           -65.0,
-          64.9
+          56.8
         ],
         "y": [
           -44.7,
-          45.7
+          32.5
         ],
         "z": [
           0.0,
@@ -91,8 +91,8 @@
         "footprint": "OSM way 338822833 (area ~4.479 m²)"
       },
       "note": "Facciata marmorea con rosone e tre portali, navata con tetto a due falde, abside.",
-      "glbBytes": 42040,
-      "sha1": "2c8b466e0829"
+      "glbBytes": 45892,
+      "sha1": "f0fcc377f5b0"
     },
     {
       "id": "palazzo-diamanti",
@@ -105,21 +105,21 @@
       ],
       "height": 23.0,
       "kind": "diamond-palace",
-      "tris": 12838,
-      "verts": 38118,
+      "tris": 6216,
+      "verts": 17528,
       "objects": 1,
       "bounds": {
         "x": [
-          -36.9,
-          26.5
+          -26.5,
+          26.4
         ],
         "y": [
           -29.2,
-          34.4
+          33.8
         ],
         "z": [
           0.0,
-          23.2
+          23.0
         ]
       },
       "osm": [
@@ -130,8 +130,8 @@
         "footprint": "OSM way 324339626 (area ~1.016 m²)"
       },
       "note": "Bugne a punta di diamante sulle facciate, cantonali, tetto a padiglione.",
-      "glbBytes": 996064,
-      "sha1": "af61d674f1ad"
+      "glbBytes": 461392,
+      "sha1": "51c8f66dc0f8"
     },
     {
       "id": "palazzo-della-ragione",
@@ -144,17 +144,17 @@
       ],
       "height": 16.0,
       "kind": "loggia-palace",
-      "tris": 2258,
-      "verts": 4286,
+      "tris": 2079,
+      "verts": 3965,
       "objects": 1,
       "bounds": {
         "x": [
-          -33.6,
-          37.8
+          -32.8,
+          35.8
         ],
         "y": [
           -27.7,
-          27.5
+          26.0
         ],
         "z": [
           0.0,
@@ -170,8 +170,8 @@
         "footprint": "OSM way 1423037615 (area ~1.271 m²)"
       },
       "note": "Porticato a colonne al piano terra, loggia superiore, tetto a due falde.",
-      "glbBytes": 123716,
-      "sha1": "5642b5bc0cf4"
+      "glbBytes": 114936,
+      "sha1": "94ac52f5b9b7"
     },
     {
       "id": "palazzo-municipale",
@@ -184,8 +184,8 @@
       ],
       "height": 18.0,
       "kind": "civic-palace",
-      "tris": 3335,
-      "verts": 6749,
+      "tris": 3239,
+      "verts": 6557,
       "objects": 1,
       "bounds": {
         "x": [
@@ -210,10 +210,10 @@
         "footprint": "OSM relation 4127725 (area ~10.322 m², cortile interno)"
       },
       "note": "Corpo a corte con cortile interno, coronamento merlato, due torri (Torre della Vittoria e Torre dell'Orologio) vicine.",
-      "glbBytes": 186200,
-      "sha1": "52acc61c2512"
+      "glbBytes": 181016,
+      "sha1": "30b2bb24a33e"
     }
   ],
-  "totalTris": 23748,
-  "totalBytes": 1607568
+  "totalTris": 16920,
+  "totalBytes": 1062784
 }
