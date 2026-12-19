@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Ferrara Study Map — Pagina Admin (revisione 15, 19/12/2026)
+   Stili della sola pagina /#/admin. Il file e importato da AdminPage.tsx e
+   viene dopo styles.css: usa i token e le classi condivise (.detail, .btn,
+   .chip, .field, .icon-btn, .notice, .empty, .actions), definisce qui testata,
+   login, barra filtri, elenco e tabella. Tutto e scopato sotto .admin-page.
+   ========================================================================== */
+
+/* ---------- Testata: torna alla mappa, titolo, Esci ---------- */
+.admin-page .admin-head {
+  flex: none;
+  padding: calc(var(--safe-t) + 8px) calc(18px + var(--safe-r)) 8px calc(18px + var(--safe-l));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.admin-page .admin-head-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; max-width: 1032px; margin: 0 auto;
+}
+.admin-page .admin-head-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.admin-page .admin-head .icon-btn { background: transparent; border-color: transparent; color: var(--ink); }
+.admin-page .admin-head .icon-btn:hover { background: var(--surface-2); border-color: transparent; color: var(--ink); }
+.admin-page .admin-head .icon-btn:active { background: var(--line); }
+.admin-page .admin-head .detail-title { margin: 0; }
+.admin-page .admin-logout {
+  flex: none; min-height: 44px; padding: 0 12px;
+  background: transparent; border-color: transparent; color: var(--ink-soft);
+  font-size: var(--fs-13); font-weight: 600;
+}
+.admin-page .admin-logout:hover { background: var(--surface-2); border-color: transparent; color: var(--ink); }
+.admin-page .admin-logout:active { background: var(--line); }
+
+/* Corpo: piu largo del dettaglio sede per dare respiro alla tabella.
+   Specificita doppia su .detail per vincere le regole di styles-detail.css. */
+.detail.admin-page .detail-body {
+  max-width: 1080px;
+  padding: 20px calc(18px + var(--safe-r)) calc(44px + var(--safe-b)) calc(18px + var(--safe-l));
+}
+
+/* ---------- Accesso: card centrata, superficie solida, hairline ---------- */
+.admin-page .admin-login {
+  max-width: 420px; margin: 28px auto 0; padding: 24px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.admin-page .admin-login-head { display: flex; align-items: center; gap: 12px; }
+.admin-page .admin-login-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-soft);
+}
+.admin-page .admin-login h2 {
+  margin: 0; font-size: var(--fs-22); font-weight: 650; line-height: 1.2;
+  letter-spacing: -0.018em; color: var(--ink);
+}
+.admin-page .admin-login-intro { margin-top: 12px; font-size: var(--fs-15); line-height: 1.5; color: var(--ink-soft); }
+.admin-page .admin-login .field { margin-top: 20px; }
+.admin-page .admin-login-actions { margin-top: 16px; }
+.admin-page .admin-login-submit { width: 100%; }
+
+/* Avviso di errore (login e moderazione): stessa resa, ruolo alert. */
+.admin-page .admin-alert { margin-top: 14px; }
+
+/* ---------- Barra filtri ---------- */
+.admin-page .admin-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px 12px; flex-wrap: wrap; margin-top: 20px;
+}
+.admin-page .admin-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admin-page .admin-refresh {
+  min-height: 44px; padding: 0 14px;
+  background: transparent; border-color: var(--line-strong); color: var(--ink-soft);
+  font-size: var(--fs-13); font-weight: 600;
+}
+.admin-page .admin-refresh:hover { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+.admin-page .admin-refresh:active { background: var(--line); }
+
+/* ---------- Stato vuoto ---------- */
+.admin-page .admin-empty {
+  margin-top: 18px; padding: 40px 16px 44px;
+  border-top: 1px solid var(--line);
+}
+.admin-page .admin-empty strong { font-size: var(--fs-17); }
+
+/* ---------- Elenco segnalazioni ----------
+   Desktop: tabella editoriale a tre colonne (Segnalazione | Stato | Azioni),
+   senza cornice ne righe pesanti: solo hairline e aria. Sotto i 760 px ogni
+   riga diventa una scheda (vedi media query in fondo), cosi a 390 px non
+   serve scorrere in orizzontale. */
+.admin-page .admin-table-wrap {
+  margin: 12px -6px 0; padding: 6px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.admin-page .admin-table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); color: var(--ink-soft); }
+.admin-page .admin-table th {
+  padding: 0 12px 10px; text-align: left; white-space: nowrap;
+  font-size: var(--fs-13); font-weight: 600; line-height: 1.3; color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+}
+.admin-page .admin-table td {
+  padding: 16px 12px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.admin-page .admin-table th:first-child,
+.admin-page .admin-table td:first-child { padding-left: 0; }
+.admin-page .admin-table th:last-child,
+.admin-page .admin-table td:last-child { padding-right: 0; }
+.admin-page .admin-table tbody tr:last-child td { border-bottom: 0; }
+
+/* Contenuto della segnalazione: sede e data, messaggio, contatto. */
+.admin-page .admin-report { min-width: 0; }
+.admin-page .admin-report-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.admin-page .admin-venue {
+  flex: 0 1 auto; min-width: 0;
+  font-size: var(--fs-15); font-weight: 600; line-height: 1.35; color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.admin-page .admin-date { flex: none; font-size: var(--fs-13); line-height: 1.35; color: var(--muted); white-space: nowrap; }
+.admin-page .admin-message {
+  margin: 8px 0 0; font-size: var(--fs-15); line-height: 1.5; color: var(--ink);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.admin-page .admin-contact { margin: 8px 0 0; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.admin-page .admin-contact-label { font-weight: 500; color: var(--muted); }
+.admin-page .admin-contact-value { color: var(--ink-soft); }
+
+/* Stato: pallino colorato + testo (niente pillole piene). */
+.admin-page .admin-status {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: var(--fs-13); font-weight: 600; line-height: 1.3; color: var(--ink-soft); white-space: nowrap;
+}
+.admin-page .admin-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted); }
+.admin-page .admin-status[data-status="pending"] { color: var(--ink); }
+.admin-page .admin-status[data-status="pending"] .admin-dot { background: var(--soon); }
+.admin-page .admin-status[data-status="accepted"] .admin-dot { background: var(--open); }
+.admin-page .admin-status[data-status="rejected"] { color: var(--muted); }
+.admin-page .admin-status[data-status="rejected"] .admin-dot { background: var(--closed); }
+
+/* Colonne strette: stato e azioni si stringono sul contenuto. */
+.admin-page .admin-cell-status { width: 1%; white-space: nowrap; padding-top: 19px; }
+.admin-page .admin-cell-actions { width: 1%; white-space: nowrap; }
+
+/* Azioni: Accetta e primaria leggera (terracotta tenue), Scarta neutra. */
+.admin-page .admin-row-actions { display: flex; align-items: center; gap: 8px; }
+.admin-page .admin-accept,
+.admin-page .admin-reject { min-height: 44px; padding: 0 12px; font-size: var(--fs-13); gap: 6px; }
+.admin-page .admin-accept { background: var(--brick-soft); border-color: transparent; color: var(--brick-dark); }
+.admin-page .admin-accept:hover:not(:disabled) { background: var(--brick-soft); border-color: var(--brick); color: var(--brick-deep); }
+.admin-page .admin-accept:active:not(:disabled) { background: var(--brick-soft); border-color: var(--brick-deep); color: var(--brick-deep); }
+.admin-page .admin-reject { background: transparent; border-color: var(--line-strong); color: var(--ink-soft); }
+.admin-page .admin-reject:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+.admin-page .admin-reject:active:not(:disabled) { background: var(--line); color: var(--ink); }
+
+/* ---------- Tablet / desktop: respiro maggiore ---------- */
+@media (min-width: 760px) {
+  .admin-page .admin-head { padding: calc(var(--safe-t) + 14px) calc(24px + var(--safe-r)) 10px calc(24px + var(--safe-l)); }
+  .detail.admin-page .detail-body { padding: 28px calc(24px + var(--safe-r)) calc(56px + var(--safe-b)) calc(24px + var(--safe-l)); }
+  .admin-page .admin-login { margin-top: 44px; padding: 30px 28px; }
+  .admin-page .admin-toolbar { margin-top: 24px; }
+  .admin-page .admin-table-wrap { margin-top: 12px; }
+}
+
+/* ---------- Telefono (e vista a colonna singola): ogni riga e una scheda ----------
+   La tabella resta semantica (ruoli espliciti su table/row/cell): qui cambia
+   solo la disposizione. Lo stato va in alto a destra, la sede e il messaggio
+   occupano la larghezza, le azioni sono due bottoni pari a tutta larghezza. */
+@media (max-width: 759px) {
+  .admin-page .admin-table,
+  .admin-page .admin-table tbody,
+  .admin-page .admin-table tr,
+  .admin-page .admin-table td { display: block; }
+  .admin-page .admin-table thead { display: none; }
+  .admin-page .admin-table tbody { display: flex; flex-direction: column; gap: 12px; }
+  .admin-page .admin-table tr {
+    position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 10px;
+    padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .admin-page .admin-table td { padding: 0; border: 0; }
+  .admin-page .admin-cell-main { order: 2; flex: 1 1 100%; min-width: 0; }
+  .admin-page .admin-cell-status {
+    order: 1; position: absolute; top: 17px; right: 16px; width: auto;
+    padding: 0; white-space: nowrap;
+  }
+  .admin-page .admin-cell-actions { order: 3; flex: 1 1 100%; width: auto; }
+  /* Spazio a destra per lo stato in alto a destra: la sede non ci finisce sotto. */
+  .admin-page .admin-report-head { padding-right: 84px; }
+  .admin-page .admin-row-actions { gap: 8px; margin-top: 2px; }
+  .admin-page .admin-row-actions .btn { flex: 1 1 0; min-width: 0; }
+}
+
+/* Schermi molto stretti: il titolo resta su una riga accanto a indietro/Esci. */
+@media (max-width: 359px) {
+  .admin-page .admin-head .detail-title { font-size: var(--fs-22); }
+}

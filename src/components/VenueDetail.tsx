@@ -8,12 +8,13 @@ import { RatingPanel } from "./RatingPanel";
 import { ReportForm } from "./ReportForm";
 import {
   AccessibilityIcon,
-  CloseIcon,
   AlertIcon,
   BookIcon,
   ChevronLeftIcon,
   ClockIcon,
+  CloseIcon,
   GlobeIcon,
+  MailIcon,
   NavigationIcon,
   PhoneIcon,
   PowerIcon,
@@ -22,11 +23,14 @@ import {
   UsersIcon,
   WifiIcon,
 } from "./icons";
+import "../styles-detail.css";
 
-const TRI: Record<Tri, { text: string; tone: "yes" | "no" | "unknown" }> = {
+type TriTone = "yes" | "no" | "partial" | "unknown";
+
+const TRI: Record<Tri, { text: string; tone: TriTone }> = {
   yes: { text: "Sì", tone: "yes" },
   no: { text: "No", tone: "no" },
-  partial: { text: "Parziale", tone: "unknown" },
+  partial: { text: "Parziale", tone: "partial" },
   unknown: { text: "Non indicato", tone: "unknown" },
 };
 
@@ -46,11 +50,20 @@ function TriRow({ label, value, note, icon }: { label: string; value: Tri; note:
         <span className="svc-name">{label}</span>
         {note ? <span className="svc-note">{note}</span> : null}
       </span>
-      <span className={"svc-value " + info.tone}>{info.text}</span>
+      <span className={"svc-value " + info.tone}>
+        {info.tone !== "unknown" ? <span className="svc-dot" aria-hidden="true" /> : null}
+        {info.text}
+      </span>
     </div>
   );
 }
 
+/**
+ * Scheda sede a tutto schermo. Gerarchia: titolo e stato, azioni primarie,
+ * due tab (Informazioni / Valutazione). Nel tab Informazioni restano in chiaro
+ * solo orari, spazi, servizi e contatti; fonti, credito foto, note legali e
+ * segnalazione stanno in sottogruppi richiudibili.
+ */
 export function VenueDetail(props: { venue: Venue; now: Date; onClose: () => void; onToast: (message: string) => void }) {
   const { venue, now, onClose, onToast } = props;
   const [status, setStatus] = useState<Status>(() => getStatus(venue.hours, now));
@@ -139,7 +152,11 @@ export function VenueDetail(props: { venue: Venue; now: Date; onClose: () => voi
   const localIso = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const notices = activeNotices(venue.hours, localIso);
   const week = weekOverview(venue.hours, new Date());
+  const weekNotes = Array.from(new Set(week.map((row) => row.note).filter((note): note is string => Boolean(note))));
   const isExpired = status.kind === "expired";
+  const phone = venue.contacts.phone;
+  const email = venue.contacts.email;
+  const website = venue.contacts.website.replace(/^https?:\/\//, "");
 
   const onTabKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "Home" || event.key === "End") {
@@ -153,62 +170,54 @@ export function VenueDetail(props: { venue: Venue; now: Date; onClose: () => voi
 
   return (
     <div className="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-      <div className="detail-head">
-        <button className="icon-btn" type="button" onClick={onClose} aria-label="Chiudi la scheda">
-          <ChevronLeftIcon size={22} />
-        </button>
-        <span style={{ flex: 1 }} />
-        <button className="icon-btn" type="button" onClick={share} aria-label="Condividi la scheda">
-          <ShareIcon size={19} />
-        </button>
-        <a className="icon-btn" href={directionsUrl(venue)} target="_blank" rel="noopener noreferrer" aria-label="Indicazioni stradali">
-          <NavigationIcon size={19} />
-        </a>
-      </div>
+      <header className="detail-head">
+        <div className="detail-head-inner">
+          <button className="icon-btn" type="button" onClick={onClose} aria-label="Chiudi la scheda">
+            <ChevronLeftIcon size={22} />
+          </button>
+          <span className="detail-head-gap" aria-hidden="true" />
+          <button className="icon-btn" type="button" onClick={share} aria-label="Condividi la scheda">
+            <ShareIcon size={19} />
+          </button>
+          <a className="icon-btn" href={directionsUrl(venue)} target="_blank" rel="noopener noreferrer" aria-label="Indicazioni stradali">
+            <NavigationIcon size={19} />
+          </a>
+        </div>
+      </header>
 
       <div className="detail-scroll">
-        {photo ? (
-          <figure className="hero">
-            <button
-              className="hero-zoom"
-              type="button"
-              ref={heroZoomRef}
-              onClick={() => setZoom(true)}
-              aria-label={"Ingrandisci la foto: " + (photo.title || venue.name)}
-            >
-              <img src={photo.src} alt={photo.caption || photo.title} width={photo.width} height={photo.height} decoding="async" />
-            </button>
-            <figcaption className="hero-credit">{photo.credit}</figcaption>
-          </figure>
-        ) : null}
-
         <div className="detail-body">
+          {photo ? (
+            <figure className="hero">
+              <button
+                className="hero-zoom"
+                type="button"
+                ref={heroZoomRef}
+                onClick={() => setZoom(true)}
+                aria-label={"Ingrandisci la foto: " + (photo.title || venue.name)}
+              >
+                <img src={photo.src} alt={photo.caption || photo.title} width={photo.width} height={photo.height} decoding="async" />
+              </button>
+              <figcaption className="hero-credit">{photo.credit}</figcaption>
+            </figure>
+          ) : null}
+
           <h1 className="detail-title" id="detail-title">{venue.name}</h1>
           <p className="detail-sub">
             {CATEGORY_TEXT[venue.category]} · {venue.address.street} · {venue.address.city}
           </p>
-          <div className="detail-status row">
+          <div className="detail-status">
             <StatusPill status={status} />
-            <span className="small muted">{status.detail}</span>
+            {status.detail ? <span className="detail-status-text">{status.detail}</span> : null}
           </div>
 
-          {isExpired ? (
-            <div className="notice notice-warn">
-              <AlertIcon size={16} />
-              <div>
-                <strong>Orari non più validi.</strong>
-                <p>Il periodo di validità pubblicato ({venue.hours.publishedValidity}) è terminato: verifica la fonte ufficiale prima di andare.</p>
-              </div>
-            </div>
-          ) : null}
-
-          <div className="actions">
+          <div className="actions detail-actions">
             <a className="btn btn-primary" href={directionsUrl(venue)} target="_blank" rel="noopener noreferrer">
               <NavigationIcon size={17} />
               Indicazioni
             </a>
-            {venue.contacts.phone ? (
-              <a className="btn" href={"tel:" + venue.contacts.phone.replace(/\s+/g, "")}>
+            {phone ? (
+              <a className="btn" href={"tel:" + phone.replace(/\s+/g, "")}>
                 <PhoneIcon size={17} />
                 Chiama
               </a>
@@ -219,8 +228,18 @@ export function VenueDetail(props: { venue: Venue; now: Date; onClose: () => voi
             </a>
           </div>
 
+          {isExpired ? (
+            <div className="notice notice-warn detail-notice">
+              <AlertIcon size={16} />
+              <div>
+                <strong>Orari non più validi.</strong>
+                <p>Il periodo di validità pubblicato ({venue.hours.publishedValidity}) è terminato: verifica la fonte ufficiale prima di andare.</p>
+              </div>
+            </div>
+          ) : null}
+
           {notices.length > 0 ? (
-            <div className="notice">
+            <div className="notice detail-notice">
               <ClockIcon size={16} />
               <div>
                 <strong>Eccezioni in corso</strong>
@@ -242,7 +261,7 @@ export function VenueDetail(props: { venue: Venue; now: Date; onClose: () => voi
               tabIndex={tab === "info" ? 0 : -1}
               onClick={() => setTab("info")}
             >
-              <ClockIcon size={15} /> Informazioni
+              Informazioni
             </button>
             <button
               className="seg"
@@ -254,164 +273,200 @@ export function VenueDetail(props: { venue: Venue; now: Date; onClose: () => voi
               tabIndex={tab === "rating" ? 0 : -1}
               onClick={() => setTab("rating")}
             >
-              <UsersIcon size={15} /> Valutazione
+              Valutazione
             </button>
           </div>
 
           {tab === "rating" ? (
-            <div role="tabpanel" id="panel-rating" aria-labelledby="tab-rating">
+            <div className="detail-panel" role="tabpanel" id="panel-rating" aria-labelledby="tab-rating" key="rating">
               <RatingPanel venueId={venue.id} />
             </div>
           ) : (
-            <div role="tabpanel" id="panel-info" aria-labelledby="tab-info">
-          <section className="section" aria-labelledby="hours-title">
-            <h2 className="section-title" id="hours-title">Orari</h2>
-            <table className="week">
-              <caption className="sr-only">Orari dei prossimi sette giorni</caption>
-              <tbody>
-                {week.map((row) => (
-                  <tr key={row.date} className={row.isToday ? "today" : undefined}>
-                    <th scope="row">{row.relativeLabel || row.weekdayLabel.slice(0, 3)}</th>
-                    <td>
-                      {row.ranges.length === 0 ? (row.state === "unknown-day" ? "Non indicato" : "Chiuso") : row.ranges.map((range) => range[0] + "–" + range[1]).join(" · ")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {week.some((row) => row.note) ? (
-              <p className="tiny muted" style={{ marginTop: 8 }}>
-                {week.find((row) => row.note)?.note}
-              </p>
-            ) : null}
-            <dl className="kv" style={{ marginTop: 14 }}>
-              <dt>Validità</dt>
-              <dd>{venue.hours.publishedValidity}</dd>
-              <dt>Fonte</dt>
-              <dd>
-                <a href={venue.hours.sourceUrl} target="_blank" rel="noopener noreferrer">{venue.hours.sourceLabel}</a>
-                <span className="tiny muted" style={{ display: "block" }}>Consultata il {formatDateLong(venue.hours.verifiedAt)}</span>
-              </dd>
-              <dt>Festivi</dt>
-              <dd>{venue.hours.holidayPolicy === "closed" ? "Chiuso nei festivi nazionali" : "Orario non indicato dalla fonte"}</dd>
-            </dl>
-            <p className="tiny muted" style={{ marginTop: 10 }}>
-              Gli orari sono quelli pubblicati dall&apos;ente. In caso di difformità vale sempre la comunicazione ufficiale.
-            </p>
-          </section>
+            <div className="detail-panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" key="info">
+              <section className="section" aria-labelledby="hours-title">
+                <h2 className="section-title" id="hours-title">Orari</h2>
+                <table className="week">
+                  <caption className="sr-only">Orari dei prossimi sette giorni</caption>
+                  <tbody>
+                    {week.map((row) => {
+                      const closed = row.ranges.length === 0;
+                      return (
+                        <tr key={row.date} className={row.isToday ? "today" : undefined}>
+                          <th scope="row">{row.relativeLabel || row.weekdayLabel.slice(0, 3)}</th>
+                          <td className={closed ? "week-closed" : undefined}>
+                            {closed ? (row.state === "unknown-day" ? "Non indicato" : "Chiuso") : row.ranges.map((range) => range[0] + "–" + range[1]).join(" · ")}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                {weekNotes.length > 0 ? (
+                  <div className="week-notes">
+                    {weekNotes.map((note) => (
+                      <p key={note} className="week-note">{note}</p>
+                    ))}
+                  </div>
+                ) : null}
+                <details className="group">
+                  <summary>Dettagli degli orari</summary>
+                  <div className="group-body">
+                    <dl className="kv">
+                      <dt>Fonte</dt>
+                      <dd>
+                        <a href={venue.hours.sourceUrl} target="_blank" rel="noopener noreferrer">{venue.hours.sourceLabel}</a>
+                        <span className="kv-sub">Consultata il {formatDateLong(venue.hours.verifiedAt)}</span>
+                      </dd>
+                      <dt>Validità</dt>
+                      <dd>{venue.hours.publishedValidity}</dd>
+                      <dt>Festivi</dt>
+                      <dd>{venue.hours.holidayPolicy === "closed" ? "Chiuso nei festivi nazionali" : "Orario non indicato dalla fonte"}</dd>
+                    </dl>
+                    <p className="group-note">
+                      Gli orari sono quelli pubblicati dall&apos;ente. In caso di difformità vale sempre la comunicazione ufficiale.
+                    </p>
+                  </div>
+                </details>
+              </section>
 
-          <section className="section" aria-labelledby="spaces-title">
-            <h2 className="section-title" id="spaces-title">Spazi e postazioni</h2>
-            <div className="row" style={{ marginBottom: 10 }}>
-              <span className="pill" style={{ background: "var(--brick-soft)", color: "var(--brick-dark)" }}>
-                <UsersIcon size={13} /> {formatSeats(venue.seatsTotal)}
-              </span>
-              <span className="pill" style={{ background: "var(--surface-2)", color: "var(--ink-soft)" }}>
-                <BookIcon size={13} /> {formatRooms(venue.rooms.length)}
-              </span>
-              {venue.ac === "yes" ? (
-                <span className="pill" style={{ background: "var(--unknown-bg)", color: "var(--unknown)" }}>
-                  <SnowIcon size={13} /> Climatizzata
-                </span>
-              ) : null}
-            </div>
-            {venue.rooms.length > 0 ? (
-              <ul className="stack" style={{ gap: 0 }}>
-                {venue.rooms.map((room) => (
-                  <li key={room.name} className="room-row">
-                    <span className="room-name">{room.name}</span>
-                    <span className="room-floor">{room.floor}</span>
-                    <span className="room-seats">{room.seats}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="small muted">Dettaglio delle singole sale non indicato dalla fonte ufficiale.</p>
-            )}
-          </section>
+              <div className="detail-groups">
+                <details className="group">
+                  <summary>Spazi e servizi</summary>
+                  <div className="group-body">
+                    <h3 className="group-label">Spazi e postazioni</h3>
+                    <div className="facts">
 
-          <section className="section" aria-labelledby="services-title">
-            <h2 className="section-title" id="services-title">Servizi</h2>
-            <TriRow label="Wi-Fi" value={venue.wifi ? "yes" : "unknown"} note={venue.wifiNote} icon={<WifiIcon size={17} />} />
-            <TriRow label="Prese elettriche" value={venue.power} note={null} icon={<PowerIcon size={17} />} />
-            <TriRow label="Accessibilità" value={venue.accessible} note={venue.accessibleNote} icon={<AccessibilityIcon size={17} />} />
-            <TriRow label="Accesso alle sale" value={venue.access} note={null} icon={<UsersIcon size={17} />} />
-            {venue.ac === "partial" || venue.ac === "unknown" ? (
-              <TriRow label="Climatizzazione" value={venue.ac} note={venue.acNote} icon={<SnowIcon size={17} />} />
-            ) : null}
-          </section>
+                    <span className="fact"><UsersIcon size={16} /> {formatSeats(venue.seatsTotal)}</span>
+                    <span className="fact"><BookIcon size={16} /> {formatRooms(venue.rooms.length)}</span>
+                    {venue.ac === "yes" ? <span className="fact"><SnowIcon size={16} /> Climatizzata</span> : null}
+                    </div>
+                    {venue.rooms.length > 0 ? (
+                    <ul className="room-list">
+                      {venue.rooms.map((room) => (
+                        <li key={room.name} className="room-row">
+                          <span className="room-name">{room.name}</span>
+                          <span className="room-meta">{room.floor} · {formatSeats(room.seats)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="section-note">Dettaglio delle singole sale non indicato dalla fonte ufficiale.</p>
+                  )}
+                    <h3 className="group-label">Servizi</h3>
+                    <div className="svc-list">
+                    <TriRow label="Wi-Fi" value={venue.wifi ? "yes" : "unknown"} note={venue.wifiNote} icon={<WifiIcon size={17} />} />
+                    <TriRow label="Prese elettriche" value={venue.power} note={null} icon={<PowerIcon size={17} />} />
+                    <TriRow label="Accessibilità" value={venue.accessible} note={venue.accessibleNote} icon={<AccessibilityIcon size={17} />} />
+                    <TriRow label="Accesso alle sale" value={venue.access} note={null} icon={<UsersIcon size={17} />} />
+                    <TriRow label="Climatizzazione" value={venue.ac} note={venue.acNote} icon={<SnowIcon size={17} />} />
+                
+                    </div>
+                  </div>
+                </details>
 
-          <section className="section" aria-labelledby="contacts-title">
-            <h2 className="section-title" id="contacts-title">Contatti</h2>
-            <dl className="kv">
-              <dt>Indirizzo</dt>
-              <dd>{venue.address.full}</dd>
-              <dt>Gestore</dt>
-              <dd>{venue.operator}</dd>
-              {venue.contacts.phone ? (
-                <>
-                  <dt>Telefono</dt>
-                  <dd><a href={"tel:" + venue.contacts.phone.replace(/\s+/g, "")}>{venue.contacts.phone}</a></dd>
-                </>
-              ) : null}
-              {venue.contacts.email ? (
-                <>
-                  <dt>Email</dt>
-                  <dd><a href={"mailto:" + venue.contacts.email}>{venue.contacts.email}</a></dd>
-                </>
-              ) : null}
-              <dt>Sito</dt>
-              <dd><a href={venue.contacts.website} target="_blank" rel="noopener noreferrer">{venue.contacts.website.replace(/^https?:\/\//, "")}</a></dd>
-            </dl>
-            {venue.notes.length > 0 ? (
-              <div style={{ marginTop: 12 }}>
-                {venue.notes.map((note) => (
-                  <p key={note} className="small muted" style={{ marginTop: 4 }}>{note}</p>
-                ))}
+                <details className="group">
+                  <summary>Contatti</summary>
+                  <div className="group-body">
+                    <dl className="kv contact-kv">
+                    <dt>Indirizzo</dt>
+                    <dd>{venue.address.full}</dd>
+                    <dt>Gestore</dt>
+                    <dd>{venue.operator}</dd>
+                    {phone ? (
+                      <>
+                        <dt>Telefono</dt>
+                        <dd>
+                          <a className="contact-link" href={"tel:" + phone.replace(/\s+/g, "")}>
+                            <PhoneIcon size={15} />
+                            <span>{phone}</span>
+                          </a>
+                        </dd>
+                      </>
+                    ) : null}
+                    {email ? (
+                      <>
+                        <dt>Email</dt>
+                        <dd>
+                          <a className="contact-link" href={"mailto:" + email}>
+                            <MailIcon size={15} />
+                            <span>{email}</span>
+                          </a>
+                        </dd>
+                      </>
+                    ) : null}
+                    <dt>Sito</dt>
+                    <dd>
+                      <a className="contact-link" href={venue.contacts.website} target="_blank" rel="noopener noreferrer">
+                        <GlobeIcon size={15} />
+                        <span>{website}</span>
+                      </a>
+                    </dd>
+                    </dl>
+                    {venue.notes.length > 0 ? (
+                      <div className="venue-notes">
+                        {venue.notes.map((note) => (
+                          <p key={note}>{note}</p>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </details>
+
+                <details className="group">
+                  <summary>Dati e verifiche</summary>
+                  <div className="group-body">
+                    <h3 className="group-label">Fonti</h3>
+                    <ul className="source-list">
+                      {venue.sources.map((source) => (
+                        <li key={source.url} className="source-row">
+                          <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                          <span className="source-date">consultata il {formatDateLong(source.accessed)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <h3 className="group-label">Posizione</h3>
+                    <p className="group-text">
+                      Posizione geografica con precisione «{venue.geo.precision}», ricavata da {venue.geo.source}.
+                    </p>
+                    {photo ? (
+                      <>
+                        <h3 className="group-label">Crediti della foto</h3>
+                        <div className="photo-credits">
+                          <p>{photo.title} — {photo.author}</p>
+                          <p>
+                            Licenza: <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a>
+                            {" · "}
+                            <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">pagina originale</a>
+                          </p>
+                          {photo.changes ? <p>Modifiche: {photo.changes}</p> : null}
+                        </div>
+                      </>
+                    ) : null}
+                    <p className="group-text group-note">
+                      Le informazioni non documentate sono indicate come «Non indicato» e non vengono dedotte.
+                    </p>
+                  </div>
+                </details>
+
+                <details className="group">
+                  <summary>Segnala un problema</summary>
+                  <div className="group-body">
+                    <ReportForm venueId={venue.id} venueName={venue.name} />
+                  </div>
+                </details>
               </div>
-            ) : null}
-          </section>
-
-          <section className="section">
-            <h2 className="section-title">Dati e verifiche</h2>
-            <ul className="stack">
-              {venue.sources.map((source) => (
-                <li key={source.url} className="small">
-                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
-                  <span className="tiny muted" style={{ display: "block" }}>consultata il {formatDateLong(source.accessed)}</span>
-                </li>
-              ))}
-            </ul>
-            {photo ? (
-              <details style={{ marginTop: 12 }}>
-                <summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>Crediti della foto</summary>
-                <div className="tiny muted" style={{ marginTop: 8, lineHeight: 1.55 }}>
-                  <p>{photo.title} — {photo.author}</p>
-                  <p>
-                    Licenza: <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a>
-                    {" · "}
-                    <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">pagina originale</a>
-                  </p>
-                  {photo.changes ? <p>Modifiche: {photo.changes}</p> : null}
-                </div>
-              </details>
-            ) : null}
-            <p className="tiny muted" style={{ marginTop: 10 }}>
-              Posizione geografica con precisione «{venue.geo.precision}», ricavata da {venue.geo.source}. Le informazioni non documentate
-              sono indicate come «Non indicato» e non vengono dedotte.
-            </p>
-          </section>
-              <ReportForm venueId={venue.id} venueName={venue.name} />
             </div>
           )}
 
-          <p className="tiny muted" style={{ marginTop: 22 }}>
-            Ferrara Study Map è un progetto indipendente e non è un servizio ufficiale dell&apos;Università degli Studi di Ferrara. Posti,
-            servizi e orari sono trascritti dalle fonti pubbliche citate e possono cambiare senza preavviso.
-          </p>
-          <div className="actions">
-            <button className="btn" type="button" onClick={onClose}>Torna alla mappa</button>
-          </div>
+          <footer className="detail-footer">
+            <p className="detail-disclaimer">
+              Ferrara Study Map è un progetto indipendente e non è un servizio ufficiale dell&apos;Università degli Studi di Ferrara. Posti,
+              servizi e orari sono trascritti dalle fonti pubbliche citate e possono cambiare senza preavviso.
+            </p>
+            <div className="actions detail-footer-actions">
+              <button className="btn" type="button" onClick={onClose}>Torna alla mappa</button>
+            </div>
+          </footer>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 # Ferrara Study Map — identità visiva e marchio
 
-Documento di riferimento per il marchio e il sistema visivo introdotti nel restyling del 18 dicembre 2026.
+Documento di riferimento per il marchio e il sistema visivo introdotti nel restyling del 18 dicembre 2026 e aggiornati con il design language v3 «Quiet map» (revisione 15, 19/12/2026).
 
 ## 1. Concept
 
@@ -100,12 +100,12 @@ Favicon, icone PWA e immagine Open Graph restano nella variante chiara: sono ele
 
 | Font | Licenza | File | Uso |
 | --- | --- | --- | --- |
-| **Inter** (variabile, 100–900) | SIL Open Font License 1.1 — `public/fonts/OFL-Inter.txt` | `public/fonts/inter-latin-var.woff2` (48 KB, subset latino) | Testo dell'interfaccia, etichette, pulsanti, dati |
-| **Instrument Serif** (400, normale e corsivo) | SIL Open Font License 1.1 — `public/fonts/OFL-InstrumentSerif.txt` | `public/fonts/instrument-serif-latin.woff2` (21 KB), `instrument-serif-latin-italic.woff2` (22 KB) | Wordmark, titoli delle schede e dei luoghi, numeri grandi (valutazione) |
+| **Inter** (variabile, 100–900) | SIL Open Font License 1.1 — `public/fonts/OFL-Inter.txt` | `public/fonts/inter-latin-var.woff2` (48 KB, subset latino) | **Tutta la UI** (revisione 15): titoli, sezioni, testi, numeri, etichette, pulsanti, dati |
+| **Instrument Serif** (400, normale e corsivo) | SIL Open Font License 1.1 — `public/fonts/OFL-InstrumentSerif.txt` | `public/fonts/instrument-serif-latin.woff2` (21 KB), `instrument-serif-latin-italic.woff2` (22 KB) | **Solo wordmark del marchio «Ferrara Study Map»** (revisione 15; prima anche titoli e valutazione) |
 
 I font sono **auto-ospitati** (nessun CDN, nessuna richiesta a terze parti), con `font-display: swap` e preload dei due file principali in `index.html`. La licenza OFL consente l'uso e la ridistribuzione; i file di licenza sono serviti in `public/fonts/`.
 
-La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter per tutto il resto; il corsivo serif non è usato nell'interfaccia corrente (file pronto per usi editoriali futuri).
+La gerarchia (revisione 15): **Inter per tutto**, con h1 28/650, `.section-title` 17/650, corpo 15, meta 13; **Instrument Serif solo per il wordmark**. Niente uppercase, letter-spacing o trattini decorativi; il corsivo serif non è usato nell'interfaccia corrente (file pronto per usi editoriali futuri).
 
 ### Scala tipografica (chiusa, 8 dimensioni)
 
@@ -122,9 +122,24 @@ La gerarchia: display serif per i titoli (marchio, luogo, sezione Info), Inter p
 
 La radice cresce a 16,5 / 17,5 / 18,5 px su schermi ≥ 1600 / 2000 / 2400 px, così l'intera scala si adatta ai monitor grandi. All'interno della mappa, la riga statica di credito `.map-credit` usa 11 px (il minimo della scala; nessun cerchio «i» né controllo attribuzione MapLibre).
 
-### Raggi
+### Raggi (revisione 15)
 
-Sei valori, tutti da token: `--radius-xs` 10 px, `--radius-sm` 12 px, `--radius` 16 px, `--radius-lg` 22 px, `--radius-xl` 28 px, `--radius-pill` 999 px; i cerchi (punti di stato, pulsanti tondi, avatar) usano `50%`. Nessun raggio ad hoc.
+Token ridotti: `--radius-xs` 8 px, `--radius-sm` 10 px, `--radius` 14 px, `--radius-lg` 20 px, `--radius-xl` 24 px, `--radius-pill` 999 px; forme effettive 10/14/20/22 px + `50%` (cerchi, punti di stato, avatar): 9–10 raggi distinti, da 12. Nessun raggio ad hoc.
+
+## 8. Design language v3 «Quiet map» (revisione 15, 19/12/2026)
+
+Richiesta del committente: «migliora tutto il progetto in modo che non sembri ai generato, rendi la ui più semplice e le info non essenziali nascondile in sottogruppi o organizza meglio in generale la ui deve essere pulita». La design review indipendente (`docs/reviews/DESIGN_REVIEW_BEFORE.md`) misura la baseline 00:03: **6,5/10 prodotto, 5,5/10 «non sembra generato»**; l'AFTER (`DESIGN_REVIEW_AFTER.md`, build 00:46) dà **8,5/10 prodotto, 8/10 «non-sembra-generato»**, APPROVATO con 3 P1 e 2 P2; i P1 e il credito con POI sono applicati nella build finale 00:58. **Il marchio e la palette non cambiano**: logo, tessera, crema, terracotta e token di colore restano quelli delle sezioni 1–4 (test contrasto verdi).
+
+| Aspetto | Prima (rev. 9–14) | Dopo (rev. 15 «Quiet map») |
+| --- | --- | --- |
+| Tipografia | Serif display in 7 ruoli (marchio, titoli, valutazione); micro-label 11 px uppercase con trattino terracotta | **Inter per tutta la UI** (h1 28/650, `.section-title` 17/650, corpo 15, meta 13); **Instrument Serif solo wordmark**; 0 uppercase, 0 letter-spacing, 0 trattini decorativi |
+| Superfici | Vetro/blur (20 `backdrop-filter`), 12 gradienti decorativi, 41 ombre | **Superfici solide** (0 blur sul foglio, 0 gradienti decorativi); ombre: **1 soft + sheet**; hairline `--line` |
+| Accento | Terracotta su pillole, bordi, etichette, gradienti | **Terracotta solo su CTA e barretta della tab attiva**; stati come pallino+testo (niente fondi colorati) |
+| Forme | 6 token, 14 forme, 12 raggi; pillole piene 999 px (18 in mappa) | Token 8/10/14/20/24/999; forme 10/14/20/22 + `50%`; **0 pillole piene**; classi condivise `.group`/`.segmented`/`.kv`/`.btn`/`.chip`/`.field`/`.notice`/`.actions`/`.empty`/`.pill` |
+| Gerarchia e densità | Header 226 px (26,8%), filtri su 2 righe, Info 10 sezioni/998 parole/5,74 schermate, dettaglio 3,16 schermate | Header 172 px (390), 153 (320 e 360×640), 180 (colonna), 109 (orizzontale); filtri 1 riga; Info 5 gruppi/1,49 schermate (174 parole visibili); dettaglio 1 CTA + 5 sottogruppi/1,87 schermate (99 parole) |
+| Componenti | Card 105,8 px/~25 parole; tabella admin 760 px con scroll; POI sopra foglio+credito | Card 108–131 px, foto 56, meta «Categoria · Via», posti filtrati; admin a schede sotto 760 px; POI senza doppio pannello, credito visibile |
+
+**Regole d'uso v3**: un solo accento terracotta per schermata (CTA primaria o barretta tab); niente decorazione senza funzione; i contenuti secondari stanno in `<details>`/`.group` (Orari e «Come funziona» restano aperti); i testi legali/privacy non vengono rimossi, solo raggruppati. Dettagli e misure in `docs/QA.md` §20, `docs/ARCHITECTURE.md` §«Redesign UI «Quiet map»», `docs/reviews/DESIGN_REVIEW_AFTER.md`.
 
 ## 7. Proprietà
 

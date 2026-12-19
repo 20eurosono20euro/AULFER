@@ -109,6 +109,10 @@ test.describe("Hardening pre-pubblicazione: ricerca, filtri e copy", () => {
     // ---- Info: privacy e accessibilita ----
     await page.goto(ORIGIN() + "/#/info");
     await expect(page.locator(".info-card").first()).toBeVisible({ timeout: 20_000 });
+    // I contenuti non essenziali sono in sottogruppi richiudibili: per leggere
+    // tutto il testo si aprono i gruppi (come farebbe chi cerca una risposta).
+    await page.locator(".info-card").evaluateAll((elements) => elements.forEach((element) => { (element as HTMLDetailsElement).open = true; }));
+    await page.waitForTimeout(220);
     const info = (await page.locator("body").innerText()).toLowerCase();
     expect(info, "niente affermazioni false sull IP pseudonimizzato").not.toContain("pseudonimizzata");
     expect(info, "Cloudflare/Turnstile ricevono l IP in chiaro").toContain("indirizzo ip in chiaro");

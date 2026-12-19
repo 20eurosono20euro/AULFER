@@ -195,6 +195,9 @@ export function App() {
   // Elenco effettivamente mostrato: su "Mappa" il chip "Aperto ora" restringe
   // agli aperti; su "Aperto" la lista e gestita sopra (aperti + chiusi).
   const shown = tab === "aperto" ? filtered : filters.onlyOpen ? openNow : filtered;
+  // Posti e conteggio seguono l elenco effettivamente mostrato (prima il
+  // sottotitolo restava «18 luoghi · 1.635 posti» anche con i filtri attivi).
+  const shownSeats = useMemo(() => shown.reduce((sum, item) => sum + (item.venue.seatsTotal ?? 0), 0), [shown]);
 
   const selectedId = detailId;
 
@@ -257,7 +260,6 @@ export function App() {
     setAskLocation(true);
   };
 
-  const totalSeats = useMemo(() => venues.reduce((sum, venue) => sum + venue.seatsTotal, 0), []);
 
   if (tab === "admin") {
     return <AdminPage onClose={() => navigate("mappa")} />;
@@ -337,15 +339,15 @@ export function App() {
           <InfoPage themeMode={themeMode} onThemeMode={setThemeMode} resolvedTheme={resolvedTheme} />
         ) : (
           <>
-            <AppBar filters={filters} onChange={setFilters} resultCount={shown.length} hideOnlyOpen={tab === "aperto"} />
+            <AppBar filters={filters} onChange={setFilters} hideOnlyOpen={tab === "aperto"} />
             <BottomSheet
               snap={snap}
               onSnap={setSnap}
-              title={tab === "aperto" ? "Aperto adesso" : "Dove studiare"}
+              title={tab === "aperto" ? "Aperto adesso" : "Sale studio"}
               subtitle={
                 tab === "aperto"
                   ? (openNow.length === 1 ? "1 sede aperta" : openNow.length + " sedi aperte") + " · " + clock
-                  : (filtered.length === 1 ? "1 luogo" : filtered.length + " luoghi") + " · " + formatInteger(totalSeats) + " posti"
+                  : (shown.length === 1 ? "1 luogo" : shown.length + " luoghi") + " · " + formatInteger(shownSeats) + " posti"
               }
             >
               {tab === "aperto" ? (

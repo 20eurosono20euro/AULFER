@@ -60,9 +60,13 @@ for (const dir of [...prodDirs, ...workboxDirs]) {
 const packages = [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
 
 const lines = [];
-const today = new Date().toISOString().slice(0, 10);
+// Data di generazione FISSA: le notice dipendono solo dalle versioni dei
+// pacchetti, non dal giorno in cui gira il controllo. Con la data di oggi
+// (UTC) `npm run notices:check` falliva al cambio di data (e la CI con esso).
+// Aggiornala quando rigeneri davvero le notice.
+const NOTICES_DATE = "2026-12-19";
 lines.push("FERRARA STUDY MAP — THIRD-PARTY NOTICES / LICENZE DI TERZE PARTI");
-lines.push("Generato il " + today + " da scripts/build-third-party-notices.mjs — non modificare a mano.");
+lines.push("Generato il " + NOTICES_DATE + " da scripts/build-third-party-notices.mjs — non modificare a mano.");
 lines.push("");
 lines.push("Questo file raccoglie le licenze del software e dei dati di terze parti distribuiti con la PWA");
 lines.push("Ferrara Study Map. Il codice del progetto e rilasciato con licenza MIT (vedi LICENSE).");

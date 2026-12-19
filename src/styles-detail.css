@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Ferrara Study Map — Scheda sede (dettaglio)
+   Design v3 "Quiet map": superfici solide, hairline, Inter, terracotta solo
+   per l azione primaria e gli indicatori attivi. Caricato dopo styles.css:
+   usa i token e le classi condivise, definisce solo cio che e della scheda.
+   ========================================================================== */
+
+/* ---------- Barra superiore: carta piena, hairline, controlli allineati ---------- */
+.detail .detail-head {
+  display: block; padding: 0; min-height: 0; max-width: none; width: auto; margin: 0;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.detail .detail-head-inner {
+  display: flex; align-items: center; gap: 4px;
+  max-width: 760px; margin: 0 auto; min-height: 56px;
+  padding: calc(var(--safe-t) + 6px) calc(7px + var(--safe-r)) 6px calc(7px + var(--safe-l));
+}
+.detail .detail-head-gap { flex: 1; }
+
+/* ---------- Corpo e ingresso dei contenuti ---------- */
+.detail .detail-scroll { background: var(--paper); }
+.detail .detail-body { padding: 18px 18px calc(38px + var(--safe-b)); max-width: 760px; }
+.detail .detail-title { overflow-wrap: anywhere; animation: rise-in 420ms var(--ease-out) both; }
+.detail .detail-sub { margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.detail .detail-panel { animation: rise-in 320ms var(--ease-out) both; }
+
+/* ---------- Hero: foto con angoli tondi, nessuna ombra, credito sotto ---------- */
+.detail .hero { margin: 0 0 20px; padding: 0; border-radius: 22px; }
+.detail .hero-zoom {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0;
+  border-radius: 22px; overflow: hidden; background: var(--surface-2); cursor: zoom-in;
+}
+.detail .hero img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; animation: hero-in 620ms var(--ease-out) both; }
+.detail .hero-zoom:focus-visible { outline: 2.5px solid var(--brick); outline-offset: 2px; }
+.detail .hero-credit { display: block; margin-top: 8px; padding: 0 2px; font-size: var(--fs-11); line-height: 1.45; color: var(--muted); }
+
+/* ---------- Intestazione: stato, azioni, avvisi ---------- */
+.detail .detail-status { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 12px; }
+.detail .detail-status-text { font-size: var(--fs-13); line-height: 1.45; color: var(--muted); }
+.detail .detail-actions { margin-top: 18px; gap: 8px; }
+.detail .detail-notice { margin-top: 12px; }
+.detail .segmented { margin-top: 24px; }
+
+/* ---------- Sezioni: una cosa importante per schermata, separate da hairline ---------- */
+.detail .section { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.detail .section > .group { margin-top: 16px; }
+.detail .section-note { margin-top: 10px; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+
+/* ---------- Orari: settimana compatta, oggi con pallino terracotta ---------- */
+.detail .week { width: 100%; border-collapse: collapse; font-size: var(--fs-15); font-variant-numeric: tabular-nums; }
+.detail .week th, .detail .week td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; background: transparent; }
+.detail .week th { width: 88px; text-align: left; font-size: var(--fs-15); font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+.detail .week td { text-align: right; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.detail .week td.week-closed { color: var(--muted); font-weight: 400; }
+.detail .week tr:last-child th, .detail .week tr:last-child td { border-bottom: 0; }
+.detail .week tr.today th, .detail .week tr.today td { color: var(--ink); font-weight: 650; }
+.detail .week tr.today th::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px;
+  border-radius: 50%; background: var(--brick); vertical-align: 2px;
+}
+.detail .week-notes { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.detail .week-note { font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+
+/* ---------- Sottogruppi: gruppi chiusi e contenuto interno ---------- */
+.detail .detail-groups { margin-top: 28px; }
+.detail .group-body { padding-bottom: 18px; }
+.detail .group-body > * + * { margin-top: 0; }
+.detail .group-label { margin: 16px 0 6px; font-size: var(--fs-13); font-weight: 650; line-height: 1.4; color: var(--ink-soft); }
+.detail .group-body > .group-label:first-child { margin-top: 0; }
+.detail .group-text { font-size: var(--fs-13); line-height: 1.6; color: var(--ink-soft); }
+.detail .group-note { margin-top: 14px; color: var(--muted); }
+.detail .kv { gap: 9px 14px; margin: 0; }
+.detail .kv dd { font-size: var(--fs-15); line-height: 1.45; color: var(--ink); }
+.detail .kv-sub { display: block; margin-top: 3px; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); }
+
+/* Fonti, posizione e crediti foto (dentro "Dati e verifiche") */
+.detail .source-list { display: flex; flex-direction: column; gap: 10px; }
+.detail .source-row a { font-size: var(--fs-15); font-weight: 500; overflow-wrap: anywhere; }
+.detail .source-date { display: block; margin-top: 1px; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); }
+.detail .photo-credits { display: flex; flex-direction: column; gap: 3px; font-size: var(--fs-13); line-height: 1.6; color: var(--ink-soft); }
+.detail .photo-credits a { overflow-wrap: anywhere; }
+
+/* ---------- Spazi e postazioni ---------- */
+.detail .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: var(--fs-15); color: var(--ink); font-variant-numeric: tabular-nums; }
+.detail .fact { display: inline-flex; align-items: center; gap: 6px; }
+.detail .fact svg { flex: none; color: var(--muted); }
+.detail .room-list { margin-top: 14px; border-top: 1px solid var(--line); }
+.detail .room-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.detail .room-row:last-child { border-bottom: 0; }
+.detail .room-name { font-size: var(--fs-15); font-weight: 500; line-height: 1.4; color: var(--ink); }
+.detail .room-meta { font-size: var(--fs-13); line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Servizi: icona, nome, nota, valore con pallino di stato ---------- */
+.detail .svc-list { display: flex; flex-direction: column; }
+.detail .svc-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.detail .svc-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.detail .svc-icon { display: inline-flex; flex: none; margin-top: 2px; color: var(--muted); }
+.detail .svc-label { flex: 1; min-width: 0; }
+.detail .svc-name { display: block; font-size: var(--fs-15); font-weight: 500; line-height: 1.4; color: var(--ink); }
+.detail .svc-note { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.detail .svc-value { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-top: 1px; font-size: var(--fs-13); font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; }
+.detail .svc-value.no { color: var(--ink-soft); }
+.detail .svc-value.unknown { color: var(--muted); font-weight: 500; }
+.detail .svc-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--open); }
+.detail .svc-value.partial .svc-dot { background: var(--soon); }
+.detail .svc-value.no .svc-dot { background: var(--closed); }
+
+/* ---------- Contatti ---------- */
+.detail .contact-link { display: inline-flex; align-items: flex-start; gap: 7px; font-weight: 500; }
+.detail .contact-link svg { flex: none; margin-top: 3px; color: var(--muted); }
+.detail .contact-link span { min-width: 0; overflow-wrap: anywhere; }
+.detail .venue-notes { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.detail .venue-notes p { font-size: var(--fs-13); line-height: 1.55; color: var(--muted); }
+
+/* ---------- Segnala un problema (dentro il gruppo richiudibile) ---------- */
+.detail .report-intro { font-size: var(--fs-15); line-height: 1.55; color: var(--ink-soft); }
+.detail .report-form .field:first-child { margin-top: 0; }
+.detail .report-privacy { margin-top: 10px; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.detail .form-error { margin-top: 10px; font-size: var(--fs-13); font-weight: 500; line-height: 1.45; color: var(--brick-dark); }
+.detail .notice-ok > svg { color: var(--open); }
+.detail .report .actions { margin-top: 14px; }
+
+/* ---------- Valutazione: media grande, barra sottile, voto personale ---------- */
+.detail .rating-loading { font-size: var(--fs-13); color: var(--muted); }
+.detail .rating-notice { margin-top: 0; }
+.detail .rating-summary { margin-top: 2px; }
+.detail .rating-scale { display: flex; align-items: baseline; gap: 8px; }
+.detail .rating-value { font-family: var(--font-sans); font-size: var(--fs-36); font-weight: 700; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.detail .rating-max { font-size: var(--fs-15); color: var(--muted); }
+.detail .rating-bar { position: relative; height: 4px; margin-top: 14px; border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; }
+.detail .rating-bar span { position: absolute; inset: 0 auto 0 0; border-radius: var(--radius-pill); background: var(--brick); transition: width 440ms var(--ease-out); }
+.detail .rating-count { margin-top: 10px; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); }
+.detail .rating-empty { font-size: var(--fs-15); line-height: 1.55; color: var(--muted); }
+.detail .rating-vote { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.detail .rating-field { margin-top: 0; }
+.detail .rating-field .lbl { margin-bottom: 4px; font-size: var(--fs-15); font-weight: 600; color: var(--ink); }
+.detail .rating-field .lbl strong { font-weight: 700; color: var(--ink); }
+.detail .rating-field input[type="range"] { height: 44px; margin: 0; }
+.detail .rating-ends { display: flex; justify-content: space-between; margin-top: -4px; padding: 0 2px; font-size: var(--fs-11); line-height: 1.4; color: var(--muted); font-variant-numeric: tabular-nums; }
+.detail .rating-vote .actions { margin-top: 14px; }
+.detail .rating-saved { display: inline-flex; align-items: center; align-self: center; gap: 6px; font-size: var(--fs-13); font-weight: 600; color: var(--ink); }
+.detail .rating-saved .dot { background: var(--open); }
+.detail .rating-error { margin-top: 10px; font-size: var(--fs-13); line-height: 1.45; color: var(--brick-dark); }
+.detail .rating-note { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 1.6; color: var(--muted); }
+
+/* ---------- Chiusura: disclaimer breve e ritorno alla mappa ---------- */
+.detail .detail-footer { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.detail .detail-disclaimer { font-size: var(--fs-11); line-height: 1.6; color: var(--muted); }
+.detail .detail-footer-actions { margin-top: 14px; }
+
+/* ---------- Lightbox foto (dialog modale con focus trap nel TSX) ---------- */
+.detail .lightbox {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--safe-t) + 64px) 14px calc(var(--safe-b) + 48px);
+  background: #14110f; animation: fade-in 200ms var(--ease);
+}
+.detail .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-sm); animation: zoom-in 320ms var(--ease-out) both; }
+@keyframes zoom-in { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.detail .lightbox-close { position: absolute; top: calc(var(--safe-t) + 12px); right: calc(12px + var(--safe-r)); z-index: 1; background: var(--inverse-bg); color: var(--inverse-ink); border-color: transparent; }
+.detail .lightbox-close:hover { background: var(--inverse-bg); color: var(--inverse-ink); border-color: transparent; }
+.detail .lightbox-credit { position: absolute; left: 16px; right: 16px; bottom: calc(var(--safe-b) + 14px); font-size: var(--fs-11); line-height: 1.45; color: rgba(255, 255, 255, 0.84); text-align: center; }
+.detail .lightbox :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------- Schermi con spazio orizzontale: barra e corpo allineati a 760 px ---------- */
+@media (min-width: 760px), (orientation: landscape) and (max-height: 620px) {
+  .detail .detail-head-inner { padding: calc(var(--safe-t) + 10px) calc(13px + var(--safe-r)) 8px calc(13px + var(--safe-l)); }
+  .detail .detail-body { padding: 24px 24px 48px; }
+  .detail .hero { margin-bottom: 24px; }
+}
+
+/* ---------- Rifinitura lead: gruppi Spazi e servizi / Contatti ---------- */
+.detail .detail-groups { margin-top: 24px; }
+.detail .detail-groups > .group:first-child { border-top: 1px solid var(--line); }
+.detail .group-body .facts { margin-top: 2px; }
+.detail .group-body .room-list { margin-top: 10px; }
+.detail .group-body .svc-list { margin-top: 2px; }
+.detail .group-body .svc-row:last-child { padding-bottom: 0; }
+.detail .group-body .contact-kv { margin-top: 2px; }
+.detail .group-body .venue-notes { margin-top: 14px; padding-top: 12px; }
+.detail .group-label + .facts, .detail .group-label + .svc-list { margin-top: 4px; }
+@media (min-width: 760px) {
+  /* La foto resta un ricordo, non domina la scheda: 560 px. */
+  .detail .hero { max-width: 560px; }
+}

@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiError, sendReport } from "../lib/api";
 import { loadTurnstile, turnstileEnabled, TURNSTILE_SITE_KEY, type TurnstileApi } from "../lib/turnstile";
-import { AlertIcon } from "./icons";
+import { AlertIcon, CheckIcon } from "./icons";
 
+/**
+ * Modulo di segnalazione. Vive dentro il gruppo richiudibile "Segnala un problema"
+ * della scheda sede: il titolo del gruppo fa da intestazione, quindi qui non
+ * serve un h2. Il flusso resta quello di sempre: Apri il modulo -> textarea ->
+ * Invia segnalazione -> Segnalazione registrata.
+ */
 export function ReportForm({ venueId, venueName }: { venueId: string | null; venueName: string | null }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -16,6 +22,7 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
   const widgetRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
   const apiRef = useRef<TurnstileApi | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     if (!open || !turnstileEnabled()) return;
@@ -55,6 +62,12 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
     };
   }, [open]);
 
+  // All apertura del modulo il focus va alla textarea: il pulsante che lo apre
+  // sparisce e chi usa la tastiera non resta senza punto di partenza.
+  useEffect(() => {
+    if (open && state !== "done") textareaRef.current?.focus();
+  }, [open, state]);
+
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (message.trim().length < 10) {
@@ -83,10 +96,9 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
 
   if (state === "done") {
     return (
-      <section className="section">
-        <h2 className="section-title">Segnala un problema</h2>
-        <div className="notice" style={{ background: "var(--open-bg)", color: "var(--open)" }}>
-          <AlertIcon size={16} />
+      <div className="report">
+        <div className="notice notice-ok" role="status">
+          <CheckIcon size={16} />
           <div>
             <strong>Segnalazione registrata.</strong>
             <p>Grazie: verrà controllata prima di aggiornare gli orari o i servizi{venueName ? " di " + venueName : ""}.</p>
@@ -95,68 +107,71 @@ export function ReportForm({ venueId, venueName }: { venueId: string | null; ven
         <div className="actions">
           <button className="btn" type="button" onClick={() => { setState("idle"); setOpen(true); }}>Invia un&apos;altra segnalazione</button>
         </div>
-      </section>
+      </div>
+    );
+  }
+
+  if (!open) {
+    return (
+      <div className="report">
+        <p className="report-intro">
+          Orari cambiati, sala chiusa, servizio non più disponibile? Scrivilo qui: la segnalazione viene verificata sulla fonte ufficiale prima di
+          modificare i dati.
+        </p>
+        <div className="actions">
+          <button className="btn" type="button" onClick={() => setOpen(true)}>
+            <AlertIcon size={17} />
+            Apri il modulo
+          </button>
+        </div>
+      </div>
     );
   }
 
   return (
-    <section className="section">
-      <h2 className="section-title">Segnala un problema</h2>
-      {!open ? (
-        <>
-          <p className="small muted">Orari cambiati, sala chiusa, servizio non più disponibile? Scrivilo qui: la segnalazione viene verificata sulla fonte ufficiale prima di modificare i dati.</p>
-          <div className="actions">
-            <button className="btn" type="button" onClick={() => setOpen(true)}>
-              <AlertIcon size={17} />
-              Apri il modulo
-            </button>
-          </div>
-        </>
-      ) : (
-        <form onSubmit={submit} noValidate>
-          <label className="field">
-            <span className="lbl">Cosa non è più corretto?</span>
-            <textarea
-              value={message}
-              maxLength={1200}
-              onChange={(event) => setMessage(event.target.value)}
-              placeholder="Esempio: il 15 gennaio la sala era chiusa anche se risultava aperta."
-              required
-            />
-          </label>
-          <label className="field">
-            <span className="lbl">Contatto facoltativo (email)</span>
-            <input
-              type="email"
-              value={contact}
-              maxLength={160}
-              onChange={(event) => setContact(event.target.value)}
-              placeholder="Solo se vuoi essere ricontattato"
-              autoComplete="email"
-            />
-          </label>
-          {turnstileEnabled() ? (
-            <div className="turnstile-box">
-              <div ref={widgetRef} />
-              {widgetError ? (
-                <p className="tiny" role="alert" style={{ color: "var(--brick-dark)" }}>{widgetError}</p>
-              ) : !widgetReady ? (
-                <p className="tiny muted">Verifica anti-spam in caricamento…</p>
-              ) : null}
-            </div>
+    <form className="report-form" onSubmit={submit} noValidate>
+      <label className="field">
+        <span className="lbl">Cosa non è più corretto?</span>
+        <textarea
+          ref={textareaRef}
+          value={message}
+          maxLength={1200}
+          onChange={(event) => setMessage(event.target.value)}
+          placeholder="Esempio: il 15 gennaio la sala era chiusa anche se risultava aperta."
+          required
+        />
+      </label>
+      <label className="field">
+        <span className="lbl">Contatto facoltativo (email)</span>
+        <input
+          type="email"
+          value={contact}
+          maxLength={160}
+          onChange={(event) => setContact(event.target.value)}
+          placeholder="Solo se vuoi essere ricontattato"
+          autoComplete="email"
+        />
+      </label>
+      {turnstileEnabled() ? (
+        <div className="turnstile-box">
+          <div ref={widgetRef} />
+          {widgetError ? (
+            <p className="tiny form-error" role="alert">{widgetError}</p>
+          ) : !widgetReady ? (
+            <p className="tiny muted">Verifica anti-spam in caricamento…</p>
           ) : null}
-          {error ? <p className="small" style={{ color: "var(--brick-dark)", marginTop: 8 }}>{error}</p> : null}
-          <p className="tiny muted" style={{ marginTop: 8 }}>
-            Non inserire dati personali non necessari. Le segnalazioni sono conservate per 180 giorni e non vengono pubblicate automaticamente.
-          </p>
-          <div className="actions">
-            <button className="btn btn-primary" type="submit" disabled={state === "sending"}>
-              {state === "sending" ? "Invio…" : "Invia segnalazione"}
-            </button>
-            <button className="btn" type="button" onClick={() => setOpen(false)} disabled={state === "sending"}>Annulla</button>
-          </div>
-        </form>
-      )}
-    </section>
+        </div>
+      ) : null}
+      {error ? <p className="form-error" role="alert">{error}</p> : null}
+      <p className="report-privacy">
+        Non inserire dati personali non necessari. Le segnalazioni sono conservate per 180 giorni e non vengono pubblicate automaticamente.
+      </p>
+      <div className="actions">
+        <button className="btn btn-primary" type="submit" disabled={state === "sending"}>
+          {state === "sending" ? "Invio…" : "Invia segnalazione"}
+        </button>
+        <button className="btn" type="button" onClick={() => setOpen(false)} disabled={state === "sending"}>Annulla</button>
+      </div>
+    </form>
   );
 }

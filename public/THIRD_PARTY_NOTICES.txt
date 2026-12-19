@@ -1,5 +1,5 @@
 FERRARA STUDY MAP — THIRD-PARTY NOTICES / LICENZE DI TERZE PARTI
-Generato il 2026-12-18 da scripts/build-third-party-notices.mjs — non modificare a mano.
+Generato il 2026-12-19 da scripts/build-third-party-notices.mjs — non modificare a mano.
 
 Questo file raccoglie le licenze del software e dei dati di terze parti distribuiti con la PWA
 Ferrara Study Map. Il codice del progetto e rilasciato con licenza MIT (vedi LICENSE).

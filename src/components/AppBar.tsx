@@ -14,11 +14,10 @@ const ALL: VenueCategory[] = ["biblioteca", "dipartimento", "sede-esterna"];
 export function AppBar(props: {
   filters: Filters;
   onChange: (next: Filters) => void;
-  resultCount: number;
   /** Sulla tab "Aperto" il filtro "Aperto ora" e implicito: il chip non serve. */
   hideOnlyOpen?: boolean;
 }) {
-  const { filters, onChange, resultCount, hideOnlyOpen = false } = props;
+  const { filters, onChange, hideOnlyOpen = false } = props;
   const headerRef = useRef<HTMLElement | null>(null);
 
   // L altezza reale dell intestazione (che cambia con font, lingua e larghezza)
@@ -49,10 +48,10 @@ export function AppBar(props: {
   return (
     <header className="appbar" ref={headerRef}>
       <div className="brand">
-        <BrandMark size={34} />
+        <BrandMark size={30} />
         <div className="brand-text">
           <span className="brand-title">Ferrara Study Map</span>
-          <span className="brand-sub">Sale studio · {resultCount === 1 ? "1 luogo" : resultCount + " luoghi"}</span>
+          <span className="brand-sub">Ferrara · sale studio</span>
         </div>
       </div>
 

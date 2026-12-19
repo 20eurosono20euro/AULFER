@@ -8,10 +8,10 @@ const LABELS: Record<Status["kind"], string> = {
   expired: "Orario scaduto",
 };
 
-export function StatusPill({ status, short = false }: { status: Status; short?: boolean }) {
+export function StatusPill({ status, short = false, title }: { status: Status; short?: boolean; title?: string }) {
   const className = "pill pill-" + (status.kind === "closing-soon" ? "soon" : status.kind);
   return (
-    <span className={className}>
+    <span className={className} title={title}>
       <span className="dot" aria-hidden="true" />
       <span>{short ? LABELS[status.kind] : status.label}</span>
     </span>

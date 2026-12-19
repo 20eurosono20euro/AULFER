@@ -113,6 +113,9 @@ test.describe('Dettaglio sede: tab, voto e segnalazione', () => {
     await page.setExtraHTTPHeaders({ 'x-forwarded-for': '203.0.113.' + (10 + Math.floor(Math.random() * 200)) });
     await openVenue(page, TEXT_VENUE);
 
+    // Il modulo e in un sottogruppo richiudibile: prima si apre il gruppo.
+    await page.locator('summary', { hasText: 'Segnala un problema' }).click();
+    await page.waitForTimeout(180);
     await page.getByRole('button', { name: 'Apri il modulo' }).click();
     const textarea = page.locator('textarea');
     await expect(textarea).toBeVisible();

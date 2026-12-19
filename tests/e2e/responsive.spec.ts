@@ -95,12 +95,14 @@ async function boxes(page: Page) {
       if (tr.right > br.right + 1) cardIssues.push("titolo fuori corpo: " + (title.textContent ?? "").slice(0, 28));
       if (title.scrollWidth > title.clientWidth + 1) cardIssues.push("titolo tagliato: " + (title.textContent ?? "").slice(0, 28));
     }
-    // Chip dei filtri: quali sono interamente visibili nella viewport.
+    // Chip dei filtri: quali sono interamente visibili nella riga (che puo
+    // scorrere e, in colonna, e ritagliata dal pannello).
+    const chipRow = document.querySelector(".chips");
+    const clip = chipRow ? chipRow.getBoundingClientRect() : { left: 0, right: window.innerWidth };
     const chips = Array.from(document.querySelectorAll(".chips .chip")).map((el) => {
       const r = el.getBoundingClientRect();
-      return { text: (el.textContent ?? "").trim(), w: r.width, visibleW: Math.max(0, Math.min(r.right, window.innerWidth) - Math.max(r.x, 0)) };
+      return { text: (el.textContent ?? "").trim(), w: r.width, visibleW: Math.max(0, Math.min(r.right, clip.right) - Math.max(r.x, clip.left)) };
     });
-    const chipRow = document.querySelector(".chips");
     const chipScroll = chipRow ? { left: chipRow.scrollLeft, max: chipRow.scrollWidth - chipRow.clientWidth } : null;
     // Bersagli dei controlli mappa.
     const tap = (selector: string) => { const el = document.querySelector(selector); if (!el) return null; const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; };
@@ -138,8 +140,6 @@ for (const viewport of MATRIX) {
   const shortLandscape = isShortLandscape(viewport.width, viewport.height);
   // Filtri: vanno a capo (tutti visibili) tranne che in orizzontale compatto e a <= 359 px,
   // dove restano in una riga con scorrimento, sfumatura, rotella e focus da tastiera.
-  const scrollChips = shortLandscape || (!side && viewport.width < 360);
-  const allChipsFit = !scrollChips;
 
   test.describe("viewport " + size, () => {
     test.use({ viewport: viewport, reducedMotion: "reduce" });
@@ -215,19 +215,20 @@ for (const viewport of MATRIX) {
         expect(m.firstCard.full, "prima scheda intera: " + Math.round(m.firstCard.visible) + "/" + Math.round(m.firstCard.h) + " px").toBe(true);
       }
 
-      // Chip dei filtri: tutte visibili dove c e spazio; su schermi stretti e in
-      // orizzontale "Tutti" e "Aperto ora" sono visibili e la riga scorre.
+      // Chip dei filtri (design v3): una sola riga scorrevole a ogni larghezza.
+      // "Tutti" e "Aperto ora" restano sempre interamente visibili; le categorie
+      // oltre il bordo si raggiungono scorrendo la riga.
       const chipText = m.chips.map((c) => c.text).join(" | ");
       expect(chipText, "cinque filtri").toContain("Aperto ora");
       const fully = (label: string) => { const c = m.chips.find((item) => item.text === label); return !!c && c.visibleW >= c.w - 1; };
       expect(fully("Tutti"), "chip Tutti visibile").toBe(true);
       expect(fully("Aperto ora"), "chip Aperto ora visibile a ogni viewport").toBe(true);
-      if (allChipsFit) {
-        const hiddenChips = m.chips.filter((c) => c.visibleW < c.w - 1).map((c) => c.text);
-        expect(hiddenChips, "tutti i filtri visibili senza scorrere").toEqual([]);
-      } else {
+      const hiddenChips = m.chips.filter((c) => c.visibleW < c.w - 1).map((c) => c.text);
+      if (hiddenChips.length > 0) {
         expect(m.chipScroll, "riga filtri scorrevole").not.toBeNull();
         if (m.chipScroll) expect(m.chipScroll.max, "la riga filtri ha contenuto oltre il bordo").toBeGreaterThan(0);
+      } else if (m.chipScroll) {
+        expect(m.chipScroll.max, "senza chip nascosti la riga non scorre").toBeLessThanOrEqual(0);
       }
 
       // Il credito dati non deve mai sovrapporsi a controlli, zoom, intestazione,

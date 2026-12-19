@@ -25,7 +25,7 @@ jobs:
         run: npm run build
       - name: Installa Chromium per Playwright
         run: npx playwright install --with-deps chromium
-      - name: Backend Cloudflare (Pages Functions + D1 locale, 47 verifiche)
+      - name: Backend Cloudflare (Pages Functions + D1 locale, 50 verifiche)
         run: npm run test:worker
       - name: Suite end-to-end (203 test)
         run: npx playwright test --reporter=github,line

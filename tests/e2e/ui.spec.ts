@@ -162,14 +162,16 @@ test.describe("Rifinitura UI: segnaposto, transizioni, placeholder", () => {
           segThumb: g(".segmented", "::before")?.transform,
           segThumbWidth: g(".segmented", "::before")?.width,
           tabPill: g(".tab[aria-current]", "::before")?.animationName,
-          tabPillBackground: g(".tab[aria-current]", "::before")?.backgroundColor,
+          tabPillDisplay: g(".tab[aria-current]", "::before")?.display,
+          tabActiveBg: g(".tab[aria-current]")?.backgroundColor,
         };
       });
       expect(open.titleAnimation, "ingresso progressivo del titolo").toBe("rise-in");
       expect(open.heroAnimation, "zoom leggero della foto hero").toBe("hero-in");
       expect(open.heroRadius, "hero con angoli inferiori arrotondati").toBe("22px");
-      expect(open.tabPill, "pillola attiva della tabbar animata").toBe("tab-pop");
-      expect(open.tabPillBackground, "pillola attiva con sfondo tenue").toBe("rgb(247, 235, 228)");
+      // In colonna la tab attiva e una superficie tenue (niente pillola animata).
+      expect(open.tabPillDisplay, "in colonna niente barretta animata").toBe("none");
+      expect(open.tabActiveBg, "tab attiva in colonna con sfondo tenue").toBe("rgb(243, 237, 228)");
       expect(open.segThumb, "cursore del segmentato presente").not.toBeNull();
       expect(open.segThumbWidth).not.toBe("auto");
 
@@ -187,12 +189,16 @@ test.describe("Rifinitura UI: segnaposto, transizioni, placeholder", () => {
       await page.goto(ORIGIN() + "/#/mappa");
       await ready(page);
       const card = page.locator(".card").first();
-      const beforeHover = await card.evaluate((element) => getComputedStyle(element).transform);
+      const cardStyle = () => card.evaluate((element) => { const cs = getComputedStyle(element); return { transform: cs.transform, border: cs.borderTopColor, bg: cs.backgroundColor }; });
+      const beforeHover = await cardStyle();
       await card.hover();
       await page.waitForTimeout(450);
-      const afterHover = await card.evaluate((element) => getComputedStyle(element).transform);
-      expect(beforeHover, "scheda a riposo senza trasformazione").toBe("none");
-      expect(afterHover, "scheda sollevata di 2 px all hover").toContain("-2)");
+      const afterHover = await cardStyle();
+      expect(beforeHover.transform, "scheda a riposo senza trasformazione").toBe("none");
+      expect(beforeHover.border, "bordo a riposo").toBe("rgb(233, 224, 213)");
+      expect(afterHover.border, "hover: bordo piu marcato").toBe("rgb(217, 204, 188)");
+      expect(afterHover.bg, "hover: superficie tenue").toBe("rgb(243, 237, 228)");
+      expect(afterHover.transform, "niente sollevamento (hover sobrio)").toBe("none");
 
       // Riduci-movimento: animazioni e transizioni azzerate.
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -227,13 +233,14 @@ test.describe("Rifinitura UI: segnaposto, transizioni, placeholder", () => {
         const element = document.querySelector(".card-photo-empty");
         if (!element) return null;
         const style = getComputedStyle(element);
-        return { color: style.color, backgroundImage: style.backgroundImage, theme: document.documentElement.dataset.theme };
+        return { color: style.color, background: style.backgroundColor, backgroundImage: style.backgroundImage, theme: document.documentElement.dataset.theme };
       });
       expect(placeholder, "almeno una scheda senza foto (placeholder)").not.toBeNull();
       expect(placeholder!.theme).toBe("dark");
-      // Prima il gradiente era chiaro fisso (#fbf1ea → #f7ebe4): icona chiara su fondo chiaro.
-      expect(placeholder!.backgroundImage, "gradiente scuro del placeholder").not.toContain("251, 241, 234");
-      expect(placeholder!.color, "icona color terracotta schiarita").toBe("rgb(224, 138, 108)");
+      // Placeholder piatto (niente gradiente): superficie tenue + icona in --muted.
+      expect(placeholder!.backgroundImage, "placeholder piatto, senza gradiente").toBe("none");
+      expect(placeholder!.color, "icona del placeholder in --muted").toBe("rgb(169, 158, 144)");
+      expect(placeholder!.background, "sfondo del placeholder in --surface-2").toBe("rgb(40, 37, 32)");
 
       // Contrasto icona/fondo del placeholder (gradiente scuro ~#33251e → #3a241c).
       const parse = (value: string): [number, number, number] => {
@@ -246,19 +253,30 @@ test.describe("Rifinitura UI: segnaposto, transizioni, placeholder", () => {
         return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
       };
       const fg = parse(placeholder!.color);
-      const bg = parse(placeholder!.backgroundImage);
+      const bg = parse(placeholder!.background);
       const ratio = (Math.max(luminance(fg), luminance(bg)) + 0.05) / (Math.min(luminance(fg), luminance(bg)) + 0.05);
       expect(ratio, "contrasto icona del placeholder nel tema scuro (>= 4,5)").toBeGreaterThanOrEqual(4.5);
 
-      // Foglio in vetro: sfondo semitrasparente + blur.
+      // Foglio solido (design v3): niente vetro ne blur, superficie --surface.
       const sheet = await page.evaluate(() => {
         const element = document.querySelector(".sheet");
         if (!element) return null;
         const style = getComputedStyle(element) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
-        return { background: style.backgroundColor, backdrop: style.backdropFilter || style.webkitBackdropFilter || "" };
+        return { background: style.backgroundColor, backdrop: style.backdropFilter || style.webkitBackdropFilter || "", border: style.borderTopColor };
       });
-      expect(sheet?.background, "foglio in vetro semitrasparente").toContain("0.95");
-      expect(sheet?.backdrop, "blur del foglio").toContain("blur");
+      expect(sheet?.background, "foglio solido in --surface (dark)").toBe("rgb(32, 30, 27)");
+      expect(sheet?.backdrop, "niente blur sul foglio").toBe("none");
+      expect(sheet?.border, "hairline superiore").toBe("rgb(58, 53, 46)");
+
+      // Tab attiva in overlay: barretta terracotta animata (dark: --brick #e08a6c).
+      const tabActive = await page.evaluate(() => {
+        const element = document.querySelector(".tab[aria-current]");
+        if (!element) return null;
+        const cs = getComputedStyle(element, "::before");
+        return { anim: cs.animationName, bg: cs.backgroundColor };
+      });
+      expect(tabActive?.anim, "barretta della tab attiva animata").toBe("tab-pop");
+      expect(tabActive?.bg, "barretta in terracotta (dark)").toBe("rgb(224, 138, 108)");
     } finally {
       await dark.close();
     }

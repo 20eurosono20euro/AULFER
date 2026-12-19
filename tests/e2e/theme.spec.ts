@@ -349,7 +349,7 @@ test.describe("Tema chiaro/scuro e 3D", () => {
       expect(m.bodyBg).toBe("rgb(22, 21, 19)");
       if (viewport.width === 390) {
         expect(m.sheetTop, "foglio a peek a 390").toBe(550);
-        expect(m.strip, "mappa visibile a 390 (324 px)").toBe(324);
+        expect(m.strip, "mappa visibile a 390 (378 px, testata compatta)").toBe(378);
       }
       if (viewport.width === 320) expect(m.sheetTop, "foglio a peek a 320").toBe(290);
     }
