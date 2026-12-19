@@ -148,3 +148,10 @@ Il marchio è un lavoro originale realizzato per questo progetto (geometria e gr
 ## 9. Revisione 17 — rifiniture UI (19/12/2026)
 
 Aggiornamenti al design language v3 senza cambiare palette né logo: **titolo del foglio «Dove studiare»** (prima «Sale studio»; brand-sub «Ferrara · sale studio» invariato; su «Aperto» resta «Aperto adesso»); **12 px** su `.brand-sub`, etichette `.tab` e `.map-3d-label` (nuovo token `--fs-12`; credito/legale/FIT restano 11 px; header invariato 172/153/180/109); empty state ricerca/filtri con scheda tenue e pulsante 44 px «Azzera ricerca e filtri»; «Aperto adesso» con 0 sedi in blocco compatto + heading «Chiuse o da verificare»; focus ring terracotta sul canvas; igiene token/CSS (rimossi 19 token chiaro / 16 scuro non usati e la regola morta `.update-banner`; i 32 token letti dai test di contrasto restano invariati); micro-polish (`::selection` terracotta tenue, anelli focus, hover, `text-wrap: balance`, `scrollbar-color`). Geometrie e contrasto invariati (0 fail; min 4,80 chiaro / 6,32 scuro). Dettagli in `docs/QA.md` §22.
+
+## 10. Revisione 18 — legenda, riapertura, icona Inquadra (19/12/2026)
+
+- **Legenda della mappa**: dialogo solido (nessun blur; card `--surface`, radius-lg, shadow-2, sfondo attenuato) con 8 righe e i colori della mappa: stati delle sedi da `MARKER_PALETTES` (verde/ambra/grigio/azzurro), parchi `#c3e0ad`/`#1a3a27` e acqua `#9fd0ec`/`#12465f` da `MAP_AREA_COLORS` (allineati a `map-style*.json`), monumenti/POI, posizione, vista 3D. Testi `--ink`, `--ink-soft`, `--muted` su `--surface`: contrasto ≥ 4,80.
+- **Riapertura in «Aperto adesso»**: «Apre lunedì alle 08:00» in `.card-next` (testo secondario `--ink-soft`, grassetto leggero, ellissi), al posto della distanza; i posti restano.
+- **Icona «Inquadra tutte le sedi»**: `FitIcon` al posto del testo «FIT» (coerenza con le altre icone dei controlli); controlli mappa = 4 (posizione, 3D, inquadra, legenda), `aria-label` invariate.
+- Palette, logo, tipografia e token restano quelli delle sezioni 1–9 (nessun token aggiunto/rimosso oltre a `--fs-12` della revisione 17).
