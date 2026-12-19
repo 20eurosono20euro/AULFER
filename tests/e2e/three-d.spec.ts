@@ -58,7 +58,7 @@ type ToastSnap = {
 
 /**
  * Attiva il 3D e restituisce il toast di aiuto catturato SUBITO dopo il clic.
- * Il toast dura 2,8 s: su CI lenta la camera puo impiegare piu di quanto duri
+ * Il toast dura 6 s (prima 2,8 s): su CI lenta la camera puo impiegare piu di quanto duri
  * l avviso, quindi leggerlo dopo l inclinazione lo trova gia sparito (flake
  * visto nei run CI 12-13). Testo e riquadro vengono fotografati all apparizione.
  */
@@ -68,7 +68,7 @@ async function activate(page: Page): Promise<ToastSnap> {
   await button.click();
   let toast: ToastSnap = null;
   try {
-    await page.waitForSelector(".toast", { timeout: 2500 });
+    await page.waitForSelector(".toast", { timeout: 15_000 });
     toast = await page.evaluate(() => {
       const box = (selector: string) => {
         const el = document.querySelector(selector);
@@ -80,7 +80,7 @@ async function activate(page: Page): Promise<ToastSnap> {
       if (!element) return null;
       const r = element.getBoundingClientRect();
       const credit = document.querySelector(".map-credit");
-      // Fotografa toast e riquadri nello STESSO istante: il toast dura 2,8 s,
+      // Fotografa toast e riquadri nello STESSO istante: il toast dura 6 s,
       // su CI lenta la camera e gli edifici possono arrivare dopo.
       return {
         text: element.textContent ?? "",
@@ -233,9 +233,9 @@ test.describe("Vista 3D reale: camera, edifici e gesti", () => {
     await skipIfOffline(page);
     await waitReady(page);
     await activate(page);
-    // Lascia sparire il toast (2,8 s) per non cliccare sopra l avviso.
-    await page.waitForTimeout(3400);
-    await expect(page.locator(".toast")).toHaveCount(0);
+    // Lascia sparire il toast (6 s; su CI lenta puo comparire in ritardo) per
+    // non cliccare sopra l avviso.
+    await expect(page.locator(".toast")).toHaveCount(0, { timeout: 16_000 });
     const target = await page.evaluate(() => {
       const m = window.__fsmMap!;
       const sheet = document.querySelector(".sheet")?.getBoundingClientRect();

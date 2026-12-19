@@ -10,7 +10,7 @@ import { test, expect, type Browser, type Page } from "@playwright/test";
  * Verifiche: assenza del vecchio controllo; presenza/struttura/leggibilità del
  * credito; nessuna sovrapposizione con controlli, zoom, intestazione, foglio o
  * tabbar in 5 configurazioni; in overlay il credito lascia il posto al toast 3D
- * (2,8 s) e torna dopo, in colonna resta visibile; con tessere bloccate il
+ * (6 s) e torna dopo, in colonna resta visibile; con tessere bloccate il
  * credito e nell avviso di errore (nessun doppione).
  */
 
@@ -197,8 +197,8 @@ test.describe("Credito dati cartografici senza cerchio i", () => {
         expect(during.overlapToastZoom, "il toast non copre lo zoom").toBe(false);
         expect(during.overlapToastCredit, "il toast non copre il credito").toBe(false);
         expect(during.creditDisplay, "in overlay il credito lascia il posto al toast 3D").toBe("none");
-        // Il toast sparisce da solo (2,8 s) e il credito torna visibile, senza sovrapposizioni.
-        await page.waitForSelector(".toast", { state: "detached", timeout: 10_000 });
+        // Il toast sparisce da solo (6 s) e il credito torna visibile, senza sovrapposizioni.
+        await page.waitForSelector(".toast", { state: "detached", timeout: 14_000 });
         await page.waitForTimeout(450);
         const after = await readCredit(page);
         expect(after.display, "credito di nuovo visibile dopo il toast").not.toBe("none");

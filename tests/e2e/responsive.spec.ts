@@ -626,9 +626,9 @@ test.describe("mappa 3D: attivazione reale", () => {
     await expect(page.locator(".app")).toHaveAttribute("data-snap", "peek");
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    // Il toast di aiuto dura 2,8 s: si fotografa SUBITO, prima di attendere
-    // camera ed edifici (su CI lenta arrivano dopo la sua scomparsa).
-    await page.waitForSelector(".toast", { timeout: 6000 });
+    // Il toast di aiuto dura 6 s: si fotografa appena compare, prima di
+    // attendere camera ed edifici (su CI lenta arrivano dopo).
+    await page.waitForSelector(".toast", { timeout: 15_000 });
     const toast = await page.evaluate(() => { const t = document.querySelector(".toast"); if (!t) return null; const r = t.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, text: t.textContent ?? "" }; });
     await expect(page.locator(".app")).toHaveAttribute("data-snap", "peek");
     await expect.poll(async () => (await readMap(page)).pitch ?? 0, { timeout: 8_000 }).toBeGreaterThan(20);

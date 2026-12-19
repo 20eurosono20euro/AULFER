@@ -60,7 +60,7 @@ export function App() {
   const [user, setUser] = useState<LatLng | null>(null);
   const [locating, setLocating] = useState(false);
   const [askLocation, setAskLocation] = useState(false);
-  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
+  const [toast, setToast] = useState<{ id: number; text: string; ms: number } | null>(null);
   const [mapState, setMapState] = useState<"loading" | "ready" | "error">("loading");
   const [mapKey, setMapKey] = useState(0);
   const [slowMap, setSlowMap] = useState(false);
@@ -103,7 +103,7 @@ export function App() {
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2800);
+    const timer = window.setTimeout(() => setToast(null), toast.ms);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
@@ -131,7 +131,9 @@ export function App() {
     return () => window.removeEventListener("online", onOnline);
   }, [mapState]);
 
-  const showToast = useCallback((text: string) => setToast({ id: Date.now(), text }), []);
+  // Durata configurabile: i messaggi brevi restano 2,8 s; il suggerimento sui
+  // gesti 3D resta 6 s (leggibile anche mentre la mappa si inclina su device lenti).
+  const showToast = useCallback((text: string, ms = 2800) => setToast({ id: Date.now(), text, ms }), []);
 
   const tab = routeTab(route);
   const detailId = route.name === "sede" ? route.id : null;
@@ -291,9 +293,9 @@ export function App() {
             if (!enabled) return;
             const side = window.matchMedia("(min-width: 760px), (orientation: landscape) and (max-height: 620px)").matches;
             if (!side && snap === "half") setSnap("peek");
-            showToast("Vista 3D attiva: ruota con due dita o Ctrl + trascina");
+            showToast("Vista 3D attiva: ruota con due dita o Ctrl + trascina", 6000);
           }}
-          onLandmarksUnavailable={() => showToast("Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.")}
+          onLandmarksUnavailable={() => showToast("Monumenti 3D non disponibili: la mappa resta in 3D con gli edifici.", 4500)}
         />
         {mapState === "loading" ? (
           <div className="map-status" role="status">
