@@ -14,14 +14,29 @@ export function VenueList(props: {
   onOpen: (id: string) => void;
   emptyTitle: string;
   emptyText: string;
+  /** Se presente, lo stato vuoto mostra il pulsante «Azzera ricerca e filtri». */
+  onReset?: () => void;
+  /** Variante compatta (senza icona): usata quando non ci sono sedi aperte. */
+  compact?: boolean;
 }) {
-  const { items, onOpen, emptyTitle, emptyText } = props;
+  const { items, onOpen, emptyTitle, emptyText, onReset, compact = false } = props;
   if (items.length === 0) {
     return (
-      <div className="empty">
-        <SearchIcon size={26} />
-        <strong>{emptyTitle}</strong>
+      <div className={"empty" + (compact ? " empty-compact" : "")}>
+        {compact ? (
+          <strong>{emptyTitle}</strong>
+        ) : (
+          <span className="empty-head">
+            <SearchIcon size={18} />
+            <strong>{emptyTitle}</strong>
+          </span>
+        )}
         <span>{emptyText}</span>
+        {onReset ? (
+          <button className="btn" type="button" onClick={onReset}>
+            Azzera ricerca e filtri
+          </button>
+        ) : null}
       </div>
     );
   }

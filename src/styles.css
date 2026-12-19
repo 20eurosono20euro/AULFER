@@ -1,8 +1,11 @@
 /* ==========================================================================
-   Ferrara Study Map — Design system v3 (revisione 15, 19/12/2026)
+   Ferrara Study Map — Design system v3 (revisione 17, 19/12/2026)
    "Quiet map": superfici solide, hairline, una sola ombra soft, terracotta
    solo per azioni primarie e indicatori; Inter per la UI, Instrument Serif
    solo per il wordmark. Niente vetro, gradienti decorativi, maiuscoletto.
+   Revisione 17: rifiniture (12 px su brand-sub/tab/3D, stato vuoto con
+   «Azzera ricerca e filtri», «Aperto adesso» compatto, focus sul canvas,
+   token e regole morte rimosse).
    ========================================================================== */
 
 /* ---------- Font locali (SIL OFL, nessun CDN) ---------- */
@@ -35,8 +38,6 @@
   --brick-dark: #7a2c1b;
   --brick-deep: #5e2014;
   --brick-soft: #f7ebe4;
-  --brass: #8a5a1e;
-  --brass-soft: #f7f0df;
 
   /* Neutri caldi */
   --ink: #201b17;
@@ -58,31 +59,24 @@
   --unknown: #47546a;
   --unknown-bg: #edf0f5;
 
-  /* Tema chiaro (predefinito): token semantici usati anche dal tema scuro */
+  /* Tema chiaro (predefinito): token semantici usati anche dal tema scuro.
+     Restano solo i token letti da src/ o dai test di contrasto. */
   --brand-1: #b54c31; --brand-2: #9a3b26; --brand-3: #7a2c1b; --brand-cream: #fbf4e6;
-  --brand-shadow: rgba(122, 44, 27, 0.22); --brand-shadow-lg: rgba(122, 44, 27, 0.24);
-  --cta-1: #a8432b; --cta-2: #9a3b26; --cta-3: #7a2c1b; --cta-hover: #7a2c1b; --cta-active: #5e2014;
-  --appbar-1: rgba(248, 244, 237, 0.98); --appbar-2: rgba(248, 244, 237, 0.94); --appbar-0: rgba(248, 244, 237, 0);
+  --brand-shadow: rgba(122, 44, 27, 0.22);
+  --cta-2: #9a3b26; --cta-3: #7a2c1b; --cta-hover: #7a2c1b; --cta-active: #5e2014;
   --map-bg: #e9e3d8;
   --grip: #d7cbbc; --grip-hover: #b9a894;
-  --focus-glow: rgba(154, 59, 38, 0.13);
-  --chip-on-bg: var(--ink); --chip-on-ink: #ffffff; --chip-on-ring: rgba(255, 255, 255, 0.2);
+  --chip-on-bg: var(--ink); --chip-on-ink: #ffffff;
   --banner-bg: var(--ink); --banner-ink: #ffffff; --banner-btn-bg: #ffffff; --banner-btn-ink: #1c1814;
-  --toast-bg: #201b17;
   --inverse-bg: #ffffff; --inverse-ink: #1c1814;
   --photo-pill-bg: rgba(255, 253, 250, 0.94); --photo-pill-ink: #201b17;
-  --card-border: rgba(255, 255, 255, 0.5);
-  --open-ring: rgba(23, 96, 63, 0.14);
-  --photo-empty-1: #fbf1ea; --photo-empty-2: #f7ebe4; --photo-empty-border: #f0dfd5;
 
   /* Forme */
   --radius-xs: 8px;
   --radius-sm: 10px;
   --radius: 14px;
   --radius-lg: 20px;
-  --radius-xl: 24px;
   --radius-pill: 999px;
-  --shadow-1: 0 1px 2px rgba(32, 27, 23, 0.04);
   --shadow-2: 0 10px 28px -14px rgba(32, 27, 23, 0.28);
   --shadow-float: 0 2px 6px rgba(32, 27, 23, 0.05);
   --shadow-sheet: 0 -10px 28px -18px rgba(32, 27, 23, 0.28);
@@ -97,8 +91,9 @@
   --sheet-h: 190px; /* aggiornata a runtime da BottomSheet */
   --map-top: calc(var(--safe-t) + var(--header-h) + 10px);
 
-  /* Tipografia: scala chiusa a 7 dimensioni (11, 13, 15, 16, 17, 22, 28, 36) */
+  /* Tipografia: scala chiusa a 9 dimensioni (11, 12, 13, 15, 16, 17, 22, 28, 36) */
   --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
   --fs-13: 0.8125rem;
   --fs-15: 0.9375rem;
   --fs-16: 1rem;
@@ -113,8 +108,6 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
-  --glass: var(--surface);
-  --glass-strong: var(--surface);
 
   color-scheme: light;
 }
@@ -126,8 +119,6 @@
   --brick-dark: #f0a184;
   --brick-deep: #f7b9a1;
   --brick-soft: #3a241c;
-  --brass: #d9b06a;
-  --brass-soft: #332a1a;
   --ink: #f3ede3;
   --ink-soft: #d2c9bc;
   --muted: #a99e90;
@@ -140,25 +131,18 @@
   --soon: #f2c46b; --soon-bg: #392e15;
   --closed: #c9c0b4; --closed-bg: #2b2824;
   --unknown: #a9bdd9; --unknown-bg: #1e2937;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-2: 0 12px 30px -14px rgba(0, 0, 0, 0.7);
   --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.35);
   --shadow-sheet: 0 -10px 28px -16px rgba(0, 0, 0, 0.6);
   --brand-1: #c96243; --brand-2: #b24a30; --brand-3: #983c26; --brand-cream: #fbf4e6;
-  --brand-shadow: rgba(0, 0, 0, 0.55); --brand-shadow-lg: rgba(0, 0, 0, 0.55);
-  --cta-1: #a8432b; --cta-2: #9a3b26; --cta-3: #7a2c1b; --cta-hover: #7a2c1b; --cta-active: #5e2014;
-  --appbar-1: rgba(22, 21, 19, 0.98); --appbar-2: rgba(22, 21, 19, 0.94); --appbar-0: rgba(22, 21, 19, 0);
+  --brand-shadow: rgba(0, 0, 0, 0.55);
+  --cta-2: #9a3b26; --cta-3: #7a2c1b; --cta-hover: #7a2c1b; --cta-active: #5e2014;
   --map-bg: #191815;
   --grip: #5a5349; --grip-hover: #7a7165;
-  --focus-glow: rgba(224, 138, 108, 0.24);
-  --chip-on-bg: #f3ede3; --chip-on-ink: #1c1814; --chip-on-ring: rgba(28, 24, 20, 0.2);
+  --chip-on-bg: #f3ede3; --chip-on-ink: #1c1814;
   --banner-bg: #2b2824; --banner-ink: #f3ede3; --banner-btn-bg: #f3ede3; --banner-btn-ink: #1c1814;
-  --toast-bg: #f3ede3;
   --inverse-bg: #ffffff; --inverse-ink: #1c1814;
   --photo-pill-bg: rgba(255, 253, 250, 0.94); --photo-pill-ink: #201b17;
-  --card-border: rgba(255, 255, 255, 0.1);
-  --open-ring: rgba(122, 214, 168, 0.24);
-  --photo-empty-1: #33251e; --photo-empty-2: #3a241c; --photo-empty-border: #4a2e23;
 }
 /* Prima che il JS imposti data-theme, evita un lampo chiaro su dispositivi scuri. */
 @media (prefers-color-scheme: dark) {
@@ -185,6 +169,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 a { color: var(--brick-dark); text-underline-offset: 2px; text-decoration-thickness: 1px; }
 a:hover { color: var(--brick-deep); }
+::selection { background: color-mix(in srgb, var(--brick) 24%, var(--paper)); color: var(--ink); }
 h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -0.012em; }
 h1 { font-size: var(--fs-22); }
 h2 { font-size: var(--fs-17); }
@@ -210,10 +195,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm);
   background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
   font-size: var(--fs-15); font-weight: 600; text-decoration: none; white-space: nowrap;
-  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
 }
 .btn:hover { background: var(--surface-2); color: var(--ink); }
-.btn:active { background: var(--line); }
+.btn:active { background: var(--line); transform: translateY(1px); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .btn-primary { background: var(--cta-2); border-color: var(--cta-2); color: #fff; }
 .btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); color: #fff; }
@@ -239,7 +224,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: var(--fs-13); font-weight: 600; line-height: 1; white-space: nowrap;
   transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
 }
-.chip:hover { border-color: var(--line-strong); color: var(--ink); }
+.chip:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chip[aria-pressed="true"]:hover { background: var(--ink); color: var(--paper); }
 .chip[aria-pressed="true"] .dot { background: var(--paper) !important; }
@@ -270,16 +255,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .notice-warn { border-color: color-mix(in srgb, var(--soon) 35%, var(--line)); background: var(--soon-bg); color: var(--soon); }
 .notice-warn > svg, .notice-warn strong { color: var(--soon); }
 
-/* Stato vuoto */
+/* Stato vuoto: nel foglio è una scheda tenue con l icona accanto al titolo; il
+   pulsante di azzeramento (quando serve) resta un .btn da 44 px. */
 .empty {
-  padding: 22px 16px 24px; text-align: center; color: var(--muted); font-size: var(--fs-13);
+  padding: 16px 12px 18px; text-align: center; color: var(--muted); font-size: var(--fs-13); line-height: 1.45;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
 }
-.empty svg { color: var(--line-strong); margin-bottom: 2px; }
-.empty strong { color: var(--ink); font-size: var(--fs-15); font-weight: 650; }
+.empty svg { color: var(--muted); flex: none; }
+.empty-head { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.empty strong { color: var(--ink); font-size: var(--fs-15); font-weight: 650; line-height: 1.35; text-wrap: balance; }
+.empty .btn { margin-top: 4px; }
+/* Nel foglio lo stato vuoto è una scheda tenue, larga quanto l elenco. */
+.sheet-body .empty {
+  margin: 0 0 6px; padding: 8px 14px; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--ink-soft);
+}
+/* «Aperto adesso» con 0 sedi: messaggio compatto e allineato al titolo del
+   foglio, cosi l elenco «Chiuse o da verificare» resta subito visibile. */
+.sheet-body .empty.empty-compact {
+  margin: 0 0 4px; padding: 2px 4px 4px; align-items: flex-start; text-align: left; gap: 3px;
+  background: transparent; border: 0; border-radius: 0; color: var(--ink-soft); line-height: 1.4;
+}
+.sheet-body .empty.empty-compact strong { font-size: var(--fs-15); line-height: 1.3; }
 
 /* Titoli di sezione: Inter, nessun maiuscoletto, nessuna decorazione */
-.section-title { display: block; margin: 0 0 8px; font-family: var(--font-sans); font-size: var(--fs-17); font-weight: 650; line-height: 1.3; letter-spacing: -0.012em; color: var(--ink); }
+.section-title { display: block; margin: 0 0 8px; font-family: var(--font-sans); font-size: var(--fs-17); font-weight: 650; line-height: 1.3; letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
 
 /* Sottogruppi richiudibili (Info, dettaglio) */
 .group { border-top: 1px solid var(--line); }
@@ -327,7 +328,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .map-pane { position: absolute; inset: 0; background: var(--map-bg); }
 #map { position: absolute; inset: 0; }
 .maplibregl-canvas { outline: none; }
-.maplibregl-canvas:focus-visible { outline: none; }
+/* Focus da tastiera sul canvas: anello terracotta dentro il bordo, senza
+   spostare nulla (prima il canvas non aveva alcun indicatore di focus). */
+#map canvas:focus-visible, .maplibregl-canvas:focus-visible { outline: 2.5px solid var(--brick); outline-offset: -3px; }
 
 /* Credito dati: riga statica, niente cerchio "i" ne popup. */
 .map-credit {
@@ -384,7 +387,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .map-controls .icon-btn:hover, #map .maplibregl-ctrl-group button:hover { background: var(--surface-2); color: var(--ink); }
 .map-3d-btn { width: 64px; gap: 5px; padding: 0 8px; }
-.map-3d-label { font-size: var(--fs-11); font-weight: 700; letter-spacing: 0; line-height: 1; }
+.map-3d-label { font-size: var(--fs-12); font-weight: 700; letter-spacing: 0; line-height: 1; }
 .icon-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* Avviso di caricamento/errore della mappa */
@@ -433,16 +436,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem;
   line-height: 1.04; letter-spacing: 0; color: var(--ink); white-space: nowrap;
 }
-.brand-sub { display: block; margin-top: 2px; font-size: var(--fs-11); line-height: 1.3; color: var(--muted); white-space: nowrap; }
+/* 12 px (prima 11): il blocco resta alto 41,36 px come prima (24,96 + 2 + 14,4),
+   quindi header 172/153/180/109 invariati. */
+.brand-sub { display: block; margin-top: 2px; font-size: var(--fs-12); line-height: 1.2; color: var(--muted); white-space: nowrap; }
 
 .search {
   position: relative; display: flex; align-items: center; gap: 8px;
   height: 46px; margin-top: 10px; padding: 0 4px 0 12px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
   color: var(--muted);
-  transition: border-color 160ms var(--ease);
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
 }
-.search:focus-within { border-color: var(--ink-soft); }
+.search:focus-within { border-color: var(--ink-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brick) 14%, transparent); }
 .search > svg { flex: none; }
 .search input {
   flex: 1; min-width: 0; height: 44px; padding: 0 8px 0 0; border: 0; outline: none;
@@ -492,13 +497,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .sheet-grip:active { cursor: grabbing; }
 .sheet-grip span { width: 36px; height: 4px; border-radius: var(--radius-pill); background: var(--grip); transition: background 160ms var(--ease), transform 160ms var(--ease); }
-.sheet-grip:hover span, .sheet-grip:active span { background: var(--grip-hover); transform: scaleX(1.1); }
+.sheet-grip:hover span, .sheet-grip:focus-visible span, .sheet-grip:active span { background: var(--grip-hover); transform: scaleX(1.1); }
+.sheet-grip:focus-visible { outline-offset: -3px; border-radius: 0; }
 .sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px 6px; }
 .sheet-head h2 { font-family: var(--font-sans); font-weight: 650; font-size: var(--fs-22); line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
 .sheet-count { display: block; margin-top: 1px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); }
 .sheet-head .chip { min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--brick-dark); font-size: var(--fs-13); }
 .sheet-head .chip:hover { background: var(--surface-2); color: var(--brick-deep); }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 12px 14px; }
+/* Scrollbar discrete: solo colore (maniglia in --line-strong, binario
+   trasparente), nessuna modifica di larghezza: le misure delle schede non
+   cambiano (a 768 la prima scheda resta 131 px, 3 righe di titolo). */
+.sheet-body, .detail-scroll, .info-page { scrollbar-color: var(--line-strong) transparent; }
 
 /* ---------- Navigazione principale ---------- */
 .tabbar {
@@ -512,7 +522,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: relative; isolation: isolate; border: 0; background: transparent; color: var(--muted); min-width: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   min-height: 44px; height: 100%; padding: 6px 2px 4px; border-radius: var(--radius);
-  font-size: var(--fs-11); font-weight: 600; letter-spacing: 0;
+  font-size: var(--fs-12); font-weight: 600; line-height: 1.2; letter-spacing: 0;
   transition: color 180ms var(--ease-out);
 }
 .tab svg { width: 21px; height: 21px; flex: none; }
@@ -523,6 +533,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   animation: tab-pop 260ms var(--ease-spring) both;
 }
 @keyframes tab-pop { from { opacity: 0; transform: scaleX(0.3); } to { opacity: 1; transform: scaleX(1); } }
+.tab:hover { color: var(--ink); }
 .tab:active { opacity: 0.7; }
 
 /* ---------- Schede dei luoghi ---------- */
@@ -580,8 +591,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .app:has(.poi-card) .sheet { visibility: hidden; }
 .poi-head { display: flex; gap: 11px; padding: 12px 12px 8px; align-items: flex-start; }
 .poi-body { flex: 1; min-width: 0; }
-.poi-name { font-size: var(--fs-16); font-weight: 650; line-height: 1.25; }
-.poi-address { font-size: var(--fs-13); color: var(--muted); margin-top: 2px; }
+.poi-name { font-size: var(--fs-16); font-weight: 650; line-height: 1.25; text-wrap: balance; }
+.poi-address { font-size: var(--fs-13); color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
 .poi-note { margin-top: 5px; }
 .poi-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 4px 12px 12px; margin-top: 0; }
 .poi-card .icon-btn { width: 44px; height: 44px; background: var(--surface-2); border-color: transparent; }
@@ -623,14 +634,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes toast-in { from { transform: translate(-50%, 8px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
 .app[data-snap="full"] .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 14px); }
 
-.update-banner {
-  position: fixed; left: 12px; right: 12px; top: calc(var(--safe-t) + 8px); z-index: 50;
-  background: var(--banner-bg); color: var(--banner-ink); border-radius: var(--radius-sm); padding: 10px 12px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  font-size: var(--fs-13); box-shadow: var(--shadow-2);
-}
-.update-banner button { background: var(--banner-btn-bg); color: var(--banner-btn-ink); border: 0; border-radius: var(--radius-xs); min-height: 40px; padding: 0 12px; font-weight: 650; }
-
 .turnstile-box { margin-top: 10px; min-height: 66px; display: flex; flex-direction: column; gap: 4px; }
 .turnstile-box > div:first-child { max-width: 100%; }
 
@@ -664,7 +667,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     height: auto; padding: 8px 12px calc(8px + var(--safe-b)); gap: 4px;
     background: var(--surface); border-top: 1px solid var(--line);
   }
-  .tab { flex-direction: row; gap: 8px; height: 46px; padding: 0 8px; font-size: var(--fs-13); }
+  .tab { flex-direction: row; gap: 8px; height: 46px; padding: 0 8px; font-size: var(--fs-12); }
   .tab svg { width: 18px; height: 18px; }
   .tab[aria-current="page"] { background: var(--surface-2); border-radius: var(--radius-sm); }
   .tab[aria-current="page"]::before { display: none; }
@@ -701,7 +704,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .detail-body { max-width: 760px; padding: 6px 24px 48px; }
   .app:has(.poi-card) .sheet { visibility: visible; }
   .poi-card { left: auto; right: 18px; bottom: 54px; width: min(320px, calc(100% - 110px)); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-2); }
-  .sheet-body .empty { padding: 18px 12px 20px; }
+  .sheet-body .empty { padding: 14px 16px; }
 }
 
 /* Telefoni in orizzontale o finestre basse: colonna piu stretta, mappa ampia. */
@@ -748,6 +751,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
      titolo su due righe sta nel foglio a peek (prima scheda intera). */
   .card-title { font-size: var(--fs-15); }
   .card-photo { width: 50px; height: 50px; }
+  /* A 320 il messaggio «Aperto adesso» sta su una riga (252 px su 278
+     disponibili) e la prima scheda chiusa resta visibile a peek. */
+  .sheet-body .empty.empty-compact { font-size: var(--fs-12); }
+  .sheet-body .empty.empty-compact strong { font-size: var(--fs-13); line-height: 1.45; }
 }
 
 /* Preferenze utente */

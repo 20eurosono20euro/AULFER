@@ -200,6 +200,10 @@ export function App() {
   // Posti e conteggio seguono l elenco effettivamente mostrato (prima il
   // sottotitolo restava «18 luoghi · 1.635 posti» anche con i filtri attivi).
   const shownSeats = useMemo(() => shown.reduce((sum, item) => sum + (item.venue.seatsTotal ?? 0), 0), [shown]);
+  // Ricerca o filtri attivi: con un elenco vuoto lo stato vuoto offre il
+  // pulsante «Azzera ricerca e filtri» (anche sulla tab Aperto).
+  const filtersActive = filters.query.trim() !== "" || filters.categories.length > 0 || filters.onlyOpen;
+  const resetFilters = useCallback(() => setFilters({ query: "", categories: [], onlyOpen: false }), []);
 
   const selectedId = detailId;
 
@@ -345,7 +349,7 @@ export function App() {
             <BottomSheet
               snap={snap}
               onSnap={setSnap}
-              title={tab === "aperto" ? "Aperto adesso" : "Sale studio"}
+              title={tab === "aperto" ? "Aperto adesso" : "Dove studiare"}
               subtitle={
                 tab === "aperto"
                   ? (openNow.length === 1 ? "1 sede aperta" : openNow.length + " sedi aperte") + " · " + clock
@@ -353,25 +357,41 @@ export function App() {
               }
             >
               {tab === "aperto" ? (
-                <>
+                openNow.length > 0 ? (
+                  <>
+                    <VenueList items={openNow} onOpen={openVenue} emptyTitle="" emptyText="" />
+                    {closedNow.length > 0 ? (
+                      <>
+                        <h3 className="section-title" style={{ marginTop: 16 }}>Chiuse o da verificare</h3>
+                        <VenueList items={closedNow} onOpen={openVenue} emptyTitle="" emptyText="" />
+                      </>
+                    ) : null}
+                  </>
+                ) : filtered.length === 0 ? (
+                  // Ricerca o filtri attivi che non trovano nulla: si resta su
+                  // «Aperto» e si può azzerare tutto con un tocco.
                   <VenueList
-                    items={openNow}
+                    items={[]}
                     onOpen={openVenue}
-                    emptyTitle="Nessuna sede aperta adesso"
-                    emptyText="Gli orari pubblicati non prevedono aperture in questo momento. Controlla la scheda di ogni sede o riprova più tardi."
+                    emptyTitle="Nessun risultato"
+                    emptyText="Prova a cambiare i filtri o a cercare per indirizzo."
+                    onReset={filtersActive ? resetFilters : undefined}
                   />
-                  {closedNow.length > 0 ? (
-                    <>
-                      <h3 className="section-title" style={{ marginTop: 16 }}>Chiuse o da verificare</h3>
-                      <VenueList
-                        items={closedNow}
-                        onOpen={openVenue}
-                        emptyTitle=""
-                        emptyText=""
-                      />
-                    </>
-                  ) : null}
-                </>
+                ) : (
+                  // Nessuna sede aperta in questo momento: messaggio compatto e,
+                  // subito sotto, l elenco delle sedi chiuse o da verificare.
+                  <>
+                    <VenueList
+                      items={[]}
+                      onOpen={openVenue}
+                      compact
+                      emptyTitle="Nessuna sede aperta in questo momento"
+                      emptyText="Le sedi chiuse o da verificare sono qui sotto: apri una scheda per orari e prossima apertura."
+                    />
+                    <h3 className="section-title" style={{ marginTop: 8, marginBottom: 4 }}>Chiuse o da verificare</h3>
+                    <VenueList items={closedNow} onOpen={openVenue} emptyTitle="" emptyText="" />
+                  </>
+                )
               ) : (
                 <>
                   <VenueList
@@ -379,6 +399,7 @@ export function App() {
                     onOpen={openVenue}
                     emptyTitle="Nessun risultato"
                     emptyText="Prova a cambiare i filtri o a cercare per indirizzo."
+                    onReset={shown.length === 0 && filtersActive ? resetFilters : undefined}
                   />
                 </>
               )}

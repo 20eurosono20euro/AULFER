@@ -20,7 +20,7 @@
 /* ---------- Corpo e ingresso dei contenuti ---------- */
 .detail .detail-scroll { background: var(--paper); }
 .detail .detail-body { padding: 18px 18px calc(38px + var(--safe-b)); max-width: 760px; }
-.detail .detail-title { overflow-wrap: anywhere; animation: rise-in 420ms var(--ease-out) both; }
+.detail .detail-title { overflow-wrap: anywhere; text-wrap: balance; animation: rise-in 420ms var(--ease-out) both; }
 .detail .detail-sub { margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
 .detail .detail-panel { animation: rise-in 320ms var(--ease-out) both; }
 

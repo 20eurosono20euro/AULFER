@@ -18,8 +18,8 @@
       ],
       "height": 19.0,
       "kind": "castle",
-      "tris": 4568,
-      "verts": 9324,
+      "tris": 4616,
+      "verts": 9420,
       "objects": 1,
       "bounds": {
         "x": [
@@ -51,7 +51,7 @@
         "footprint": "OSM relation 1549744 (mura e cortile Largo Castello), torri way 265042100/101/102/105, fossato relation 19456923"
       },
       "note": "Mura con merlature, 4 torri angolari (Marchesana, dei Leoni, Santa Caterina, San Paolo) a 34 m, fossato con acqua.",
-      "glbBytes": 256148
+      "glbBytes": 259548
     },
     {
       "id": "cattedrale-san-giorgio",
@@ -208,6 +208,6 @@
       "glbBytes": 186200
     }
   ],
-  "totalTris": 23700,
-  "totalBytes": 1604168
+  "totalTris": 23748,
+  "totalBytes": 1607568
 }

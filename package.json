@@ -30,6 +30,7 @@
     "publish": "node scripts/cloudflare-publish.mjs",
     "publish:verify": "node scripts/verify-deploy.mjs",
     "models": "blender --background --python scripts/blender/build_landmarks.py",
+    "masks": "node scripts/build-monument-masks.mjs",
     "photos:thumbs": "node scripts/build-photo-thumbs.mjs"
   },
   "dependencies": {

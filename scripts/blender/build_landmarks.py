@@ -256,14 +256,55 @@ def build_castello(lm):
     # torri angolari (34 m da OSM)
     for tower in lm["towers"]:
         mb.add_tower(origin, tower)
-    # portale d ingresso (lato sud-est) e ponte sul fossato
-    o = obb(outer)
-    fr = facade_frame(o, (0.5, 1.0))
-    c, n, t = fr["center"], fr["n"], fr["t"]
-    mb.box_ob(c[0] + n[0] * 0.15, c[1] + n[1] * 0.15, 0.0, 7.5, t[0], t[1], n[0], n[1], 2.4, 0.35, "stone_warm")
-    mb.box_ob(c[0] + n[0] * 0.4, c[1] + n[1] * 0.4, 0.0, 6.0, t[0], t[1], n[0], n[1], 1.7, 0.22, "dark")
-    # ponte in pietra sopra il fossato
-    mb.box_ob(c[0] + n[0] * 7.5, c[1] + n[1] * 7.5, 0.0, 0.55, t[0], t[1], n[0], n[1], 2.6, 7.0, "stone_dark")
+
+    # Portale d ingresso e ponte sul fossato, allineati al ponticello OSM sul
+    # lato sud-ovest (way 265042968, verso Largo Castello): prima erano su un
+    # lato dell OBB e finivano nel fossato, staccati dalle mura.
+    # Direzione dal centro verso il ponticello OSM (coordinate locali E, S).
+    bx, by = -26.28, 17.32
+    blen = math.hypot(bx, by)
+    ux, uy = bx / blen, by / blen
+    tx, ty = -uy, ux  # tangente lungo il muro
+
+    def ray_hit(ring, dx, dy):
+        """Prima intersezione del raggio (0,0)+t*(dx,dy) con l anello; None se manca."""
+        best = None
+        n = len(ring)
+        for i in range(n):
+            ax, ay = ring[i]
+            bx2, by2 = ring[(i + 1) % n]
+            ex, ey = bx2 - ax, by2 - ay
+            den = dx * ey - dy * ex
+            if abs(den) < 1e-9:
+                continue
+            # t*(dx,dy) = a + s*e
+            t = (ax * ey - ay * ex) / den
+            s = (ax * dy - ay * dx) / den
+            if t > 0.2 and -1e-6 <= s <= 1 + 1e-6:
+                if best is None or t < best:
+                    best = t
+        return best
+
+    t_wall = ray_hit(outer, ux, uy)
+    t_moat = ray_hit(moat, ux, uy)
+    if t_wall is None or t_moat is None:
+        t_wall, t_moat = 21.2, 38.5
+    # Portale in pietra sul muro di cinta (centrato sulla muratura, soglia a 0).
+    px, py = ux * t_wall, uy * t_wall
+    mb.box_ob(px + ux * 0.25, py + uy * 0.25, 0.0, 7.2, tx, ty, ux, uy, 2.9, 0.55, "stone_warm")
+    mb.box_ob(px + ux * 0.80, py + uy * 0.80, 0.0, 5.6, tx, ty, ux, uy, 1.8, 0.24, "dark")
+    # Due stipiti in pietra ai lati del portale, leggermente sporgenti.
+    for side in (-1.0, 1.0):
+        mb.box_ob(px + ux * 0.35 + tx * side * 2.75, py + uy * 0.35 + ty * side * 2.75, 0.0, 7.6, tx, ty, ux, uy, 0.28, 0.62, "stone")
+    # Ponte in pietra: dal muro al bordo del fossato (attraversa l acqua a 0,12 m).
+    bridge_from = t_wall + 0.6
+    bridge_to = t_moat + 0.9
+    tc = (bridge_from + bridge_to) / 2.0
+    half_len = (bridge_to - bridge_from) / 2.0
+    mb.box_ob(ux * tc, uy * tc, 0.14, 0.60, tx, ty, ux, uy, 2.5, half_len, "stone_dark")
+    # Parapetti bassi lungo i due lati del ponte.
+    for side in (-1.0, 1.0):
+        mb.box_ob(ux * tc + tx * side * 2.36, uy * tc + ty * side * 2.36, 0.58, 1.02, tx, ty, ux, uy, 0.14, half_len, "stone_warm")
     return mb
 
 def build_duomo(lm):

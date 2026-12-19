@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
+import monumentMasks from "../data/monument-masks.json";
 
 /**
  * Resa 3D "cartografica" della mappa.
@@ -107,7 +108,27 @@ export const BUILDING_RAMP_DARK = [
  * zoom 15,2 e con il foglio aperto gli edifici bassi sarebbero altrimenti
  * pochi pixel. E la stessa licenza cartografica dei map provider 3D.
  */
-export const BUILDING_HEIGHT_SPEC = ["max", 7, ["*", ["coalesce", ["get", "render_height"], 10], 1.4]];
+/**
+ * Maschere dei monumenti 3D (src/data/monument-masks.json, generato da
+ * scripts/build-monument-masks.mjs, anelli OSM): l'estrusione generica
+ * building-3d viene "spenta" (altezza 0,01 m e colore della base) sugli
+ * edifici che intersecano le impronte del Castello e di Palazzo della
+ * Ragione, dove il modello 3D e l unica lettura. Senza maschera gli edifici
+ * OSM sotto il Castello (fino a 48 m) e il blocco del castello (5 m) coprono
+ * il modello e fanno z-fighting. MapLibre non supporta "within" sui poligoni:
+ * si usa "distance" verso la maschera MultiPolygon (0 = dentro o a contatto).
+ */
+const MONUMENT_MASK = monumentMasks.mask as unknown as never;
+const IN_MONUMENT_MASK = ["<=", ["distance", MONUMENT_MASK], 0.35];
+const FLAT_BUILDING_HEIGHT = 0.01;
+const BASE_BUILDING_FILL = { light: "#f0d6b4", dark: "#3d3229" };
+
+export const BUILDING_HEIGHT_SPEC = [
+  "case",
+  IN_MONUMENT_MASK,
+  FLAT_BUILDING_HEIGHT,
+  ["max", 7, ["*", ["coalesce", ["get", "render_height"], 10], 1.4]],
+];
 
 const BUILDING_3D_OPACITY = 1;
 
@@ -141,7 +162,14 @@ export function applySceneTuning(map: MapLibreMap, dark = false): void {
     // La tipizzazione di MapLibre non esporta ExpressionSpecification: il cast
     // resta confinato a questa chiamata, l'espressione e quella dello stile.
     // (MapLibre non esporta il tipo ExpressionSpecification: il cast resta qui.)
-    const ramp = (dark ? BUILDING_RAMP_DARK : BUILDING_RAMP_LIGHT) as unknown as never;
+    // Sotto i monumenti il colore torna quello della base 2D (niente terracotta
+    // 3D dove il modello copre), altrove la rampa legata a render_height.
+    const ramp = [
+      "case",
+      IN_MONUMENT_MASK,
+      dark ? BASE_BUILDING_FILL.dark : BASE_BUILDING_FILL.light,
+      dark ? BUILDING_RAMP_DARK : BUILDING_RAMP_LIGHT,
+    ] as unknown as never;
     const height = BUILDING_HEIGHT_SPEC as unknown as never;
     map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-color", ramp);
     map.setPaintProperty(BUILDING_LAYER_ID, "fill-extrusion-height", height);
