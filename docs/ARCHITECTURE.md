@@ -297,12 +297,12 @@ Misure della build di produzione del 18 dicembre 2026 (`npm run build`, verde):
 | Voce | Valore |
 | --- | --- |
 | Moduli trasformati | 45 |
-| JavaScript | **deploy** (sitekey) `index-CUSW8oRb.js` da 1.453.752 byte (400.780 byte gzip); **test** (senza sitekey, E2E/CI) `index-DSD_oU52.js` da 1.453.728 byte (400.758 byte gzip) |
+| JavaScript | **deploy** (sitekey) `index-CloZo5YL.js` da 1.453.776 byte (400.789 byte gzip); **test** (senza sitekey, E2E/CI) `index-XzbU6g0m.js` da 1.453.752 byte (400.767 byte gzip) |
 | Worker MapLibre | file separato `maplibre-gl-worker-*.mjs` da 524.620 byte |
 | CSS | `index-D0vw3OQF.css` da 125.104 byte (20.970 byte gzip): `styles.css` + `styles-detail.css` + `styles-info.css` + `styles-admin.css`, MapLibre e tema scuro compresi |
 | Font locali | 3 file woff2, ~91 kB (subset latino) |
 | Stile mappa | `map-style.json` 60,5 kB + `map-style-dark.json` 60,5 kB (gzip 4,2 + 4,2 kB; palette colorata, POI per categoria) |
-| Precache del service worker | 22 voci uniche, ~2.639,0 KiB effettivi misurati sulla build di deploy (≈2.702.383 B; incl. 3 icone app 248.963 B; il log di build riporta 25 voci / 2.395,92 KiB per 3 duplicati e senza le icone del manifest; include le notice); build di test: 25 voci / 2.395,89 KiB |
+| Precache del service worker | 22 voci uniche, ~2.639,3 KiB effettivi (2.702.664 B misurati sulla build di test; deploy ≈2.702.688 B; incl. 3 icone app 248.963 B; il log di build riporta 25 voci / 2.396,22 KiB per 3 duplicati e senza le icone del manifest; include le notice); build di test: 25 voci / 2.396,19 KiB |
 | Avviso di build | chunk oltre 500 kB, non bloccante |
 
 I valori sono ricavati dai file in `dist/`; il precache è la somma degli asset elencati in `sw.js` e comprende il worker della mappa, che da solo spiega circa un terzo del totale.
@@ -401,7 +401,16 @@ Due modalità decise dallo spazio disponibile (non dal modello di dispositivo):
 - **Riapertura in «Aperto adesso»**: `VenueCard` con prop `showNextOpen` (passata da `VenueList` solo nella tab Aperto): per le sedi chiuse con riapertura prevista il piè mostra `.card-next` «Apre lunedì alle 08:00» (ink-soft, ellissi) al posto della distanza, i posti restano; per orari da verificare/senza apertura prevista resta posti+distanza; in Mappa tutto come prima. `nextOpeningKey(hours, now)` in `src/lib/hours.ts` (chiave ISO data+ora nel fuso di Ferrara, confronto lessicografico) ordina «Chiuse o da verificare» per riapertura; le sedi senza apertura prevista restano in fondo nell'ordine originale. Copy empty: «… in ordine di riapertura.».
 - **Controlli mappa**: «Inquadra tutte le sedi» da testo «FIT» a icona `FitIcon` (`.map-fit-btn`, `aria-label` invariata); controlli = 4 (posizione, 3D, inquadra, legenda): overlay 220×44, colonna 64×200, orizzontale 64×200; nessuna sovrapposizione (zoom a 334 a 390 / 264 a 320; credito a 358 in orizzontale, 4 px); header, sheetTop, card e prima card invariati; legenda 358×665 @390, 288×536 @320, 390×629 @1440.
 - **Test**: 203 test invariati (nessun nuovo/rimosso); aggiornati `responsive.spec` (4 controlli, `/Legenda/i`, tap `.map-fit-btn`/`.map-legend-btn`), `a11y.spec` (legenda: aria-label, dialogo, 8 righe, testo «Cinque monumenti sono modellati in 3D», «Chiudi la legenda», Esc, focus di ritorno), `app.spec` (in Aperto il primo `.card-next` inizia con «Apre »); 50/50 worker, 15/15 unit, tsc 0; contrasto 85/174/103/68/5, 0 fail.
-- **Deploy**: 19/12 14:45, deployment `32d49ee7` (3 file), `publish:verify` 28 PASS / 0 FAIL / 0 SKIP; smoke live: 4 controlli, legenda 8 righe, 16 card-next, nessun errore console.
+- **Deploy**: 19/12 14:45, deployment `32d49ee7` ( 3 file), `publish:verify` 28 PASS / 0 FAIL / 0 SKIP; smoke live: 4 controlli, legenda 8 righe, 16 card-next, nessun errore console.
+
+### Revisione 19 — cache-busting dei modelli 3D (19/12/2026, commit `cde8222`)
+
+- **Problema**: i client che avevano già visitato il sito continuavano a mostrare il GLB vecchio del Castello (pre-rev17) per via di URL stabile + `Cache-Control: max-age=2592000` + manifest `force-cache` precached + `CacheFirst` SW su `fsm-landmarks`.
+- **Manifest**: `scripts/blender/build_landmarks.py` scrive per ogni modello `sha1` (12 hex del contenuto), `cacheBust` e `generated`; manifest 5.632 B (era 5.351).
+- **`landmarks3d.ts`**: manifest con `cache: "no-store"`; GLB richiesti come `file + "?v=" + sha1`.
+- **`vite.config.ts`**: `NetworkFirst` per `models/landmarks/manifest.json` (`fsm-landmarks-manifest`, timeout 4 s) registrata prima della regola modelli; modelli `CacheFirst` su `fsm-landmarks-v2` (maxEntries 24, 30 gg), sicura perché l'URL è versionato.
+- **`public/_headers`**: `/models/landmarks/manifest.json` → `Cache-Control: no-cache` dopo `/models/landmarks/*` (live: `public, max-age=2592000, no-cache`); GLB restano `max-age=2592000` con `?v=sha1`.
+- **Test**: `landmarks3d.spec.ts` (GLB con `?v=<12hex>`, sha1 nel manifest = sha1 del file); `verify-deploy.mjs` (28 check, manifest con sha1, GLB con `?v=sha1`); 203 test invariati. Build/deploy: 15:23 `5fd054b6` (5 file), verifica 28/28; dettagli `docs/QA.md` §23 e `docs/LANDMARKS_3D.md` §9.
 
 ### Verifica
 
@@ -417,4 +426,4 @@ https://ferrara-study-map.pages.dev  ──►  asset statici (dist/) + service 
         └──►  /api/*  ──►  Worker  ──►  D1 (valutazioni, segnalazioni, log)
 ~~~
 
-Il frontend è completamente statico: qualunque hosting di file può servirlo. Variabili d'ambiente del backend locale: `PORT` (8787), `STATIC_DIR` (`dist`), `DATA_DIR` (cartella del database), `ADMIN_TOKEN` (obbligatorio per la moderazione; ≥ 24 caratteri), `API_TARGET` per il proxy di sviluppo di Vite. Il deploy Cloudflare è **online** su <https://ferrara-study-map.pages.dev> (Cloudflare Pages + Functions + D1; ultimo deployment `32d49ee7`, 19/12 14:45; verifica `publish:verify` 28 PASS / 0 FAIL / 0 SKIP; storia 11:31 con 3 FAIL → 11:42 → 13:40 `6f250c99` → 14:45). Aggiunge il segreto Turnstile (`TURNSTILE_SECRET_KEY`), la site key di build (`VITE_TURNSTILE_SITE_KEY`), il binding D1 e gli header di sicurezza/cache di `public/_headers`; il percorso completo è `npm run publish` (`docs/PUBLISH_RUNBOOK.md`), che orchestra auth → D1 → migrazioni → Pages → Turnstile → segreti → build → deploy → `publish:verify`; `publish:check`/`publish:dry` funzionano senza credenziali. I limiti dei piani gratuiti sono documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md) e vanno riverificati: non sono garantiti.
+Il frontend è completamente statico: qualunque hosting di file può servirlo. Variabili d'ambiente del backend locale: `PORT` (8787), `STATIC_DIR` (`dist`), `DATA_DIR` (cartella del database), `ADMIN_TOKEN` (obbligatorio per la moderazione; ≥ 24 caratteri), `API_TARGET` per il proxy di sviluppo di Vite. Il deploy Cloudflare è **online** su <https://ferrara-study-map.pages.dev> (Cloudflare Pages + Functions + D1; ultimo deployment `5fd054b6`, 19/12 15:23; verifica `publish:verify` 28 PASS / 0 FAIL / 0 SKIP; storia 11:31 con 3 FAIL → 11:42 → 13:40 `6f250c99` → 15:23). Aggiunge il segreto Turnstile (`TURNSTILE_SECRET_KEY`), la site key di build (`VITE_TURNSTILE_SITE_KEY`), il binding D1 e gli header di sicurezza/cache di `public/_headers`; il percorso completo è `npm run publish` (`docs/PUBLISH_RUNBOOK.md`), che orchestra auth → D1 → migrazioni → Pages → Turnstile → segreti → build → deploy → `publish:verify`; `publish:check`/`publish:dry` funzionano senza credenziali. I limiti dei piani gratuiti sono documentati in [EXTERNAL_SERVICES.md](EXTERNAL_SERVICES.md) e vanno riverificati: non sono garantiti.
