@@ -205,6 +205,9 @@ test.describe("Mappa colorata e 3D visibile", () => {
           return Boolean(m && m.loaded() && m.areTilesLoaded());
         }, undefined, { timeout: 15_000 }).catch(() => {});
         await page.waitForTimeout(1100);
+        // Il suggerimento 3D (6 s) non deve finire nello scatto: su CI lenta puo
+        // essere ancora visibile quando si fotografa la mappa inclinata.
+        await expect(page.locator(".toast")).toHaveCount(0, { timeout: 16_000 });
 
         const state = await page.evaluate(() => {
           const m = window.__fsmMap!;

@@ -168,6 +168,9 @@ test.describe("Monumenti 3D: modelli Blender nella mappa", () => {
         return Boolean(h && h.ready);
       }, undefined, { timeout: 25_000 });
       await page.waitForTimeout(2600);
+      // Il suggerimento 3D (6 s) non deve finire nei frame del test pixel:
+      // su CI lenta puo essere ancora visibile quando si scatta.
+      await expect(page.locator(".toast"), "suggerimento 3D sparito prima dei frame").toHaveCount(0, { timeout: 16_000 });
 
       const after = await hook(page);
       expect(after.hook?.ready, "hook dei monumenti pronto").toBe(true);
@@ -231,6 +234,9 @@ test.describe("Monumenti 3D: modelli Blender nella mappa", () => {
         return Boolean(h && h.ready);
       }, undefined, { timeout: 25_000 });
       await page.waitForTimeout(2600);
+      // Il suggerimento 3D (6 s) non deve finire nei frame del test pixel:
+      // su CI lenta puo essere ancora visibile quando si scatta.
+      await expect(page.locator(".toast"), "suggerimento 3D sparito prima dei frame").toHaveCount(0, { timeout: 16_000 });
       const state = await hook(page);
       expect(state.hook?.count).toBe(5);
       expect(state.layer).toBe(true);
