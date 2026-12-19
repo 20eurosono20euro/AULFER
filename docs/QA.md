@@ -771,7 +771,7 @@ Richieste del committente: «guarda che la parte 3d è tutta buggata nella zona 
 ### 21.4 Test e CI
 
 - **E2E**: **203/203** (14 file, **8,4 min**) sulla build senza sitekey, commit `811bbd9`; nessun file di test modificato in revisione 17 (203 test invariati). **Worker** 50/50; **unit** 15/15; tsc 0; `notices:check` verde.
-- **CI**: run 8–11 verdi; run 12–16 risolti (flaky 3D, side effect React, toast 2,8→6 s, frame pixel; dettaglio §20.7); run 17 (`87c6f11`) verde; run 18–21 (solo docs) verdi; run 22 (`1da0cbe`, deploy) **verde**; **run 23 (`811bbd9`) e 24 (`0d7e0ec`) verdi; run 25 (`4ccec65`) **fallita** per i 2 fail del solo test `responsive` 568×320 (risolti in `3051a71`); run 26 (`3051a71`), 27 (`00a25cf`) e 28 (`aeee17c`) **verdi**; **run 29 (`cde8222`, revisione 19) in corso**; run 26 (`3051a71`), 27 (`00a25cf`) e 28 (`aeee17c`) **verdi**; **run 29 (`cde8222`, revisione 19) in corso** (verificato su GitHub: run 17–24 `completed/success`; run 25 `completed/failure`; run 26 `completed/success`).
+- **CI**: run 8–11 verdi; run 12–16 risolti (flaky 3D, side effect React, toast 2,8→6 s, frame pixel; dettaglio §20.7); run 17 (`87c6f11`) verde; run 18–21 (solo docs) verdi; run 22 (`1da0cbe`, deploy) **verde**; **run 23 (`811bbd9`) e 24 (`0d7e0ec`) verdi; run 25 (`4ccec65`) **fallita** per i 2 fail del solo test `responsive` 568×320 (risolti in `3051a71`); run 26 (`3051a71`), 27 (`00a25cf`) e 28 (`aeee17c`) **verdi**; **run 29 (`cde8222`) verde**; run 26 (`3051a71`), 27 (`00a25cf`) e 28 (`aeee17c`) **verdi**; **run 29 (`cde8222`) verde** (verificato su GitHub: run 17–24 `completed/success`; run 25 `completed/failure`; run 26 `completed/success`).
 - **File toccati in rev17**: `src/lib/map3d.ts`, `src/data/monument-masks.json` (nuovo), `scripts/build-monument-masks.mjs` (nuovo), `package.json` (script `masks`), `scripts/blender/build_landmarks.py`, `public/models/landmarks/castello-estense.glb` + `manifest.json`, `models-src/*.blend`, `src/App.tsx`, `src/components/VenueList.tsx`, `src/styles.css`, `src/styles-detail.css`.
 
 ### 21.5 Cosa resta aperto
@@ -838,7 +838,7 @@ Il modello 3D del Castello mostrato ai client che avevano già visitato il sito 
 
 ### 23.4 CI
 
-- run 23 (`811bbd9`), 24 (`0d7e0ec`), 26 (`3051a71`), 27 (`00a25cf`) e 28 (`aeee17c`) **verdi**; run 25 (`4ccec65`) **fallita** per i 2 fail del solo test `responsive` 568×320 (risolti in `3051a71`); **run 29 (`cde8222`, revisione 19) in corso** (verificato su GitHub: run 17–24 e 26–28 `completed/success`; run 25 `failure`; run 29 `in_progress`).
+- run 23 (`811bbd9`), 24 (`0d7e0ec`), 26 (`3051a71`), 27 (`00a25cf`) e 28 (`aeee17c`) **verdi**; run 25 (`4ccec65`) **fallita** per i 2 fail del solo test `responsive` 568×320 (risolti in `3051a71`); **run 29 (`cde8222`) verde** (verificato su GitHub: run 17–24 e 26–28 `completed/success`; run 25 `failure`; run 29 `in_progress`).
 
 ### 23.5 Cosa resta aperto
 
