@@ -742,6 +742,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Telefoni in orizzontale o finestre basse: colonna piu stretta, mappa ampia. */
 @media (orientation: landscape) and (max-height: 620px) {
   .app { grid-template-columns: clamp(270px, 42vw, 360px) minmax(0, 1fr); }
+  /* Quattro controlli in colonna (posizione, 3D, inquadra, legenda): su schermi
+     bassi restano compatti e ancorati in basso (a 568x320: y 118..306), senza
+     invadere credito (x >= 358) ne scheda POI. */
+  .map-controls { bottom: 14px; gap: 4px; }
   .appbar { padding: 6px 14px 6px; }
   .brand { display: none; }
   .brand-sub { display: none; }
